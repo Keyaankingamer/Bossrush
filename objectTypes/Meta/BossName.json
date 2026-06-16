@@ -1,0 +1,21 @@
+{
+	"name": "BossName",
+	"plugin-id": "Text",
+	"sid": 291988906138192,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 389011759388471
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	]
+}

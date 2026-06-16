@@ -1,0 +1,25 @@
+{
+	"name": "Boss",
+	"plugin-id": "Sprite",
+	"sid": 181489583975080,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 658579622493184
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine2",
+			"sid": 960574796275170
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"TesterTesticle",
+		"BossHitter",
+		"Shadow",
+		"TesterTesticleFake"
+	]
+}

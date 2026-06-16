@@ -1,0 +1,97 @@
+{
+	"name": "PlayerPeer",
+	"plugin-id": "Sprite",
+	"sid": 334684451021556,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "XNumber",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 145233817055180
+		},
+		{
+			"name": "XString",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 780952691527657
+		},
+		{
+			"name": "YNumber",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 902115199290808
+		},
+		{
+			"name": "YString",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 579203470527408
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 138023481691440
+		},
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 559210420092359
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 15,
+						"height": 15,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 216151,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.5,
+								"y": 0.5
+							},
+							{
+								"name": "Image Point 2",
+								"x": -0.26666666666666666,
+								"y": -0.2
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 220398515591329,
+				"name": "player",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

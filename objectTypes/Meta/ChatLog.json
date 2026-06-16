@@ -1,0 +1,9 @@
+{
+	"name": "ChatLog",
+	"plugin-id": "TextBox",
+	"sid": 118836344136856,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": []
+}

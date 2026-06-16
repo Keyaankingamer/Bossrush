@@ -1,0 +1,23 @@
+{
+	"name": "KnightCharge",
+	"plugin-id": "Particles",
+	"sid": 923527296981247,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 4,
+		"height": 3,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 2549426,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

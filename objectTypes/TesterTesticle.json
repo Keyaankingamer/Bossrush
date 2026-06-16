@@ -1,0 +1,78 @@
+{
+	"name": "TesterTesticle",
+	"plugin-id": "Sprite",
+	"sid": 937339580956735,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Attack",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 293220367901347
+		},
+		{
+			"name": "Phase",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 679154144401840
+		},
+		{
+			"name": "TargetIsHost",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 232321316345688
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 464463532810117
+		},
+		{
+			"behaviorId": "MoveTo",
+			"name": "MoveTo",
+			"sid": 938984172329543
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9612092,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 595115858174057,
+				"name": "0",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

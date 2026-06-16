@@ -1,0 +1,76 @@
+{
+	"name": "Login",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "Username",
+			"type": "string",
+			"initialValue": "User",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 434747985568960
+		},
+		{
+			"eventType": "variable",
+			"name": "GAME_NAME",
+			"type": "string",
+			"initialValue": "Chat_Test",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": true,
+			"sid": 458315183211302
+		},
+		{
+			"eventType": "variable",
+			"name": "INSTANCE_NAME",
+			"type": "string",
+			"initialValue": "default",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": true,
+			"sid": 813749855803905
+		},
+		{
+			"eventType": "variable",
+			"name": "RoomName",
+			"type": "string",
+			"initialValue": "default",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": true,
+			"sid": 176659527135874
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-clicked",
+					"objectClass": "Join",
+					"sid": 408719341724496
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 522848102835437,
+					"parameters": {
+						"variable": "Username",
+						"value": "TextInput.Text"
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 970746559195432,
+					"parameters": {
+						"layout": "Testing Booth"
+					}
+				}
+			],
+			"sid": 154535392200448
+		}
+	],
+	"sid": 289972680964399
+}

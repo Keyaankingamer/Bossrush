@@ -1,0 +1,13 @@
+{
+	"name": "Players",
+	"plugin-id": "Sprite",
+	"sid": 948499996775030,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"ClientPlayer",
+		"PlayerPeer",
+		"P1Afterimage"
+	]
+}

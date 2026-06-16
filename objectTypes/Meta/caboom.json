@@ -1,0 +1,99 @@
+{
+	"name": "caboom",
+	"plugin-id": "Sprite",
+	"sid": 548605180772851,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "Sine",
+			"sid": 391675153544766
+		},
+		{
+			"behaviorId": "Sin",
+			"name": "Sine2",
+			"sid": 816606515724214
+		},
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 940817772371210
+		},
+		{
+			"behaviorId": "Rotate",
+			"name": "Rotate",
+			"sid": 870601455965509
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 9,
+						"height": 9,
+						"originX": 0.8888888888888888,
+						"originY": 0.8888888888888888,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7539261,
+						"collisionPoly": {
+							"points": [
+								0,
+								0,
+								0.8888888888888888,
+								0,
+								0.8888888888888888,
+								0.8888888888888888,
+								0,
+								0.8888888888888888
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 10,
+						"height": 10,
+						"originX": 0.85,
+						"originY": 0.85,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 413842,
+						"collisionPoly": {
+							"points": [
+								0.05,
+								0.05,
+								0.85,
+								0.05,
+								0.85,
+								0.85,
+								0.05,
+								0.85
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 288084939352142,
+				"name": "0",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}
