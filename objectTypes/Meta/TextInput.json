@@ -4,6 +4,14 @@
 	"sid": 467178352997183,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
-	"instanceVariables": [],
+	"instanceVariables": [
+		{
+			"name": "Purpose",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 178196274559919
+		}
+	],
 	"behaviorTypes": []
 }

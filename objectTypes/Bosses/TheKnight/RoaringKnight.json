@@ -70,6 +70,13 @@
 						"fileType": "image/png",
 						"imageSpriteId": 8550404,
 						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.6142857142857143,
+								"y": 0.5223880597014925
+							}
+						],
 						"duration": 1,
 						"tag": ""
 					}

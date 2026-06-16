@@ -209,6 +209,14 @@
 						"animation": "\"Aurafarm\"",
 						"from": "beginning"
 					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "RoaringKnightSpawn",
+					"sid": 808780969249294,
+					"parameters": {
+						"visibility": "invisible"
+					}
 				}
 			],
 			"sid": 286021674849775
@@ -5617,6 +5625,16 @@
 							}
 						},
 						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 584874943045171,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 0,
+								"second-value": "\"Testing Booth\""
+							}
+						},
+						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
 							"sid": 832245599722173,
@@ -8200,6 +8218,14 @@
 							"id": "destroy",
 							"objectClass": "RoaringKnightSpawn",
 							"sid": 480881994641936
+						},
+						{
+							"id": "set-text",
+							"objectClass": "BossName",
+							"sid": 171353696558794,
+							"parameters": {
+								"text": "\"THE ROARING KNIGHT\""
+							}
 						}
 					],
 					"sid": 954062634610700
@@ -8236,6 +8262,31 @@
 						}
 					],
 					"sid": 239436167951949
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "RoaringKnight",
+							"sid": 356274259057767,
+							"parameters": {
+								"instance-variable": "Enabled"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "BossHitter",
+							"sid": 962126537136254,
+							"parameters": {
+								"object": "RoaringKnight",
+								"image-point-optional": "1"
+							}
+						}
+					],
+					"sid": 594053439671039
 				}
 			],
 			"sid": 583995500055954

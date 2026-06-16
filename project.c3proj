@@ -91,13 +91,6 @@
 			"bundled": false
 		},
 		{
-			"type": "plugin",
-			"id": "Tilemap",
-			"name": "Tilemap",
-			"author": "Scirra",
-			"bundled": false
-		},
-		{
 			"type": "behavior",
 			"id": "Bullet",
 			"name": "Bullet",
@@ -227,41 +220,7 @@
 	],
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
-		"items": [
-			"TextInput",
-			"Username",
-			"Multiplayer",
-			"Peerlsit",
-			"Solid",
-			"PlayerPeer",
-			"Tilemap",
-			"Mouse",
-			"P2Username",
-			"pew",
-			"pew2",
-			"SmokeDeath",
-			"P1Afterimage",
-			"RespawnZone",
-			"RespawnZone2",
-			"Vignette",
-			"TesterTesticle",
-			"ORB",
-			"shockwave",
-			"Shadow",
-			"SmokeRun",
-			"Shoot",
-			"TesterTesticleFake",
-			"RoaringKnightSpawn",
-			"SlashDeltarune",
-			"KnightZone",
-			"SWOON",
-			"PurpleCircleThing",
-			"KnightCharge",
-			"KnightSpawnAfterimage",
-			"ROAR",
-			"RoaringKnight",
-			"Shotgun"
-		],
+		"items": [],
 		"subfolders": [
 			{
 				"items": [
@@ -289,7 +248,18 @@
 					"HealthSemi",
 					"Hurt",
 					"Join",
-					"Keyboard"
+					"Keyboard",
+					"Multiplayer",
+					"Mouse",
+					"P1Afterimage",
+					"P2Username",
+					"Peerlsit",
+					"pew",
+					"pew2",
+					"Shoot",
+					"TextInput",
+					"Username",
+					"Vignette"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -301,7 +271,11 @@
 					"ClientPlayer",
 					"GunClient",
 					"GunOther",
-					"GunAngle"
+					"GunAngle",
+					"PlayerPeer",
+					"Shotgun",
+					"SmokeDeath",
+					"SmokeRun"
 				],
 				"subfolders": [],
 				"name": "Player"
@@ -310,10 +284,45 @@
 				"items": [
 					"Acid",
 					"BossControls",
-					"Ground"
+					"Ground",
+					"RespawnZone",
+					"RespawnZone2",
+					"shockwave",
+					"Solid"
 				],
 				"subfolders": [],
 				"name": "Presets"
+			},
+			{
+				"items": [],
+				"subfolders": [
+					{
+						"items": [
+							"ORB",
+							"Shadow",
+							"TesterTesticle"
+						],
+						"subfolders": [],
+						"name": "BossTest"
+					},
+					{
+						"items": [
+							"KnightSpawnAfterimage",
+							"KnightCharge",
+							"KnightZone",
+							"PurpleCircleThing",
+							"ROAR",
+							"RoaringKnight",
+							"RoaringKnightSpawn",
+							"SlashDeltarune",
+							"SWOON",
+							"TesterTesticleFake"
+						],
+						"subfolders": [],
+						"name": "TheKnight"
+					}
+				],
+				"name": "Bosses"
 			}
 		]
 	},

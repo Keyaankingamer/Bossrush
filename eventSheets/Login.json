@@ -15,7 +15,7 @@
 			"eventType": "variable",
 			"name": "GAME_NAME",
 			"type": "string",
-			"initialValue": "Chat_Test",
+			"initialValue": "shooter",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": true,
@@ -38,7 +38,7 @@
 			"initialValue": "default",
 			"comment": "",
 			"isStatic": false,
-			"isConstant": true,
+			"isConstant": false,
 			"sid": 176659527135874
 		},
 		{
@@ -50,26 +50,79 @@
 					"sid": 408719341724496
 				}
 			],
-			"actions": [
+			"actions": [],
+			"sid": 154535392200448,
+			"children": [
 				{
-					"id": "set-eventvar-value",
-					"objectClass": "System",
-					"sid": 522848102835437,
-					"parameters": {
-						"variable": "Username",
-						"value": "TextInput.Text"
-					}
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "TextInput",
+							"sid": 353861739764462,
+							"parameters": {
+								"instance-variable": "Purpose",
+								"comparison": 0,
+								"value": "\"Name\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 938159379329930,
+							"parameters": {
+								"variable": "Username",
+								"value": "TextInput.Text"
+							}
+						}
+					],
+					"sid": 637801856993264
 				},
 				{
-					"id": "go-to-layout",
-					"objectClass": "System",
-					"sid": 970746559195432,
-					"parameters": {
-						"layout": "Testing Booth"
-					}
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "TextInput",
+							"sid": 206324198236234,
+							"parameters": {
+								"instance-variable": "Purpose",
+								"comparison": 0,
+								"value": "\"Lobby\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 462179502475299,
+							"parameters": {
+								"variable": "RoomName",
+								"value": "TextInput.Text"
+							}
+						}
+					],
+					"sid": 636350381836846
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 911166120414913,
+							"parameters": {
+								"layout": "Testing Booth"
+							}
+						}
+					],
+					"sid": 489013340357346
 				}
-			],
-			"sid": 154535392200448
+			]
 		}
 	],
 	"sid": 289972680964399

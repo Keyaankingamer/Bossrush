@@ -834,10 +834,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1283,
-						"y": 1480,
-						"width": 160,
-						"height": 192,
+						"x": -168.54976735008074,
+						"y": 1015.094045488814,
+						"width": 44.55380087112758,
+						"height": 137.1911814833095,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -847,7 +847,7 @@
 							1
 						],
 						"z": 0,
-						"angle": 6.256700628173294
+						"angle": 0
 					}
 				},
 				{
@@ -1149,35 +1149,126 @@
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "RoaringKnightSpawn",
+					"type": "PurpleCircleThing",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Spawn",
+						"initial-animation": "0",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 149,
-					"sid": 988841782669028,
+					"uid": 146,
+					"sid": 743569885224056,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						},
+						"Rotate": {
+							"properties": {
+								"speed": 180,
+								"acceleration": 0,
+								"enabled": true,
+								"live-preview": false
+							}
+						}
+					},
+					"effects": {
+						"GlowHorizontal": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -915,
+						"y": 2253,
+						"width": 1541.786613,
+						"height": 1541.786613,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.65
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "KnightCharge",
+					"properties": {
+						"rate": 30,
+						"spray-cone": -360,
+						"type": "continuous-spray",
+						"object": -1,
+						"initially-visible": true,
+						"live-preview": false,
+						"speed": 200,
+						"size": 8,
+						"opacity": 100,
+						"grow-rate": 0,
+						"x-randomiser": 0,
+						"y-randomiser": 0,
+						"initial-speed-randomiser": 0,
+						"size-randomiser": 0,
+						"grow-rate-randomiser": 0,
+						"acceleration": -1000,
+						"gravity": 0,
+						"angle-randomiser": 0,
+						"life-speed-randomiser": 800,
+						"opacity-randomiser": 0,
+						"destroy-mode": "fade-to-invisible",
+						"timeout": 0.8
+					},
+					"uid": 173,
+					"sid": 995698278624647,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -293,
+						"y": 1156,
+						"width": 4.405592214049193,
+						"height": 5.40135225910285,
+						"originX": 0,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "KnightSpawnAfterimage",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Aurafarm",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 176,
+					"sid": 158651855919047,
 					"tags": "",
 					"instanceVariables": {
 						"Afterimage": false
 					},
 					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 4,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 30,
-								"magnitude-random": 0,
-								"enabled": true,
-								"live-preview": false
-							}
-						},
 						"Tween": {
 							"properties": {
 								"enabled": true
@@ -1201,10 +1292,201 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1284.3039234244573,
-						"y": 905.6662340989645,
-						"width": 124.15144032939676,
-						"height": 161.39687242821577,
+						"x": -165,
+						"y": 602,
+						"width": 50,
+						"height": 65,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "RoaringKnight",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Idle",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 89,
+					"sid": 266279666035747,
+					"tags": "",
+					"instanceVariables": {
+						"Enabled": false
+					},
+					"behaviors": {
+						"Sine": {
+							"properties": {
+								"movement": "vertical",
+								"wave": "sine",
+								"period": 4,
+								"period-random": 0,
+								"period-offset": 0,
+								"period-offset-random": 0,
+								"magnitude": 15,
+								"magnitude-random": 0,
+								"enabled": true,
+								"live-preview": false
+							}
+						}
+					},
+					"effects": {
+						"GlowHorizontal": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						},
+						"GlowVertical": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -174,
+						"y": 970,
+						"width": 172.4243955322591,
+						"height": 165.03477858087658,
+						"originX": 0.5857142857142857,
+						"originY": 0.26865671641791045,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ROAR",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 178,
+					"sid": 926691132865251,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						},
+						"DestroyOutsideLayout": {
+							"properties": {
+								"region": "layout"
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2951.288593001994,
+						"y": 1010.288593001994,
+						"width": 278.58545041975896,
+						"height": 278.58545041975896,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							0,
+							0,
+							1
+						],
+						"z": 3,
+						"angle": 0
+					}
+				}
+			],
+			"sid": 444715512285689,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.3686274509803922,
+				0.3686274509803922,
+				0.3686274509803922,
+				1
+			],
+			"isTransparent": true,
+			"sampling": "auto",
+			"parallaxX": 1,
+			"parallaxY": 1,
+			"scaleRate": 1,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "RoaringKnightSpawn",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
+				{
+					"type": "SWOON",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "0",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 144,
+					"sid": 495800139584306,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"GlowHorizontal": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 2
+							}
+						},
+						"BlurHorizontal": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1262,
+						"y": 916,
+						"width": 545.8724547383805,
+						"height": 39.58617038179095,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1420,226 +1702,19 @@
 					}
 				},
 				{
-					"type": "SWOON",
+					"type": "RoaringKnightSpawn",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "0",
+						"initial-animation": "Spawn",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 144,
-					"sid": 495800139584306,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 2
-							}
-						},
-						"BlurHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1262,
-						"y": 916,
-						"width": 545.8724547383805,
-						"height": 39.58617038179095,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "PurpleCircleThing",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 146,
-					"sid": 743569885224056,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"Rotate": {
-							"properties": {
-								"speed": 180,
-								"acceleration": 0,
-								"enabled": true,
-								"live-preview": false
-							}
-						}
-					},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": -915,
-						"y": 2253,
-						"width": 1541.786613,
-						"height": 1541.786613,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0.65
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "KnightCharge",
-					"properties": {
-						"rate": 30,
-						"spray-cone": -360,
-						"type": "continuous-spray",
-						"object": -1,
-						"initially-visible": true,
-						"live-preview": false,
-						"speed": 200,
-						"size": 8,
-						"opacity": 100,
-						"grow-rate": 0,
-						"x-randomiser": 0,
-						"y-randomiser": 0,
-						"initial-speed-randomiser": 0,
-						"size-randomiser": 0,
-						"grow-rate-randomiser": 0,
-						"acceleration": -1000,
-						"gravity": 0,
-						"angle-randomiser": 0,
-						"life-speed-randomiser": 800,
-						"opacity-randomiser": 0,
-						"destroy-mode": "fade-to-invisible",
-						"timeout": 0.8
-					},
-					"uid": 173,
-					"sid": 995698278624647,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": -293,
-						"y": 1156,
-						"width": 4.405592214049193,
-						"height": 5.40135225910285,
-						"originX": 0,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "KnightSpawnAfterimage",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Aurafarm",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 176,
-					"sid": 158651855919047,
+					"uid": 149,
+					"sid": 988841782669028,
 					"tags": "",
 					"instanceVariables": {
 						"Afterimage": false
-					},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						},
-						"GlowVertical": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1660,
-						"y": 887,
-						"width": 50,
-						"height": 65,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "RoaringKnight",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Idle",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 89,
-					"sid": 266279666035747,
-					"tags": "",
-					"instanceVariables": {
-						"Enabled": false
 					},
 					"behaviors": {
 						"Sine": {
@@ -1650,10 +1725,15 @@
 								"period-random": 0,
 								"period-offset": 0,
 								"period-offset-random": 0,
-								"magnitude": 15,
+								"magnitude": 30,
 								"magnitude-random": 0,
 								"enabled": true,
 								"live-preview": false
+							}
+						},
+						"Tween": {
+							"properties": {
+								"enabled": true
 							}
 						}
 					},
@@ -1674,12 +1754,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": -174,
-						"y": 970,
-						"width": 172.4243955322591,
-						"height": 165.03477858087658,
-						"originX": 0.5857142857142857,
-						"originY": 0.26865671641791045,
+						"x": 1284.3039234244573,
+						"y": 905.6662340989645,
+						"width": 124.15144032939676,
+						"height": 161.39687242821577,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,
@@ -1689,53 +1769,9 @@
 						"z": 0,
 						"angle": 0
 					}
-				},
-				{
-					"type": "ROAR",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 178,
-					"sid": 926691132865251,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"DestroyOutsideLayout": {
-							"properties": {
-								"region": "layout"
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 2951.288593001994,
-						"y": 1010.288593001994,
-						"width": 278.58545041975896,
-						"height": 278.58545041975896,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							0,
-							0,
-							1
-						],
-						"z": 3,
-						"angle": 0
-					}
 				}
 			],
-			"sid": 444715512285689,
+			"sid": 528427142313632,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
