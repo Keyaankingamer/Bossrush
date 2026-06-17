@@ -29,6 +29,15 @@
 		},
 		{
 			"type": "plugin",
+			"id": "Lifeasdev_MultiplayerPlugin",
+			"name": "MultiplayerPlus",
+			"author": "Scirra",
+			"bundled": false,
+			"version": "1.0.0.0",
+			"sdkVersion": 2
+		},
+		{
+			"type": "plugin",
 			"id": "List",
 			"name": "List",
 			"author": "Scirra",
@@ -220,7 +229,10 @@
 	],
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
-		"items": [],
+		"items": [
+			"IntermissionItem",
+			"IntermissionItemInfo"
+		],
 		"subfolders": [
 			{
 				"items": [
@@ -259,7 +271,8 @@
 					"Shoot",
 					"TextInput",
 					"Username",
-					"Vignette"
+					"Vignette",
+					"MultiplayerPlus"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -339,9 +352,9 @@
 	"layouts": {
 		"items": [
 			"Login",
-			"Testing Booth",
 			"BossOne",
-			"ISTHATTHE"
+			"ISTHATTHE",
+			"Intermission"
 		],
 		"subfolders": []
 	},

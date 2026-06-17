@@ -13,6 +13,16 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "Connecting",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 799113736883377
+		},
+		{
+			"eventType": "variable",
 			"name": "Health",
 			"type": "number",
 			"initialValue": "100",
@@ -217,9 +227,102 @@
 					"parameters": {
 						"visibility": "invisible"
 					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 531678365126073,
+					"parameters": {
+						"variable": "Connecting",
+						"value": "true"
+					}
 				}
 			],
-			"sid": 286021674849775
+			"sid": 286021674849775,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-connected",
+							"objectClass": "Multiplayer",
+							"sid": 801874304178229
+						}
+					],
+					"actions": [],
+					"sid": 900580127943978,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 841685927918349
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position-to-another-object",
+									"objectClass": "ClientPlayer",
+									"sid": 158239364789862,
+									"parameters": {
+										"object": "RespawnZone",
+										"image-point-optional": "0"
+									}
+								}
+							],
+							"sid": 197803714075357
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 368862217878267,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position-to-another-object",
+									"objectClass": "ClientPlayer",
+									"sid": 231473131153988,
+									"parameters": {
+										"object": "RespawnZone2",
+										"image-point-optional": "0"
+									}
+								}
+							],
+							"sid": 403989942695065
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-connected",
+							"objectClass": "Multiplayer",
+							"sid": 470667499865940,
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "ClientPlayer",
+							"sid": 449811226383214,
+							"parameters": {
+								"object": "RespawnZone",
+								"image-point-optional": "0"
+							}
+						}
+					],
+					"sid": 662703452383474
+				}
+			]
 		},
 		{
 			"eventType": "block",
@@ -1785,6 +1888,12 @@
 							"id": "on-start-of-layout",
 							"objectClass": "System",
 							"sid": 259906747601863
+						},
+						{
+							"id": "is-connected",
+							"objectClass": "Multiplayer",
+							"sid": 465037650986063,
+							"isInverted": true
 						}
 					],
 					"actions": [
@@ -1932,9 +2041,9 @@
 						{
 							"id": "set-text",
 							"objectClass": "ChatLog",
-							"sid": 394330090624140,
+							"sid": 207399296718699,
 							"parameters": {
-								"text": "\"Finding Room...\""
+								"text": "\"Joining \" & RoomName & \"...\""
 							}
 						},
 						{
@@ -2006,9 +2115,9 @@
 						{
 							"id": "set-text",
 							"objectClass": "ChatLog",
-							"sid": 735376584637459,
+							"sid": 911789221372016,
 							"parameters": {
-								"text": "\"An error occured, Room could be full, support for multiple coming soom :L\""
+								"text": "\"An error occured: \" & Multiplayer.ErrorMessage"
 							}
 						}
 					],
@@ -2063,6 +2172,15 @@
 							"sid": 808403905456651,
 							"parameters": {
 								"y": "-100"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 550655074534836,
+							"parameters": {
+								"variable": "Connecting",
+								"value": "false"
 							}
 						}
 					],
@@ -5535,7 +5653,7 @@
 		{
 			"eventType": "group",
 			"disabled": false,
-			"title": "Test Boss",
+			"title": "Evil Square",
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
@@ -5627,12 +5745,21 @@
 						{
 							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 584874943045171,
+							"sid": 767872500345668,
 							"parameters": {
 								"first-value": "LayoutName",
 								"comparison": 0,
-								"second-value": "\"Testing Booth\""
+								"second-value": "\"BossOne\""
 							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 550861522339261,
+							"parameters": {
+								"variable": "Connecting"
+							},
+							"isInverted": true
 						},
 						{
 							"id": "compare-eventvar",
@@ -7105,6 +7232,7 @@
 							"id": "play",
 							"objectClass": "Audio",
 							"sid": 796384015652083,
+							"disabled": true,
 							"parameters": {
 								"audio-file": {
 									"path": "SWOON"
@@ -8273,6 +8401,15 @@
 							"parameters": {
 								"instance-variable": "Enabled"
 							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 206192738503559,
+							"parameters": {
+								"variable": "Connecting"
+							},
+							"isInverted": true
 						}
 					],
 					"actions": [
@@ -8290,6 +8427,123 @@
 				}
 			],
 			"sid": 583995500055954
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Intermission",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "ClientPlayer",
+							"sid": 532283313962280,
+							"parameters": {
+								"object": "IntermissionItem"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 301598644072801,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItem",
+							"sid": 165612139258266,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItemInfo.ITEM"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 937645709534546,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 296364606844365
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "ClientPlayer",
+							"sid": 519792418110011,
+							"parameters": {
+								"object": "IntermissionItem"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 901941994079574,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItem",
+							"sid": 456548234681080,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItemInfo.ITEM"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 226535568044916,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 720062673491752
+				}
+			],
+			"sid": 895442939876741
 		},
 		{
 			"eventType": "block",

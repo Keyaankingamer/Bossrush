@@ -1,0 +1,12 @@
+{
+	"name": "MultiplayerPlus",
+	"plugin-id": "Lifeasdev_MultiplayerPlugin",
+	"sid": 608291385656757,
+	"singleglobal-inst": {
+		"type": "MultiplayerPlus",
+		"properties": {},
+		"uid": 113,
+		"sid": 161112061535948,
+		"tags": ""
+	}
+}
