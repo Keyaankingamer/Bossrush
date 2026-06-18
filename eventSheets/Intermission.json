@@ -1,0 +1,603 @@
+{
+	"name": "Intermission",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Main"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Intermission",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "ClientPlayer",
+							"sid": 777273442676705,
+							"parameters": {
+								"object": "IntermissionItem"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 145107478421717,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 420946916651004,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 286287536724081
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "ClientPlayer",
+							"sid": 144248802715690,
+							"parameters": {
+								"object": "IntermissionItem"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 792055050604810,
+							"parameters": {
+								"object": "IntermissionItem"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 560379793211732,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 939551605436616,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"S\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 921266863124978
+				}
+			],
+			"sid": 448961519387324
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "IntermissionItem",
+					"sid": 458610098328428
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation-frame",
+					"objectClass": "IntermissionItem",
+					"sid": 878668801255165,
+					"parameters": {
+						"frame-number": "random(0,Self.AnimationFrameCount)"
+					}
+				}
+			],
+			"sid": 486444917898697
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 775883364248704,
+					"parameters": {
+						"variable": "Shotgun"
+					}
+				},
+				{
+					"id": "compare-animation-frame",
+					"objectClass": "IntermissionItem",
+					"sid": 703542897669528,
+					"parameters": {
+						"comparison": 0,
+						"number": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation-frame",
+					"objectClass": "IntermissionItem",
+					"sid": 899547703321500,
+					"parameters": {
+						"frame-number": "random(0,Self.AnimationFrameCount)"
+					}
+				}
+			],
+			"sid": 328720274080326
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 648332518725583
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "IntermissionItemInfo",
+					"sid": 644401222808500,
+					"parameters": {
+						"opacity": "0"
+					}
+				}
+			],
+			"sid": 647548773975731
+		},
+		{
+			"eventType": "block",
+			"conditions": [],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "Item Info"
+				}
+			],
+			"sid": 187097826527782,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-animation-frame",
+							"objectClass": "IntermissionItem",
+							"sid": 790525021027610,
+							"parameters": {
+								"comparison": 0,
+								"number": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 305661192697771,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 279406571376580,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 744544354257561,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Title\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 417117456822305,
+									"parameters": {
+										"text": "\"THE CONE\""
+									}
+								}
+							],
+							"sid": 954502721660759
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 741950910853087,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Desc\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 502233048179523,
+									"parameters": {
+										"text": "\"Shoots short ranged bursts of bullets\""
+									}
+								}
+							],
+							"sid": 225827715637045
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-animation-frame",
+							"objectClass": "IntermissionItem",
+							"sid": 641631352689083,
+							"parameters": {
+								"comparison": 0,
+								"number": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 767994051880687,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 715107489994579,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 133176965033769,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Title\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 944623254127396,
+									"parameters": {
+										"text": "\"TEST1\""
+									}
+								}
+							],
+							"sid": 255586893605494
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 602569586204300,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Desc\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 437794672904690,
+									"parameters": {
+										"text": "\"Does Nothing. dont buy this\""
+									}
+								}
+							],
+							"sid": 571113928884779
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-animation-frame",
+							"objectClass": "IntermissionItem",
+							"sid": 896927097701338,
+							"parameters": {
+								"comparison": 0,
+								"number": "2"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 799633363784076,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 359566502484477,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 400902666068052,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Title\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 609894206938310,
+									"parameters": {
+										"text": "\"TEST2\""
+									}
+								}
+							],
+							"sid": 784034004454986
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 328975811515666,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Desc\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 196216824836947,
+									"parameters": {
+										"text": "\"Does Nothing. dont buy this\""
+									}
+								}
+							],
+							"sid": 203409978056200
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-animation-frame",
+							"objectClass": "IntermissionItem",
+							"sid": 861024305396137,
+							"parameters": {
+								"comparison": 0,
+								"number": "3"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 548262019007337,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 664958694080022,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 165378021213472,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Title\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 316173150287737,
+									"parameters": {
+										"text": "\"TEST3\""
+									}
+								}
+							],
+							"sid": 638167370314663
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 748445726365125,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Desc\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 906241479304247,
+									"parameters": {
+										"text": "\"Does Nothing. dont buy this\""
+									}
+								}
+							],
+							"sid": 810571020008654
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-animation-frame",
+							"objectClass": "IntermissionItem",
+							"sid": 623291206969397,
+							"parameters": {
+								"comparison": 0,
+								"number": "4"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 115273482935957,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "IntermissionItem.ITEM"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 762350325547529,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 886120155610845,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Title\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 780927471968932,
+									"parameters": {
+										"text": "\"TEST4\""
+									}
+								}
+							],
+							"sid": 786521262209276
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 530854295030647,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Desc\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 201767106494633,
+									"parameters": {
+										"text": "\"Does Nothing. dont buy this\""
+									}
+								}
+							],
+							"sid": 615178072615224
+						}
+					]
+				}
+			]
+		}
+	],
+	"sid": 191090570093491
+}

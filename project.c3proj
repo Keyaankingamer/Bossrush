@@ -231,7 +231,8 @@
 	"objectTypes": {
 		"items": [
 			"IntermissionItem",
-			"IntermissionItemInfo"
+			"IntermissionItemInfo",
+			"IntermissionText"
 		],
 		"subfolders": [
 			{
@@ -361,7 +362,10 @@
 	"eventSheets": {
 		"items": [
 			"Login",
-			"Main"
+			"Main",
+			"Intermission",
+			"RoaringKnight",
+			"BossOne"
 		],
 		"subfolders": []
 	},

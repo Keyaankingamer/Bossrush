@@ -1,0 +1,24 @@
+{
+	"name": "IntermissionText",
+	"plugin-id": "Text",
+	"sid": 623659215528323,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "ITEM",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 255758891903103
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 280285134735585
+		}
+	],
+	"effectTypes": []
+}

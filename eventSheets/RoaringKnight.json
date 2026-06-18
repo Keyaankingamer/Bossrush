@@ -1,0 +1,1293 @@
+{
+	"name": "RoaringKnight",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Main"
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "TheKnight",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "KnightIntro",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "Bullet",
+							"sid": 601274881885950
+						},
+						{
+							"id": "move-to-object",
+							"objectClass": "PurpleCircleThing",
+							"sid": 438895723389169,
+							"parameters": {
+								"where": "behind",
+								"object": "RoaringKnightSpawn"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Bullet2",
+							"sid": 554617728853417
+						},
+						{
+							"id": "destroy",
+							"objectClass": "KnightZone",
+							"sid": 105848625000442
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "GunClient",
+							"sid": 585305646344981,
+							"parameters": {
+								"instance-variable": "TweenVal",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "SWOON",
+							"sid": 241108378444410,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-animation-speed",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 610060678285129,
+							"parameters": {
+								"speed": "0"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "ClientPlayer",
+							"sid": 172316515727181,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "PlayerPeer",
+							"sid": 871421397633706,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 368123432065498,
+							"disabled": true,
+							"parameters": {
+								"audio-file": {
+									"path": "SWOON"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "GunClient",
+							"sid": 817790540304133,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-default-color",
+							"objectClass": "BG",
+							"sid": 903021047348768,
+							"parameters": {
+								"color": "rgbEx(0, 0, 0)"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 200188023712433,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "TesterTesticleFake",
+							"sid": 815933793063671,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 915813127709093,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 769743505683090,
+							"parameters": {
+								"layer": "\"Objects\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "SmokeRun",
+							"sid": 863400137474653
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 368957296881605,
+							"parameters": {
+								"layer": "\"Top\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 761698473713393,
+							"parameters": {
+								"layer": "\"Player\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 964997491438132,
+							"parameters": {
+								"seconds": "2.5",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 350285112465290,
+							"parameters": {
+								"instance-variable": "Afterimage",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 595814886566266,
+							"parameters": {
+								"layer": "\"Objects\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "TesterTesticleFake",
+							"sid": 509474323398562,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "GunClient",
+							"sid": 412012233329851,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "ClientPlayer",
+							"sid": 100279906311416,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "PlayerPeer",
+							"sid": 306284367528626,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-default-color",
+							"objectClass": "BG",
+							"sid": 551706869657706,
+							"parameters": {
+								"color": "rgbEx(0, 0, 0)"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 528141539590464,
+							"parameters": {
+								"layer": "\"Player\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 214399037258947,
+							"parameters": {
+								"layer": "\"Top\"",
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-layer-opacity",
+							"objectClass": "System",
+							"sid": 497271324777034,
+							"parameters": {
+								"layer": "\"UI\"",
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "set-layer-visible",
+							"objectClass": "System",
+							"sid": 412686042312522,
+							"parameters": {
+								"layer": "\"UI\"",
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "SWOON",
+							"sid": 617621698695099
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 950342722625333,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "BossName",
+							"sid": 274072901069895,
+							"parameters": {
+								"text": "\"???\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Boss",
+							"sid": 789036507827604,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 128990511717295,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "random(-1200,1200)"
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 272247260156258,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-1200,800)"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 471030464379932,
+							"parameters": {
+								"animation": "\"Aurafarm\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "tween-value",
+							"objectClass": "GunClient",
+							"sid": 519503691253566,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"s\"",
+								"start-value": "0",
+								"end-value": "100",
+								"time": "15",
+								"ease": "easeinoutsine",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 631843821982728,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 681384589480815,
+									"parameters": {
+										"seconds": "2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "RoaringKnightSpawn",
+									"sid": 288241520325113,
+									"parameters": {
+										"animation": "\"Spawn\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 722566951798509
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 648997673900072,
+									"parameters": {
+										"count": "200"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "TesterTesticleFake",
+									"sid": 968452345201331,
+									"parameters": {
+										"object": "Blood",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-vector-x",
+									"objectClass": "Blood",
+									"sid": 832050369907746,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-x": "random(-1200,1200)"
+									}
+								},
+								{
+									"id": "set-vector-y",
+									"objectClass": "Blood",
+									"sid": 165737935986420,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-y": "random(-1200,800)"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "TesterTesticleFake",
+									"sid": 535775141128068
+								}
+							],
+							"sid": 960184248305808
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "ClientPlayer",
+							"sid": 686925242719072,
+							"parameters": {
+								"object": "KnightZone"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "KnightIntro",
+							"sid": 990326717995432
+						},
+						{
+							"id": "broadcast-message",
+							"objectClass": "Multiplayer",
+							"sid": 727013598467134,
+							"parameters": {
+								"from-id": "\"\"",
+								"tag": "\"KNIGHTSPAWN\"",
+								"message": "\"\"",
+								"mode": "reliable-ordered"
+							}
+						},
+						{
+							"id": "send-message",
+							"objectClass": "Multiplayer",
+							"sid": 962138730507038,
+							"parameters": {
+								"peer-id": "\"\"",
+								"tag": "\"KNIGHTSPAWN\"",
+								"message": "\"\"",
+								"mode": "reliable-ordered"
+							}
+						}
+					],
+					"sid": 990620215284761
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 366174222141447,
+							"parameters": {
+								"tag": "\"KNIGHTSPAWN\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "KnightIntro",
+							"sid": 774865624255912
+						}
+					],
+					"sid": 610758641843015
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 852737777796178,
+							"parameters": {
+								"animation": "\"Spawn\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 432263900253884,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "move-to-object",
+							"objectClass": "KnightCharge",
+							"sid": 304197334778083,
+							"parameters": {
+								"where": "behind",
+								"object": "RoaringKnightSpawn"
+							}
+						},
+						{
+							"id": "set-spraying",
+							"objectClass": "KnightCharge",
+							"sid": 412590635587213,
+							"parameters": {
+								"state": "spraying"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 984821649166342,
+							"parameters": {
+								"animation": "\"Charge\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 260058673372526,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "PurpleCircleThing",
+							"sid": 526054537454713,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "28",
+								"time": "0.15",
+								"ease": "easeinexpo",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "PurpleCircleThing",
+							"sid": 945775854862912,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "365.154008",
+								"end-y": "356.193174",
+								"time": "0.6",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 989946902240051,
+							"parameters": {
+								"seconds": "0.5",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "PurpleCircleThing",
+							"sid": 921520366637414,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "0",
+								"end-y": "0",
+								"time": "1",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "PurpleCircleThing",
+							"sid": 842202287696069,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetColor",
+								"end-value": "rgba(0, 13, 189, 255)",
+								"time": "0.20",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 666271147304841,
+							"parameters": {
+								"seconds": "0.2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "PurpleCircleThing",
+							"sid": 706726408364491,
+							"parameters": {
+								"frame-number": "1"
+							}
+						},
+						{
+							"id": "set-default-color",
+							"objectClass": "PurpleCircleThing",
+							"sid": 394372559950731,
+							"parameters": {
+								"color": "rgbEx(0, 13, 189)"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "PurpleCircleThing",
+							"sid": 894304214058767,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetColor",
+								"end-value": "rgba(255, 255, 255, 255)",
+								"time": "3",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 646437194788070,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetColor",
+								"end-value": "rgbEx(300,300,300)",
+								"time": "1",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 428323683492743,
+							"parameters": {
+								"seconds": "0.7",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "PurpleCircleThing",
+							"sid": 473361840842745,
+							"parameters": {
+								"angle": "0"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "PurpleCircleThing",
+							"sid": 605057261814407,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "PurpleCircleThing",
+							"sid": 792058349259191,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "PurpleCircleThing",
+							"sid": 653251239675235,
+							"parameters": {
+								"width": "12.67479",
+								"height": "2541.786613"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "PurpleCircleThing",
+							"sid": 739393623646523,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "2.186028",
+								"end-y": "85.517565",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 585426740990135,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 891640313536436,
+							"parameters": {
+								"animation": "\"Roar\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "KnightCharge",
+							"sid": 998590746246225
+						},
+						{
+							"id": "destroy",
+							"objectClass": "PurpleCircleThing",
+							"sid": 903117538854358
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 497489926070992,
+							"parameters": {
+								"seconds": "4",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 238074068129839,
+							"parameters": {
+								"animation": "\"Prepare\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 632107670197884,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "ROAR",
+							"sid": 569498819541825,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 703570632985121
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 861720423087900,
+							"parameters": {
+								"instance-variable": "Afterimage"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 764286256127535,
+							"parameters": {
+								"interval-seconds": "0.10"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 795569893526387,
+							"parameters": {
+								"object": "KnightSpawnAfterimage",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 444608724781546
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "KnightSpawnAfterimage",
+							"sid": 353763588900151,
+							"parameters": {
+								"x": "Self.X+1"
+							}
+						},
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "KnightCharge",
+							"sid": 767578046229704,
+							"parameters": {
+								"object": "RoaringKnightSpawn",
+								"image-point-optional": "0"
+							}
+						},
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "PurpleCircleThing",
+							"sid": 490774363940274,
+							"parameters": {
+								"object": "RoaringKnightSpawn",
+								"image-point-optional": "0"
+							}
+						}
+					],
+					"sid": 984523065717632
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "KnightSpawnAfterimage",
+							"sid": 805581215918484
+						}
+					],
+					"actions": [
+						{
+							"id": "set-opacity",
+							"objectClass": "KnightSpawnAfterimage",
+							"sid": 514043689697994,
+							"parameters": {
+								"opacity": "50"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "KnightSpawnAfterimage",
+							"sid": 415911806229182,
+							"parameters": {
+								"width": "RoaringKnightSpawn.Width",
+								"height": "RoaringKnightSpawn.Height"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "KnightSpawnAfterimage",
+							"sid": 354397639439455,
+							"parameters": {
+								"animation": "RoaringKnightSpawn.AnimationName",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "KnightSpawnAfterimage",
+							"sid": 635461304486360,
+							"parameters": {
+								"frame-number": "RoaringKnightSpawn.AnimationFrame"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "KnightSpawnAfterimage",
+							"sid": 966521598061015,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.45",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 295794606530299
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-animation-playing",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 115834240751613,
+							"parameters": {
+								"animation": "\"Roar\""
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 922064195142046,
+							"parameters": {
+								"interval-seconds": "0.10"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 199412038591957,
+							"parameters": {
+								"object": "ROAR",
+								"layer": "\"Player\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-z-elevation",
+							"objectClass": "ROAR",
+							"sid": 294168992715692,
+							"parameters": {
+								"z": "3"
+							}
+						},
+						{
+							"id": "set-default-color",
+							"objectClass": "ROAR",
+							"sid": 973702718066559,
+							"parameters": {
+								"color": "rgbEx(255, 0, 0)"
+							}
+						}
+					],
+					"sid": 642995306208853
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "ROAR",
+							"sid": 296079869581517
+						}
+					],
+					"actions": [
+						{
+							"id": "set-opacity",
+							"objectClass": "ROAR",
+							"sid": 705067698453468,
+							"parameters": {
+								"opacity": "20"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "ROAR",
+							"sid": 795565409368594,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": "10000",
+								"end-y": "10000",
+								"time": "2.5",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "ROAR",
+							"sid": 136678365357244,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "3",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 181038276366967
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Bullet",
+							"sid": 706687626898141,
+							"parameters": {
+								"object": "TesterTesticleFake"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Bullet",
+							"sid": 442865679400776,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Bullet",
+							"sid": 673966484553670
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 599823751072051,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "random(-1200,1200)"
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 175343192448321,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-1200,800)"
+							}
+						}
+					],
+					"sid": 493791418509976
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-step",
+							"objectClass": "Bullet2",
+							"sid": 230974787528939,
+							"behaviorType": "Bullet"
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Bullet2",
+							"sid": 142757637404354,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Bullet2",
+							"sid": 971707542585601
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 156701061925149,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "random(-1200,1200)"
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 141935085102487,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-1200,800)"
+							}
+						}
+					],
+					"sid": 208498726290609
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 511741655810493,
+							"parameters": {
+								"animation": "\"Prepare\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "RoaringKnight",
+							"sid": 470515134438490,
+							"parameters": {
+								"object": "RoaringKnightSpawn",
+								"image-point-optional": "0"
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "RoaringKnight",
+							"sid": 907843442313293,
+							"parameters": {
+								"instance-variable": "Enabled",
+								"value": "true"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 810629737814660
+						},
+						{
+							"id": "set-text",
+							"objectClass": "BossName",
+							"sid": 381723402994858,
+							"parameters": {
+								"text": "\"THE ROARING KNIGHT\""
+							}
+						}
+					],
+					"sid": 935649883493449
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-on-screen",
+							"objectClass": "RoaringKnight",
+							"sid": 692823589009254
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 843346586648287,
+							"parameters": {
+								"interval-seconds": "0.10"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "RoaringKnightSpawn",
+							"sid": 864352318680933,
+							"parameters": {
+								"object": "KnightSpawnAfterimage",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 318596899518192
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "RoaringKnight",
+							"sid": 109194352459487,
+							"parameters": {
+								"instance-variable": "Enabled"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 964353827587046,
+							"parameters": {
+								"variable": "Connecting"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "BossHitter",
+							"sid": 432376947530349,
+							"parameters": {
+								"object": "RoaringKnight",
+								"image-point-optional": "1"
+							}
+						}
+					],
+					"sid": 396853607341246
+				}
+			],
+			"sid": 829221446260343
+		}
+	],
+	"sid": 427583243967495
+}
