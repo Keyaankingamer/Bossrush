@@ -60,6 +60,341 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 750955440929647,
+									"parameters": {
+										"interval-seconds": "random(5,15)"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 754096123606380
+								}
+							],
+							"actions": [
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 898590760035271,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TJump\"",
+										"message": "\"\"",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "send-message",
+									"objectClass": "Multiplayer",
+									"sid": 239459855213042,
+									"parameters": {
+										"peer-id": "\"\"",
+										"tag": "\"TJump\"",
+										"message": "\"\"",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "add-to-instvar",
+									"objectClass": "TesterTesticle",
+									"sid": 773760696654988,
+									"parameters": {
+										"instance-variable": "Attack",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "TesterTesticle",
+									"sid": 172505456690100,
+									"parameters": {
+										"instance-variable": "TargetIsHost",
+										"value": "choose(0,1)"
+									}
+								},
+								{
+									"id": "send-message",
+									"objectClass": "Multiplayer",
+									"sid": 132035375288322,
+									"parameters": {
+										"peer-id": "\"\"",
+										"tag": "\"TTarget\"",
+										"message": "str(TesterTesticle.TargetIsHost)",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 947528607399541
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 234502047282742,
+									"parameters": {
+										"interval-seconds": "random(5,15)"
+									}
+								},
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 743306398153204
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 521231923012539
+								}
+							],
+							"actions": [
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 431882808783830,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TLandX\"",
+										"message": "str(TesterTesticle.X)",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 266871279436078,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TLandY\"",
+										"message": "str(TesterTesticle.Y)",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 135180594264331,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TTarget\"",
+										"message": "str(TesterTesticle.TargetIsHost)",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 136076586934970,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TAttack\"",
+										"message": "str(TesterTesticle.Attack)",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 669198676026827
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 233243913953985,
+									"parameters": {
+										"tag": "\"TJump\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-instvar",
+									"objectClass": "TesterTesticle",
+									"sid": 547365176400982,
+									"parameters": {
+										"instance-variable": "Attack",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 726032091448044
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 182615925584002,
+									"parameters": {
+										"tag": "\"TTarget\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "TesterTesticle",
+									"sid": 812692431586674,
+									"parameters": {
+										"instance-variable": "TargetIsHost",
+										"value": "Multiplayer.Message"
+									}
+								}
+							],
+							"sid": 911906233553671
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 724131908518497,
+									"parameters": {
+										"tag": "\"TLandX\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-x",
+									"objectClass": "TesterTesticle",
+									"sid": 615411713508365,
+									"parameters": {
+										"x": "int(Multiplayer.Message)"
+									}
+								}
+							],
+							"sid": 353154508990482
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 840556262706014,
+									"parameters": {
+										"tag": "\"TLandY\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "TesterTesticle",
+									"sid": 301078005162825,
+									"parameters": {
+										"y": "int(Multiplayer.Message)"
+									}
+								}
+							],
+							"sid": 411287475765865
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 181045536386535,
+									"parameters": {
+										"tag": "\"TAttack\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "TesterTesticle",
+									"sid": 402933459398655,
+									"parameters": {
+										"instance-variable": "Attack",
+										"value": "int(Multiplayer.Message)"
+									}
+								}
+							],
+							"sid": 669378595597202
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-connected",
+									"objectClass": "Multiplayer",
+									"sid": 912714557187639
+								},
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 699492963462793
+								}
+							],
+							"actions": [
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 363392499221276,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TLandX\"",
+										"message": "str(TesterTesticle.X)",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 801905170375369,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TLandY\"",
+										"message": "str(TesterTesticle.Y)",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 972102400000659,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TTarget\"",
+										"message": "str(TesterTesticle.TargetIsHost)",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 332791950705915,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"TAttack\"",
+										"message": "str(TesterTesticle.Attack)",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "BossHealthSemi",
+									"sid": 308859430648323,
+									"parameters": {
+										"width": "BossHealth.Width"
+									}
+								}
+							],
+							"sid": 868515906075625
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
 									"sid": 453945128465178,
@@ -1087,341 +1422,6 @@
 							]
 						}
 					]
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "every-x-seconds",
-							"objectClass": "System",
-							"sid": 688578638018855,
-							"parameters": {
-								"interval-seconds": "random(5,15)"
-							}
-						},
-						{
-							"id": "trigger-once-while-true",
-							"objectClass": "System",
-							"sid": 600273108434524
-						}
-					],
-					"actions": [
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 744621601683620,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TJump\"",
-								"message": "\"\"",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "send-message",
-							"objectClass": "Multiplayer",
-							"sid": 384120344893404,
-							"parameters": {
-								"peer-id": "\"\"",
-								"tag": "\"TJump\"",
-								"message": "\"\"",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "add-to-instvar",
-							"objectClass": "TesterTesticle",
-							"sid": 551771058270149,
-							"parameters": {
-								"instance-variable": "Attack",
-								"value": "1"
-							}
-						},
-						{
-							"id": "set-instvar-value",
-							"objectClass": "TesterTesticle",
-							"sid": 496139890623257,
-							"parameters": {
-								"instance-variable": "TargetIsHost",
-								"value": "choose(0,1)"
-							}
-						},
-						{
-							"id": "send-message",
-							"objectClass": "Multiplayer",
-							"sid": 732466177793627,
-							"parameters": {
-								"peer-id": "\"\"",
-								"tag": "\"TTarget\"",
-								"message": "str(TesterTesticle.TargetIsHost)",
-								"mode": "reliable-ordered"
-							}
-						}
-					],
-					"sid": 840017920684794
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "every-x-seconds",
-							"objectClass": "System",
-							"sid": 487425997105483,
-							"parameters": {
-								"interval-seconds": "random(5,15)"
-							}
-						},
-						{
-							"id": "is-host",
-							"objectClass": "Multiplayer",
-							"sid": 444622797249317
-						},
-						{
-							"id": "trigger-once-while-true",
-							"objectClass": "System",
-							"sid": 742477428461676
-						}
-					],
-					"actions": [
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 390205879486226,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TLandX\"",
-								"message": "str(TesterTesticle.X)",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 992074507908251,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TLandY\"",
-								"message": "str(TesterTesticle.Y)",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 245808859580158,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TTarget\"",
-								"message": "str(TesterTesticle.TargetIsHost)",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 136355579480244,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TAttack\"",
-								"message": "str(TesterTesticle.Attack)",
-								"mode": "reliable-ordered"
-							}
-						}
-					],
-					"sid": 675681104732819
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-message",
-							"objectClass": "Multiplayer",
-							"sid": 309447452147021,
-							"parameters": {
-								"tag": "\"TJump\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "add-to-instvar",
-							"objectClass": "TesterTesticle",
-							"sid": 471572262652207,
-							"parameters": {
-								"instance-variable": "Attack",
-								"value": "1"
-							}
-						}
-					],
-					"sid": 768424792041810
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-message",
-							"objectClass": "Multiplayer",
-							"sid": 633952938956507,
-							"parameters": {
-								"tag": "\"TTarget\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-instvar-value",
-							"objectClass": "TesterTesticle",
-							"sid": 656011627426045,
-							"parameters": {
-								"instance-variable": "TargetIsHost",
-								"value": "Multiplayer.Message"
-							}
-						}
-					],
-					"sid": 415270754447451
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-message",
-							"objectClass": "Multiplayer",
-							"sid": 557552483633205,
-							"parameters": {
-								"tag": "\"TLandX\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-x",
-							"objectClass": "TesterTesticle",
-							"sid": 529914641853323,
-							"parameters": {
-								"x": "int(Multiplayer.Message)"
-							}
-						}
-					],
-					"sid": 297684226163114
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-message",
-							"objectClass": "Multiplayer",
-							"sid": 550875168156661,
-							"parameters": {
-								"tag": "\"TLandY\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-y",
-							"objectClass": "TesterTesticle",
-							"sid": 906237730287529,
-							"parameters": {
-								"y": "int(Multiplayer.Message)"
-							}
-						}
-					],
-					"sid": 341553460384493
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-message",
-							"objectClass": "Multiplayer",
-							"sid": 285199884774695,
-							"parameters": {
-								"tag": "\"TAttack\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-instvar-value",
-							"objectClass": "TesterTesticle",
-							"sid": 967007468165519,
-							"parameters": {
-								"instance-variable": "Attack",
-								"value": "int(Multiplayer.Message)"
-							}
-						}
-					],
-					"sid": 752280922479352
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-connected",
-							"objectClass": "Multiplayer",
-							"sid": 420981073160931
-						},
-						{
-							"id": "is-host",
-							"objectClass": "Multiplayer",
-							"sid": 601974475449450
-						}
-					],
-					"actions": [
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 243707939184538,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TLandX\"",
-								"message": "str(TesterTesticle.X)",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 910688409788051,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TLandY\"",
-								"message": "str(TesterTesticle.Y)",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 258990978077816,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TTarget\"",
-								"message": "str(TesterTesticle.TargetIsHost)",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 232922758811113,
-							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"TAttack\"",
-								"message": "str(TesterTesticle.Attack)",
-								"mode": "reliable-ordered"
-							}
-						},
-						{
-							"id": "set-width",
-							"objectClass": "BossHealthSemi",
-							"sid": 557182458042910,
-							"parameters": {
-								"width": "BossHealth.Width"
-							}
-						}
-					],
-					"sid": 123751944492153
 				}
 			],
 			"sid": 751587380889641

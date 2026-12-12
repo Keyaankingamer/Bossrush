@@ -163,11 +163,11 @@
 					}
 				},
 				{
-					"id": "set-opacity",
+					"id": "set-visible",
 					"objectClass": "Boss",
-					"sid": 846030389644473,
+					"sid": 668752318007010,
 					"parameters": {
-						"opacity": "0"
+						"visibility": "invisible"
 					}
 				},
 				{
@@ -6127,32 +6127,7 @@
 						{
 							"id": "wait",
 							"objectClass": "System",
-							"sid": 589054989731811,
-							"parameters": {
-								"seconds": "2",
-								"use-timescale": true
-							}
-						},
-						{
-							"callFunction": "Transition",
-							"sid": 690780418915845,
-							"parameters": [
-								false
-							]
-						},
-						{
-							"id": "add-to-eventvar",
-							"objectClass": "System",
-							"sid": 322494723995160,
-							"parameters": {
-								"variable": "Boss",
-								"value": "1"
-							}
-						},
-						{
-							"id": "wait",
-							"objectClass": "System",
-							"sid": 938825901136491,
+							"sid": 881033741020589,
 							"parameters": {
 								"seconds": "2",
 								"use-timescale": true
@@ -6179,7 +6154,42 @@
 					"functionParameters": [],
 					"eventType": "function-block",
 					"conditions": [],
-					"actions": [],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 944008695973954,
+							"parameters": {
+								"variable": "BossHealth",
+								"value": "0"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 611167953183728,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "Transition",
+							"sid": 624937110913950,
+							"parameters": [
+								false
+							]
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 381723223578207,
+							"parameters": {
+								"variable": "Boss",
+								"value": "1"
+							}
+						}
+					],
 					"sid": 203941116112872,
 					"children": [
 						{
@@ -6204,43 +6214,9 @@
 									}
 								},
 								{
-									"id": "set-eventvar-value",
-									"objectClass": "System",
-									"sid": 617675301523893,
-									"parameters": {
-										"variable": "BossHealth",
-										"value": "0"
-									}
-								},
-								{
 									"id": "wait",
 									"objectClass": "System",
-									"sid": 189706217600840,
-									"parameters": {
-										"seconds": "2",
-										"use-timescale": true
-									}
-								},
-								{
-									"callFunction": "Transition",
-									"sid": 338262315900060,
-									"parameters": [
-										false
-									]
-								},
-								{
-									"id": "add-to-eventvar",
-									"objectClass": "System",
-									"sid": 316170283712543,
-									"parameters": {
-										"variable": "Boss",
-										"value": "1"
-									}
-								},
-								{
-									"id": "wait",
-									"objectClass": "System",
-									"sid": 920313187874616,
+									"sid": 551992689491365,
 									"parameters": {
 										"seconds": "2",
 										"use-timescale": true
@@ -6455,11 +6431,11 @@
 							}
 						},
 						{
-							"id": "set-opacity",
+							"id": "set-visible",
 							"objectClass": "Boss",
-							"sid": 166061011171920,
+							"sid": 368498564440147,
 							"parameters": {
-								"opacity": "100"
+								"visibility": "visible"
 							}
 						},
 						{

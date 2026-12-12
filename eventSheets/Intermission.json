@@ -46,6 +46,14 @@
 				{
 					"id": "reset-eventvar",
 					"objectClass": "System",
+					"sid": 392318901248284,
+					"parameters": {
+						"variable": "HealthP2"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
 					"sid": 809065182463678,
 					"parameters": {
 						"variable": "BossHealth"
@@ -1030,11 +1038,6 @@
 					"id": "trigger-once-while-true",
 					"objectClass": "System",
 					"sid": 397382476209199
-				},
-				{
-					"id": "is-host",
-					"objectClass": "Multiplayer",
-					"sid": 636509862324347
 				}
 			],
 			"actions": [
