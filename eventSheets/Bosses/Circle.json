@@ -38,6 +38,108 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 410489014682976,
+							"parameters": {
+								"first-value": "SinsiterCircle.Count",
+								"comparison": 4,
+								"second-value": "1"
+							}
+						},
+						{
+							"id": "pick-topbottom",
+							"objectClass": "SinsiterCircle",
+							"sid": 401105454611333,
+							"parameters": {
+								"which": "bottom"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "SinsiterCircle",
+							"sid": 699212868611064
+						}
+					],
+					"sid": 309525780887793
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 308497752127629
+						}
+					],
+					"actions": [
+						{
+							"id": "sync-object-2",
+							"objectClass": "Multiplayer",
+							"sid": 132210530368771,
+							"parameters": {
+								"object": "SinsiterCircle",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"precision": "high-double-8-bytes",
+								"bandwidth": "normal-bandwidth-unpredictable"
+							}
+						},
+						{
+							"id": "sync-instance-variable",
+							"objectClass": "Multiplayer",
+							"sid": 590786545352519,
+							"parameters": {
+								"object": "SinsiterCircle",
+								"instance-variable": {
+									"name": "Attack",
+									"objectClass": "SinsiterCircle"
+								},
+								"precision": "normal-float-4-bytes",
+								"interpolation": "none",
+								"client-value-tag": "\"\""
+							}
+						},
+						{
+							"id": "sync-instance-variable",
+							"objectClass": "Multiplayer",
+							"sid": 164778355542933,
+							"parameters": {
+								"object": "SinsiterCircle",
+								"instance-variable": {
+									"name": "TrajX",
+									"objectClass": "SinsiterCircle"
+								},
+								"precision": "normal-float-4-bytes",
+								"interpolation": "none",
+								"client-value-tag": "\"\""
+							}
+						},
+						{
+							"id": "sync-instance-variable",
+							"objectClass": "Multiplayer",
+							"sid": 336923398375358,
+							"parameters": {
+								"object": "SinsiterCircle",
+								"instance-variable": {
+									"name": "TrajY",
+									"objectClass": "SinsiterCircle"
+								},
+								"precision": "normal-float-4-bytes",
+								"interpolation": "none",
+								"client-value-tag": "\"\""
+							}
+						}
+					],
+					"sid": 824148385991803
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "compare-peer-count",
 							"objectClass": "Multiplayer",
 							"sid": 537890529379106,
@@ -215,7 +317,7 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "SinsiterCircle",
-											"sid": 246650500594911,
+											"sid": 804819090564870,
 											"parameters": {
 												"instance-variable": "Attack",
 												"value": "choose(1,2)"
@@ -432,58 +534,184 @@
 							"sid": 126527198273525,
 							"children": [
 								{
+									"eventType": "variable",
+									"name": "Player",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 209852553795978
+								},
+								{
 									"eventType": "block",
-									"conditions": [],
+									"conditions": [
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 325342507002059
+										}
+									],
 									"actions": [
 										{
-											"id": "wait",
+											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 126593979163369,
+											"sid": 360739451928523,
 											"parameters": {
-												"seconds": "1",
-												"use-timescale": true
-											}
-										},
-										{
-											"id": "move-to-object",
-											"objectClass": "SinsiterCircle",
-											"sid": 785807235564860,
-											"behaviorType": "MoveTo",
-											"parameters": {
-												"object": "ClientPlayer",
-												"image-point": "0",
-												"mode": "direct"
-											}
-										},
-										{
-											"id": "wait",
-											"objectClass": "System",
-											"sid": 476642551239474,
-											"parameters": {
-												"seconds": "0.20",
-												"use-timescale": true
-											}
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "SinsiterCircle",
-											"sid": 937999718930562,
-											"parameters": {
-												"instance-variable": "TrajX",
-												"value": "cos(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
-											}
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "SinsiterCircle",
-											"sid": 292836830295183,
-											"parameters": {
-												"instance-variable": "TrajY",
-												"value": "sin(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+												"variable": "Player",
+												"value": "choose(0,1)"
 											}
 										}
 									],
-									"sid": 968980896451363
+									"sid": 545745699042435,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 101085082384037,
+													"parameters": {
+														"variable": "Player",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 991672011241106,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 632063722638001,
+															"parameters": {
+																"seconds": "1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "move-to-object",
+															"objectClass": "SinsiterCircle",
+															"sid": 958342513894173,
+															"behaviorType": "MoveTo",
+															"parameters": {
+																"object": "ClientPlayer",
+																"image-point": "0",
+																"mode": "direct"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 750179871577763,
+															"parameters": {
+																"seconds": "0.20",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "SinsiterCircle",
+															"sid": 969673050383709,
+															"parameters": {
+																"instance-variable": "TrajX",
+																"value": "cos(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "SinsiterCircle",
+															"sid": 481010846621066,
+															"parameters": {
+																"instance-variable": "TrajY",
+																"value": "sin(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+															}
+														}
+													],
+													"sid": 774767579637537
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 799928347393609,
+													"parameters": {
+														"variable": "Player",
+														"comparison": 0,
+														"value": "1"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 305641771059465,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 562623255989187,
+															"parameters": {
+																"seconds": "1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "move-to-object",
+															"objectClass": "SinsiterCircle",
+															"sid": 846341655286108,
+															"behaviorType": "MoveTo",
+															"parameters": {
+																"object": "PlayerPeer",
+																"image-point": "0",
+																"mode": "direct"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 462751598149266,
+															"parameters": {
+																"seconds": "0.20",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "SinsiterCircle",
+															"sid": 532064808043918,
+															"parameters": {
+																"instance-variable": "TrajX",
+																"value": "cos(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "SinsiterCircle",
+															"sid": 570103325462946,
+															"parameters": {
+																"instance-variable": "TrajY",
+																"value": "sin(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+															}
+														}
+													],
+													"sid": 506859391603152
+												}
+											]
+										}
+									]
 								}
 							]
 						},
