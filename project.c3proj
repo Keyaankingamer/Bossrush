@@ -164,6 +164,15 @@
 		},
 		{
 			"type": "behavior",
+			"id": "salmanshh_pushoutsolid",
+			"name": "Push-Out and Slide",
+			"author": "SalmanShh",
+			"bundled": true,
+			"version": "1.2.0.0",
+			"sdkVersion": 2
+		},
+		{
+			"type": "behavior",
 			"id": "scrollto",
 			"name": "Scroll To",
 			"author": "Scirra",
@@ -249,7 +258,9 @@
 			"IntermissionText",
 			"Trans",
 			"GoalBG",
-			"Spawn"
+			"Spawn",
+			"SinsiterCircle",
+			"SinsiterCircleAfterimage"
 		],
 		"subfolders": [
 			{
@@ -401,7 +412,8 @@
 		"subfolders": [
 			{
 				"items": [
-					"Square"
+					"Square",
+					"Circle"
 				],
 				"subfolders": [],
 				"name": "Bosses"

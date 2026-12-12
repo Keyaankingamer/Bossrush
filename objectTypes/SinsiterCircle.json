@@ -1,0 +1,95 @@
+{
+	"name": "SinsiterCircle",
+	"plugin-id": "Sprite",
+	"sid": 486802647976702,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Phase",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 399231935105351
+		},
+		{
+			"name": "Attack",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 939978019071845
+		},
+		{
+			"name": "TrajX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 567454295385590
+		},
+		{
+			"name": "TrajY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 862880719319787
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 729297375959424
+		},
+		{
+			"behaviorId": "Rotate",
+			"name": "Rotate",
+			"sid": 168980171805569
+		},
+		{
+			"behaviorId": "salmanshh_pushoutsolid",
+			"name": "PushOutAndSlide",
+			"sid": 260667895256019
+		},
+		{
+			"behaviorId": "MoveTo",
+			"name": "MoveTo",
+			"sid": 359436150005042
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 57,
+						"height": 57,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5949756,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 899542564870817,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}
