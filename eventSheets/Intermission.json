@@ -26,6 +26,35 @@
 			"includeSheet": "Main"
 		},
 		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 636048991723260
+				}
+			],
+			"actions": [
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 170869299346494,
+					"parameters": {
+						"variable": "Health"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 809065182463678,
+					"parameters": {
+						"variable": "BossHealth"
+					}
+				}
+			],
+			"sid": 935340485653806
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "Intermission",

@@ -1034,6 +1034,62 @@
 				}
 			],
 			"sid": 767496949411226
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "ClientPlayer",
+					"sid": 715602269051625,
+					"parameters": {
+						"object": "ORB"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "ClientPlayer",
+					"sid": 451378167664655,
+					"parameters": [
+						"10"
+					]
+				}
+			],
+			"sid": 285062279038623
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "ClientPlayer",
+					"sid": 798449421885364,
+					"parameters": {
+						"object": "SinsiterCircle"
+					}
+				},
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 361788557477371,
+					"parameters": {
+						"interval-seconds": "2"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "ClientPlayer",
+					"sid": 568166317235318,
+					"parameters": [
+						"10"
+					]
+				}
+			],
+			"sid": 821670342109115
 		}
 	],
 	"sid": 586998744601195
