@@ -116,7 +116,7 @@
 							"objectClass": "System",
 							"sid": 911166120414913,
 							"parameters": {
-								"layout": "BossOne"
+								"layout": "EvilSquare"
 							}
 						}
 					],

@@ -1,0 +1,21 @@
+GAME FLOW
+
+Boss > Intermission > Boss > Intermission > Enemy Rush > Intermission > Large Boss > Repeat
+
+Arcade styled, get a  high score. Top Down.
+
+INTERMISSION UPGRADE IDEAS
+
+Philosophy: Try to stray away from Generic stat upgrades. More unique, wacky or situation specific upgrades would be more engaging and work better. Potentially taking inspiration from rounds, with the way its cards work, and potentially some cult of the lamb tarot card inspiriation for synergy upgrades.
+
+BOSS IDEAS
+
+Philosophy: Should all be unique in their own way to avoid them getting too repeitive.
+
+ARENA IDEAS
+
+The arena could be like Hollow Knight's pantheons, but that would reqiure a new arena per boss. Those could be cool though if I can do them right. Hazards around the map that are used to damage the boss or to avoid could be cool.
+
+For this first pretty plain boss I think it's better if I keep it mostly simple.
+
+I think for now I'll design everything around each boss having it's own layout.

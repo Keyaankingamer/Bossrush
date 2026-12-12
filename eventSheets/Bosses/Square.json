@@ -1,5 +1,5 @@
 {
-	"name": "BossOne",
+	"name": "Square",
 	"events": [
 		{
 			"eventType": "include",
@@ -42,6 +42,14 @@
 								"variable": "BossHealth",
 								"comparison": 4,
 								"value": "0"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 244417648034852,
+							"parameters": {
+								"variable": "TaskActivated"
 							}
 						}
 					],
@@ -114,7 +122,7 @@
 							"actions": [
 								{
 									"id": "set-position-to-another-object",
-									"objectClass": "BossHitter",
+									"objectClass": "BossHitbox",
 									"sid": 466277067437816,
 									"parameters": {
 										"object": "TesterTesticle",
@@ -123,7 +131,7 @@
 								},
 								{
 									"id": "set-opacity",
-									"objectClass": "BossHitter",
+									"objectClass": "BossHitbox",
 									"sid": 666638392222151,
 									"parameters": {
 										"opacity": "0"
@@ -162,7 +170,7 @@
 							"actions": [
 								{
 									"id": "set-size",
-									"objectClass": "BossHitter",
+									"objectClass": "BossHitbox",
 									"sid": 393328761708983,
 									"parameters": {
 										"width": "TesterTesticle.Width",
@@ -563,7 +571,7 @@
 								},
 								{
 									"id": "set-size",
-									"objectClass": "BossHitter",
+									"objectClass": "BossHitbox",
 									"sid": 434240752167876,
 									"parameters": {
 										"width": "0",
@@ -1021,7 +1029,7 @@
 										},
 										{
 											"id": "set-size",
-											"objectClass": "BossHitter",
+											"objectClass": "BossHitbox",
 											"sid": 983810514195861,
 											"parameters": {
 												"width": "TesterTesticle.Width",

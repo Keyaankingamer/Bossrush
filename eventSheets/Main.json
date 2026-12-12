@@ -27,6 +27,30 @@
 		},
 		{
 			"eventType": "comment",
+			"text": "Overall"
+		},
+		{
+			"eventType": "variable",
+			"name": "Boss",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 916993850246888
+		},
+		{
+			"eventType": "variable",
+			"name": "TaskActivated",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 141915700364375
+		},
+		{
+			"eventType": "comment",
 			"text": "Player"
 		},
 		{
@@ -48,6 +72,10 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 273612180946410
+		},
+		{
+			"eventType": "comment",
+			"text": "Upgrades"
 		},
 		{
 			"eventType": "variable",
@@ -262,6 +290,86 @@
 						"variable": "Connecting",
 						"value": "true"
 					}
+				},
+				{
+					"callFunction": "Transition",
+					"sid": 229564196092934,
+					"parameters": [
+						true
+					]
+				},
+				{
+					"id": "set-position-to-another-object",
+					"objectClass": "Camera",
+					"sid": 777387644605080,
+					"parameters": {
+						"object": "RespawnZone",
+						"image-point-optional": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "Trans",
+					"sid": 257383280718281,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "GoalBG",
+					"sid": 871863124457306,
+					"parameters": {
+						"width": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "Goal",
+					"sid": 531051650464043,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "BossHealth",
+					"sid": 439634233370831,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "BossHealth2",
+					"sid": 358682731161885,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "BossHealthSemi",
+					"sid": 108219893200695,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "BossName",
+					"sid": 756349654093549,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "Boss",
+					"sid": 232506800562236,
+					"parameters": {
+						"opacity": "0"
+					}
 				}
 			],
 			"sid": 286021674849775,
@@ -347,6 +455,201 @@
 						}
 					],
 					"sid": 662703452383474
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Needs Juice"
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "GoalBG",
+							"sid": 733714798165354,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "1152 ",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 278252494154649,
+							"parameters": {
+								"seconds": "1.2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "Goal",
+							"sid": 355285917291697,
+							"parameters": {
+								"angle": "10"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Goal",
+							"sid": 903800757703779,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetAngle",
+								"end-value": "0",
+								"time": "0.10",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "Goal",
+							"sid": 386420458308548,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossHealth",
+							"sid": 414721557673773,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossHealth2",
+							"sid": 373589371270405,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossHealthSemi",
+							"sid": 216678434516841,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossName",
+							"sid": 254877621624515,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"customAction": "Spawn",
+							"objectClass": "Boss",
+							"sid": 469118244819034
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 130544143554817,
+							"parameters": {
+								"variable": "TaskActivated",
+								"value": "true"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 915820888991034,
+							"parameters": {
+								"seconds": "3",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "GoalBG",
+							"sid": 514111295096265,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "easeincirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Goal",
+							"sid": 119861974427389,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 572708050327620
 				}
 			]
 		},
@@ -1635,7 +1938,7 @@
 							"objectClass": "Bullet",
 							"sid": 571257544644600,
 							"parameters": {
-								"object": "BossHitter"
+								"object": "BossHitbox"
 							}
 						}
 					],
@@ -1711,7 +2014,7 @@
 							"objectClass": "Bullet2",
 							"sid": 846359147252389,
 							"parameters": {
-								"object": "BossHitter"
+								"object": "BossHitbox"
 							}
 						}
 					],
@@ -1903,6 +2206,10 @@
 									"parameters": {
 										"vector-y": "random(-1200,800)"
 									}
+								},
+								{
+									"callFunction": "BossKilled",
+									"sid": 488174305362473
 								}
 							],
 							"sid": 518035628207259
@@ -5747,6 +6054,295 @@
 				}
 			],
 			"sid": 322067736153660
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Gameplay Loop",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"functionName": "BossKilled",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 330261066882814,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "Transition",
+							"sid": 617493802090464,
+							"parameters": [
+								false
+							]
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 649260911014884,
+							"parameters": {
+								"variable": "Boss",
+								"value": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 367907858837340,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 951024761690403,
+							"parameters": {
+								"layout": "Intermission"
+							}
+						}
+					],
+					"sid": 203941116112872
+				},
+				{
+					"functionName": "Transition",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "In",
+							"type": "boolean",
+							"initialValue": "false",
+							"comment": "Check to make the transition transition in, if its out it'll transition out of a layout.",
+							"sid": 971438774921189
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 171136984193111,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 491854621629804,
+									"parameters": {
+										"variable": "In"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 152778576007170,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "tween-one-property",
+											"objectClass": "Trans",
+											"sid": 898505044212992,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetHeight",
+												"end-value": "0",
+												"time": "0.30",
+												"ease": "easeoutsine",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 216410709166343,
+											"parameters": {
+												"seconds": "0.10",
+												"use-timescale": true
+											}
+										}
+									],
+									"sid": 373356781592382
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 356649184259102,
+									"parameters": {
+										"variable": "In"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 717553917109878,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "tween-one-property",
+											"objectClass": "Trans",
+											"sid": 513978837640278,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetHeight",
+												"end-value": "864",
+												"time": "0.30",
+												"ease": "easeinsine",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 923788223364641,
+											"parameters": {
+												"seconds": "0.10",
+												"use-timescale": true
+											}
+										}
+									],
+									"sid": 944093534228453
+								}
+							]
+						}
+					]
+				},
+				{
+					"aceType": "action",
+					"aceName": "Spawn",
+					"objectClass": "Boss",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "custom-ace-block",
+					"conditions": [],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Needs Juice"
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Boss",
+							"sid": 697933577687431,
+							"parameters": {
+								"object": "Spawn",
+								"layer": "Boss.LayerName",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-height",
+							"objectClass": "Spawn",
+							"sid": 229101632690631,
+							"parameters": {
+								"height": "Boss.Height+30"
+							}
+						},
+						{
+							"id": "set-width",
+							"objectClass": "Spawn",
+							"sid": 415191306219995,
+							"parameters": {
+								"width": "0"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Spawn",
+							"sid": 582835491304430,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "Boss.Width+30",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 378685739347680,
+							"parameters": {
+								"seconds": "0.10",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "Boss",
+							"sid": 166061011171920,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Spawn",
+							"sid": 504131927651553,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "0",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 385762330631382
+				}
+			],
+			"sid": 368548493831632
 		},
 		{
 			"eventType": "block",

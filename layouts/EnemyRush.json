@@ -1,5 +1,5 @@
 {
-	"name": "ISTHATTHE",
+	"name": "EnemyRush",
 	"layers": [
 		{
 			"name": "Ground",
@@ -25,18 +25,19 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 126,
-					"sid": 464549725647779,
+					"uid": 47,
+					"sid": 113995115078540,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
 						"x": 0,
 						"y": 0,
-						"width": 2656,
-						"height": 2656,
+						"width": 1920,
+						"height": 1920,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -58,8 +59,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 127,
-					"sid": 803605165750947,
+					"uid": 68,
+					"sid": 137832640050108,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -79,6 +80,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -97,75 +99,9 @@
 						"z": 0,
 						"angle": 0
 					}
-				},
-				{
-					"type": "RespawnZone",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 92,
-					"sid": 366076591987556,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 198.6250662777717,
-						"y": 212.80250911069277,
-						"width": 32,
-						"height": 32,
-						"originX": 0.5333333333333333,
-						"originY": 0.9285714285714286,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "RespawnZone2",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 93,
-					"sid": 617125063479836,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 198.70833826324395,
-						"y": 211.73853703188536,
-						"width": 32,
-						"height": 32,
-						"originX": 0.5333333333333333,
-						"originY": 0.9285714285714286,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
 				}
 			],
-			"sid": 883011456830859,
+			"sid": 408413668253064,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -209,16 +145,17 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 128,
-					"sid": 273154501126633,
+					"uid": 204,
+					"sid": 571569474873707,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 132.91672801452776,
-						"y": 1218.0639720788074,
+						"x": 1120,
+						"y": 928,
 						"width": 32,
 						"height": 32,
 						"originX": 0.5333333333333333,
@@ -242,16 +179,17 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 129,
-					"sid": 411680147499872,
+					"uid": 205,
+					"sid": 118643183314255,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 133,
-						"y": 1217,
+						"x": 896,
+						"y": 928,
 						"width": 32,
 						"height": 32,
 						"originX": 0.5333333333333333,
@@ -275,8 +213,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 130,
-					"sid": 720488479947474,
+					"uid": 206,
+					"sid": 721893482778873,
 					"tags": "",
 					"instanceVariables": {
 						"AngleString": ""
@@ -302,6 +240,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -330,8 +269,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 131,
-					"sid": 190276395261570,
+					"uid": 207,
+					"sid": 989147230750293,
 					"tags": "",
 					"instanceVariables": {
 						"TweenVal": 100
@@ -357,6 +296,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -385,8 +325,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 132,
-					"sid": 385493225323399,
+					"uid": 208,
+					"sid": 638341080232852,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -409,6 +349,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -437,8 +378,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 133,
-					"sid": 650446682178552,
+					"uid": 209,
+					"sid": 391393916318950,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -461,6 +402,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -489,8 +431,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 134,
-					"sid": 175729764876873,
+					"uid": 210,
+					"sid": 799923648926659,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -502,6 +444,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -530,8 +473,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 135,
-					"sid": 470951930764155,
+					"uid": 211,
+					"sid": 729006623607113,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -543,6 +486,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -571,11 +515,12 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 136,
-					"sid": 364736964933457,
+					"uid": 212,
+					"sid": 895983329927040,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -604,8 +549,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 137,
-					"sid": 998393319794141,
+					"uid": 213,
+					"sid": 675634465414578,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -620,7 +565,7 @@
 								"magnitude": 0.5,
 								"magnitude-random": 1,
 								"enabled": true,
-								"live-preview": true
+								"live-preview": false
 							}
 						},
 						"Sine2": {
@@ -634,7 +579,7 @@
 								"magnitude": 0.5,
 								"magnitude-random": 1,
 								"enabled": true,
-								"live-preview": true
+								"live-preview": false
 							}
 						},
 						"Platform": {
@@ -655,11 +600,13 @@
 							"properties": {
 								"speed": 600,
 								"acceleration": 0,
+								"rotation-type": "2d",
 								"enabled": true,
-								"live-preview": true
+								"live-preview": false
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -705,8 +652,8 @@
 						"destroy-mode": "fade-to-invisible",
 						"timeout": 1
 					},
-					"uid": 138,
-					"sid": 247942378344539,
+					"uid": 214,
+					"sid": 541249761523949,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -738,11 +685,12 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 139,
-					"sid": 259865178302439,
+					"uid": 215,
+					"sid": 828075324479132,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -771,8 +719,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 140,
-					"sid": 630246543442002,
+					"uid": 216,
+					"sid": 948608100382925,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -796,6 +744,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -824,8 +773,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 141,
-					"sid": 806268665195355,
+					"uid": 217,
+					"sid": 218202765184421,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -835,6 +784,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -855,7 +805,7 @@
 					}
 				},
 				{
-					"type": "BossHitter",
+					"type": "BossHitbox",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "BossHitter",
@@ -863,8 +813,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 142,
-					"sid": 482232573998974,
+					"uid": 218,
+					"sid": 602789029971258,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -897,13 +847,14 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": -168.54976735008074,
-						"y": 1015.094045488814,
-						"width": 44.55380087112758,
-						"height": 137.1911814833095,
+						"x": 128,
+						"y": -96,
+						"width": 128,
+						"height": 128,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -925,11 +876,12 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 143,
-					"sid": 204454375433889,
+					"uid": 219,
+					"sid": 104725208240703,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -950,6 +902,40 @@
 					}
 				},
 				{
+					"type": "BOSSZONE",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "0",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 220,
+					"sid": 145130548442948,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 2720,
+						"y": 512,
+						"width": 1728,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "BossControls",
 					"properties": {
 						"initially-visible": true,
@@ -958,20 +944,95 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 145,
-					"sid": 236194590956770,
+					"uid": 221,
+					"sid": 764806548720841,
 					"tags": "",
 					"instanceVariables": {
-						"BossName": "Testing Testicle"
+						"BossName": "Crystal Count"
 					},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 803,
-						"y": -67,
+						"x": 288,
+						"y": -64,
 						"width": 128,
 						"height": 64,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ORB",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "0",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 222,
+					"sid": 663067907303950,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Bullet": {
+							"properties": {
+								"speed": 400,
+								"acceleration": 0,
+								"gravity": 0,
+								"bounce-off-solids": false,
+								"set-angle": true,
+								"step": false,
+								"enabled": true
+							}
+						},
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						},
+						"Rotate": {
+							"properties": {
+								"speed": 180,
+								"acceleration": 0,
+								"rotation-type": "2d",
+								"enabled": false,
+								"live-preview": false
+							}
+						}
+					},
+					"effects": {
+						"GlowHorizontal": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						},
+						"GlowVertical": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -96,
+						"y": 1024,
+						"width": 42,
+						"height": 42,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -993,8 +1054,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 147,
-					"sid": 432523186892728,
+					"uid": 223,
+					"sid": 658684790397800,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -1002,8 +1063,9 @@
 							"properties": {
 								"speed": 280,
 								"acceleration": 0,
+								"rotation-type": "2d",
 								"enabled": true,
-								"live-preview": true
+								"live-preview": false
 							}
 						},
 						"Tween": {
@@ -1012,6 +1074,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -1057,8 +1120,8 @@
 						"destroy-mode": "fade-to-invisible",
 						"timeout": 1
 					},
-					"uid": 150,
-					"sid": 497990851715433,
+					"uid": 224,
+					"sid": 930535977299229,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1107,8 +1170,8 @@
 						"destroy-mode": "fade-to-invisible",
 						"timeout": 0.4
 					},
-					"uid": 151,
-					"sid": 679011728888585,
+					"uid": 225,
+					"sid": 481838734089074,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1144,42 +1207,9 @@
 						"z": 0,
 						"angle": 0
 					}
-				},
-				{
-					"type": "KnightZone",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 175,
-					"sid": 493814011203312,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1282,
-						"y": 894.5,
-						"width": 848,
-						"height": 671,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
 				}
 			],
-			"sid": 142583665784663,
+			"sid": 568332990767605,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -1213,631 +1243,8 @@
 			"name": "Entitys",
 			"overriden": 0,
 			"subLayers": [],
-			"instances": [
-				{
-					"type": "PurpleCircleThing",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 146,
-					"sid": 743569885224056,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"Rotate": {
-							"properties": {
-								"speed": 180,
-								"acceleration": 0,
-								"enabled": true,
-								"live-preview": false
-							}
-						}
-					},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": -915,
-						"y": 2253,
-						"width": 1541.786613,
-						"height": 1541.786613,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0.65
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "KnightCharge",
-					"properties": {
-						"rate": 30,
-						"spray-cone": -360,
-						"type": "continuous-spray",
-						"object": -1,
-						"initially-visible": true,
-						"live-preview": false,
-						"speed": 200,
-						"size": 8,
-						"opacity": 100,
-						"grow-rate": 0,
-						"x-randomiser": 0,
-						"y-randomiser": 0,
-						"initial-speed-randomiser": 0,
-						"size-randomiser": 0,
-						"grow-rate-randomiser": 0,
-						"acceleration": -1000,
-						"gravity": 0,
-						"angle-randomiser": 0,
-						"life-speed-randomiser": 800,
-						"opacity-randomiser": 0,
-						"destroy-mode": "fade-to-invisible",
-						"timeout": 0.8
-					},
-					"uid": 173,
-					"sid": 995698278624647,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": -293,
-						"y": 1156,
-						"width": 4.405592214049193,
-						"height": 5.40135225910285,
-						"originX": 0,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "KnightSpawnAfterimage",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Aurafarm",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 176,
-					"sid": 158651855919047,
-					"tags": "",
-					"instanceVariables": {
-						"Afterimage": false
-					},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						},
-						"GlowVertical": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": -165,
-						"y": 602,
-						"width": 50,
-						"height": 65,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "RoaringKnight",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Idle",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 89,
-					"sid": 266279666035747,
-					"tags": "",
-					"instanceVariables": {
-						"Enabled": false
-					},
-					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 4,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 15,
-								"magnitude-random": 0,
-								"enabled": true,
-								"live-preview": false
-							}
-						}
-					},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						},
-						"GlowVertical": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": -174,
-						"y": 970,
-						"width": 172.4243955322591,
-						"height": 165.03477858087658,
-						"originX": 0.5857142857142857,
-						"originY": 0.26865671641791045,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "ROAR",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 178,
-					"sid": 926691132865251,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"DestroyOutsideLayout": {
-							"properties": {
-								"region": "layout"
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 2951.288593001994,
-						"y": 1010.288593001994,
-						"width": 278.58545041975896,
-						"height": 278.58545041975896,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							0,
-							0,
-							1
-						],
-						"z": 3,
-						"angle": 0
-					}
-				}
-			],
-			"sid": 444715512285689,
-			"effectTypes": [],
-			"isInitiallyVisible": true,
-			"isInitiallyInteractive": true,
-			"isHTMLElementsLayer": false,
-			"color": [
-				1,
-				1,
-				1,
-				1
-			],
-			"backgroundColor": [
-				0.3686274509803922,
-				0.3686274509803922,
-				0.3686274509803922,
-				1
-			],
-			"isTransparent": true,
-			"sampling": "auto",
-			"parallaxX": 1,
-			"parallaxY": 1,
-			"scaleRate": 1,
-			"forceOwnTexture": false,
-			"renderingMode": "3d",
-			"drawOrder": "z-order",
-			"useRenderCells": false,
-			"blendMode": "normal",
-			"zElevation": 0,
-			"global": false
-		},
-		{
-			"name": "RoaringKnightSpawn",
-			"overriden": 0,
-			"subLayers": [],
-			"instances": [
-				{
-					"type": "SWOON",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 144,
-					"sid": 495800139584306,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 2
-							}
-						},
-						"BlurHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1262,
-						"y": 916,
-						"width": 545.8724547383805,
-						"height": 39.58617038179095,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "TesterTesticleFake",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 148,
-					"sid": 956776931575655,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 0.2,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 3,
-								"magnitude-random": 0,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Sine2": {
-							"properties": {
-								"movement": "horizontal",
-								"wave": "sine",
-								"period": 0.2,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 3,
-								"magnitude-random": 0,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"MoveTo": {
-							"properties": {
-								"max-speed": 200,
-								"acceleration": 600,
-								"deceleration": 600,
-								"rotate-speed": 0,
-								"set-angle": true,
-								"stop-on-solids": false,
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Gradient": {
-							"isEnabled": true,
-							"parameters": {
-								"colorStart": [
-									1,
-									0,
-									0,
-									1
-								],
-								"opacityStart": 1,
-								"colorEnd": [
-									0.6392156862745098,
-									0,
-									0,
-									1
-								],
-								"opacityEnd": 1,
-								"angle": 0,
-								"smoothness": 0.5
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1258.0928041489806,
-						"y": 891.9742079859315,
-						"width": 150,
-						"height": 300,
-						"originX": 0.9166666666666666,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "TesterTesticleFake",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 1,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 174,
-					"sid": 799765471782135,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 0.2,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 3,
-								"magnitude-random": 0,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Sine2": {
-							"properties": {
-								"movement": "horizontal",
-								"wave": "sine",
-								"period": 0.2,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 3,
-								"magnitude-random": 0,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						},
-						"MoveTo": {
-							"properties": {
-								"max-speed": 200,
-								"acceleration": 600,
-								"deceleration": 600,
-								"rotate-speed": 0,
-								"set-angle": true,
-								"stop-on-solids": false,
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Gradient": {
-							"isEnabled": true,
-							"parameters": {
-								"colorStart": [
-									1,
-									0,
-									0,
-									1
-								],
-								"opacityStart": 1,
-								"colorEnd": [
-									0.6392156862745098,
-									0,
-									0,
-									1
-								],
-								"opacityEnd": 1,
-								"angle": 0,
-								"smoothness": 0.5
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1257,
-						"y": 892,
-						"width": 150,
-						"height": 300,
-						"originX": 0.08333333333333337,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "RoaringKnightSpawn",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Spawn",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 149,
-					"sid": 988841782669028,
-					"tags": "",
-					"instanceVariables": {
-						"Afterimage": false
-					},
-					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 4,
-								"period-random": 0,
-								"period-offset": 0,
-								"period-offset-random": 0,
-								"magnitude": 30,
-								"magnitude-random": 0,
-								"enabled": true,
-								"live-preview": false
-							}
-						},
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						},
-						"GlowVertical": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1284.3039234244573,
-						"y": 905.6662340989645,
-						"width": 124.15144032939676,
-						"height": 161.39687242821577,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				}
-			],
-			"sid": 528427142313632,
+			"instances": [],
+			"sid": 899827223841204,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -1881,8 +1288,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 152,
-					"sid": 464710913287963,
+					"uid": 226,
+					"sid": 950565060757888,
 					"tags": "",
 					"instanceVariables": {
 						"XString": "",
@@ -1940,11 +1347,12 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": -22.35614390922302,
-						"y": 1182.0591088218787,
+						"x": -89.56535811973328,
+						"y": 1168.4584008140662,
 						"width": 30,
 						"height": 30,
 						"originX": 0.5,
@@ -1968,8 +1376,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 153,
-					"sid": 191882765825726,
+					"uid": 227,
+					"sid": 423200562035527,
 					"tags": "",
 					"instanceVariables": {
 						"XNumber": 0,
@@ -2021,11 +1429,12 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 131.7977436065958,
-						"y": 1219.150929475447,
+						"x": -64,
+						"y": 128,
 						"width": 30,
 						"height": 30,
 						"originX": 0.5,
@@ -2041,7 +1450,7 @@
 					}
 				}
 			],
-			"sid": 916170037624389,
+			"sid": 481813059424955,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -2101,11 +1510,12 @@
 						"origin": "top",
 						"read-aloud": false
 					},
-					"uid": 154,
-					"sid": 128950119388585,
+					"uid": 228,
+					"sid": 329367701121446,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2150,11 +1560,12 @@
 						"origin": "top",
 						"read-aloud": false
 					},
-					"uid": 155,
-					"sid": 547730809652355,
+					"uid": 229,
+					"sid": 382739676250543,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2183,11 +1594,12 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 156,
-					"sid": 734947324612375,
+					"uid": 230,
+					"sid": 720200746738414,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2216,11 +1628,12 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 157,
-					"sid": 283720630386203,
+					"uid": 231,
+					"sid": 379016376612068,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2249,8 +1662,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 158,
-					"sid": 149433928291920,
+					"uid": 232,
+					"sid": 239963672246997,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2260,6 +1673,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2288,8 +1702,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 159,
-					"sid": 153884382368951,
+					"uid": 233,
+					"sid": 200197275618993,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2299,6 +1713,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2327,8 +1742,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 160,
-					"sid": 472216801325817,
+					"uid": 234,
+					"sid": 787711469730218,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2338,6 +1753,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2366,8 +1782,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 161,
-					"sid": 129725707095096,
+					"uid": 235,
+					"sid": 152677795847744,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2377,6 +1793,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2397,7 +1814,7 @@
 					}
 				}
 			],
-			"sid": 915191646253092,
+			"sid": 292528562670721,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -2441,11 +1858,12 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 162,
-					"sid": 250780257140313,
+					"uid": 236,
+					"sid": 645989734279357,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2480,8 +1898,8 @@
 						"id": "",
 						"class": ""
 					},
-					"uid": 163,
-					"sid": 810765690177209,
+					"uid": 237,
+					"sid": 800569500666859,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2517,8 +1935,8 @@
 						"id": "",
 						"class": ""
 					},
-					"uid": 164,
-					"sid": 987298135200819,
+					"uid": 238,
+					"sid": 398705997511350,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2552,8 +1970,8 @@
 						"id": "",
 						"class": ""
 					},
-					"uid": 165,
-					"sid": 610603757582968,
+					"uid": 239,
+					"sid": 448233166649610,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2583,8 +2001,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 166,
-					"sid": 873728573045458,
+					"uid": 240,
+					"sid": 263075159606282,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2594,6 +2012,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2622,8 +2041,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 167,
-					"sid": 992830689648257,
+					"uid": 241,
+					"sid": 350637768684666,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2633,6 +2052,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2643,8 +2063,8 @@
 						"originX": 0,
 						"originY": 0.5,
 						"color": [
-							1,
-							1,
+							0.26666666666666666,
+							0,
 							1,
 							1
 						],
@@ -2661,11 +2081,17 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 168,
-					"sid": 349860723479900,
+					"uid": 242,
+					"sid": 512906651270917,
 					"tags": "",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
 					"effects": {
 						"Noise": {
 							"isEnabled": true,
@@ -2678,16 +2104,16 @@
 							"isEnabled": true,
 							"parameters": {
 								"colorStart": [
+									0.11764705882352941,
+									0,
 									1,
-									0,
-									0,
 									1
 								],
-								"opacityStart": 0,
+								"opacityStart": 1,
 								"colorEnd": [
-									0.4588235294117647,
+									0.2980392156862745,
 									0,
-									0,
+									1,
 									1
 								],
 								"opacityEnd": 0.5,
@@ -2717,12 +2143,13 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
 						"x": 56,
 						"y": 88,
-						"width": 1404,
+						"width": 1408,
 						"height": 64,
 						"originX": 0,
 						"originY": 0.5,
@@ -2739,7 +2166,7 @@
 				{
 					"type": "BossName",
 					"properties": {
-						"text": "SPOOKY SCARY SKELETON",
+						"text": "Crystal Count",
 						"enable-bbcode": true,
 						"font": "VCR_OSD_MONO_1.001",
 						"size": 40,
@@ -2761,8 +2188,8 @@
 						"origin": "left",
 						"read-aloud": false
 					},
-					"uid": 169,
-					"sid": 139890553994070,
+					"uid": 243,
+					"sid": 153319959854666,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2795,6 +2222,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2823,8 +2251,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 170,
-					"sid": 866580777744587,
+					"uid": 244,
+					"sid": 625620452200017,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2839,6 +2267,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2867,8 +2296,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 171,
-					"sid": 539551550378284,
+					"uid": 245,
+					"sid": 164698411153859,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2898,6 +2327,7 @@
 							}
 						}
 					},
+					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": true,
 					"world": {
@@ -2916,9 +2346,272 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "Trans",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 246,
+					"sid": 859347868145990,
+					"tags": "",
+					"instanceVariables": {
+						"ID": 0
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 768,
+						"y": 864,
+						"width": 1600,
+						"height": 864,
+						"originX": 0.5,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "GoalBG",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 248,
+					"sid": 191035770114867,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									0.26666666666666666,
+									0,
+									1,
+									1
+								],
+								"opacityStart": 1,
+								"colorEnd": [
+									0.2235294117647059,
+									0,
+									0.7411764705882353,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 768,
+						"y": 192,
+						"width": 1184,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Goal",
+					"properties": {
+						"text": "Destroy the Crystals!",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 70,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 247,
+					"sid": 222750800254535,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.45098039215686275,
+									0,
+									1,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 768,
+						"y": 192,
+						"width": 1536,
+						"height": 128,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Goal",
+					"properties": {
+						"text": "Mass Murder!",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 40,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 254,
+					"sid": 377377540201204,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									0.011764705882352941,
+									0,
+									0.8,
+									1
+								],
+								"opacityStart": 0.3,
+								"colorEnd": [
+									0.45098039215686275,
+									0,
+									1,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 768,
+						"y": 288,
+						"width": 1536,
+						"height": 128,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
-			"sid": 459102810198052,
+			"sid": 247904518218753,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -2949,7 +2642,7 @@
 			"global": false
 		}
 	],
-	"sid": 799831033761568,
+	"sid": 599912416515024,
 	"nonworld-instances": [],
 	"effectTypes": [
 		{
@@ -3005,12 +2698,13 @@
 			}
 		}
 	],
-	"width": 2656,
-	"height": 2688,
+	"width": 1920,
+	"height": 1920,
 	"unboundedScrolling": false,
 	"sampling": "auto",
+	"ambientLight": 0.03,
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",
-	"eventSheet": "RoaringKnight"
+	"eventSheet": "Square"
 }

@@ -1275,7 +1275,7 @@
 					"actions": [
 						{
 							"id": "set-position-to-another-object",
-							"objectClass": "BossHitter",
+							"objectClass": "BossHitbox",
 							"sid": 432376947530349,
 							"parameters": {
 								"object": "RoaringKnight",

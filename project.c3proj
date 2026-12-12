@@ -1,10 +1,10 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 48703,
+	"savedWithRelease": 50604,
 	"name": "Multiplayer Bossrush Shooter",
 	"runtime": "c3",
 	"useWorker": "auto",
-	"bundleAddons": false,
+	"bundleAddons": true,
 	"usedAddons": [
 		{
 			"type": "plugin",
@@ -32,7 +32,7 @@
 			"id": "Lifeasdev_MultiplayerPlugin",
 			"name": "MultiplayerPlus",
 			"author": "Scirra",
-			"bundled": false,
+			"bundled": true,
 			"version": "1.0.0.0",
 			"sdkVersion": 2
 		},
@@ -188,7 +188,7 @@
 			"id": "federicoCalchera_Gradient",
 			"name": "Gradient",
 			"author": "Federico Calchera",
-			"bundled": false,
+			"bundled": true,
 			"version": "1.0.0.1"
 		},
 		{
@@ -207,6 +207,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "hexpixellate",
+			"name": "Hexagonal pixellate",
+			"author": "Evan Wallace",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "noise",
 			"name": "Noise",
 			"author": "Scirra",
@@ -216,6 +223,13 @@
 			"type": "effect",
 			"id": "radialblur",
 			"name": "Radial blur",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "scanlines",
+			"name": "Scan lines",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -232,7 +246,10 @@
 		"items": [
 			"IntermissionItem",
 			"IntermissionItemInfo",
-			"IntermissionText"
+			"IntermissionText",
+			"Trans",
+			"GoalBG",
+			"Spawn"
 		],
 		"subfolders": [
 			{
@@ -244,7 +261,7 @@
 					"BossHealth",
 					"BossHealth2",
 					"BossHealthSemi",
-					"BossHitter",
+					"BossHitbox",
 					"BOSSZONE",
 					"BossName",
 					"caboom",
@@ -273,7 +290,8 @@
 					"TextInput",
 					"Username",
 					"Vignette",
-					"MultiplayerPlus"
+					"MultiplayerPlus",
+					"Goal"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -353,21 +371,49 @@
 	"layouts": {
 		"items": [
 			"Login",
-			"BossOne",
-			"ISTHATTHE",
-			"Intermission"
+			"Intermission",
+			"EnemyRush"
 		],
-		"subfolders": []
+		"subfolders": [
+			{
+				"items": [
+					"EvilSquare",
+					"SinisterCircle"
+				],
+				"subfolders": [],
+				"name": "Bosses"
+			},
+			{
+				"items": [
+					"ISTHATTHE"
+				],
+				"subfolders": [],
+				"name": "BigBosses"
+			}
+		]
 	},
 	"eventSheets": {
 		"items": [
 			"Login",
 			"Main",
-			"Intermission",
-			"RoaringKnight",
-			"BossOne"
+			"Intermission"
 		],
-		"subfolders": []
+		"subfolders": [
+			{
+				"items": [
+					"Square"
+				],
+				"subfolders": [],
+				"name": "Bosses"
+			},
+			{
+				"items": [
+					"RoaringKnight"
+				],
+				"subfolders": [],
+				"name": "BigBosses"
+			}
+		]
 	},
 	"rootFileFolders": {
 		"script": {
@@ -470,7 +516,16 @@
 			"subfolders": []
 		},
 		"general": {
-			"items": [],
+			"items": [
+				{
+					"name": "Design.txt",
+					"type": "text/plain",
+					"sid": 520283397386754,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
 			"subfolders": []
 		}
 	},
@@ -501,8 +556,8 @@
 		"authorEmail": "",
 		"authorWebsite": "",
 		"appId": "",
+		"saveLLMContextFile": true,
 		"pixelRounding": true,
-		"zAxisScale": "normalized",
 		"fov": 0.7853981633974483,
 		"useLoaderLayout": false,
 		"fullscreenMode": "letterbox-scale",
@@ -540,9 +595,10 @@
 		"zNear": 1,
 		"zFar": 10000,
 		"maxSpriteSheetSize": 2048,
-		"loaderStyle": "splash",
+		"loaderStyle": "progress",
 		"preloadSounds": true,
 		"uidAllocationMode": "increment",
+		"zAxisScale": "regular",
 		"cordovaiOSScheme": "app",
 		"cordovaAndroidScheme": "https",
 		"exportFileStructure": "folders",

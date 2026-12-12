@@ -2,6 +2,26 @@
 	"name": "Intermission",
 	"events": [
 		{
+			"eventType": "variable",
+			"name": "HostReady",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 182134647902213
+		},
+		{
+			"eventType": "variable",
+			"name": "PeerReady",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 300142226926428
+		},
+		{
 			"eventType": "include",
 			"includeSheet": "Main"
 		},
@@ -595,6 +615,470 @@
 							"sid": 615178072615224
 						}
 					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 827424061672837,
+					"parameters": {
+						"key": 69
+					}
+				},
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "ClientPlayer",
+					"sid": 956803477474753,
+					"parameters": {
+						"object": "IntermissionItem"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "Needs Juice "
+				}
+			],
+			"sid": 189785521538031,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 138706595395936
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 449411048858683,
+							"parameters": {
+								"variable": "HostReady"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 656884163883178,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 760261122568521,
+									"parameters": {
+										"variable": "HostReady",
+										"value": "true"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 499400884009739,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"IntHostReady\"",
+										"message": "\"\"",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 797200569696905
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 160663187622493,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 497612348813303
+								},
+								{
+									"id": "destroy",
+									"objectClass": "IntermissionItem",
+									"sid": 474253357461841
+								}
+							],
+							"sid": 356685327501974
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 432087374505410,
+							"isInverted": true
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 234341832711340,
+							"parameters": {
+								"variable": "PeerReady"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 143582252439324,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 638048634134011,
+									"parameters": {
+										"variable": "PeerReady",
+										"value": "true"
+									}
+								},
+								{
+									"id": "send-message",
+									"objectClass": "Multiplayer",
+									"sid": 166516653276530,
+									"parameters": {
+										"peer-id": "\"\"",
+										"tag": "\"IntPeerReady\"",
+										"message": "\"\"",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 831186397452148
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 205448322772201,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 206292614271780
+								},
+								{
+									"id": "destroy",
+									"objectClass": "IntermissionItem",
+									"sid": 981371608972104
+								}
+							],
+							"sid": 936364926155327
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-destroyed",
+					"objectClass": "IntermissionItem",
+					"sid": 328242300715779
+				}
+			],
+			"actions": [],
+			"sid": 850371460430677,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-animation-frame",
+							"objectClass": "IntermissionItem",
+							"sid": 973778119405725,
+							"parameters": {
+								"comparison": 0,
+								"number": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 904015113768393,
+							"parameters": {
+								"variable": "Shotgun",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 673966592057608
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-all",
+							"objectClass": "System",
+							"sid": 848411281347826,
+							"parameters": {
+								"object": "IntermissionItem"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "IntermissionItem",
+							"sid": 509544572814320,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "IntermissionItemInfo",
+							"sid": 419332064907570,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.10",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 819691345967945
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 798329127918141,
+					"parameters": {
+						"tag": "\"IntHostReady\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 338544403505143,
+					"parameters": {
+						"variable": "HostReady",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 281213332486913
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 236406081578538,
+					"parameters": {
+						"tag": "\"IntPeerReady\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 124850928874493,
+					"parameters": {
+						"variable": "PeerReady",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 168327646028258
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 426826740006432,
+					"parameters": {
+						"variable": "HostReady"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 192900610593956,
+					"parameters": {
+						"variable": "PeerReady"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 397382476209199
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "Transition",
+					"sid": 253230883284418,
+					"parameters": [
+						false
+					]
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 398752521087808,
+					"parameters": {
+						"seconds": "2",
+						"use-timescale": true
+					}
+				}
+			],
+			"sid": 915893390632396,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 530863863634678,
+							"parameters": {
+								"first-value": "Boss % 3",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Enemy Rush"
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 418177248604871,
+							"parameters": {
+								"layout": "EnemyRush"
+							}
+						}
+					],
+					"sid": 106909129658740
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 192444474651075
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 198050980161460,
+							"parameters": {
+								"first-value": "Boss % 3",
+								"comparison": 0,
+								"second-value": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Big Boss"
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 659935117690278,
+							"parameters": {
+								"layout": "ISTHATTHE"
+							}
+						}
+					],
+					"sid": 816495405979117
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 695726632657208
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Normal Boss"
+						},
+						{
+							"id": "go-to-layout-by-name",
+							"objectClass": "System",
+							"sid": 917785532231045,
+							"parameters": {
+								"layout": "choose(\"EvilSquare\",\"SinisterCircle\")"
+							}
+						}
+					],
+					"sid": 510340576135504
 				}
 			]
 		}
