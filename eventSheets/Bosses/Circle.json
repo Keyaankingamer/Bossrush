@@ -8,7 +8,7 @@
 		{
 			"eventType": "group",
 			"disabled": false,
-			"title": "Evil Square2",
+			"title": "Circle",
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
@@ -552,19 +552,122 @@
 											"sid": 325342507002059
 										}
 									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 360739451928523,
-											"parameters": {
-												"variable": "Player",
-												"value": "choose(0,1)"
-											}
-										}
-									],
+									"actions": [],
 									"sid": 545745699042435,
 									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 980332133138072,
+													"parameters": {
+														"first-value": "PlayerPeer.Count",
+														"comparison": 4,
+														"second-value": "0"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 339329340035563,
+													"parameters": {
+														"first-value": "ClientPlayer.ChildCount",
+														"comparison": 4,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 764173416199411,
+													"parameters": {
+														"variable": "Player",
+														"value": "choose(0,1)"
+													}
+												}
+											],
+											"sid": 331119803228087
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 716183287365140,
+													"parameters": {
+														"first-value": "PlayerPeer.Count",
+														"comparison": 4,
+														"second-value": "0"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 782494726999101,
+													"parameters": {
+														"first-value": "ClientPlayer.ChildCount",
+														"comparison": 4,
+														"second-value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 703942548850398,
+													"parameters": {
+														"variable": "Player",
+														"value": "0"
+													}
+												}
+											],
+											"sid": 882985579254492
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 255055143219854,
+													"parameters": {
+														"first-value": "PlayerPeer.Count",
+														"comparison": 4,
+														"second-value": "0"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 370400328253602,
+													"parameters": {
+														"first-value": "ClientPlayer.ChildCount",
+														"comparison": 4,
+														"second-value": "0"
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 286217524615175,
+													"parameters": {
+														"variable": "Player",
+														"value": "1"
+													}
+												}
+											],
+											"sid": 935206356864795
+										},
 										{
 											"eventType": "block",
 											"conditions": [
@@ -1083,9 +1186,9 @@
 				{
 					"customAction": "Hurt",
 					"objectClass": "ClientPlayer",
-					"sid": 568166317235318,
+					"sid": 624012480439585,
 					"parameters": [
-						"10"
+						"30"
 					]
 				}
 			],

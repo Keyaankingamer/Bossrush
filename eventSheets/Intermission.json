@@ -50,6 +50,15 @@
 					"parameters": {
 						"variable": "BossHealth"
 					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 354635767559831,
+					"parameters": {
+						"variable": "TaskActivated",
+						"value": "false"
+					}
 				}
 			],
 			"sid": 935340485653806
@@ -978,6 +987,30 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 843927081782873,
+					"parameters": {
+						"tag": "\"LayoutToGoTo\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "go-to-layout-by-name",
+					"objectClass": "System",
+					"sid": 163596498246108,
+					"parameters": {
+						"layout": "Multiplayer.Message"
+					}
+				}
+			],
+			"sid": 443885623309377
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "compare-boolean-eventvar",
 					"objectClass": "System",
 					"sid": 426826740006432,
@@ -997,6 +1030,11 @@
 					"id": "trigger-once-while-true",
 					"objectClass": "System",
 					"sid": 397382476209199
+				},
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 636509862324347
 				}
 			],
 			"actions": [
@@ -1020,94 +1058,178 @@
 			"sid": 915893390632396,
 			"children": [
 				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-two-values",
-							"objectClass": "System",
-							"sid": 530863863634678,
-							"parameters": {
-								"first-value": "Boss % 3",
-								"comparison": 0,
-								"second-value": "0"
-							}
-						}
-					],
-					"actions": [
-						{
-							"type": "comment",
-							"text": "Enemy Rush"
-						},
-						{
-							"id": "go-to-layout",
-							"objectClass": "System",
-							"sid": 418177248604871,
-							"parameters": {
-								"layout": "EnemyRush"
-							}
-						}
-					],
-					"sid": 106909129658740
+					"eventType": "variable",
+					"name": "LayoutToGoTo",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 491329672018688
 				},
 				{
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "else",
-							"objectClass": "System",
-							"sid": 192444474651075
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 424719820014172
+						}
+					],
+					"actions": [],
+					"sid": 166328799338044,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 355807293589323,
+									"parameters": {
+										"first-value": "Boss % 3",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Enemy Rush"
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 134535470962525,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"LayoutToGoTo\"",
+										"message": "\"EnemyRush\"",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 140847048623030,
+									"parameters": {
+										"variable": "LayoutToGoTo",
+										"value": "\"EnemyRush\""
+									}
+								},
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 843891060126331,
+									"parameters": {
+										"layout": "EnemyRush"
+									}
+								}
+							],
+							"sid": 238052576027803
 						},
 						{
-							"id": "compare-two-values",
-							"objectClass": "System",
-							"sid": 198050980161460,
-							"parameters": {
-								"first-value": "Boss % 3",
-								"comparison": 0,
-								"second-value": "4"
-							}
-						}
-					],
-					"actions": [
-						{
-							"type": "comment",
-							"text": "Big Boss"
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 494149334514461
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 489835763764526,
+									"parameters": {
+										"first-value": "Boss % 3",
+										"comparison": 0,
+										"second-value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Big Boss"
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 276769275227090,
+									"parameters": {
+										"variable": "LayoutToGoTo",
+										"value": "\"ISTHATTHE\""
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 593764634233495,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"LayoutToGoTo\"",
+										"message": "LayoutToGoTo",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 516092458153411,
+									"parameters": {
+										"layout": "LayoutToGoTo"
+									}
+								}
+							],
+							"sid": 118974251418394
 						},
 						{
-							"id": "go-to-layout",
-							"objectClass": "System",
-							"sid": 659935117690278,
-							"parameters": {
-								"layout": "ISTHATTHE"
-							}
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 137763850210626
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Normal Boss"
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 800058360370481,
+									"parameters": {
+										"variable": "LayoutToGoTo",
+										"value": "choose(\"EvilSquare\",\"SinisterCircle\")"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 477898383337007,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"LayoutToGoTo\"",
+										"message": "LayoutToGoTo",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 623909062037613,
+									"parameters": {
+										"layout": "LayoutToGoTo"
+									}
+								}
+							],
+							"sid": 872740819183989
 						}
-					],
-					"sid": 816495405979117
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "else",
-							"objectClass": "System",
-							"sid": 695726632657208
-						}
-					],
-					"actions": [
-						{
-							"type": "comment",
-							"text": "Normal Boss"
-						},
-						{
-							"id": "go-to-layout-by-name",
-							"objectClass": "System",
-							"sid": 917785532231045,
-							"parameters": {
-								"layout": "choose(\"EvilSquare\",\"SinisterCircle\")"
-							}
-						}
-					],
-					"sid": 510340576135504
+					]
 				}
 			]
 		}

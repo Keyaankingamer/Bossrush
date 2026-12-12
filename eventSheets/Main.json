@@ -154,6 +154,23 @@
 					}
 				},
 				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 162743514856919,
+					"parameters": {
+						"variable": "TaskActivated",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "Boss",
+					"sid": 846030389644473,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
 					"id": "move-to-object",
 					"objectClass": "HealthSemi",
 					"sid": 639692513325182,
@@ -364,11 +381,21 @@
 					}
 				},
 				{
-					"id": "set-opacity",
-					"objectClass": "Boss",
-					"sid": 232506800562236,
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 166325650112445,
 					"parameters": {
-						"opacity": "0"
+						"variable": "HostReady",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 227818764334865,
+					"parameters": {
+						"variable": "PeerReady",
+						"value": "false"
 					}
 				}
 			],
@@ -2557,6 +2584,28 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "is-in-room",
+							"objectClass": "Multiplayer",
+							"sid": 907431423928333
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 949912367289959,
+							"parameters": {
+								"variable": "Connecting",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 909806389899617
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "on-joined-room",
 							"objectClass": "Multiplayer",
 							"sid": 837349746161657
@@ -2577,15 +2626,6 @@
 							"sid": 808403905456651,
 							"parameters": {
 								"y": "-100"
-							}
-						},
-						{
-							"id": "set-boolean-eventvar",
-							"objectClass": "System",
-							"sid": 550655074534836,
-							"parameters": {
-								"variable": "Connecting",
-								"value": "false"
 							}
 						}
 					],
@@ -6063,6 +6103,73 @@
 			"isActiveOnStart": true,
 			"children": [
 				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 210100662763549,
+							"parameters": {
+								"tag": "\"BossKilled\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 756178824620896,
+							"parameters": {
+								"variable": "BossHealth",
+								"value": "0"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 589054989731811,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "Transition",
+							"sid": 690780418915845,
+							"parameters": [
+								false
+							]
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 322494723995160,
+							"parameters": {
+								"variable": "Boss",
+								"value": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 938825901136491,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 140473226653228,
+							"parameters": {
+								"layout": "Intermission"
+							}
+						}
+					],
+					"sid": 695224561691315
+				},
+				{
 					"functionName": "BossKilled",
 					"functionDescription": "",
 					"functionCategory": "",
@@ -6072,51 +6179,85 @@
 					"functionParameters": [],
 					"eventType": "function-block",
 					"conditions": [],
-					"actions": [
+					"actions": [],
+					"sid": 203941116112872,
+					"children": [
 						{
-							"id": "wait",
-							"objectClass": "System",
-							"sid": 330261066882814,
-							"parameters": {
-								"seconds": "2",
-								"use-timescale": true
-							}
-						},
-						{
-							"callFunction": "Transition",
-							"sid": 617493802090464,
-							"parameters": [
-								false
-							]
-						},
-						{
-							"id": "add-to-eventvar",
-							"objectClass": "System",
-							"sid": 649260911014884,
-							"parameters": {
-								"variable": "Boss",
-								"value": "1"
-							}
-						},
-						{
-							"id": "wait",
-							"objectClass": "System",
-							"sid": 367907858837340,
-							"parameters": {
-								"seconds": "2",
-								"use-timescale": true
-							}
-						},
-						{
-							"id": "go-to-layout",
-							"objectClass": "System",
-							"sid": 951024761690403,
-							"parameters": {
-								"layout": "Intermission"
-							}
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 226961508662171
+								}
+							],
+							"actions": [
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 663320487416382,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"BossKilled\"",
+										"message": "\"\"",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 617675301523893,
+									"parameters": {
+										"variable": "BossHealth",
+										"value": "0"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 189706217600840,
+									"parameters": {
+										"seconds": "2",
+										"use-timescale": true
+									}
+								},
+								{
+									"callFunction": "Transition",
+									"sid": 338262315900060,
+									"parameters": [
+										false
+									]
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 316170283712543,
+									"parameters": {
+										"variable": "Boss",
+										"value": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 920313187874616,
+									"parameters": {
+										"seconds": "2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 387914356060696,
+									"parameters": {
+										"layout": "Intermission"
+									}
+								}
+							],
+							"sid": 258117127416900
 						}
-					],
-					"sid": 203941116112872
+					]
 				},
 				{
 					"functionName": "Transition",
@@ -6438,6 +6579,47 @@
 				}
 			],
 			"sid": 399395233918900
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"sid": 901004997935024,
+					"parameters": {
+						"key": 75
+					}
+				},
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 939609092124010
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 523924892506386,
+					"parameters": {
+						"variable": "BossHealth",
+						"value": "0"
+					}
+				},
+				{
+					"id": "broadcast-message",
+					"objectClass": "Multiplayer",
+					"sid": 611735596444866,
+					"parameters": {
+						"from-id": "\"\"",
+						"tag": "\"BossHealth\"",
+						"message": "\"0\"",
+						"mode": "reliable-ordered"
+					}
+				}
+			],
+			"sid": 893218941648865
 		}
 	],
 	"sid": 109142284276880
