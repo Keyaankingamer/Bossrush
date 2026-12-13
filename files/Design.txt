@@ -26,8 +26,17 @@ I think for now I'll design everything around each boss having it's own layout.
 - Improve multiplayer ☑️
 - Add death/fail screen design ☑️
 
-after gym
+12/14/2026 TASKS
 
 - Add Death screen animations
 - Add death screen functionallity
 - Add death screen to all other layouts
+- (If enough time) prepare for adding more intermission items and syncing for such
+
+12/15/2026 TASKS
+
+- Add shotgun and all functionality related to such (intermission item)
+- Add dash and all functionallity related to such (intermission item)
+- Add staying close synergy item, staying close to the other player gives damage boosts ((intermission item))
+- Add parasite and all functionallity relating to such (intermission item)
+- (If enough time) add one more intermission item
