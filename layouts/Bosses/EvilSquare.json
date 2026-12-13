@@ -46,57 +46,7 @@
 							1,
 							1
 						],
-						"z": -1,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Acid",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 85,
-					"sid": 946138775353174,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"effects": {
-						"Water": {
-							"isEnabled": true,
-							"parameters": {
-								"speed": 0.1,
-								"x-speed": 0.3,
-								"y-speed": 0.3,
-								"intensity": 3,
-								"frequency": 4,
-								"angle": 7,
-								"delta": 20,
-								"reflectivity": 400,
-								"emboss": 0.3
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": -160,
-						"y": 800,
-						"width": 128,
-						"height": 32,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
+						"z": -1.1,
 						"angle": 0
 					}
 				},
@@ -152,10 +102,60 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 880,
-						"y": 224,
+						"x": 896,
+						"y": 448,
 						"width": 320,
 						"height": 320,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": -1,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Acid",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "0",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 85,
+					"sid": 946138775353174,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"effects": {
+						"Water": {
+							"isEnabled": true,
+							"parameters": {
+								"speed": 0.1,
+								"x-speed": 0.3,
+								"y-speed": 0.3,
+								"intensity": 3,
+								"frequency": 4,
+								"angle": 7,
+								"delta": 20,
+								"reflectivity": 400,
+								"emboss": 0.3
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -160,
+						"y": 800,
+						"width": 128,
+						"height": 32,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1252,8 +1252,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 880,
-						"y": 224,
+						"x": 896,
+						"y": 448,
 						"width": 160,
 						"height": 160,
 						"originX": 0.5,
@@ -1441,6 +1441,56 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "OrbExplode",
+					"properties": {
+						"rate": 5,
+						"spray-cone": -360,
+						"type": "one-shot",
+						"object": -1,
+						"initially-visible": true,
+						"live-preview": false,
+						"speed": 500,
+						"size": 5,
+						"opacity": 100,
+						"grow-rate": 0,
+						"x-randomiser": 50,
+						"y-randomiser": 50,
+						"initial-speed-randomiser": 0,
+						"size-randomiser": 0,
+						"grow-rate-randomiser": 0,
+						"acceleration": -150,
+						"gravity": 500,
+						"angle-randomiser": 0,
+						"life-speed-randomiser": 800,
+						"opacity-randomiser": 0,
+						"destroy-mode": "fade-to-invisible",
+						"timeout": 0.3
+					},
+					"uid": 264,
+					"sid": 578706272176741,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 352,
+						"y": -224,
+						"width": 100,
+						"height": 100,
+						"originX": 0,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
 			"sid": 857399495157960,
@@ -1514,7 +1564,7 @@
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "ClientPlayer",
+					"type": "Player",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "IdleRed",
@@ -1602,7 +1652,7 @@
 					}
 				},
 				{
-					"type": "PlayerPeer",
+					"type": "MultiplayerPlayer",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "player",

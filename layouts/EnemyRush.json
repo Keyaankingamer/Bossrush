@@ -1280,7 +1280,7 @@
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "ClientPlayer",
+					"type": "Player",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "IdleRed",
@@ -1368,7 +1368,7 @@
 					}
 				},
 				{
-					"type": "PlayerPeer",
+					"type": "MultiplayerPlayer",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "player",

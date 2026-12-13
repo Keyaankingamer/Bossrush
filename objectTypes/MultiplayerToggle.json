@@ -1,0 +1,9 @@
+{
+	"name": "MultiplayerToggle",
+	"plugin-id": "Button",
+	"sid": 861052910027750,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": []
+}

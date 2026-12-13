@@ -19,3 +19,15 @@ The arena could be like Hollow Knight's pantheons, but that would reqiure a new 
 For this first pretty plain boss I think it's better if I keep it mostly simple.
 
 I think for now I'll design everything around each boss having it's own layout.
+
+12/13/2026 TASKS (I might not do this everytime im just keeping myself organized for now)
+
+- Add singeplayer support ☑️
+- Improve multiplayer ☑️
+- Add death/fail screen design ☑️
+
+after gym
+
+- Add Death screen animations
+- Add death screen functionallity
+- Add death screen to all other layouts

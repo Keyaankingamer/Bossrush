@@ -260,7 +260,15 @@
 			"GoalBG",
 			"Spawn",
 			"SinsiterCircle",
-			"SinsiterCircleAfterimage"
+			"SinsiterCircleAfterimage",
+			"MultiplayerToggle",
+			"OrbExplode",
+			"DeathBG",
+			"DeathUIBG",
+			"DeathUIPoints",
+			"DeathText",
+			"LossBossesFought",
+			"LossBossFightX"
 		],
 		"subfolders": [
 			{
@@ -311,11 +319,11 @@
 				"items": [
 					"Bullet",
 					"Bullet2",
-					"ClientPlayer",
+					"Player",
 					"GunClient",
 					"GunOther",
 					"GunAngle",
-					"PlayerPeer",
+					"MultiplayerPlayer",
 					"Shotgun",
 					"SmokeDeath",
 					"SmokeRun"

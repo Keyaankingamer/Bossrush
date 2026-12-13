@@ -74,7 +74,7 @@
 						},
 						{
 							"id": "set-visible",
-							"objectClass": "ClientPlayer",
+							"objectClass": "Player",
 							"sid": 172316515727181,
 							"parameters": {
 								"visibility": "invisible"
@@ -82,7 +82,7 @@
 						},
 						{
 							"id": "set-visible",
-							"objectClass": "PlayerPeer",
+							"objectClass": "MultiplayerPlayer",
 							"sid": 871421397633706,
 							"parameters": {
 								"visibility": "invisible"
@@ -221,7 +221,7 @@
 						},
 						{
 							"id": "set-visible",
-							"objectClass": "ClientPlayer",
+							"objectClass": "Player",
 							"sid": 100279906311416,
 							"parameters": {
 								"visibility": "visible"
@@ -229,7 +229,7 @@
 						},
 						{
 							"id": "set-visible",
-							"objectClass": "PlayerPeer",
+							"objectClass": "MultiplayerPlayer",
 							"sid": 306284367528626,
 							"parameters": {
 								"visibility": "visible"
@@ -442,7 +442,7 @@
 					"conditions": [
 						{
 							"id": "on-collision-with-another-object",
-							"objectClass": "ClientPlayer",
+							"objectClass": "Player",
 							"sid": 686925242719072,
 							"parameters": {
 								"object": "KnightZone"

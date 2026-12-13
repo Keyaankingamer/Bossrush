@@ -1,0 +1,33 @@
+{
+	"name": "DeathText",
+	"plugin-id": "Text",
+	"sid": 715043666456847,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Type",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 409297723314775
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 693649294693296
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		},
+		{
+			"effectId": "scanlines",
+			"name": "ScanLines"
+		}
+	]
+}

@@ -83,7 +83,7 @@
 					"conditions": [
 						{
 							"id": "is-overlapping-another-object",
-							"objectClass": "ClientPlayer",
+							"objectClass": "Player",
 							"sid": 777273442676705,
 							"parameters": {
 								"object": "IntermissionItem"
@@ -126,7 +126,7 @@
 					"conditions": [
 						{
 							"id": "is-overlapping-another-object",
-							"objectClass": "ClientPlayer",
+							"objectClass": "Player",
 							"sid": 144248802715690,
 							"parameters": {
 								"object": "IntermissionItem"
@@ -677,7 +677,7 @@
 				},
 				{
 					"id": "is-overlapping-another-object",
-					"objectClass": "ClientPlayer",
+					"objectClass": "Player",
 					"sid": 956803477474753,
 					"parameters": {
 						"object": "IntermissionItem"
@@ -1021,6 +1021,40 @@
 				{
 					"id": "compare-boolean-eventvar",
 					"objectClass": "System",
+					"sid": 324925629782328,
+					"parameters": {
+						"variable": "Multiplayer"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 276429678892802,
+					"parameters": {
+						"variable": "HostReady"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 104889062251289,
+					"parameters": {
+						"variable": "PeerReady",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 352950333299111
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
 					"sid": 426826740006432,
 					"parameters": {
 						"variable": "HostReady"
@@ -1085,6 +1119,61 @@
 						{
 							"eventType": "block",
 							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 818966119575336,
+									"parameters": {
+										"first-value": "Boss",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "First Boss (Easy)"
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 527163664707896,
+									"parameters": {
+										"variable": "LayoutToGoTo",
+										"value": "choose(\"EvilSquare\",\"SinisterCircle\")"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 699398888411880,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"LayoutToGoTo\"",
+										"message": "LayoutToGoTo",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "go-to-layout-by-name",
+									"objectClass": "System",
+									"sid": 292866854426015,
+									"parameters": {
+										"layout": "LayoutToGoTo"
+									}
+								}
+							],
+							"sid": 269835834126321
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 809894639571450
+								},
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",

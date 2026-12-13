@@ -50,7 +50,25 @@
 					"sid": 408719341724496
 				}
 			],
-			"actions": [],
+			"actions": [
+				{
+					"id": "tween-one-property",
+					"objectClass": "Trans",
+					"sid": 364143118488366,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "100",
+						"time": "0.30",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
 			"sid": 154535392200448,
 			"children": [
 				{
@@ -64,6 +82,14 @@
 								"instance-variable": "Purpose",
 								"comparison": 0,
 								"value": "\"Name\""
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 510193134216657,
+							"parameters": {
+								"variable": "Multiplayer"
 							}
 						}
 					],
@@ -92,6 +118,14 @@
 								"comparison": 0,
 								"value": "\"Lobby\""
 							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 699790173771223,
+							"parameters": {
+								"variable": "Multiplayer"
+							}
 						}
 					],
 					"actions": [
@@ -112,17 +146,112 @@
 					"conditions": [],
 					"actions": [
 						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 750185805471074,
+							"parameters": {
+								"seconds": "0.30",
+								"use-timescale": true
+							}
+						},
+						{
 							"id": "go-to-layout",
 							"objectClass": "System",
-							"sid": 911166120414913,
+							"sid": 224946373346531,
 							"parameters": {
-								"layout": "EvilSquare"
+								"layout": "Intermission"
 							}
 						}
 					],
 					"sid": 489013340357346
 				}
 			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 318032179850838,
+					"parameters": {
+						"variable": "Multiplayer"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "TextInput",
+					"sid": 313204192884421,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "MultiplayerToggle",
+					"sid": 436706157490520,
+					"parameters": {
+						"text": "\"Multiplayer: ON\""
+					}
+				}
+			],
+			"sid": 607061735735952
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 115242621049726,
+					"parameters": {
+						"variable": "Multiplayer"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "TextInput",
+					"sid": 277097332914032,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "MultiplayerToggle",
+					"sid": 285165325887645,
+					"parameters": {
+						"text": "\"Multiplayer: OFF\""
+					}
+				}
+			],
+			"sid": 161505227571346
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-clicked",
+					"objectClass": "MultiplayerToggle",
+					"sid": 342154619205881
+				}
+			],
+			"actions": [
+				{
+					"id": "toggle-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 578337414979282,
+					"parameters": {
+						"variable": "Multiplayer"
+					}
+				}
+			],
+			"sid": 735997504667299
 		}
 	],
 	"sid": 289972680964399

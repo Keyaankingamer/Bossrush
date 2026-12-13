@@ -6,8 +6,7 @@
 	"behaviorTypes": [],
 	"effectTypes": [],
 	"members": [
-		"ClientPlayer",
-		"PlayerPeer",
-		"P1Afterimage"
+		"Player",
+		"MultiplayerPlayer"
 	]
 }

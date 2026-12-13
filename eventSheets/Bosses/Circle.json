@@ -563,7 +563,7 @@
 													"objectClass": "System",
 													"sid": 980332133138072,
 													"parameters": {
-														"first-value": "PlayerPeer.Count",
+														"first-value": "MultiplayerPlayer.Count",
 														"comparison": 4,
 														"second-value": "0"
 													}
@@ -573,7 +573,7 @@
 													"objectClass": "System",
 													"sid": 339329340035563,
 													"parameters": {
-														"first-value": "ClientPlayer.ChildCount",
+														"first-value": "Player.ChildCount",
 														"comparison": 4,
 														"second-value": "0"
 													}
@@ -600,7 +600,7 @@
 													"objectClass": "System",
 													"sid": 716183287365140,
 													"parameters": {
-														"first-value": "PlayerPeer.Count",
+														"first-value": "MultiplayerPlayer.Count",
 														"comparison": 4,
 														"second-value": "0"
 													},
@@ -611,7 +611,7 @@
 													"objectClass": "System",
 													"sid": 782494726999101,
 													"parameters": {
-														"first-value": "ClientPlayer.ChildCount",
+														"first-value": "Player.ChildCount",
 														"comparison": 4,
 														"second-value": "0"
 													}
@@ -638,7 +638,7 @@
 													"objectClass": "System",
 													"sid": 255055143219854,
 													"parameters": {
-														"first-value": "PlayerPeer.Count",
+														"first-value": "MultiplayerPlayer.Count",
 														"comparison": 4,
 														"second-value": "0"
 													}
@@ -648,7 +648,7 @@
 													"objectClass": "System",
 													"sid": 370400328253602,
 													"parameters": {
-														"first-value": "ClientPlayer.ChildCount",
+														"first-value": "Player.ChildCount",
 														"comparison": 4,
 														"second-value": "0"
 													},
@@ -704,7 +704,7 @@
 															"sid": 958342513894173,
 															"behaviorType": "MoveTo",
 															"parameters": {
-																"object": "ClientPlayer",
+																"object": "Player",
 																"image-point": "0",
 																"mode": "direct"
 															}
@@ -777,7 +777,7 @@
 															"sid": 846341655286108,
 															"behaviorType": "MoveTo",
 															"parameters": {
-																"object": "PlayerPeer",
+																"object": "MultiplayerPlayer",
 																"image-point": "0",
 																"mode": "direct"
 															}
@@ -1142,32 +1142,8 @@
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "on-collision-with-another-object",
-					"objectClass": "ClientPlayer",
-					"sid": 715602269051625,
-					"parameters": {
-						"object": "ORB"
-					}
-				}
-			],
-			"actions": [
-				{
-					"customAction": "Hurt",
-					"objectClass": "ClientPlayer",
-					"sid": 451378167664655,
-					"parameters": [
-						"10"
-					]
-				}
-			],
-			"sid": 285062279038623
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
 					"id": "is-overlapping-another-object",
-					"objectClass": "ClientPlayer",
+					"objectClass": "Player",
 					"sid": 798449421885364,
 					"parameters": {
 						"object": "SinsiterCircle"
@@ -1185,7 +1161,7 @@
 			"actions": [
 				{
 					"customAction": "Hurt",
-					"objectClass": "ClientPlayer",
+					"objectClass": "Player",
 					"sid": 624012480439585,
 					"parameters": [
 						"30"
