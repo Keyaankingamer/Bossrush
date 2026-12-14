@@ -2812,7 +2812,9 @@
 					"uid": 252,
 					"sid": 131591600838646,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": false
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {
@@ -2891,7 +2893,9 @@
 					"uid": 253,
 					"sid": 703567129849508,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": false
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {

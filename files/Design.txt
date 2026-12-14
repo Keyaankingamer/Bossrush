@@ -35,9 +35,12 @@ I think for now I'll design everything around each boss having it's own layout.
 - Update roaring knight boss, layout functionallity (no actual boss yet) ☑️
 - Add way to see current wave and boss, alongside code controlled title ☑️
 
+after break
+
+- Organize all code ☑️
+
 12/15/2026 TASKS
 
-- Organize all code
 - Add shotgun and all functionality related to such (intermission item)
 - Add dash and all functionallity related to such (intermission item)
 - Add staying close synergy item, staying close to the other player gives damage boosts ((intermission item))
