@@ -13,6 +13,26 @@
 			"isActiveOnStart": true,
 			"children": [
 				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 918770730422286
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "LogBoss",
+							"sid": 243252820928115,
+							"parameters": [
+								"3"
+							]
+						}
+					],
+					"sid": 944062373697729
+				},
+				{
 					"functionName": "KnightIntro",
 					"functionDescription": "",
 					"functionCategory": "",

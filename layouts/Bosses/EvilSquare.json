@@ -1227,7 +1227,7 @@
 					},
 					"effects": {
 						"Gradient": {
-							"isEnabled": false,
+							"isEnabled": true,
 							"parameters": {
 								"colorStart": [
 									1,
@@ -1243,7 +1243,7 @@
 									1
 								],
 								"opacityEnd": 1,
-								"angle": 60,
+								"angle": 0,
 								"smoothness": 0.5
 							}
 						}
@@ -2130,7 +2130,7 @@
 		},
 		{
 			"name": "UI",
-			"overriden": 0,
+			"overriden": 1,
 			"subLayers": [],
 			"instances": [
 				{
@@ -2613,7 +2613,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 736,
 						"y": 442,
@@ -2655,7 +2655,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 768,
 						"y": 864,
@@ -2907,9 +2907,79 @@
 				1
 			],
 			"backgroundColor": [
-				0.3686274509803922,
-				0.3686274509803922,
-				0.3686274509803922,
+				0.1607843137254902,
+				0.19215686274509805,
+				0.21176470588235294,
+				1
+			],
+			"isTransparent": true,
+			"sampling": "auto",
+			"parallaxX": 0,
+			"parallaxY": 0,
+			"scaleRate": 0,
+			"forceOwnTexture": false,
+			"renderingMode": "2d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "Loose",
+			"overriden": 1,
+			"subLayers": [],
+			"instances": [],
+			"sid": 913141100995637,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.1607843137254902,
+				0.19215686274509805,
+				0.21176470588235294,
+				1
+			],
+			"isTransparent": true,
+			"sampling": "auto",
+			"parallaxX": 0,
+			"parallaxY": 0,
+			"scaleRate": 0,
+			"forceOwnTexture": false,
+			"renderingMode": "2d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "Trans",
+			"overriden": 1,
+			"subLayers": [],
+			"instances": [],
+			"sid": 801452154895789,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.1607843137254902,
+				0.19215686274509805,
+				0.21176470588235294,
 				1
 			],
 			"isTransparent": true,
@@ -2986,7 +3056,12 @@
 	"height": 960,
 	"unboundedScrolling": false,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",

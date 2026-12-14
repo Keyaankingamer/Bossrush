@@ -4,8 +4,22 @@
 	"sid": 278053689248558,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
-	"instanceVariables": [],
-	"behaviorTypes": [],
+	"instanceVariables": [
+		{
+			"name": "Boss",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 182633364770137
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 176579933462009
+		}
+	],
 	"effectTypes": [],
 	"animations": {
 		"items": [
@@ -75,6 +89,20 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 5954672,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 57,
+						"height": 57,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6992952,
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""

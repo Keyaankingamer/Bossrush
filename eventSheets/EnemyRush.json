@@ -1,0 +1,30 @@
+{
+	"name": "EnemyRush",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Main"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 315974139492297
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "LogBoss",
+					"sid": 286056079180787,
+					"parameters": [
+						"4"
+					]
+				}
+			],
+			"sid": 269130594883061
+		}
+	],
+	"sid": 524764543481731
+}

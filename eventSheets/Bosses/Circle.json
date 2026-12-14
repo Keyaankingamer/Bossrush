@@ -16,6 +16,26 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 818334648606102
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "LogBoss",
+							"sid": 415412575799133,
+							"parameters": [
+								"2"
+							]
+						}
+					],
+					"sid": 899925198358796
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "on-created",
 							"objectClass": "SinsiterCircle",
 							"sid": 762996388972557
@@ -135,6 +155,51 @@
 						}
 					],
 					"sid": 824148385991803
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 153543743132781,
+							"parameters": {
+								"variable": "BossHealth",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "SinsiterCircle",
+							"sid": 277332617085142,
+							"behaviorType": "MoveTo",
+							"parameters": {
+								"enabled": false
+							}
+						},
+						{
+							"id": "SetEnabled",
+							"objectClass": "SinsiterCircle",
+							"sid": 825392708633084,
+							"behaviorType": "PushOutAndSlide",
+							"parameters": {
+								"enabled": false
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "SinsiterCircle",
+							"sid": 195507528562343,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"state": "disabled"
+							}
+						}
+					],
+					"sid": 902131019181256
 				},
 				{
 					"eventType": "block",
@@ -336,7 +401,8 @@
 											"parameters": {
 												"object": "Solid",
 												"offset-x": "1",
-												"offset-y": "0"
+												"offset-y": "0",
+												"offset-z": "0"
 											}
 										},
 										{
@@ -377,7 +443,8 @@
 											"parameters": {
 												"object": "Solid",
 												"offset-x": "-1",
-												"offset-y": "0"
+												"offset-y": "0",
+												"offset-z": "0"
 											}
 										},
 										{
@@ -418,7 +485,8 @@
 											"parameters": {
 												"object": "Solid",
 												"offset-x": "0",
-												"offset-y": "1"
+												"offset-y": "1",
+												"offset-z": "0"
 											}
 										},
 										{
@@ -459,7 +527,8 @@
 											"parameters": {
 												"object": "Solid",
 												"offset-x": "0",
-												"offset-y": "-1"
+												"offset-y": "-1",
+												"offset-z": "0"
 											}
 										},
 										{

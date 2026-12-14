@@ -11,6 +11,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 409297723314775
+		},
+		{
+			"name": "TextOG",
+			"type": "string",
+			"desc": "",
+			"show": false,
+			"sid": 196187580069990
 		}
 	],
 	"behaviorTypes": [

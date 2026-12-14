@@ -38,22 +38,6 @@
 				{
 					"id": "reset-eventvar",
 					"objectClass": "System",
-					"sid": 170869299346494,
-					"parameters": {
-						"variable": "Health"
-					}
-				},
-				{
-					"id": "reset-eventvar",
-					"objectClass": "System",
-					"sid": 392318901248284,
-					"parameters": {
-						"variable": "HealthP2"
-					}
-				},
-				{
-					"id": "reset-eventvar",
-					"objectClass": "System",
 					"sid": 809065182463678,
 					"parameters": {
 						"variable": "BossHealth"
@@ -66,6 +50,15 @@
 					"parameters": {
 						"variable": "TaskActivated",
 						"value": "false"
+					}
+				},
+				{
+					"id": "add-to-eventvar",
+					"objectClass": "System",
+					"sid": 762008145729777,
+					"parameters": {
+						"variable": "Boss",
+						"value": "1"
 					}
 				}
 			],
@@ -688,6 +681,15 @@
 				{
 					"type": "comment",
 					"text": "Needs Juice "
+				},
+				{
+					"id": "add-to-eventvar",
+					"objectClass": "System",
+					"sid": 690994957028242,
+					"parameters": {
+						"variable": "Upgrades",
+						"value": "1"
+					}
 				}
 			],
 			"sid": 189785521538031,
@@ -1232,11 +1234,11 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 489835763764526,
+									"sid": 745047023613721,
 									"parameters": {
-										"first-value": "Boss % 3",
+										"first-value": "Boss % 4",
 										"comparison": 0,
-										"second-value": "4"
+										"second-value": "0"
 									}
 								}
 							],
@@ -1324,6 +1326,29 @@
 					]
 				}
 			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 587208740292086,
+					"parameters": {
+						"variable": "Health"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 805897478867759,
+					"parameters": {
+						"variable": "HealthP2"
+					}
+				}
+			],
+			"sid": 605565229276201
 		}
 	],
 	"sid": 191090570093491

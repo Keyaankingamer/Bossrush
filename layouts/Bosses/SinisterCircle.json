@@ -1374,7 +1374,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 1888,
 						"y": 483,
@@ -1416,7 +1416,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": -128,
 						"y": 480,
@@ -1458,7 +1458,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 864,
 						"y": -128,
@@ -1500,7 +1500,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 896,
 						"y": 1088,
@@ -2219,7 +2219,7 @@
 		},
 		{
 			"name": "UI",
-			"overriden": 0,
+			"overriden": 1,
 			"subLayers": [],
 			"instances": [
 				{
@@ -2702,7 +2702,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 736,
 						"y": 442,
@@ -2715,48 +2715,6 @@
 							1,
 							1,
 							0.3
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Trans",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 203,
-					"sid": 882896445234550,
-					"tags": "",
-					"instanceVariables": {
-						"ID": 0
-					},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": true,
-					"world": {
-						"x": 736,
-						"y": 864,
-						"width": 1600,
-						"height": 864,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							0
 						],
 						"z": 0,
 						"angle": 0
@@ -2996,9 +2954,9 @@
 				1
 			],
 			"backgroundColor": [
-				0.3686274509803922,
-				0.3686274509803922,
-				0.3686274509803922,
+				0.1607843137254902,
+				0.19215686274509805,
+				0.21176470588235294,
 				1
 			],
 			"isTransparent": true,
@@ -3016,7 +2974,7 @@
 		},
 		{
 			"name": "Loose",
-			"overriden": 0,
+			"overriden": 1,
 			"subLayers": [],
 			"instances": [
 				{
@@ -3052,7 +3010,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 780,
+						"x": 795,
 						"y": 450,
 						"width": 1664,
 						"height": 1024,
@@ -3080,7 +3038,9 @@
 					"uid": 267,
 					"sid": 966552696143300,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": true
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {
@@ -3093,9 +3053,9 @@
 							"isEnabled": true,
 							"parameters": {
 								"colorStart": [
-									0.11764705882352941,
+									0.07058823529411765,
 									0,
-									0.25882352941176473,
+									0.1607843137254902,
 									1
 								],
 								"opacityStart": 1,
@@ -3105,7 +3065,7 @@
 									0,
 									1
 								],
-								"opacityEnd": 0.3,
+								"opacityEnd": 0.1,
 								"angle": 0,
 								"smoothness": 0.5
 							}
@@ -3329,6 +3289,54 @@
 									"d": true,
 									"sm": "normal"
 								}
+							},
+							{
+								"uid": 283,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 284,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 285,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
 							}
 						],
 						"flags": {
@@ -3362,16 +3370,16 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 759.5,
-						"y": 427,
-						"width": 544,
-						"height": 640,
+						"x": 750,
+						"y": 427.5,
+						"width": 600,
+						"height": 705,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							1,
-							1,
-							1,
+							0.5019607843137255,
+							0.5019607843137255,
+							0.5019607843137255,
 							1
 						],
 						"z": 0,
@@ -3413,35 +3421,59 @@
 					}
 				},
 				{
-					"type": "DeathText",
+					"type": "LossBossFightX",
 					"properties": {
-						"text": "You Died!",
-						"enable-bbcode": true,
-						"font": "VCR_OSD_MONO_1.001",
-						"size": 50,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 273,
+					"sid": 404207111496531,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 15,
+						"y": -120,
+						"width": 105,
+						"height": 105,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
 							1
 						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "top",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathUIBG",
+					"properties": {
 						"initially-visible": true,
-						"origin": "left",
-						"read-aloud": false
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
 					},
-					"uid": 269,
-					"sid": 286346324331720,
+					"uid": 285,
+					"sid": 124910328196650,
 					"tags": "",
 					"instanceVariables": {
-						"Type": "misc"
+						"Main": false
 					},
 					"behaviors": {
 						"Tween": {
@@ -3455,16 +3487,16 @@
 							"isEnabled": true,
 							"parameters": {
 								"colorStart": [
-									1,
+									0.07058823529411765,
 									0,
-									0,
+									0.1607843137254902,
 									1
 								],
-								"opacityStart": 0,
+								"opacityStart": 0.1,
 								"colorEnd": [
-									0.18823529411764706,
+									0.07058823529411765,
 									0,
-									0.23921568627450981,
+									0.1607843137254902,
 									1
 								],
 								"opacityEnd": 1,
@@ -3482,7 +3514,137 @@
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
 						"parent-uid": 267,
-						"uid": 269,
+						"uid": 285,
+						"children": [
+							{
+								"uid": 286,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 287,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 288,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 289,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 290,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 291,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 292,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 293,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							}
+						],
 						"flags": {
 							"x": true,
 							"y": true,
@@ -3514,17 +3676,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 480,
-						"y": 165,
+						"x": 750,
+						"y": 427.5,
 						"width": 555,
-						"height": 96,
-						"originX": 0,
+						"height": 660,
+						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							1,
-							1,
-							1,
-							1
+							0.7529411764705882,
+							0.6627450980392157,
+							0.996078431372549,
+							0.4
 						],
 						"z": 0,
 						"angle": 0
@@ -3541,9 +3703,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0,
+							0,
+							0,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3552,14 +3714,15 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 270,
 					"sid": 943530809718245,
 					"tags": "",
 					"instanceVariables": {
-						"Type": "misc"
+						"Type": "misc",
+						"TextOG": ""
 					},
 					"behaviors": {
 						"Tween": {
@@ -3570,7 +3733,7 @@
 					},
 					"effects": {
 						"Gradient": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"colorStart": [
 									1,
@@ -3632,17 +3795,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 480,
-						"y": 345,
-						"width": 555,
+						"x": 750,
+						"y": 375,
+						"width": 540,
 						"height": 32,
-						"originX": 0,
+						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
-							1
+							0.5
 						],
 						"z": 0,
 						"angle": 0
@@ -3659,9 +3822,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0,
+							0,
+							0,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3670,14 +3833,15 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 271,
 					"sid": 531705536304249,
 					"tags": "",
 					"instanceVariables": {
-						"Type": "stage"
+						"Type": "stage",
+						"TextOG": ""
 					},
 					"behaviors": {
 						"Tween": {
@@ -3688,7 +3852,7 @@
 					},
 					"effects": {
 						"Gradient": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"colorStart": [
 									1,
@@ -3750,17 +3914,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 480,
-						"y": 435,
-						"width": 555,
+						"x": 750,
+						"y": 465,
+						"width": 540,
 						"height": 45,
-						"originX": 0,
+						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
-							1
+							0.5
 						],
 						"z": 0,
 						"angle": 0
@@ -3777,9 +3941,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0,
+							0,
+							0,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3788,14 +3952,15 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 272,
 					"sid": 720980545744887,
 					"tags": "",
 					"instanceVariables": {
-						"Type": "upgrades"
+						"Type": "upgrades",
+						"TextOG": ""
 					},
 					"behaviors": {
 						"Tween": {
@@ -3806,7 +3971,7 @@
 					},
 					"effects": {
 						"Gradient": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"colorStart": [
 									1,
@@ -3868,17 +4033,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 480,
-						"y": 480,
-						"width": 555,
+						"x": 750,
+						"y": 510,
+						"width": 540,
 						"height": 45,
-						"originX": 0,
+						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
-							1
+							0.5
 						],
 						"z": 0,
 						"angle": 0
@@ -3895,9 +4060,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0,
+							0,
+							0,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -3906,14 +4071,15 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 274,
 					"sid": 700984086229915,
 					"tags": "",
 					"instanceVariables": {
-						"Type": "dam"
+						"Type": "dam",
+						"TextOG": ""
 					},
 					"behaviors": {
 						"Tween": {
@@ -3924,7 +4090,7 @@
 					},
 					"effects": {
 						"Gradient": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"colorStart": [
 									1,
@@ -3986,17 +4152,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 480,
-						"y": 525,
-						"width": 555,
+						"x": 750,
+						"y": 555,
+						"width": 540,
 						"height": 45,
-						"originX": 0,
+						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
-							1
+							0.5
 						],
 						"z": 0,
 						"angle": 0
@@ -4013,9 +4179,9 @@
 						"bold": true,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0,
+							0,
+							0,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -4024,14 +4190,15 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 275,
 					"sid": 552225596610200,
 					"tags": "",
 					"instanceVariables": {
-						"Type": "retry"
+						"Type": "retry",
+						"TextOG": ""
 					},
 					"behaviors": {
 						"Tween": {
@@ -4042,7 +4209,7 @@
 					},
 					"effects": {
 						"Gradient": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"colorStart": [
 									1,
@@ -4057,7 +4224,7 @@
 									0.23921568627450981,
 									1
 								],
-								"opacityEnd": 1,
+								"opacityEnd": 0.7,
 								"angle": 0,
 								"smoothness": 0.5
 							}
@@ -4104,17 +4271,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 480,
-						"y": 615,
-						"width": 555,
-						"height": 64,
-						"originX": 0,
+						"x": 750,
+						"y": 630,
+						"width": 540,
+						"height": 45,
+						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
-							1
+							0.5
 						],
 						"z": 0,
 						"angle": 0
@@ -4131,9 +4298,9 @@
 						"bold": true,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0,
+							0,
+							0,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -4142,14 +4309,15 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 276,
 					"sid": 107933282024884,
 					"tags": "",
 					"instanceVariables": {
-						"Type": "quit"
+						"Type": "quit",
+						"TextOG": ""
 					},
 					"behaviors": {
 						"Tween": {
@@ -4160,7 +4328,7 @@
 					},
 					"effects": {
 						"Gradient": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"colorStart": [
 									1,
@@ -4175,7 +4343,7 @@
 									0.23921568627450981,
 									1
 								],
-								"opacityEnd": 1,
+								"opacityEnd": 0.7,
 								"angle": 0,
 								"smoothness": 0.5
 							}
@@ -4222,342 +4390,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 480,
-						"y": 675,
-						"width": 555,
-						"height": 64,
-						"originX": 0,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "LossBossesFought",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 1,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 277,
-					"sid": 328711073867846,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 277,
-						"flags": {
-							"x": true,
-							"y": true,
-							"z": true,
-							"w": true,
-							"h": true,
-							"de": true,
-							"a": true,
-							"o": false,
-							"v": false,
-							"d": true,
-							"sm": "normal"
-						},
-						"preview": {
-							"transformX": 0,
-							"transformY": 0,
-							"transformZ": 0,
-							"transformW": 0,
-							"transformH": 0,
-							"transformD": 0,
-							"transformA": 0,
-							"transformSX": 0,
-							"transformSY": 0,
-							"transformSZ": 0,
-							"transformO": 0,
-							"previewSceneGraph": false
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 555,
-						"y": 255,
-						"width": 75,
-						"height": 75,
+						"x": 750,
+						"y": 690,
+						"width": 540,
+						"height": 45,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
 							1,
 							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "LossBossesFought",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 2,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 278,
-					"sid": 687379608600121,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 278,
-						"flags": {
-							"x": true,
-							"y": true,
-							"z": true,
-							"w": true,
-							"h": true,
-							"de": true,
-							"a": true,
-							"o": false,
-							"v": false,
-							"d": true,
-							"sm": "normal"
-						},
-						"preview": {
-							"transformX": 0,
-							"transformY": 0,
-							"transformZ": 0,
-							"transformW": 0,
-							"transformH": 0,
-							"transformD": 0,
-							"transformA": 0,
-							"transformSX": 0,
-							"transformSY": 0,
-							"transformSZ": 0,
-							"transformO": 0,
-							"previewSceneGraph": false
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 660,
-						"y": 255,
-						"width": 75,
-						"height": 75,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "LossBossesFought",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 1,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 279,
-					"sid": 328517660540045,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 279,
-						"flags": {
-							"x": true,
-							"y": true,
-							"z": true,
-							"w": true,
-							"h": true,
-							"de": true,
-							"a": true,
-							"o": false,
-							"v": false,
-							"d": true,
-							"sm": "normal"
-						},
-						"preview": {
-							"transformX": 0,
-							"transformY": 0,
-							"transformZ": 0,
-							"transformW": 0,
-							"transformH": 0,
-							"transformD": 0,
-							"transformA": 0,
-							"transformSX": 0,
-							"transformSY": 0,
-							"transformSZ": 0,
-							"transformO": 0,
-							"previewSceneGraph": false
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 765,
-						"y": 255,
-						"width": 75,
-						"height": 75,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "LossBossesFought",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 3,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 280,
-					"sid": 105066141843269,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 280,
-						"flags": {
-							"x": true,
-							"y": true,
-							"z": true,
-							"w": true,
-							"h": true,
-							"de": true,
-							"a": true,
-							"o": false,
-							"v": false,
-							"d": true,
-							"sm": "normal"
-						},
-						"preview": {
-							"transformX": 0,
-							"transformY": 0,
-							"transformZ": 0,
-							"transformW": 0,
-							"transformH": 0,
-							"transformD": 0,
-							"transformA": 0,
-							"transformSX": 0,
-							"transformSY": 0,
-							"transformSZ": 0,
-							"transformO": 0,
-							"previewSceneGraph": false
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 870,
-						"y": 255,
-						"width": 92.10526315789474,
-						"height": 88.15789473684211,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "LossBossesFought",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 281,
-					"sid": 278727771926943,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 281,
-						"flags": {
-							"x": true,
-							"y": true,
-							"z": true,
-							"w": true,
-							"h": true,
-							"de": true,
-							"a": true,
-							"o": false,
-							"v": false,
-							"d": true,
-							"sm": "normal"
-						},
-						"preview": {
-							"transformX": 0,
-							"transformY": 0,
-							"transformZ": 0,
-							"transformW": 0,
-							"transformH": 0,
-							"transformD": 0,
-							"transformA": 0,
-							"transformSX": 0,
-							"transformSY": 0,
-							"transformSZ": 0,
-							"transformO": 0,
-							"previewSceneGraph": false
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 975,
-						"y": 255,
-						"width": 92.10526315789474,
-						"height": 88.15789473684211,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
+							0.5
 						],
 						"z": 0,
 						"angle": 0
@@ -4574,9 +4417,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0,
+							0,
+							0,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -4585,14 +4428,15 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 282,
 					"sid": 258245782530786,
 					"tags": "",
 					"instanceVariables": {
-						"Type": "stage"
+						"Type": "wave",
+						"TextOG": ""
 					},
 					"behaviors": {
 						"Tween": {
@@ -4603,7 +4447,7 @@
 					},
 					"effects": {
 						"Gradient": {
-							"isEnabled": true,
+							"isEnabled": false,
 							"parameters": {
 								"colorStart": [
 									1,
@@ -4665,11 +4509,249 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 480,
-						"y": 390,
-						"width": 555,
+						"x": 750,
+						"y": 420,
+						"width": 540,
 						"height": 45,
-						"originX": 0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.5
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "You Lost!",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 55,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0,
+							0,
+							0,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 286,
+					"sid": 704397490966551,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "misc",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": false,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": true,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 285,
+						"uid": 286,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 165,
+						"width": 555,
+						"height": 96,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.5
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "You Lost!",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 55,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 269,
+					"sid": 286346324331720,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "loss",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.23921568627450981,
+									0,
+									0,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 267,
+						"uid": 269,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 150,
+						"width": 555,
+						"height": 96,
+						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
 							1,
@@ -4682,18 +4764,37 @@
 					}
 				},
 				{
-					"type": "LossBossFightX",
+					"type": "DeathText",
 					"properties": {
+						"text": "Stats:",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 21,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
+						"origin": "center",
+						"read-aloud": false
 					},
-					"uid": 273,
-					"sid": 404207111496531,
+					"uid": 287,
+					"sid": 484440007042908,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Type": "stat",
+						"TextOG": ""
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {
@@ -4701,14 +4802,74 @@
 							}
 						}
 					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.5,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 285,
+						"uid": 287,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 405,
-						"y": -150,
-						"width": 105,
-						"height": 105,
+						"x": 750,
+						"y": 360,
+						"width": 540,
+						"height": 32,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -4718,6 +4879,1289 @@
 							1
 						],
 						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "Stage: 5",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 30,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 288,
+					"sid": 307715864438312,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "stage",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.8,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 285,
+						"uid": 288,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 450,
+						"width": 540,
+						"height": 45,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "Upgrades: 10",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 30,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 289,
+					"sid": 272173437726846,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "upgrades",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.8,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 285,
+						"uid": 289,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 495,
+						"width": 540,
+						"height": 45,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "Damage Taken: 5000",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 30,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 290,
+					"sid": 266448110201271,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "dam",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.8,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 285,
+						"uid": 290,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 540,
+						"width": 540,
+						"height": 45,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "Try Again",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 40,
+						"line-height": 0,
+						"bold": true,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 291,
+					"sid": 126076069902041,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "retry",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.7,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 285,
+						"uid": 291,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 630,
+						"width": 540,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "Give Up",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 40,
+						"line-height": 0,
+						"bold": true,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 292,
+					"sid": 545672154697639,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "quit",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.7,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 285,
+						"uid": 292,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 705,
+						"width": 540,
+						"height": 60,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "Wave: 1",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 30,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 293,
+					"sid": 332298742692859,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "wave",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.8,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 285,
+						"uid": 293,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 405,
+						"width": 540,
+						"height": 45,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathUIBG",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 1,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 283,
+					"sid": 338908305942838,
+					"tags": "",
+					"instanceVariables": {
+						"Main": false
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									0.32941176470588235,
+									0,
+									0.7607843137254902,
+									1
+								],
+								"opacityStart": 1,
+								"colorEnd": [
+									0.07058823529411765,
+									0,
+									0.1607843137254902,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": true,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 267,
+						"uid": 283,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 307.5,
+						"width": 600,
+						"height": 90,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.5019607843137255,
+							0.5019607843137255,
+							0.5019607843137255,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathUIBG",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 1,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 284,
+					"sid": 471815947234588,
+					"tags": "",
+					"instanceVariables": {
+						"Main": false
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									0.07058823529411765,
+									0,
+									0.1607843137254902,
+									1
+								],
+								"opacityStart": 1,
+								"colorEnd": [
+									0.32941176470588235,
+									0,
+									0.7607843137254902,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": true,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 267,
+						"uid": 284,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 225,
+						"width": 600,
+						"height": 90,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.5019607843137255,
+							0.5019607843137255,
+							0.5019607843137255,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "LossBossesFought",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 1,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 277,
+					"sid": 328711073867846,
+					"tags": "",
+					"instanceVariables": {
+						"Boss": 1
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 267,
+						"uid": 277,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 555,
+						"y": 270,
+						"width": 75,
+						"height": 75,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0.1,
+						"angle": 0
+					}
+				},
+				{
+					"type": "LossBossesFought",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 2,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 278,
+					"sid": 687379608600121,
+					"tags": "",
+					"instanceVariables": {
+						"Boss": 2
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 267,
+						"uid": 278,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 660,
+						"y": 270,
+						"width": 75,
+						"height": 75,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0.1,
+						"angle": 0
+					}
+				},
+				{
+					"type": "LossBossesFought",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 1,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 279,
+					"sid": 328517660540045,
+					"tags": "",
+					"instanceVariables": {
+						"Boss": 3
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 267,
+						"uid": 279,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 765,
+						"y": 270,
+						"width": 75,
+						"height": 75,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0.1,
+						"angle": 0
+					}
+				},
+				{
+					"type": "LossBossesFought",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 3,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 280,
+					"sid": 105066141843269,
+					"tags": "",
+					"instanceVariables": {
+						"Boss": 4
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 267,
+						"uid": 280,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 870,
+						"y": 270,
+						"width": 92.10526315789474,
+						"height": 88.15789473684211,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0.1,
+						"angle": 0
+					}
+				},
+				{
+					"type": "LossBossesFought",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 281,
+					"sid": 278727771926943,
+					"tags": "",
+					"instanceVariables": {
+						"Boss": 5
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 267,
+						"uid": 281,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 975,
+						"y": 270,
+						"width": 92.10526315789474,
+						"height": 88.15789473684211,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0.1,
 						"angle": 0
 					}
 				}
@@ -4746,6 +6190,41 @@
 			"scaleRate": 0,
 			"forceOwnTexture": false,
 			"renderingMode": "2d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "Trans",
+			"overriden": 1,
+			"subLayers": [],
+			"instances": [],
+			"sid": 171062551477107,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.1607843137254902,
+				0.19215686274509805,
+				0.21176470588235294,
+				1
+			],
+			"isTransparent": true,
+			"sampling": "auto",
+			"parallaxX": 0,
+			"parallaxY": 0,
+			"scaleRate": 0,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
 			"drawOrder": "z-order",
 			"useRenderCells": false,
 			"blendMode": "normal",
@@ -4813,7 +6292,12 @@
 	"height": 960,
 	"unboundedScrolling": false,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",

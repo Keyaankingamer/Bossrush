@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 50604,
+	"savedWithRelease": 51500,
 	"name": "Multiplayer Bossrush Shooter",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -10,6 +10,13 @@
 			"type": "plugin",
 			"id": "Audio",
 			"name": "Audio",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Browser",
+			"name": "Browser",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -268,7 +275,8 @@
 			"DeathUIPoints",
 			"DeathText",
 			"LossBossesFought",
-			"LossBossFightX"
+			"LossBossFightX",
+			"Browser"
 		],
 		"subfolders": [
 			{
@@ -391,7 +399,8 @@
 		"items": [
 			"Login",
 			"Intermission",
-			"EnemyRush"
+			"EnemyRush",
+			"UI"
 		],
 		"subfolders": [
 			{
@@ -415,7 +424,8 @@
 		"items": [
 			"Login",
 			"Main",
-			"Intermission"
+			"Intermission",
+			"EnemyRush"
 		],
 		"subfolders": [
 			{
@@ -576,6 +586,7 @@
 		"authorEmail": "",
 		"authorWebsite": "",
 		"appId": "",
+		"androidAppCategory": "game",
 		"saveLLMContextFile": true,
 		"pixelRounding": true,
 		"fov": 0.7853981633974483,
@@ -618,6 +629,7 @@
 		"loaderStyle": "progress",
 		"preloadSounds": true,
 		"uidAllocationMode": "increment",
+		"collisionsMode": "2d",
 		"zAxisScale": "regular",
 		"cordovaiOSScheme": "app",
 		"cordovaAndroidScheme": "https",

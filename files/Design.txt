@@ -28,9 +28,11 @@ I think for now I'll design everything around each boss having it's own layout.
 
 12/14/2026 TASKS
 
-- Add Death screen animations
-- Add death screen functionallity
-- Add death screen to all other layouts
+- Add Death screen animations ☑️
+- Add death screen functionallity ☑️
+- Rework UI System to be globalized ☑️
+- Fix boss flow not working ☑️
+- Update roaring knight boss, layout functionallity (no actual boss yet)☑️
 - (If enough time) prepare for adding more intermission items and syncing for such
 
 12/15/2026 TASKS

@@ -1520,6 +1520,26 @@
 							]
 						}
 					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 513828882141526
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "LogBoss",
+							"sid": 891738351680842,
+							"parameters": [
+								"1"
+							]
+						}
+					],
+					"sid": 404214120074822
 				}
 			],
 			"sid": 751587380889641

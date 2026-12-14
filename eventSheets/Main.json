@@ -41,6 +41,16 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "Wave",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 139810433306075
+		},
+		{
+			"eventType": "variable",
 			"name": "Boss",
 			"type": "number",
 			"initialValue": "0",
@@ -58,6 +68,66 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 141915700364375
+		},
+		{
+			"eventType": "variable",
+			"name": "Upgrades",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 975806838706399
+		},
+		{
+			"eventType": "variable",
+			"name": "Boss1",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 171715133855494
+		},
+		{
+			"eventType": "variable",
+			"name": "Boss2",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 324634220897265
+		},
+		{
+			"eventType": "variable",
+			"name": "Boss3",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 510477160074515
+		},
+		{
+			"eventType": "variable",
+			"name": "Boss4",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 310514781299753
+		},
+		{
+			"eventType": "variable",
+			"name": "Boss5",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 434008688245244
 		},
 		{
 			"eventType": "comment",
@@ -82,6 +152,16 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 273612180946410
+		},
+		{
+			"eventType": "variable",
+			"name": "TotalDamage",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 967693198803633
 		},
 		{
 			"eventType": "comment",
@@ -175,6 +255,27 @@
 				}
 			],
 			"sid": 170199278021368
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-on-layer",
+					"objectClass": "Trans",
+					"sid": 229662233019964,
+					"parameters": {
+						"layer": "\"UI\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "Trans",
+					"sid": 308106508248557
+				}
+			],
+			"sid": 525190602991058
 		},
 		{
 			"eventType": "block",
@@ -1380,7 +1481,17 @@
 					],
 					"eventType": "custom-ace-block",
 					"conditions": [],
-					"actions": [],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 830453411105183,
+							"parameters": {
+								"variable": "TotalDamage",
+								"value": "Damage"
+							}
+						}
+					],
 					"sid": 652181853936438,
 					"children": [
 						{
@@ -3771,6 +3882,16 @@
 							"id": "is-host",
 							"objectClass": "Multiplayer",
 							"sid": 229141936745716
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 192746073702806,
+							"parameters": {
+								"variable": "Health",
+								"comparison": 4,
+								"value": "0"
+							}
 						}
 					],
 					"actions": [
@@ -3931,6 +4052,16 @@
 							"objectClass": "Multiplayer",
 							"sid": 916545640706253,
 							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 874498811475547,
+							"parameters": {
+								"variable": "Health",
+								"comparison": 4,
+								"value": "0"
+							}
 						}
 					],
 					"actions": [
@@ -6286,15 +6417,6 @@
 							"parameters": [
 								false
 							]
-						},
-						{
-							"id": "add-to-eventvar",
-							"objectClass": "System",
-							"sid": 381723223578207,
-							"parameters": {
-								"variable": "Boss",
-								"value": "1"
-							}
 						}
 					],
 					"sid": 203941116112872,
@@ -6667,6 +6789,148 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 970404406269766,
+					"parameters": {
+						"tag": "\"BossForceKilled\""
+					}
+				}
+			],
+			"actions": [],
+			"sid": 894155230961143,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 847581946632079,
+							"parameters": {
+								"count": "200"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Boss",
+							"sid": 285137486209709,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 293007491330316,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "random(-1200,1200)"
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 972010598251445,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-1200,800)"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Boss",
+							"sid": 136060300887855
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossHealth2",
+							"sid": 424868591903842,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "0",
+								"time": "1",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossName",
+							"sid": 423219101558783,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "0",
+								"time": "1",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 838102172152799,
+							"parameters": {
+								"seconds": "0.10",
+								"use-timescale": true
+							}
+						}
+					],
+					"sid": 136786333495999
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"callFunction": "Transition",
+							"sid": 476114758558838,
+							"parameters": [
+								false
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 308059227021600,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 296328482471436,
+							"parameters": {
+								"layout": "Intermission"
+							}
+						}
+					],
+					"sid": 609675312161543
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "key-is-down",
 					"objectClass": "Keyboard",
 					"sid": 901004997935024,
@@ -6682,27 +6946,145 @@
 			],
 			"actions": [
 				{
-					"id": "set-eventvar-value",
-					"objectClass": "System",
-					"sid": 523924892506386,
-					"parameters": {
-						"variable": "BossHealth",
-						"value": "0"
-					}
-				},
-				{
 					"id": "broadcast-message",
 					"objectClass": "Multiplayer",
-					"sid": 611735596444866,
+					"sid": 411806333745108,
 					"parameters": {
 						"from-id": "\"\"",
-						"tag": "\"BossHealth\"",
-						"message": "\"0\"",
+						"tag": "\"BossForceKilled\"",
+						"message": "\"\"",
 						"mode": "reliable-ordered"
 					}
 				}
 			],
-			"sid": 893218941648865
+			"sid": 893218941648865,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 911641255065803,
+							"parameters": {
+								"count": "200"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Boss",
+							"sid": 430095876643007,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 413224575725430,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "random(-1200,1200)"
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 264797769418741,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-1200,800)"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Boss",
+							"sid": 934975704482388
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossHealth2",
+							"sid": 651646336966028,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "0",
+								"time": "1",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossName",
+							"sid": 213671180316274,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetWidth",
+								"end-value": "0",
+								"time": "1",
+								"ease": "easeoutexpo",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 531523117455666,
+							"parameters": {
+								"seconds": "0.10",
+								"use-timescale": true
+							}
+						}
+					],
+					"sid": 347944903872099
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"callFunction": "Transition",
+							"sid": 799066033518391,
+							"parameters": [
+								false
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 225299516339038,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 243545655823964,
+							"parameters": {
+								"layout": "Intermission"
+							}
+						}
+					],
+					"sid": 140993482323532
+				}
+			]
 		},
 		{
 			"eventType": "block",
@@ -6853,6 +7235,28 @@
 			"sid": 351663132071645
 		},
 		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "DeathText",
+					"sid": 789843256369869
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "DeathText",
+					"sid": 792745606924309,
+					"parameters": {
+						"instance-variable": "TextOG",
+						"value": "Self.Text"
+					}
+				}
+			],
+			"sid": 170978881581407
+		},
+		{
 			"functionName": "Loose",
 			"functionDescription": "",
 			"functionCategory": "",
@@ -6898,24 +7302,896 @@
 					}
 				},
 				{
-					"id": "set-y",
-					"objectClass": "DeathUIBG",
-					"sid": 235333380293037,
+					"id": "set-opacity",
+					"objectClass": "DeathText",
+					"sid": 542139174312703,
 					"parameters": {
-						"y": "-345"
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "LossBossesFought",
+					"sid": 143663665914039,
+					"parameters": {
+						"frame-number": "0"
+					}
+				}
+			],
+			"sid": 170817795203461,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "DeathUIBG",
+							"sid": 942497631956309,
+							"parameters": {
+								"instance-variable": "Main"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-y",
+							"objectClass": "DeathUIBG",
+							"sid": 572683110811969,
+							"parameters": {
+								"y": "-345"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "DeathUIBG",
+							"sid": 428809595647633,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetY",
+								"end-value": "DeathUIPoints.Y",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 583538948517754
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "layer-is-visible",
+					"objectClass": "System",
+					"sid": 722643309812300,
+					"parameters": {
+						"layer": "\"Loose\""
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 952656580104725
+				},
+				{
+					"id": "compare-opacity",
+					"objectClass": "DeathText",
+					"sid": 507558768829988,
+					"parameters": {
+						"comparison": 0,
+						"opacity": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "DeathUI Animation"
+				}
+			],
+			"sid": 357226324459124,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "QueueTime",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 681116876382730
+				},
+				{
+					"eventType": "variable",
+					"name": "StatInterval",
+					"type": "number",
+					"initialValue": "0.2",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 276499207054831
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 540109345784993,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"loss\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 462459984085746,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 250902792457132,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Appear",
+							"objectClass": "DeathText",
+							"sid": 399707891273268
+						}
+					],
+					"sid": 296515696309871
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 113591629569444,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 580117938483144,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "BossProgressAnimation",
+							"sid": 594578139960182
+						}
+					],
+					"sid": 647171239629449
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 203454151622492,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"stat\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 679026612139819,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "StatInterval"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 358757908283384,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Appear",
+							"objectClass": "DeathText",
+							"sid": 936483830595317
+						}
+					],
+					"sid": 539075612899447
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 702762667226684,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"wave\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 141695914556956,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "StatInterval"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 286262278679706,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Appear",
+							"objectClass": "DeathText",
+							"sid": 343739850771896
+						}
+					],
+					"sid": 282704396613115
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 127573960756856,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"stage\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 618874022314105,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "StatInterval"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 458346715195057,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Appear",
+							"objectClass": "DeathText",
+							"sid": 840726818828457
+						}
+					],
+					"sid": 513261686939269
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 924159853785841,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"upgrades\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 815553398565653,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "StatInterval"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 720207179914227,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Appear",
+							"objectClass": "DeathText",
+							"sid": 253478860371621
+						}
+					],
+					"sid": 514123110347277
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 354677396341633,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"dam\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 626183316080457,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "StatInterval"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 564147562185460,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Appear",
+							"objectClass": "DeathText",
+							"sid": 444784555982615
+						}
+					],
+					"sid": 439158780452573
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 706294364105654,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"retry\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 790065082166726,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "0.30"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 476567865080822,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Appear",
+							"objectClass": "DeathText",
+							"sid": 520806068807765
+						}
+					],
+					"sid": 685102304923089
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 725495415891503,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"quit\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 239431173931350,
+							"parameters": {
+								"variable": "QueueTime",
+								"value": "StatInterval"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 946193041498232,
+							"parameters": {
+								"seconds": "QueueTime",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Appear",
+							"objectClass": "DeathText",
+							"sid": 614939941470350
+						}
+					],
+					"sid": 585496943373502
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "layer-is-visible",
+					"objectClass": "System",
+					"sid": 769377540877523,
+					"parameters": {
+						"layer": "\"Loose\""
+					}
+				}
+			],
+			"actions": [],
+			"sid": 561512267923875,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 778785900595037,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"dam\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DeathText",
+							"sid": 237103301966937,
+							"parameters": {
+								"text": "\"Damage Taken: \" & TotalDamage"
+							}
+						}
+					],
+					"sid": 873301321204795
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 553751584143028,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"stage\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DeathText",
+							"sid": 874666520067197,
+							"parameters": {
+								"text": "\"Stage: \" & Boss"
+							}
+						}
+					],
+					"sid": 531815689621577
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 132824109728929,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"upgrades\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DeathText",
+							"sid": 897522009565297,
+							"parameters": {
+								"text": "\"Upgrades: \" & Upgrades"
+							}
+						}
+					],
+					"sid": 763767004134316
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 949144794519882,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"wave\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DeathText",
+							"sid": 668896497198592,
+							"parameters": {
+								"text": "\"Wave: \" & Wave"
+							}
+						}
+					],
+					"sid": 733954866659016
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 554162518220047,
+							"parameters": {
+								"object": "DeathText"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 538057271706157,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "DeathText",
+									"sid": 682187934151141,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"retry\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "DeathText",
+									"sid": 873387369150962,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"quit\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "DeathText",
+									"sid": 488179555371491,
+									"parameters": {
+										"text": "\">\" & Self.TextOG"
+									}
+								}
+							],
+							"sid": 663497500354676,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 109564066909315,
+							"parameters": {
+								"object": "DeathText"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 122366481489802,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "DeathText",
+									"sid": 602698659515142,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"retry\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "DeathText",
+									"sid": 720054858932689,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"quit\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "DeathText",
+									"sid": 298858577302258,
+									"parameters": {
+										"text": "Self.TextOG"
+									}
+								}
+							],
+							"sid": 755321066050794,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 401334148879230,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "DeathText"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 213856085623021,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"retry\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Transition",
+							"sid": 923929721573655,
+							"parameters": [
+								false
+							]
+						},
+						{
+							"callFunction": "ResetGlobalVariables",
+							"sid": 373281985671841
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 228064210827300,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 198205964455761,
+							"parameters": {
+								"layout": "Intermission"
+							}
+						}
+					],
+					"sid": 928521850052537
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 265215680892074,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "DeathText"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "DeathText",
+							"sid": 787514951095585,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"quit\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Transition",
+							"sid": 838833121187919,
+							"parameters": [
+								false
+							]
+						},
+						{
+							"id": "disconnect-room",
+							"objectClass": "Multiplayer",
+							"sid": 872856677499193
+						},
+						{
+							"id": "wait-for-previous-actions",
+							"objectClass": "System",
+							"sid": 544899592260302
+						},
+						{
+							"id": "disconnect-signalling",
+							"objectClass": "Multiplayer",
+							"sid": 420190140515128
+						},
+						{
+							"id": "wait-for-previous-actions",
+							"objectClass": "System",
+							"sid": 578915996929067
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 441277305715383,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 364590569256890,
+							"parameters": {
+								"layout": "Login"
+							}
+						}
+					],
+					"sid": 139010246631620
+				}
+			]
+		},
+		{
+			"aceType": "action",
+			"aceName": "Appear",
+			"objectClass": "DeathText",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "custom-ace-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "DeathText",
+					"sid": 934769482636601,
+					"disabled": true,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-angle",
+					"objectClass": "DeathText",
+					"sid": 619189696862950,
+					"parameters": {
+						"angle": "7"
 					}
 				},
 				{
 					"id": "tween-one-property",
-					"objectClass": "DeathUIBG",
-					"sid": 301677442150476,
+					"objectClass": "DeathText",
+					"sid": 821030349198237,
 					"behaviorType": "Tween",
 					"parameters": {
 						"tags": "\"\"",
-						"property": "offsetY",
-						"end-value": "DeathUIPoints.Y",
-						"time": "1",
-						"ease": "easeoutcirc",
+						"property": "offsetOpacity",
+						"end-value": "100",
+						"time": "0.20",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "DeathText",
+					"sid": 291280087913933,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetAngle",
+						"end-value": "0",
+						"time": "0.20",
+						"ease": "default",
 						"destroy-on-complete": "no",
 						"loop": "no",
 						"ping-pong": "no",
@@ -6923,7 +8199,1947 @@
 					}
 				}
 			],
-			"sid": 170817795203461
+			"sid": 570699434064675
+		},
+		{
+			"functionName": "LogBoss",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "BossToLog",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 521031368185767
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 776868638684537,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [],
+					"sid": 144957929122489,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 579797714358755,
+									"parameters": {
+										"variable": "Boss",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 157202163598347,
+									"parameters": {
+										"variable": "Boss1",
+										"value": "BossToLog"
+									}
+								}
+							],
+							"sid": 689261009454770
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 684118092855260,
+									"parameters": {
+										"variable": "Boss",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 672566880994271,
+									"parameters": {
+										"variable": "Boss2",
+										"value": "BossToLog"
+									}
+								}
+							],
+							"sid": 122483075218909
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 789066541117176,
+									"parameters": {
+										"variable": "Boss",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 403393164848632,
+									"parameters": {
+										"variable": "Boss3",
+										"value": "BossToLog"
+									}
+								}
+							],
+							"sid": 190751060964150
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 505314996127205,
+									"parameters": {
+										"variable": "Boss",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 149564406269009,
+									"parameters": {
+										"variable": "Boss4",
+										"value": "BossToLog"
+									}
+								}
+							],
+							"sid": 340055543641701
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 620741488033266,
+									"parameters": {
+										"variable": "Boss",
+										"comparison": 0,
+										"value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 363812173222991,
+									"parameters": {
+										"variable": "Boss5",
+										"value": "BossToLog"
+									}
+								}
+							],
+							"sid": 262529565572230
+						}
+					]
+				}
+			]
+		},
+		{
+			"functionName": "ResetGlobalVariables",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 420686946661243,
+					"parameters": {
+						"variable": "Boss"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 903602259543608,
+					"parameters": {
+						"variable": "Health"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 629042411436276,
+					"parameters": {
+						"variable": "HealthP2"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 775274867471024,
+					"parameters": {
+						"variable": "Shotgun"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 638179870857394,
+					"parameters": {
+						"variable": "TotalDamage"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 512913769525818,
+					"parameters": {
+						"variable": "Upgrades"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 198732873884419,
+					"parameters": {
+						"variable": "Wave"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 878988361689279,
+					"parameters": {
+						"variable": "Boss1"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 853987590377775,
+					"parameters": {
+						"variable": "Boss2"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 275987600522668,
+					"parameters": {
+						"variable": "Boss3"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 873288281381337,
+					"parameters": {
+						"variable": "Boss4"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 672124723478132,
+					"parameters": {
+						"variable": "Boss5"
+					}
+				}
+			],
+			"sid": 453694739236296
+		},
+		{
+			"functionName": "BossProgressAnimation",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 102775235418150,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "QueueTime",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 643060820065988
+				},
+				{
+					"eventType": "variable",
+					"name": "StatInterval",
+					"type": "number",
+					"initialValue": "0.4",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 406716355230908
+				},
+				{
+					"eventType": "variable",
+					"name": "AppearTime",
+					"type": "number",
+					"initialValue": "0.3",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 116914646967288
+				},
+				{
+					"eventType": "variable",
+					"name": "Scale",
+					"type": "number",
+					"initialValue": "0.8",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 168454249186738
+				},
+				{
+					"eventType": "comment",
+					"text": "According to construct this is not the right place to put an if else tree so fuck you i guess ill just do this bullshit"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 275326846656645,
+							"parameters": {
+								"variable": "Boss2",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 243081304205550,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 385351711272285,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "1\n"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 319339533212768,
+									"parameters": {
+										"frame-number": "Boss1"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 249925992377489,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 732500651134282,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 266727333645400,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "LossBossesFought",
+									"sid": 264076614573896,
+									"parameters": {
+										"object": "LossBossFightX",
+										"layer": "\"Loose\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "move-to-object",
+									"objectClass": "LossBossFightX",
+									"sid": 387259079206621,
+									"parameters": {
+										"where": "in-front",
+										"object": "LossBossesFought"
+									}
+								},
+								{
+									"id": "set-z-elevation",
+									"objectClass": "LossBossFightX",
+									"sid": 663106820120916,
+									"parameters": {
+										"z": "0.1"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "LossBossFightX",
+									"sid": 178581073371022,
+									"parameters": {
+										"width": "LossBossesFought.Width+50",
+										"height": "LossBossesFought.Width+50"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossFightX",
+									"sid": 735002970473427,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "LossBossesFought.Width+20",
+										"end-y": "LossBossesFought.Width+20",
+										"time": "0.40",
+										"ease": "easeinexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "LossBossFightX",
+									"sid": 307732512057076,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "LossBossFightX",
+									"sid": 307394838265308,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.20",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 660229233603862
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 332793886650123,
+							"parameters": {
+								"variable": "Boss3",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 177868534963787,
+							"parameters": {
+								"variable": "Boss2",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 922296376585078,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 237916045958934,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 881613371189210,
+									"parameters": {
+										"frame-number": "Boss1"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 543502028802489,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 948631366850878,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 920116623654702
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 859344344246578,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "2\n"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 394655433833856,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 813874976824938,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 904589733302336,
+									"parameters": {
+										"frame-number": "Boss2"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 215583736860640,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 927760191886111,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 621926051277185,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "LossBossesFought",
+									"sid": 575096769527517,
+									"parameters": {
+										"object": "LossBossFightX",
+										"layer": "\"Loose\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "move-to-object",
+									"objectClass": "LossBossFightX",
+									"sid": 373731998761144,
+									"parameters": {
+										"where": "in-front",
+										"object": "LossBossesFought"
+									}
+								},
+								{
+									"id": "set-z-elevation",
+									"objectClass": "LossBossFightX",
+									"sid": 613339957170472,
+									"parameters": {
+										"z": "0.1"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "LossBossFightX",
+									"sid": 221798259484802,
+									"parameters": {
+										"width": "LossBossesFought.Width+50",
+										"height": "LossBossesFought.Width+50"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossFightX",
+									"sid": 158309540032382,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "LossBossesFought.Width+20",
+										"end-y": "LossBossesFought.Width+20",
+										"time": "0.40",
+										"ease": "easeinexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "LossBossFightX",
+									"sid": 767491778409784,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "LossBossFightX",
+									"sid": 555019132033582,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.20",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 700793209260792
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 176600709392126,
+							"parameters": {
+								"variable": "Boss4",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 496784757630362,
+							"parameters": {
+								"variable": "Boss2",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 338953254320843,
+							"parameters": {
+								"variable": "Boss3",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 679541446809675,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 825859845860906,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 214487822958927,
+									"parameters": {
+										"frame-number": "Boss1"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 870134524707018,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 671480297077628,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 991545448179857
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 723211171103212,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 126016998174600,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 276543488314053,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 231650786256869,
+									"parameters": {
+										"frame-number": "Boss2"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 775472805364685,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 523374596531577,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 970048920847337
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 354558684054608,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 920371115629903,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 902160810812666,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 718930279375440,
+									"parameters": {
+										"frame-number": "Boss3"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 399750712157698,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 567946719279190,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 433472108973752,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "LossBossesFought",
+									"sid": 225755903806469,
+									"parameters": {
+										"object": "LossBossFightX",
+										"layer": "\"Loose\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "move-to-object",
+									"objectClass": "LossBossFightX",
+									"sid": 162235181689261,
+									"parameters": {
+										"where": "in-front",
+										"object": "LossBossesFought"
+									}
+								},
+								{
+									"id": "set-z-elevation",
+									"objectClass": "LossBossFightX",
+									"sid": 212466076932240,
+									"parameters": {
+										"z": "0.1"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "LossBossFightX",
+									"sid": 922615903475153,
+									"parameters": {
+										"width": "LossBossesFought.Width+50",
+										"height": "LossBossesFought.Width+50"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossFightX",
+									"sid": 585624571139737,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "LossBossesFought.Width+20",
+										"end-y": "LossBossesFought.Width+20",
+										"time": "0.40",
+										"ease": "easeinexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "LossBossFightX",
+									"sid": 718303148178227,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "LossBossFightX",
+									"sid": 469753256919049,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.20",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 120803177311248
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 569907663050614,
+							"parameters": {
+								"variable": "Boss5",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 317998454375129,
+							"parameters": {
+								"variable": "Boss2",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 986131554464490,
+							"parameters": {
+								"variable": "Boss3",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 625200586091514,
+							"parameters": {
+								"variable": "Boss4",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 260927600588337,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 104959085060329,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 232516426581148,
+									"parameters": {
+										"frame-number": "Boss1"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 522766179209720,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 612323614898692,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 480530828773245
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 809559526328531,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 735073689289042,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 759213210379346,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 742264002389368,
+									"parameters": {
+										"frame-number": "Boss2"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 519184576680715,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 413290610183229,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 283444190425713
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 787196637516614,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 540373055495912,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 367498184107610,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 403371468898994,
+									"parameters": {
+										"frame-number": "Boss3"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 946535560280146,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 731227102842193,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 534004711376799
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 637121459097911,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 661280041858599,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 348403493034647,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 755878633973621,
+									"parameters": {
+										"frame-number": "Boss4"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 593388878629224,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 226710589212832,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 801336638427330,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "LossBossesFought",
+									"sid": 475082655297308,
+									"parameters": {
+										"object": "LossBossFightX",
+										"layer": "\"Loose\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "move-to-object",
+									"objectClass": "LossBossFightX",
+									"sid": 539433737846827,
+									"parameters": {
+										"where": "in-front",
+										"object": "LossBossesFought"
+									}
+								},
+								{
+									"id": "set-z-elevation",
+									"objectClass": "LossBossFightX",
+									"sid": 338756995862035,
+									"parameters": {
+										"z": "0.1"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "LossBossFightX",
+									"sid": 819459506978392,
+									"parameters": {
+										"width": "LossBossesFought.Width+50",
+										"height": "LossBossesFought.Width+50"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossFightX",
+									"sid": 397212899051918,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "LossBossesFought.Width+20",
+										"end-y": "LossBossesFought.Width+20",
+										"time": "0.40",
+										"ease": "easeinexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "LossBossFightX",
+									"sid": 984877508411053,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "LossBossFightX",
+									"sid": 750826841064362,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.20",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 414503787711743
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 948657787526684,
+							"parameters": {
+								"variable": "Boss2",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 868645008713377,
+							"parameters": {
+								"variable": "Boss3",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 765354978847991,
+							"parameters": {
+								"variable": "Boss4",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 402810461247669,
+							"parameters": {
+								"variable": "Boss5",
+								"comparison": 0,
+								"value": "0"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 144075214845570,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 509932693408728,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 300478285619624,
+									"parameters": {
+										"frame-number": "Boss1"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 216789019780239,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 872835264091574,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 874161247085010
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 341870844753094,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 447129211643861,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 439316582712707,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 316538928672602,
+									"parameters": {
+										"frame-number": "Boss2"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 679447530022018,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 215261601484011,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 899112048905687
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 307545322631993,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 499862396356761,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 820737316677673,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 850994864340695,
+									"parameters": {
+										"frame-number": "Boss3"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 449418206576942,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 497060361155490,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 552433176609397
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 444403481683584,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 621452714394694,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 715037767890921,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 231498482530482,
+									"parameters": {
+										"frame-number": "Boss4"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 911808882403328,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 544826280889096,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 545693903827642
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "LossBossesFought",
+									"sid": 440522563649821,
+									"parameters": {
+										"instance-variable": "Boss",
+										"comparison": 0,
+										"value": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 470760304640196,
+									"parameters": {
+										"variable": "QueueTime",
+										"value": "StatInterval"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 831357699042607,
+									"parameters": {
+										"seconds": "QueueTime",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "LossBossesFought",
+									"sid": 876992171588465,
+									"parameters": {
+										"frame-number": "Boss5"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "LossBossesFought",
+									"sid": 600173531453045,
+									"parameters": {
+										"scale": "Scale+0.2"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossesFought",
+									"sid": 543683483899761,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "Scale",
+										"end-y": "Scale",
+										"time": "AppearTime",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 747338973296278,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "LossBossesFought",
+									"sid": 804517746595717,
+									"parameters": {
+										"object": "LossBossFightX",
+										"layer": "\"Loose\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "move-to-object",
+									"objectClass": "LossBossFightX",
+									"sid": 215798523865063,
+									"parameters": {
+										"where": "in-front",
+										"object": "LossBossesFought"
+									}
+								},
+								{
+									"id": "set-z-elevation",
+									"objectClass": "LossBossFightX",
+									"sid": 769663109774511,
+									"parameters": {
+										"z": "0.1"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "LossBossFightX",
+									"sid": 638995185728077,
+									"parameters": {
+										"width": "LossBossesFought.Width+50",
+										"height": "LossBossesFought.Width+50"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "LossBossFightX",
+									"sid": 357216012324317,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "LossBossesFought.Width+20",
+										"end-y": "LossBossesFought.Width+20",
+										"time": "0.40",
+										"ease": "easeinexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "LossBossFightX",
+									"sid": 300203627999758,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "LossBossFightX",
+									"sid": 825229671020625,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.20",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 236151233106239
+						}
+					]
+				}
+			]
 		}
 	],
 	"sid": 109142284276880
