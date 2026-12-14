@@ -948,7 +948,8 @@
 					"sid": 875618542394131,
 					"tags": "",
 					"instanceVariables": {
-						"BossName": "Sinister Circle"
+						"BossName": "Sinister Circle",
+						"Title": "Round out those edges!"
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
@@ -1458,7 +1459,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": 864,
 						"y": -128,

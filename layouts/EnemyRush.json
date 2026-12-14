@@ -948,7 +948,8 @@
 					"sid": 764806548720841,
 					"tags": "",
 					"instanceVariables": {
-						"BossName": "Crystal Count"
+						"BossName": "Time Left",
+						"Title": "Survive!"
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",

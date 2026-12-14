@@ -644,6 +644,55 @@
 				},
 				{
 					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Goal",
+							"sid": 974221077962589,
+							"parameters": {
+								"instance-variable": "Main"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "Goal",
+							"sid": 564418777857049,
+							"parameters": {
+								"text": "BossControls.Title"
+							}
+						}
+					],
+					"sid": 552923257184099
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Goal",
+							"sid": 533977508914604,
+							"parameters": {
+								"instance-variable": "Main"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "Goal",
+							"sid": 266024950677183,
+							"parameters": {
+								"text": "\"Boss: \" & Boss & \", Wave: \" & Wave"
+							}
+						}
+					],
+					"sid": 488139857397543
+				},
+				{
+					"eventType": "block",
 					"conditions": [],
 					"actions": [
 						{

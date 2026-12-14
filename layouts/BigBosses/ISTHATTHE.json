@@ -948,7 +948,8 @@
 					"sid": 236194590956770,
 					"tags": "",
 					"instanceVariables": {
-						"BossName": "Testing Testicle"
+						"BossName": "The Evil Square",
+						"Title": "Kill that square!"
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
@@ -1150,7 +1151,7 @@
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": 886,
 						"y": 11,

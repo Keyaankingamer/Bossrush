@@ -11,6 +11,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 102935471130969
+		},
+		{
+			"name": "Title",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 776688648071811
 		}
 	],
 	"behaviorTypes": [],

@@ -637,7 +637,9 @@
 					"uid": 338,
 					"sid": 338079868636849,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": true
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {
@@ -716,7 +718,9 @@
 					"uid": 339,
 					"sid": 757531232775746,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": false
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {

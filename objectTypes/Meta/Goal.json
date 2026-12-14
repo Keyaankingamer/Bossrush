@@ -4,7 +4,15 @@
 	"sid": 880252576887715,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
-	"instanceVariables": [],
+	"instanceVariables": [
+		{
+			"name": "Main",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 511881332569938
+		}
+	],
 	"behaviorTypes": [
 		{
 			"behaviorId": "Tween",
