@@ -46,6 +46,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 642727831745083
+		},
+		{
+			"name": "SynCircle",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 612567961434610
 		}
 	],
 	"behaviorTypes": [

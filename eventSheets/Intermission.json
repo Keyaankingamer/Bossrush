@@ -1063,6 +1063,15 @@
 												"comparison": 0,
 												"value": "\"Desc\""
 											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 608119997953824,
+											"parameters": {
+												"variable": "Dash"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -1080,6 +1089,44 @@
 										}
 									],
 									"sid": 228276062800546
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 436553370899152,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 688591472157812,
+											"parameters": {
+												"variable": "Dash"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 899644828325842,
+											"parameters": {
+												"text": "\"Increases Dash speed and Dash length\""
+											}
+										}
+									],
+									"sid": 807514996207016
 								}
 							]
 						},
@@ -1131,9 +1178,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 395997906123281,
+											"sid": 993183555485238,
 											"parameters": {
-												"text": "\"TEST2\""
+												"text": "\"Globe of Synergy\""
 											}
 										}
 									],
@@ -1151,6 +1198,15 @@
 												"comparison": 0,
 												"value": "\"Desc\""
 											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 142114445800775,
+											"parameters": {
+												"variable": "SynergyCircle"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -1161,13 +1217,51 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 542591932031606,
+											"sid": 624588014795279,
 											"parameters": {
-												"text": "\"Does Nothing. dont buy this\""
+												"text": "\"Creates a circle around you. If all players are inside the circle, damage is buffed by 1.5x\""
 											}
 										}
 									],
 									"sid": 344606645703142
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 538164016798083,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 322584397850698,
+											"parameters": {
+												"variable": "SynergyCircle"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 590654800436089,
+											"parameters": {
+												"text": "\"Increases the size of the Synergy Circle\""
+											}
+										}
+									],
+									"sid": 163302198967215
 								}
 							]
 						},
@@ -1431,6 +1525,10 @@
 							],
 							"actions": [
 								{
+									"type": "comment",
+									"text": "Shotgun"
+								},
+								{
 									"id": "set-boolean-eventvar",
 									"objectClass": "System",
 									"sid": 359532532969909,
@@ -1466,25 +1564,147 @@
 							],
 							"actions": [
 								{
-									"id": "set-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 994546603443971,
-									"parameters": {
-										"variable": "Dash",
-										"value": "true"
-									}
+									"type": "comment",
+									"text": "Fast Feather (Dash)"
+								}
+							],
+							"sid": 454115984640687,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 924282883274463,
+											"parameters": {
+												"variable": "Dash"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 692521265821139,
+											"parameters": {
+												"variable": "MaxSpeed",
+												"value": "350"
+											}
+										}
+									],
+									"sid": 818824663449676
 								},
 								{
-									"id": "set-eventvar-value",
-									"objectClass": "System",
-									"sid": 339069692080157,
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 332687592243141,
+											"parameters": {
+												"variable": "Dash"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 665719601988399,
+											"parameters": {
+												"variable": "Dash",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 317996903581466,
+											"parameters": {
+												"variable": "MaxSpeed",
+												"value": "350"
+											}
+										}
+									],
+									"sid": 327125878557671
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 715335190667479,
 									"parameters": {
-										"variable": "MaxSpeed",
-										"value": "350"
+										"comparison": 0,
+										"number": "2"
 									}
 								}
 							],
-							"sid": 454115984640687
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Globe of Synergy (Synergy Circle)"
+								}
+							],
+							"sid": 316688821521050,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 355032368646063,
+											"parameters": {
+												"variable": "SynergyCircle"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 744860159308247,
+											"parameters": {
+												"variable": "SynergyCircleSize",
+												"value": "20"
+											}
+										}
+									],
+									"sid": 106775042095669
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 491462420630700,
+											"parameters": {
+												"variable": "SynergyCircle"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 789781615697621,
+											"parameters": {
+												"variable": "SynergyCircle",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 327154813309683
+								}
+							]
 						}
 					]
 				}

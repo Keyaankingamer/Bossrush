@@ -129,6 +129,13 @@
 		},
 		{
 			"type": "behavior",
+			"id": "Pin",
+			"name": "Pin",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
 			"id": "Platform",
 			"name": "Platform",
 			"author": "Scirra",
@@ -259,7 +266,9 @@
 	],
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
-		"items": [],
+		"items": [
+			"SynergyZone"
+		],
 		"subfolders": [
 			{
 				"items": [
@@ -656,5 +665,5 @@
 	},
 	"viewportWidth": 1519,
 	"viewportHeight": 854,
-	"firstLayout": null
+	"firstLayout": "Login"
 }

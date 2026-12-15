@@ -42,7 +42,7 @@ after break
 12/15/2026 TASKS
 
 - Add shotgun and all functionality related to such (intermission item) ☑️
-- Add dash and all functionallity related to such (intermission item)
-- Add staying close synergy item, staying close to the other player gives damage boosts ((intermission item))
+- Add dash and all functionallity related to such (intermission item) ☑️
+- Add staying close synergy item, staying close to the other player gives damage boosts ((intermission item)) ☑️
 - Add parasite and all functionallity relating to such (intermission item)
 - Improve intermission zone (target dummy, skip button, and controlled next)

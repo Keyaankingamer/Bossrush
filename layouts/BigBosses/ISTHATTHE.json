@@ -1966,7 +1966,8 @@
 						"YNumber": 0,
 						"YString": "",
 						"Dashing": false,
-						"DashCooldown": false
+						"DashCooldown": false,
+						"SynCircle": false
 					},
 					"behaviors": {
 						"Tween": {

@@ -95,60 +95,6 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Upgrades/Stats"
-		},
-		{
-			"eventType": "variable",
-			"name": "Shotgun",
-			"type": "boolean",
-			"initialValue": "false",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 210101494649952
-		},
-		{
-			"eventType": "variable",
-			"name": "Dash",
-			"type": "boolean",
-			"initialValue": "false",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 740098856174307
-		},
-		{
-			"eventType": "variable",
-			"name": "ShotgunSpread",
-			"type": "number",
-			"initialValue": "15",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 876093025108269
-		},
-		{
-			"eventType": "variable",
-			"name": "BulletDamage",
-			"type": "number",
-			"initialValue": "50",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 386152414449427
-		},
-		{
-			"eventType": "variable",
-			"name": "MaxSpeed",
-			"type": "number",
-			"initialValue": "400",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 832377803361123
-		},
-		{
-			"eventType": "comment",
 			"text": "Boss"
 		},
 		{
@@ -268,6 +214,126 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 393132425053475
+		},
+		{
+			"eventType": "comment",
+			"text": "Upgrades/Stats"
+		},
+		{
+			"eventType": "comment",
+			"text": "- Overall"
+		},
+		{
+			"eventType": "variable",
+			"name": "MaxSpeed",
+			"type": "number",
+			"initialValue": "400",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 955351123562891
+		},
+		{
+			"eventType": "variable",
+			"name": "BulletDamage",
+			"type": "number",
+			"initialValue": "50",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 619697289353715
+		},
+		{
+			"eventType": "comment",
+			"text": "- Shotgun"
+		},
+		{
+			"eventType": "variable",
+			"name": "Shotgun",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 960657271468192
+		},
+		{
+			"eventType": "variable",
+			"name": "ShotgunSpread",
+			"type": "number",
+			"initialValue": "15",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 532310270523757
+		},
+		{
+			"eventType": "comment",
+			"text": "- Dash"
+		},
+		{
+			"eventType": "variable",
+			"name": "Dash",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 726551558172753
+		},
+		{
+			"eventType": "variable",
+			"name": "DashStrength",
+			"type": "number",
+			"initialValue": "600",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 182496759646882
+		},
+		{
+			"eventType": "variable",
+			"name": "DashLength",
+			"type": "number",
+			"initialValue": "0.3",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 444231578078526
+		},
+		{
+			"eventType": "comment",
+			"text": "- Synergy Circle"
+		},
+		{
+			"eventType": "variable",
+			"name": "SynergyCircle",
+			"type": "boolean",
+			"initialValue": "true",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 241144725099131
+		},
+		{
+			"eventType": "variable",
+			"name": "SynergyCircleSize",
+			"type": "number",
+			"initialValue": "270",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 800891792373061
+		},
+		{
+			"eventType": "variable",
+			"name": "SynergyEnabled",
+			"type": "boolean",
+			"initialValue": "true",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 487364528635920
 		},
 		{
 			"eventType": "block",
@@ -560,7 +626,7 @@
 				{
 					"id": "set-opacity",
 					"objectClass": "RespawnZone",
-					"sid": 942597750687324,
+					"sid": 842246158581659,
 					"parameters": {
 						"opacity": "0"
 					}
@@ -2215,13 +2281,6 @@
 											"id": "destroy",
 											"objectClass": "Bullet",
 											"sid": 393864499744649
-										},
-										{
-											"callFunction": "Boss Damage",
-											"sid": 282186787504652,
-											"parameters": [
-												"BulletDamage"
-											]
 										}
 									],
 									"sid": 735275066183261,
@@ -2271,6 +2330,53 @@
 												}
 											],
 											"sid": 763914231383617
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 399225115599970,
+													"parameters": {
+														"variable": "SynergyEnabled"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "Boss Damage",
+													"sid": 213964218630526,
+													"parameters": [
+														"BulletDamage*1.5"
+													]
+												}
+											],
+											"sid": 869861459687086
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 616158650906490,
+													"parameters": {
+														"variable": "SynergyEnabled"
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "Boss Damage",
+													"sid": 164551488766963,
+													"parameters": [
+														"BulletDamage"
+													]
+												}
+											],
+											"sid": 143533968762572
 										}
 									]
 								},
@@ -4932,9 +5038,9 @@
 												{
 													"id": "wait",
 													"objectClass": "System",
-													"sid": 341226416657792,
+													"sid": 115745915046122,
 													"parameters": {
-														"seconds": "0.30",
+														"seconds": "DashLength",
 														"use-timescale": true
 													}
 												},
@@ -5335,16 +5441,6 @@
 									],
 									"sid": 356483346107129,
 									"children": [
-										{
-											"eventType": "variable",
-											"name": "DashStrength",
-											"type": "number",
-											"initialValue": "600",
-											"comment": "",
-											"isStatic": false,
-											"isConstant": false,
-											"sid": 177185019444123
-										},
 										{
 											"eventType": "block",
 											"conditions": [
@@ -8203,7 +8299,7 @@
 				{
 					"functionName": "Send Message",
 					"functionDescription": "",
-					"functionCategory": "",
+					"functionCategory": "Syncing",
 					"functionReturnType": "none",
 					"functionCopyPicked": false,
 					"functionIsAsync": false,
@@ -8282,7 +8378,7 @@
 				{
 					"functionName": "SyncBullet",
 					"functionDescription": "",
-					"functionCategory": "",
+					"functionCategory": "Syncing",
 					"functionReturnType": "none",
 					"functionCopyPicked": false,
 					"functionIsAsync": false,
@@ -10921,6 +11017,464 @@
 				}
 			],
 			"sid": 777205597800429
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Intermission Item Functionallity",
+			"description": "wow so op",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 777252517033994,
+							"parameters": {
+								"tag": "\"SynYes\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "MultiplayerPlayer",
+							"sid": 361129588444291,
+							"parameters": {
+								"instance-variable": "SynCircle",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 198204082144125
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 922244933517352,
+							"parameters": {
+								"tag": "\"SynNo\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "MultiplayerPlayer",
+							"sid": 212425327200843,
+							"parameters": {
+								"instance-variable": "SynCircle",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 823696911349509
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "MultiplayerPlayer",
+							"sid": 250393714131073,
+							"parameters": {
+								"instance-variable": "SynCircle"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 297845850746779
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "MultiplayerPlayer",
+							"sid": 320898799257048,
+							"parameters": {
+								"object": "SynergyZone",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "pin-to-object-properties",
+							"objectClass": "SynergyZone",
+							"sid": 517906179692266,
+							"behaviorType": "Pin",
+							"parameters": {
+								"pin-to": "MultiplayerPlayer",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"width-type": "no",
+								"height-type": "no",
+								"z": false
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "SynergyZone",
+							"sid": 394020907555531,
+							"parameters": {
+								"width": "SynergyCircleSize",
+								"height": "SynergyCircleSize"
+							}
+						}
+					],
+					"sid": 179652335851816
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 975009576421656,
+							"parameters": {
+								"variable": "SynergyCircle"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 181842850121042
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Send Message",
+							"sid": 288706883149601,
+							"parameters": [
+								"\"SynYes\"",
+								"\"\""
+							]
+						}
+					],
+					"sid": 646382703446346
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 596735144147714,
+							"parameters": {
+								"variable": "SynergyCircle"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 917923937349611
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Send Message",
+							"sid": 447952088532430,
+							"parameters": [
+								"\"SynNo\"",
+								"\"\""
+							]
+						}
+					],
+					"sid": 556604681284472
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 885425105871607
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 139149222735084,
+							"parameters": {
+								"variable": "SynergyCircle"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Player",
+							"sid": 524697563646882,
+							"parameters": {
+								"object": "SynergyZone",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "pin-to-object-properties",
+							"objectClass": "SynergyZone",
+							"sid": 848553810571061,
+							"behaviorType": "Pin",
+							"parameters": {
+								"pin-to": "Player",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"width-type": "no",
+								"height-type": "no",
+								"z": false
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "SynergyZone",
+							"sid": 881118630805400,
+							"parameters": {
+								"width": "SynergyCircleSize",
+								"height": "SynergyCircleSize"
+							}
+						}
+					],
+					"sid": 615094625488168
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 928906295222078,
+							"parameters": {
+								"first-value": "SynergyZone.Count",
+								"comparison": 4,
+								"second-value": "1"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 645867082563702,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "Player",
+									"sid": 679283377350439,
+									"parameters": {
+										"object": "SynergyZone"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 116061761266245,
+									"parameters": {
+										"object": "SynergyZone"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 878517564093106,
+									"parameters": {
+										"variable": "SynergyEnabled",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 871536187332711
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "Player",
+									"sid": 779236354071470,
+									"parameters": {
+										"object": "SynergyZone"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 686134466401698,
+									"parameters": {
+										"object": "SynergyZone"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 280414246782146,
+									"parameters": {
+										"variable": "SynergyEnabled",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 316598105184308,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 732900191775540,
+							"parameters": {
+								"first-value": "SynergyZone.Count",
+								"comparison": 4,
+								"second-value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 427014903540217,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "SynergyZone",
+									"sid": 832499208961915,
+									"parameters": {
+										"object": "SynergyZone"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 600618888572517,
+									"parameters": {
+										"variable": "SynergyEnabled",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 366037935651787
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "SynergyZone",
+									"sid": 728814181489834,
+									"parameters": {
+										"object": "SynergyZone"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 120396325775270,
+									"parameters": {
+										"variable": "SynergyEnabled",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 817303106267091,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 877636348671369,
+							"parameters": {
+								"variable": "SynergyEnabled"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "Bullet",
+							"sid": 921096137257171,
+							"parameters": {
+								"color": "rgbEx(0, 255, 255)"
+							}
+						},
+						{
+							"id": "set-default-color",
+							"objectClass": "Bullet2",
+							"sid": 282001559894886,
+							"parameters": {
+								"color": "rgbEx(0, 255, 255)"
+							}
+						}
+					],
+					"sid": 479792270261964
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 500964360520509,
+							"parameters": {
+								"variable": "SynergyEnabled"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "Bullet",
+							"sid": 933380389389307,
+							"parameters": {
+								"color": "rgbEx(100, 100, 100)"
+							}
+						},
+						{
+							"id": "set-default-color",
+							"objectClass": "Bullet2",
+							"sid": 602125439209444,
+							"parameters": {
+								"color": "rgbEx(100, 100, 100)"
+							}
+						}
+					],
+					"sid": 491256632963281
+				}
+			],
+			"sid": 820510379110003
 		},
 		{
 			"eventType": "group",
