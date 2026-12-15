@@ -46,7 +46,9 @@ after break
 - Add staying close synergy item, staying close to the other player gives damage boosts ((intermission item)) ☑️
 - Add parasite and all functionallity relating to such (intermission item) ☑️
 
-after gym
+12/16/2026 TASKS
 
 - Add feedbacker and all functionallity relating to such (intermission item)
+- Add spin and all functionallity relating to such (intermission item)
+- add one more normal boss
 - Improve intermission zone (target dummy, skip button, and controlled next)

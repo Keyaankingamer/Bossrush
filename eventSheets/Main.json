@@ -343,7 +343,7 @@
 			"eventType": "variable",
 			"name": "Parasite",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -5639,6 +5639,16 @@
 									"id": "trigger-once-while-true",
 									"objectClass": "System",
 									"sid": 570937753233940
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 237446080136379,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"Intermission\""
+									}
 								}
 							],
 							"actions": [
@@ -5847,6 +5857,16 @@
 									"id": "trigger-once-while-true",
 									"objectClass": "System",
 									"sid": 969079548000728
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 361864503215281,
+									"parameters": {
+										"first-value": "LayoutName",
+										"comparison": 1,
+										"second-value": "\"Intermission\""
+									}
 								}
 							],
 							"actions": [
@@ -11197,7 +11217,34 @@
 									}
 								}
 							],
-							"sid": 452563884538008
+							"sid": 452563884538008,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-destroyed",
+											"objectClass": "Bullet2",
+											"sid": 520986885366885
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Bullet2",
+											"sid": 607793030570466,
+											"parameters": {
+												"object": "ParasiteBiting",
+												"layer": "\"Ground\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 685242267354212
+								}
+							]
 						},
 						{
 							"eventType": "block",
@@ -11228,32 +11275,6 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "on-created",
-											"objectClass": "ParasiteBiting",
-											"sid": 175595318363772
-										}
-									],
-									"actions": [
-										{
-											"id": "sync-object-2",
-											"objectClass": "Multiplayer",
-											"sid": 509125796507934,
-											"parameters": {
-												"object": "ParasiteBiting",
-												"x": true,
-												"y": true,
-												"angle": true,
-												"precision": "low-int16-2-bytes",
-												"bandwidth": "normal-bandwidth-unpredictable"
-											}
-										}
-									],
-									"sid": 266819197272182
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
 											"id": "on-destroyed",
 											"objectClass": "Bullet",
 											"sid": 737921630900955
@@ -11273,343 +11294,342 @@
 											}
 										}
 									],
-									"sid": 689790279023792,
-									"disabled": true
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "every-x-seconds",
-											"objectClass": "System",
-											"sid": 901399560787259,
-											"parameters": {
-												"interval-seconds": "0.10"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "subtract-from-instvar",
-											"objectClass": "ParasiteBiting",
-											"sid": 159551185568676,
-											"parameters": {
-												"instance-variable": "Timer",
-												"value": "1"
-											}
-										}
-									],
-									"sid": 833287741795635
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "ParasiteBiting",
-											"sid": 754014898330698,
-											"parameters": {
-												"object": "BossHitbox"
-											}
-										}
-									],
-									"actions": [],
-									"sid": 143708371362613,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [],
-											"actions": [
-												{
-													"id": "add-child",
-													"objectClass": "BossHitbox",
-													"sid": 915054267197339,
-													"parameters": {
-														"child": "ParasiteBiting",
-														"transform-x": true,
-														"transform-y": true,
-														"transform-z-elevation": true,
-														"transform-w": true,
-														"transform-h": true,
-														"transform-d": true,
-														"transform-a": true,
-														"transform-o": false,
-														"transform-visibility": false,
-														"destroy-with-parent": false
-													}
-												}
-											],
-											"sid": 686881442084815
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 914781605940800,
-													"parameters": {
-														"interval-seconds": "0.10"
-													}
-												}
-											],
-											"actions": [
-												{
-													"callFunction": "Boss Damage",
-													"sid": 625261426317583,
-													"parameters": [
-														"ParasiteDamage"
-													]
-												},
-												{
-													"id": "add-to-eventvar",
-													"objectClass": "System",
-													"sid": 201450724657440,
-													"disabled": true,
-													"parameters": {
-														"variable": "Health",
-														"value": "0.1"
-													}
-												}
-											],
-											"sid": 830550570613152
-										}
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "ParasiteBiting",
-											"sid": 206711890599970,
-											"parameters": {
-												"object": "MultiplayerPlayer"
-											}
-										}
-									],
-									"actions": [],
-									"sid": 333220911511792,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 407207865612121
-												}
-											],
-											"actions": [
-												{
-													"id": "add-child",
-													"objectClass": "MultiplayerPlayer",
-													"sid": 359334066545443,
-													"parameters": {
-														"child": "ParasiteBiting",
-														"transform-x": true,
-														"transform-y": true,
-														"transform-z-elevation": true,
-														"transform-w": true,
-														"transform-h": true,
-														"transform-d": true,
-														"transform-a": true,
-														"transform-o": true,
-														"transform-visibility": true,
-														"destroy-with-parent": true
-													}
-												}
-											],
-											"sid": 552315018157254
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 226407410291815,
-													"parameters": {
-														"interval-seconds": "0.10"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "add-to-eventvar",
-													"objectClass": "System",
-													"sid": 171378255971221,
-													"disabled": true,
-													"parameters": {
-														"variable": "Health",
-														"value": "0.1"
-													}
-												}
-											],
-											"sid": 940898806075304
-										}
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "ParasiteBiting",
-											"sid": 953997356624718,
-											"parameters": {
-												"object": "Player"
-											}
-										}
-									],
-									"actions": [],
-									"sid": 553858975358951,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "trigger-once-while-true",
-													"objectClass": "System",
-													"sid": 211715550848485
-												}
-											],
-											"actions": [
-												{
-													"id": "add-child",
-													"objectClass": "Player",
-													"sid": 756828950875824,
-													"parameters": {
-														"child": "ParasiteBiting",
-														"transform-x": true,
-														"transform-y": true,
-														"transform-z-elevation": true,
-														"transform-w": true,
-														"transform-h": true,
-														"transform-d": true,
-														"transform-a": true,
-														"transform-o": true,
-														"transform-visibility": true,
-														"destroy-with-parent": true
-													}
-												}
-											],
-											"sid": 450238987755132
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "every-x-seconds",
-													"objectClass": "System",
-													"sid": 877179036212715,
-													"parameters": {
-														"interval-seconds": "0.10"
-													}
-												}
-											],
-											"actions": [
-												{
-													"customAction": "Hurt",
-													"objectClass": "Player",
-													"sid": 474054047109591,
-													"parameters": [
-														"0.1"
-													]
-												}
-											],
-											"sid": 946188919489562
-										}
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "ParasiteBiting",
-											"sid": 172082081790925,
-											"parameters": {
-												"instance-variable": "Timer",
-												"comparison": 3,
-												"value": "0"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "destroy",
-											"objectClass": "ParasiteBiting",
-											"sid": 150110484949521
-										}
-									],
-									"sid": 997869621048767
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "on-destroyed",
-											"objectClass": "ParasiteBiting",
-											"sid": 995296814340517
-										}
-									],
-									"actions": [],
-									"sid": 289122278327414,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "repeat",
-													"objectClass": "System",
-													"sid": 850317189649112,
-													"parameters": {
-														"count": "3"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "spawn-another-object",
-													"objectClass": "ParasiteBiting",
-													"sid": 125682431316097,
-													"parameters": {
-														"object": "Blood",
-														"layer": "0",
-														"image-point": "0",
-														"create-hierarchy": false,
-														"template-name": "\"\""
-													}
-												},
-												{
-													"id": "set-vector-y",
-													"objectClass": "Blood",
-													"sid": 736765223112106,
-													"behaviorType": "Platform",
-													"parameters": {
-														"vector-y": "random(-600,100)"
-													}
-												},
-												{
-													"id": "set-vector-x",
-													"objectClass": "Blood",
-													"sid": 251300254656745,
-													"behaviorType": "Platform",
-													"parameters": {
-														"vector-x": "choose(250,-250)"
-													}
-												}
-											],
-											"sid": 577966807647490
-										}
-									]
+									"sid": 689790279023792
 								}
 							],
 							"isOrBlock": true
 						}
 					],
 					"sid": 433298446372206
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "ParasiteBiting",
+							"sid": 355019235932673,
+							"parameters": {
+								"object": "BossHitbox"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 851587677580737,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "add-child",
+									"objectClass": "BossHitbox",
+									"sid": 234712749720351,
+									"parameters": {
+										"child": "ParasiteBiting",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-z-elevation": true,
+										"transform-w": true,
+										"transform-h": true,
+										"transform-d": true,
+										"transform-a": true,
+										"transform-o": false,
+										"transform-visibility": false,
+										"destroy-with-parent": false
+									}
+								}
+							],
+							"sid": 754014737831613
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 277459900714608,
+									"parameters": {
+										"interval-seconds": "0.10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 480903521836734,
+									"parameters": [
+										"ParasiteDamage"
+									]
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 279702999777860,
+									"disabled": true,
+									"parameters": {
+										"variable": "Health",
+										"value": "0.1"
+									}
+								}
+							],
+							"sid": 209397838885928
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "ParasiteBiting",
+							"sid": 654127630066200,
+							"parameters": {
+								"object": "MultiplayerPlayer"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 302175687391704,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 122488166665346
+								}
+							],
+							"actions": [
+								{
+									"id": "add-child",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 809701325966931,
+									"parameters": {
+										"child": "ParasiteBiting",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-z-elevation": true,
+										"transform-w": true,
+										"transform-h": true,
+										"transform-d": true,
+										"transform-a": true,
+										"transform-o": true,
+										"transform-visibility": true,
+										"destroy-with-parent": true
+									}
+								}
+							],
+							"sid": 851089189770129
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 817473612522793,
+									"parameters": {
+										"interval-seconds": "0.10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 230549427331471,
+									"disabled": true,
+									"parameters": {
+										"variable": "Health",
+										"value": "0.1"
+									}
+								}
+							],
+							"sid": 997322095310337
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "ParasiteBiting",
+							"sid": 316542728081487,
+							"parameters": {
+								"object": "Player"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 492180741966442,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 997242413584248
+								}
+							],
+							"actions": [
+								{
+									"id": "add-child",
+									"objectClass": "Player",
+									"sid": 752835819411766,
+									"parameters": {
+										"child": "ParasiteBiting",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-z-elevation": true,
+										"transform-w": true,
+										"transform-h": true,
+										"transform-d": true,
+										"transform-a": true,
+										"transform-o": true,
+										"transform-visibility": true,
+										"destroy-with-parent": true
+									}
+								}
+							],
+							"sid": 871876511980608
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 760207072424035,
+									"parameters": {
+										"interval-seconds": "0.10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Hurt",
+									"objectClass": "Player",
+									"sid": 824230541005186,
+									"parameters": [
+										"0.1"
+									]
+								}
+							],
+							"sid": 945225586598261
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ParasiteBiting",
+							"sid": 210642242799121,
+							"parameters": {
+								"instance-variable": "Timer",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "ParasiteBiting",
+							"sid": 951101104223923
+						}
+					],
+					"sid": 717058187239288
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-destroyed",
+							"objectClass": "ParasiteBiting",
+							"sid": 544735058072996
+						}
+					],
+					"actions": [],
+					"sid": 878326911715381,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 594390148871164,
+									"parameters": {
+										"count": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "ParasiteBiting",
+									"sid": 524102509119079,
+									"parameters": {
+										"object": "Blood",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-vector-y",
+									"objectClass": "Blood",
+									"sid": 877530407178457,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-y": "random(-600,100)"
+									}
+								},
+								{
+									"id": "set-vector-x",
+									"objectClass": "Blood",
+									"sid": 818327542878773,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-x": "choose(250,-250)"
+									}
+								}
+							],
+							"sid": 426586868320897
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 910568387647379,
+							"parameters": {
+								"interval-seconds": "0.10"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "ParasiteBiting",
+							"sid": 511148856573703,
+							"parameters": {
+								"instance-variable": "Timer",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 505671600402914
 				},
 				{
 					"eventType": "group",
@@ -11667,6 +11687,28 @@
 								}
 							],
 							"sid": 628544348446197
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "SynergyZone",
+									"sid": 657836953979559
+								}
+							],
+							"actions": [
+								{
+									"id": "set-destroy",
+									"objectClass": "SynergyZone",
+									"sid": 310901609299933,
+									"behaviorType": "Pin",
+									"parameters": {
+										"destroy": true
+									}
+								}
+							],
+							"sid": 835635432076858
 						},
 						{
 							"eventType": "block",
