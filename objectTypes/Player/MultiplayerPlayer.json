@@ -32,6 +32,20 @@
 			"desc": "",
 			"show": true,
 			"sid": 579203470527408
+		},
+		{
+			"name": "Dashing",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 483680282574439
+		},
+		{
+			"name": "DashCooldown",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 642727831745083
 		}
 	],
 	"behaviorTypes": [

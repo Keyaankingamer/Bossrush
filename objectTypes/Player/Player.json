@@ -9,43 +9,57 @@
 			"name": "XString",
 			"type": "string",
 			"desc": "",
-			"show": true,
+			"show": false,
 			"sid": 213160159661681
 		},
 		{
 			"name": "YString",
 			"type": "string",
 			"desc": "",
-			"show": true,
+			"show": false,
 			"sid": 101306159876110
 		},
 		{
 			"name": "GunAngleString",
 			"type": "string",
 			"desc": "",
-			"show": true,
+			"show": false,
 			"sid": 547242745118740
-		},
-		{
-			"name": "Dashing",
-			"type": "boolean",
-			"desc": "",
-			"show": true,
-			"sid": 946033502324948
-		},
-		{
-			"name": "DashSpeed",
-			"type": "number",
-			"desc": "",
-			"show": true,
-			"sid": 543896718745084
 		},
 		{
 			"name": "MovementAngle",
 			"type": "number",
 			"desc": "",
-			"show": true,
+			"show": false,
 			"sid": 833075459452487
+		},
+		{
+			"name": "Dashing",
+			"type": "boolean",
+			"desc": "",
+			"show": false,
+			"sid": 946033502324948
+		},
+		{
+			"name": "DashX",
+			"type": "number",
+			"desc": "",
+			"show": false,
+			"sid": 543896718745084
+		},
+		{
+			"name": "DashY",
+			"type": "number",
+			"desc": "",
+			"show": false,
+			"sid": 782053842054490
+		},
+		{
+			"name": "DashCooldown",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 985539683724765
 		}
 	],
 	"behaviorTypes": [

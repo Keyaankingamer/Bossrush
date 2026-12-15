@@ -290,7 +290,7 @@
 					"Keyboard",
 					"Multiplayer",
 					"Mouse",
-					"P1Afterimage",
+					"PlayerAfterimage",
 					"P2Username",
 					"Peerlsit",
 					"pew",
@@ -304,7 +304,8 @@
 					"Spawn",
 					"OrbExplode",
 					"Trans",
-					"Browser"
+					"Browser",
+					"PlayerShine"
 				],
 				"subfolders": [],
 				"name": "Meta"

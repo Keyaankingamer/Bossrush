@@ -109,6 +109,16 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "Dash",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 740098856174307
+		},
+		{
+			"eventType": "variable",
 			"name": "ShotgunSpread",
 			"type": "number",
 			"initialValue": "15",
@@ -126,6 +136,16 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 386152414449427
+		},
+		{
+			"eventType": "variable",
+			"name": "MaxSpeed",
+			"type": "number",
+			"initialValue": "400",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 832377803361123
 		},
 		{
 			"eventType": "comment",
@@ -4523,163 +4543,935 @@
 					"isActiveOnStart": true,
 					"children": [
 						{
-							"eventType": "block",
-							"conditions": [
+							"eventType": "group",
+							"disabled": false,
+							"title": "Dashing",
+							"description": "zoooooooooooooooooom",
+							"isActiveOnStart": true,
+							"children": [
 								{
-									"id": "key-is-down",
-									"objectClass": "Keyboard",
-									"sid": 723082365514473,
-									"parameters": {
-										"key": 87
-									}
+									"eventType": "group",
+									"disabled": false,
+									"title": "Syncing",
+									"description": "wowowowo my favvv",
+									"isActiveOnStart": true,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 731617498521316,
+													"parameters": {
+														"instance-variable": "Dashing"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 470237752740848,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "every-x-seconds",
+															"objectClass": "System",
+															"sid": 439434049706648,
+															"parameters": {
+																"interval-seconds": "0.10"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "spawn-another-object",
+															"objectClass": "MultiplayerPlayer",
+															"sid": 221095759810910,
+															"parameters": {
+																"object": "PlayerAfterimage",
+																"layer": "0",
+																"image-point": "0",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														}
+													],
+													"sid": 478585523865126
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 368800511017163,
+													"parameters": {
+														"instance-variable": "DashCooldown"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-default-color",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 142787018778805,
+													"parameters": {
+														"color": "rgbEx(60, 60, 60)"
+													}
+												},
+												{
+													"id": "set-effect-enabled",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 774366339794944,
+													"parameters": {
+														"mode": "disable",
+														"effect": "\"Gradient\""
+													}
+												}
+											],
+											"sid": 834065908842016
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 459448802254505,
+													"parameters": {
+														"instance-variable": "DashCooldown"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 490416821489182
+												}
+											],
+											"actions": [
+												{
+													"id": "set-default-color",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 608333311170947,
+													"parameters": {
+														"color": "rgbEx(100, 100, 100)"
+													}
+												},
+												{
+													"id": "set-effect-enabled",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 806686650985943,
+													"parameters": {
+														"mode": "enable",
+														"effect": "\"Gradient\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 310645557293028,
+													"parameters": {
+														"object": "PlayerShine",
+														"layer": "\"Player\"",
+														"image-point": "1",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												}
+											],
+											"sid": 952174174227806
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-peer-message",
+													"objectClass": "Multiplayer",
+													"sid": 124042854110140,
+													"parameters": {
+														"tag": "\"DashingTrue\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 876055227513769,
+													"parameters": {
+														"instance-variable": "Dashing",
+														"value": "true"
+													}
+												}
+											],
+											"sid": 917113143754001
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-peer-message",
+													"objectClass": "Multiplayer",
+													"sid": 799162635454625,
+													"parameters": {
+														"tag": "\"DashingFalse\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 496777991113039,
+													"parameters": {
+														"instance-variable": "Dashing",
+														"value": "false"
+													}
+												}
+											],
+											"sid": 984159108977835
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-peer-message",
+													"objectClass": "Multiplayer",
+													"sid": 600636918894312,
+													"parameters": {
+														"tag": "\"DashCooldownFalse\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 488448633431651,
+													"parameters": {
+														"instance-variable": "DashCooldown",
+														"value": "false"
+													}
+												}
+											],
+											"sid": 919010846036722
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-peer-message",
+													"objectClass": "Multiplayer",
+													"sid": 379080940398077,
+													"parameters": {
+														"tag": "\"DashCooldownTrue\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 234334455256800,
+													"parameters": {
+														"instance-variable": "DashCooldown",
+														"value": "true"
+													}
+												}
+											],
+											"sid": 603313933002200
+										}
+									],
+									"sid": 869013963341897
 								},
 								{
-									"id": "is-visible",
-									"objectClass": "Player",
-									"sid": 795493901813348
-								}
-							],
-							"actions": [
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Player",
+											"sid": 180098927466593,
+											"parameters": {
+												"instance-variable": "Dashing"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "Player",
+											"sid": 422316245507236,
+											"parameters": {
+												"instance-variable": "DashCooldown",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-max-speed",
+											"objectClass": "Player",
+											"sid": 817143866071061,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"max-speed": "9999999999999"
+											}
+										},
+										{
+											"callFunction": "Send Message",
+											"sid": 784862543726836,
+											"parameters": [
+												"\"DashingTrue\"",
+												"\"\""
+											]
+										}
+									],
+									"sid": 535663401789812,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "set-vector-x",
+													"objectClass": "Player",
+													"sid": 596233305039274,
+													"behaviorType": "8Direction",
+													"parameters": {
+														"vector-x": "Self.DashX"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "Player",
+													"sid": 313747987822343,
+													"behaviorType": "8Direction",
+													"parameters": {
+														"vector-y": "Self.DashY"
+													}
+												}
+											],
+											"sid": 701822633427105
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "Player",
+													"sid": 290941768499321,
+													"parameters": {
+														"instance-variable": "DashX",
+														"comparison": 0,
+														"value": "0"
+													}
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 450312189852956
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Player",
+													"sid": 831085253094631,
+													"parameters": {
+														"instance-variable": "DashY",
+														"value": "Self.DashY*1.4"
+													}
+												}
+											],
+											"sid": 311723719104560
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "Player",
+													"sid": 808395230657585,
+													"parameters": {
+														"instance-variable": "DashY",
+														"comparison": 0,
+														"value": "0"
+													}
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 803703708131868
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Player",
+													"sid": 666283447117358,
+													"parameters": {
+														"instance-variable": "DashX",
+														"value": "Self.DashX*1.4"
+													}
+												}
+											],
+											"sid": 484049536495587
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 894258620151096
+												}
+											],
+											"actions": [
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 341226416657792,
+													"parameters": {
+														"seconds": "0.30",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "Player",
+													"sid": 990705496306536,
+													"parameters": {
+														"instance-variable": "Dashing",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Player",
+													"sid": 618539606217731,
+													"parameters": {
+														"instance-variable": "DashX",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Player",
+													"sid": 322470185017774,
+													"parameters": {
+														"instance-variable": "DashY",
+														"value": "0"
+													}
+												},
+												{
+													"callFunction": "Send Message",
+													"sid": 775941278589635,
+													"parameters": [
+														"\"DashingFalse\"",
+														"\"\""
+													]
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 370861994897310,
+													"parameters": {
+														"seconds": "1",
+														"use-timescale": true
+													}
+												},
+												{
+													"callFunction": "Send Message",
+													"sid": 442039530501003,
+													"parameters": [
+														"\"DashCooldownTrue\"",
+														"\"\""
+													]
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "Player",
+													"sid": 407292321392762,
+													"parameters": {
+														"instance-variable": "DashCooldown",
+														"value": "false"
+													}
+												}
+											],
+											"sid": 286964606968518
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 966017768199579,
+													"parameters": {
+														"interval-seconds": "0.10"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Player",
+													"sid": 168970189042785,
+													"parameters": {
+														"object": "PlayerAfterimage",
+														"layer": "0",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												}
+											],
+											"sid": 431487412457685
+										}
+									]
+								},
 								{
-									"id": "simulate-control",
-									"objectClass": "Player",
-									"sid": 180790690432314,
-									"behaviorType": "8Direction",
-									"parameters": {
-										"control": "up"
-									}
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Player",
+											"sid": 178911755755370,
+											"parameters": {
+												"instance-variable": "DashCooldown"
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 984614767932366,
+											"parameters": {
+												"variable": "Dash"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-default-color",
+											"objectClass": "Player",
+											"sid": 873614416607718,
+											"parameters": {
+												"color": "rgbEx(60, 60, 60)"
+											}
+										},
+										{
+											"id": "set-effect-enabled",
+											"objectClass": "Player",
+											"sid": 404797132161683,
+											"parameters": {
+												"mode": "disable",
+												"effect": "\"Gradient\""
+											}
+										},
+										{
+											"callFunction": "Send Message",
+											"sid": 505412107184781,
+											"parameters": [
+												"\"DashCooldownTrue\"",
+												"\"\""
+											]
+										}
+									],
+									"sid": 514452134935662
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Player",
+											"sid": 780014492689110,
+											"parameters": {
+												"instance-variable": "DashCooldown"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 158434465761345,
+											"parameters": {
+												"variable": "Dash"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 249290114099662
+										}
+									],
+									"actions": [
+										{
+											"id": "set-default-color",
+											"objectClass": "Player",
+											"sid": 149669016322272,
+											"parameters": {
+												"color": "rgbEx(100, 100, 100)"
+											}
+										},
+										{
+											"id": "set-effect-enabled",
+											"objectClass": "Player",
+											"sid": 331015633760114,
+											"parameters": {
+												"mode": "enable",
+												"effect": "\"Gradient\""
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Player",
+											"sid": 361699254688987,
+											"parameters": {
+												"object": "PlayerShine",
+												"layer": "\"Player\"",
+												"image-point": "1",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"callFunction": "Send Message",
+											"sid": 406342239301522,
+											"parameters": [
+												"\"DashCooldownFalse\"",
+												"\"\""
+											]
+										}
+									],
+									"sid": 257945877415877
 								}
 							],
-							"sid": 782938488490444
+							"sid": 959663962304908
 						},
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "key-is-down",
-									"objectClass": "Keyboard",
-									"sid": 201337468513744,
-									"parameters": {
-										"key": 65
-									}
-								},
-								{
 									"id": "is-visible",
 									"objectClass": "Player",
-									"sid": 199555085513509
+									"sid": 438495801665515
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Player",
+									"sid": 472821005801390,
+									"parameters": {
+										"instance-variable": "Dashing"
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [
 								{
-									"id": "simulate-control",
+									"id": "set-max-speed",
 									"objectClass": "Player",
-									"sid": 125289175279696,
+									"sid": 428261096703702,
 									"behaviorType": "8Direction",
 									"parameters": {
-										"control": "left"
+										"max-speed": "MaxSpeed"
 									}
 								}
 							],
-							"sid": 836377875777997
-						},
-						{
-							"eventType": "block",
-							"conditions": [
+							"sid": 583762176518591,
+							"children": [
 								{
-									"id": "key-is-down",
-									"objectClass": "Keyboard",
-									"sid": 298692685359937,
-									"parameters": {
-										"key": 83
-									}
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-is-down",
+											"objectClass": "Keyboard",
+											"sid": 599107362713136,
+											"parameters": {
+												"key": 87
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "simulate-control",
+											"objectClass": "Player",
+											"sid": 289374813143971,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"control": "up"
+											}
+										}
+									],
+									"sid": 920636210888561
 								},
 								{
-									"id": "is-visible",
-									"objectClass": "Player",
-									"sid": 365911122720507
-								}
-							],
-							"actions": [
-								{
-									"id": "simulate-control",
-									"objectClass": "Player",
-									"sid": 354474177270701,
-									"behaviorType": "8Direction",
-									"parameters": {
-										"control": "down"
-									}
-								}
-							],
-							"sid": 400401573746366
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "key-is-down",
-									"objectClass": "Keyboard",
-									"sid": 619334781227448,
-									"parameters": {
-										"key": 68
-									}
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-is-down",
+											"objectClass": "Keyboard",
+											"sid": 274077338282623,
+											"parameters": {
+												"key": 65
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "simulate-control",
+											"objectClass": "Player",
+											"sid": 509115289709482,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"control": "left"
+											}
+										}
+									],
+									"sid": 530758478534482
 								},
 								{
-									"id": "is-visible",
-									"objectClass": "Player",
-									"sid": 572788316438528
-								}
-							],
-							"actions": [
-								{
-									"id": "simulate-control",
-									"objectClass": "Player",
-									"sid": 159026590804980,
-									"behaviorType": "8Direction",
-									"parameters": {
-										"control": "right"
-									}
-								}
-							],
-							"sid": 247007668839114
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "key-is-down",
-									"objectClass": "Keyboard",
-									"sid": 985721613521432,
-									"parameters": {
-										"key": 16
-									}
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-is-down",
+											"objectClass": "Keyboard",
+											"sid": 674425147605271,
+											"parameters": {
+												"key": 83
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "simulate-control",
+											"objectClass": "Player",
+											"sid": 371150857723984,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"control": "down"
+											}
+										}
+									],
+									"sid": 995815534836041
 								},
 								{
-									"id": "is-visible",
-									"objectClass": "Player",
-									"sid": 655081103693081
-								}
-							],
-							"actions": [
-								{
-									"id": "set-vector-x",
-									"objectClass": "Player",
-									"sid": 849619733153497,
-									"behaviorType": "8Direction",
-									"parameters": {
-										"vector-x": "Player.8Direction.VectorX + cos(Self.MovementAngle) * Self.DashSpeed\n"
-									}
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-is-down",
+											"objectClass": "Keyboard",
+											"sid": 782152159999473,
+											"parameters": {
+												"key": 68
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "simulate-control",
+											"objectClass": "Player",
+											"sid": 752053486661676,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"control": "right"
+											}
+										}
+									],
+									"sid": 513598010942126
 								},
 								{
-									"id": "set-vector-y",
-									"objectClass": "Player",
-									"sid": 119377547196736,
-									"behaviorType": "8Direction",
-									"parameters": {
-										"vector-y": "Player.8Direction.VectorY + sin(Self.MovementAngle) * Self.DashSpeed\n"
-									}
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "key-is-down",
+											"objectClass": "Keyboard",
+											"sid": 889740229010239,
+											"parameters": {
+												"key": 16
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 206303745888910,
+											"parameters": {
+												"variable": "Dash"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Player",
+											"sid": 644400701157209,
+											"parameters": {
+												"instance-variable": "Dashing"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Player",
+											"sid": 299392251018648,
+											"parameters": {
+												"instance-variable": "DashCooldown"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "shake",
+											"objectClass": "Camera",
+											"sid": 672427210565658,
+											"behaviorType": "ScrollTo",
+											"parameters": {
+												"magnitude": "5",
+												"duration": "0.4",
+												"mode": "reducing-magnitude"
+											}
+										}
+									],
+									"sid": 356483346107129,
+									"children": [
+										{
+											"eventType": "variable",
+											"name": "DashStrength",
+											"type": "number",
+											"initialValue": "600",
+											"comment": "",
+											"isStatic": false,
+											"isConstant": false,
+											"sid": 177185019444123
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 343961077372289,
+													"parameters": {
+														"key": 68
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Player",
+													"sid": 809540932457851,
+													"parameters": {
+														"instance-variable": "DashX",
+														"value": "DashStrength"
+													}
+												}
+											],
+											"sid": 179318613562478
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 913480998840595,
+													"parameters": {
+														"key": 65
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Player",
+													"sid": 744237090897727,
+													"parameters": {
+														"instance-variable": "DashX",
+														"value": "-DashStrength"
+													}
+												}
+											],
+											"sid": 239004997307512
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 950410059742069,
+													"parameters": {
+														"key": 87
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Player",
+													"sid": 567575682940080,
+													"parameters": {
+														"instance-variable": "DashY",
+														"value": "-DashStrength"
+													}
+												}
+											],
+											"sid": 881122013491397
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "key-is-down",
+													"objectClass": "Keyboard",
+													"sid": 381253389553540,
+													"parameters": {
+														"key": 83
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Player",
+													"sid": 624736577660387,
+													"parameters": {
+														"instance-variable": "DashY",
+														"value": "DashStrength"
+													}
+												}
+											],
+											"sid": 911196104706875
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "Player",
+													"sid": 790387206083580,
+													"parameters": {
+														"instance-variable": "Dashing",
+														"value": "true"
+													}
+												},
+												{
+													"callFunction": "Send Message",
+													"sid": 296337331014477,
+													"parameters": [
+														"\"DashingTrue\"",
+														"\"\""
+													]
+												}
+											],
+											"sid": 156610655188258
+										}
+									]
 								}
-							],
-							"sid": 740942857205180
+							]
 						}
 					],
 					"sid": 198915981702685
@@ -7409,6 +8201,85 @@
 			"isActiveOnStart": true,
 			"children": [
 				{
+					"functionName": "Send Message",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "Tag",
+							"type": "string",
+							"initialValue": "",
+							"comment": "",
+							"sid": 150944340707199
+						},
+						{
+							"name": "Message",
+							"type": "string",
+							"initialValue": "",
+							"comment": "",
+							"sid": 647456179169781
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 969078189130422,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 126813407930220
+								}
+							],
+							"actions": [
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 595595180496102,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "Tag",
+										"message": "Message",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 494795455940662
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 641754796935535,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "send-message",
+									"objectClass": "Multiplayer",
+									"sid": 297339996413898,
+									"parameters": {
+										"peer-id": "\"\"",
+										"tag": "Tag",
+										"message": "Message",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 390819119734619
+						}
+					]
+				},
+				{
 					"functionName": "SyncBullet",
 					"functionDescription": "",
 					"functionCategory": "",
@@ -9748,14 +10619,14 @@
 							"conditions": [
 								{
 									"id": "on-created",
-									"objectClass": "P1Afterimage",
+									"objectClass": "PlayerAfterimage",
 									"sid": 807328594001827
 								}
 							],
 							"actions": [
 								{
 									"id": "tween-one-property",
-									"objectClass": "P1Afterimage",
+									"objectClass": "PlayerAfterimage",
 									"sid": 482595559144921,
 									"behaviorType": "Tween",
 									"parameters": {
@@ -9769,9 +10640,186 @@
 										"ping-pong": "no",
 										"repeat-count": "1"
 									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "PlayerAfterimage",
+									"sid": 114821302459252,
+									"parameters": {
+										"opacity": "50"
+									}
 								}
 							],
-							"sid": 301539225708096
+							"sid": 301539225708096,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "PlayerAfterimage",
+											"sid": 145257135558618,
+											"parameters": {
+												"object": "MultiplayerPlayer"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "PlayerAfterimage",
+											"sid": 718279557911648,
+											"parameters": {
+												"frame-number": "1"
+											}
+										}
+									],
+									"sid": 518874177464448
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "PlayerShine",
+									"sid": 562695355729435
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "PlayerShine",
+									"sid": 963232083481044,
+									"parameters": {
+										"opacity": "50"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "PlayerShine",
+									"sid": 780017271318119,
+									"parameters": {
+										"width": "Player.Width",
+										"height": "Player.Height"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "PlayerShine",
+									"sid": 230836125679837,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.40",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "PlayerShine",
+									"sid": 433014719918462,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "Self.Width+40",
+										"end-y": "Self.Height+40",
+										"time": "0.40",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 523945743196327,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "PlayerShine",
+											"sid": 316183223251338,
+											"parameters": {
+												"object": "Player"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-child",
+											"objectClass": "Player",
+											"sid": 733037820374116,
+											"parameters": {
+												"child": "PlayerShine",
+												"transform-x": true,
+												"transform-y": true,
+												"transform-z-elevation": true,
+												"transform-w": true,
+												"transform-h": true,
+												"transform-d": true,
+												"transform-a": true,
+												"transform-o": false,
+												"transform-visibility": false,
+												"destroy-with-parent": false
+											}
+										}
+									],
+									"sid": 950047242020327
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "PlayerShine",
+											"sid": 808501789438272,
+											"parameters": {
+												"object": "MultiplayerPlayer"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-child",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 458697353119199,
+											"parameters": {
+												"child": "PlayerShine",
+												"transform-x": true,
+												"transform-y": true,
+												"transform-z-elevation": true,
+												"transform-w": true,
+												"transform-h": true,
+												"transform-d": true,
+												"transform-a": true,
+												"transform-o": false,
+												"transform-visibility": false,
+												"destroy-with-parent": false
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "PlayerShine",
+											"sid": 181128982114801,
+											"parameters": {
+												"frame-number": "1"
+											}
+										}
+									],
+									"sid": 397713799346618
+								}
+							]
 						},
 						{
 							"eventType": "block",

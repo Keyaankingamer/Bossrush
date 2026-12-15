@@ -819,7 +819,7 @@
 					}
 				},
 				{
-					"type": "P1Afterimage",
+					"type": "PlayerAfterimage",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "IdleRed",
@@ -844,8 +844,8 @@
 					"world": {
 						"x": -140,
 						"y": 267,
-						"width": 32,
-						"height": 32,
+						"width": 30,
+						"height": 30,
 						"originX": 0.5,
 						"originY": 1,
 						"color": [
@@ -1566,9 +1566,11 @@
 						"XString": "",
 						"YString": "",
 						"GunAngleString": "",
+						"MovementAngle": 0,
 						"Dashing": false,
-						"DashSpeed": 0,
-						"MovementAngle": 0
+						"DashX": 0,
+						"DashY": 0,
+						"DashCooldown": false
 					},
 					"behaviors": {
 						"8Direction": {
@@ -1654,7 +1656,9 @@
 						"XNumber": 0,
 						"XString": 0,
 						"YNumber": 0,
-						"YString": ""
+						"YString": "",
+						"Dashing": false,
+						"DashCooldown": false
 					},
 					"behaviors": {
 						"Tween": {

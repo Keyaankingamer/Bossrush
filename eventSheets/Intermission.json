@@ -545,6 +545,15 @@
 							}
 						},
 						{
+							"id": "compare-opacity",
+							"objectClass": "IntermissionItem",
+							"sid": 789325725677591,
+							"parameters": {
+								"comparison": 0,
+								"opacity": "100"
+							}
+						},
+						{
 							"id": "compare-instance-variable",
 							"objectClass": "IntermissionItemInfo",
 							"sid": 654769659225912,
@@ -645,6 +654,15 @@
 							"sid": 492048969503568,
 							"parameters": {
 								"object": "IntermissionItem"
+							}
+						},
+						{
+							"id": "compare-opacity",
+							"objectClass": "IntermissionItem",
+							"sid": 164499086830375,
+							"parameters": {
+								"comparison": 0,
+								"opacity": "100"
 							}
 						}
 					],
@@ -967,9 +985,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 691178739675514,
+											"sid": 473534606519828,
 											"parameters": {
-												"text": "\"Shoots short ranged bursts of bullets\""
+												"text": "\"Shoots 3 bullets at once in a cone shape. Though lowers bullet damage.\""
 											}
 										}
 									],
@@ -1025,9 +1043,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 100572176757519,
+											"sid": 293018865538275,
 											"parameters": {
-												"text": "\"TEST1\""
+												"text": "\"Fast Feather\""
 											}
 										}
 									],
@@ -1055,9 +1073,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 932957555812354,
+											"sid": 445700364007666,
 											"parameters": {
-												"text": "\"Does Nothing. dont buy this\""
+												"text": "\"Gives a DASH by pressing SHIFT, though makes you slower.\""
 											}
 										}
 									],
@@ -1364,7 +1382,7 @@
 								{
 									"id": "tween-one-property",
 									"objectClass": "IntermissionItem",
-									"sid": 880982290039869,
+									"sid": 155423629094207,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"\"",
@@ -1372,7 +1390,7 @@
 										"end-value": "0",
 										"time": "0.10",
 										"ease": "default",
-										"destroy-on-complete": "yes",
+										"destroy-on-complete": "no",
 										"loop": "no",
 										"ping-pong": "no",
 										"repeat-count": "1"
@@ -1432,6 +1450,41 @@
 								}
 							],
 							"sid": 536046169441162
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 271756593609951,
+									"parameters": {
+										"comparison": 0,
+										"number": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 994546603443971,
+									"parameters": {
+										"variable": "Dash",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 339069692080157,
+									"parameters": {
+										"variable": "MaxSpeed",
+										"value": "350"
+									}
+								}
+							],
+							"sid": 454115984640687
 						}
 					]
 				}

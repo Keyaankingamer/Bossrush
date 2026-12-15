@@ -751,7 +751,7 @@
 					}
 				},
 				{
-					"type": "P1Afterimage",
+					"type": "PlayerAfterimage",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "IdleRed",
@@ -776,8 +776,8 @@
 					"world": {
 						"x": -140,
 						"y": 267,
-						"width": 32,
-						"height": 32,
+						"width": 30,
+						"height": 30,
 						"originX": 0.5,
 						"originY": 1,
 						"color": [
@@ -1125,7 +1125,7 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "top-left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 119,
@@ -1146,12 +1146,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 224,
-						"y": 256,
-						"width": 267,
+						"x": 352,
+						"y": 288,
+						"width": 416,
 						"height": 61,
-						"originX": 0,
-						"originY": 0,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,
@@ -1184,7 +1184,7 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "top-left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 120,
@@ -1205,12 +1205,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 224,
-						"y": 320,
-						"width": 267,
+						"x": 352,
+						"y": 352,
+						"width": 416,
 						"height": 80,
-						"originX": 0,
-						"originY": 0,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,
@@ -1285,7 +1285,7 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "top-left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 190,
@@ -1306,12 +1306,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 640,
-						"y": 256,
-						"width": 267,
+						"x": 768,
+						"y": 288,
+						"width": 416,
 						"height": 61,
-						"originX": 0,
-						"originY": 0,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,
@@ -1344,7 +1344,7 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "top-left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 191,
@@ -1365,12 +1365,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 640,
-						"y": 320,
-						"width": 267,
+						"x": 768,
+						"y": 352,
+						"width": 416,
 						"height": 80,
-						"originX": 0,
-						"originY": 0,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,
@@ -1407,7 +1407,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1216,
+						"x": 1184,
 						"y": 416,
 						"width": 293.3333333333333,
 						"height": 300,
@@ -1445,7 +1445,7 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "top-left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 195,
@@ -1466,12 +1466,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1088,
-						"y": 256,
-						"width": 267,
+						"x": 1184,
+						"y": 288,
+						"width": 416,
 						"height": 61,
-						"originX": 0,
-						"originY": 0,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,
@@ -1504,7 +1504,7 @@
 						"text-direction": "ltr",
 						"icon-set": -1,
 						"initially-visible": true,
-						"origin": "top-left",
+						"origin": "center",
 						"read-aloud": false
 					},
 					"uid": 196,
@@ -1525,12 +1525,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1088,
-						"y": 320,
-						"width": 267,
+						"x": 1184,
+						"y": 352,
+						"width": 416,
 						"height": 80,
-						"originX": 0,
-						"originY": 0,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,
@@ -1628,9 +1628,11 @@
 						"XString": "",
 						"YString": "",
 						"GunAngleString": "",
+						"MovementAngle": 0,
 						"Dashing": false,
-						"DashSpeed": 0,
-						"MovementAngle": 0
+						"DashX": 0,
+						"DashY": 0,
+						"DashCooldown": false
 					},
 					"behaviors": {
 						"8Direction": {
@@ -1716,7 +1718,9 @@
 						"XNumber": 0,
 						"XString": 0,
 						"YNumber": 0,
-						"YString": ""
+						"YString": "",
+						"Dashing": false,
+						"DashCooldown": false
 					},
 					"behaviors": {
 						"Tween": {

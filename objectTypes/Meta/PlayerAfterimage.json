@@ -1,5 +1,5 @@
 {
-	"name": "P1Afterimage",
+	"name": "PlayerAfterimage",
 	"plugin-id": "Sprite",
 	"sid": 527966958664327,
 	"isGlobal": false,
@@ -18,15 +18,15 @@
 			{
 				"frames": [
 					{
-						"width": 16,
-						"height": 16,
+						"width": 15,
+						"height": 15,
 						"originX": 0.5,
 						"originY": 1,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 9088363,
+						"imageSpriteId": 573392,
 						"useCollisionPoly": true,
 						"imagePoints": [
 							{
@@ -36,8 +36,34 @@
 							},
 							{
 								"name": "Image Point 2",
-								"x": -0.25,
-								"y": -0.1875
+								"x": -0.3333333333333333,
+								"y": -0.26666666666666666
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 15,
+						"height": 15,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1331233,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.5,
+								"y": 0.5
+							},
+							{
+								"name": "Image Point 2",
+								"x": -0.26666666666666666,
+								"y": -0.2
 							}
 						],
 						"duration": 1,
@@ -50,7 +76,7 @@
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,
-				"speed": 1
+				"speed": 0
 			}
 		],
 		"subfolders": []
