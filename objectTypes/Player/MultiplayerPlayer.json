@@ -53,6 +53,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 612567961434610
+		},
+		{
+			"name": "Parasite",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 400750167180773
 		}
 	],
 	"behaviorTypes": [

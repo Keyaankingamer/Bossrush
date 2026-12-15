@@ -935,7 +935,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"BossName": "The Evil Square",
-						"Title": "Kill that square!"
+						"Title": "Kill that square!",
+						"BossHealth": 10000
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
@@ -1967,7 +1968,8 @@
 						"YString": "",
 						"Dashing": false,
 						"DashCooldown": false,
-						"SynCircle": false
+						"SynCircle": false,
+						"Parasite": false
 					},
 					"behaviors": {
 						"Tween": {

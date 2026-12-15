@@ -18,6 +18,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 776688648071811
+		},
+		{
+			"name": "BossHealth",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 701847047311616
 		}
 	],
 	"behaviorTypes": [],

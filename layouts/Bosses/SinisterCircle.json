@@ -935,7 +935,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"BossName": "Sinister Circle",
-						"Title": "Round out those edges!"
+						"Title": "Round out those edges!",
+						"BossHealth": 5000
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
@@ -1748,7 +1749,8 @@
 						"YString": "",
 						"Dashing": false,
 						"DashCooldown": false,
-						"SynCircle": false
+						"SynCircle": false,
+						"Parasite": false
 					},
 					"behaviors": {
 						"Tween": {

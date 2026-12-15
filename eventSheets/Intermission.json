@@ -889,6 +889,40 @@
 								}
 							],
 							"sid": 553468569310878
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 750469842718374,
+									"parameters": {
+										"variable": "Multiplayer"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 511399007901883,
+									"parameters": {
+										"comparison": 0,
+										"number": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 977151363540250,
+									"parameters": {
+										"frame-number": "random(0,Self.AnimationFrameCount)"
+									}
+								}
+							],
+							"sid": 929489617624121
 						}
 					]
 				},
@@ -1313,9 +1347,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 929339197149237,
+											"sid": 353981437142075,
 											"parameters": {
-												"text": "\"TEST3\""
+												"text": "\"Jar of Parasites\""
 											}
 										}
 									],
@@ -1333,6 +1367,15 @@
 												"comparison": 0,
 												"value": "\"Desc\""
 											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 990379006691976,
+											"parameters": {
+												"variable": "Parasite"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -1343,13 +1386,51 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 544317025890167,
+											"sid": 439352168964168,
 											"parameters": {
-												"text": "\"Does Nothing. dont buy this\""
+												"text": "\"Turns your bullets into parasites. Parasites leech onto enemies and slowly drain their health\""
 											}
 										}
 									],
 									"sid": 525230502562068
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 789443544596273,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 191193633735867,
+											"parameters": {
+												"variable": "Parasite"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 514633685507868,
+											"parameters": {
+												"text": "\"Increases parasite damage\""
+											}
+										}
+									],
+									"sid": 592519015367554
 								}
 							]
 						},
@@ -1703,6 +1784,80 @@
 										}
 									],
 									"sid": 327154813309683
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 533481433906236,
+									"parameters": {
+										"comparison": 0,
+										"number": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Jar of Parasites (Parasite)"
+								}
+							],
+							"sid": 569899534424765,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 426431079506582,
+											"parameters": {
+												"variable": "Parasite"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 469170969560873,
+											"parameters": {
+												"variable": "ParasiteDamage",
+												"value": "5"
+											}
+										}
+									],
+									"sid": 258551920168349
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 715235390408383,
+											"parameters": {
+												"variable": "Parasite"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 861082701707185,
+											"parameters": {
+												"variable": "Parasite",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 583770139475572
 								}
 							]
 						}

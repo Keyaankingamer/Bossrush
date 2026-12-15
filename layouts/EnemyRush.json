@@ -935,7 +935,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"BossName": "Time Left",
-						"Title": "Survive!"
+						"Title": "Survive!",
+						"BossHealth": 0
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
@@ -1375,7 +1376,8 @@
 						"YString": "",
 						"Dashing": false,
 						"DashCooldown": false,
-						"SynCircle": false
+						"SynCircle": false,
+						"Parasite": false
 					},
 					"behaviors": {
 						"Tween": {

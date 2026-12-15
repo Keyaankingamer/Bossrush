@@ -235,6 +235,64 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "ParasiteBiting",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Parasite",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 203,
+					"sid": 457566501628157,
+					"tags": "",
+					"instanceVariables": {
+						"Timer": 40
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						},
+						"Bullet": {
+							"properties": {
+								"speed": 5,
+								"acceleration": 0,
+								"gravity": 0,
+								"bounce-off-solids": false,
+								"set-angle": true,
+								"step": false,
+								"enabled": true
+							}
+						},
+						"DestroyOutside": {
+							"properties": {
+								"region": "layout"
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1425,
+						"y": 1170,
+						"width": 20,
+						"height": 10,
+						"originX": 0,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
 			"sid": 483792524028652,
@@ -1071,7 +1129,8 @@
 					"tags": "",
 					"instanceVariables": {
 						"BossName": "The Evil Square",
-						"Title": "Kill that square!"
+						"Title": "Kill that square!",
+						"BossHealth": 8000
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
@@ -1531,8 +1590,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 352,
-						"y": -224,
+						"x": 345,
+						"y": -225,
 						"width": 100,
 						"height": 100,
 						"originX": 0,
@@ -1727,7 +1786,8 @@
 						"YString": "",
 						"Dashing": false,
 						"DashCooldown": false,
-						"SynCircle": false
+						"SynCircle": false,
+						"Parasite": false
 					},
 					"behaviors": {
 						"Tween": {

@@ -309,7 +309,7 @@
 			"eventType": "variable",
 			"name": "SynergyCircle",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -329,11 +329,35 @@
 			"eventType": "variable",
 			"name": "SynergyEnabled",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 487364528635920
+		},
+		{
+			"eventType": "comment",
+			"text": "- Parasite"
+		},
+		{
+			"eventType": "variable",
+			"name": "Parasite",
+			"type": "boolean",
+			"initialValue": "true",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 570993243150646
+		},
+		{
+			"eventType": "variable",
+			"name": "ParasiteDamage",
+			"type": "number",
+			"initialValue": "5",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 793616513324369
 		},
 		{
 			"eventType": "block",
@@ -345,6 +369,15 @@
 				}
 			],
 			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 757912828179493,
+					"parameters": {
+						"variable": "BossHealth",
+						"value": "BossControls.BossHealth"
+					}
+				},
 				{
 					"id": "set-text",
 					"objectClass": "Username",
@@ -11026,452 +11059,1015 @@
 			"isActiveOnStart": true,
 			"children": [
 				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-message",
-							"objectClass": "Multiplayer",
-							"sid": 777252517033994,
-							"parameters": {
-								"tag": "\"SynYes\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-boolean-instvar",
-							"objectClass": "MultiplayerPlayer",
-							"sid": 361129588444291,
-							"parameters": {
-								"instance-variable": "SynCircle",
-								"value": "true"
-							}
-						}
-					],
-					"sid": 198204082144125
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-message",
-							"objectClass": "Multiplayer",
-							"sid": 922244933517352,
-							"parameters": {
-								"tag": "\"SynNo\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-boolean-instvar",
-							"objectClass": "MultiplayerPlayer",
-							"sid": 212425327200843,
-							"parameters": {
-								"instance-variable": "SynCircle",
-								"value": "false"
-							}
-						}
-					],
-					"sid": 823696911349509
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "is-boolean-instance-variable-set",
-							"objectClass": "MultiplayerPlayer",
-							"sid": 250393714131073,
-							"parameters": {
-								"instance-variable": "SynCircle"
-							}
-						},
-						{
-							"id": "trigger-once-while-true",
-							"objectClass": "System",
-							"sid": 297845850746779
-						}
-					],
-					"actions": [
-						{
-							"id": "spawn-another-object",
-							"objectClass": "MultiplayerPlayer",
-							"sid": 320898799257048,
-							"parameters": {
-								"object": "SynergyZone",
-								"layer": "0",
-								"image-point": "0",
-								"create-hierarchy": false,
-								"template-name": "\"\""
-							}
-						},
-						{
-							"id": "pin-to-object-properties",
-							"objectClass": "SynergyZone",
-							"sid": 517906179692266,
-							"behaviorType": "Pin",
-							"parameters": {
-								"pin-to": "MultiplayerPlayer",
-								"x": true,
-								"y": true,
-								"angle": true,
-								"width-type": "no",
-								"height-type": "no",
-								"z": false
-							}
-						},
-						{
-							"id": "set-size",
-							"objectClass": "SynergyZone",
-							"sid": 394020907555531,
-							"parameters": {
-								"width": "SynergyCircleSize",
-								"height": "SynergyCircleSize"
-							}
-						}
-					],
-					"sid": 179652335851816
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-boolean-eventvar",
-							"objectClass": "System",
-							"sid": 975009576421656,
-							"parameters": {
-								"variable": "SynergyCircle"
-							}
-						},
-						{
-							"id": "trigger-once-while-true",
-							"objectClass": "System",
-							"sid": 181842850121042
-						}
-					],
-					"actions": [
-						{
-							"callFunction": "Send Message",
-							"sid": 288706883149601,
-							"parameters": [
-								"\"SynYes\"",
-								"\"\""
-							]
-						}
-					],
-					"sid": 646382703446346
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-boolean-eventvar",
-							"objectClass": "System",
-							"sid": 596735144147714,
-							"parameters": {
-								"variable": "SynergyCircle"
-							},
-							"isInverted": true
-						},
-						{
-							"id": "trigger-once-while-true",
-							"objectClass": "System",
-							"sid": 917923937349611
-						}
-					],
-					"actions": [
-						{
-							"callFunction": "Send Message",
-							"sid": 447952088532430,
-							"parameters": [
-								"\"SynNo\"",
-								"\"\""
-							]
-						}
-					],
-					"sid": 556604681284472
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "trigger-once-while-true",
-							"objectClass": "System",
-							"sid": 885425105871607
-						},
-						{
-							"id": "compare-boolean-eventvar",
-							"objectClass": "System",
-							"sid": 139149222735084,
-							"parameters": {
-								"variable": "SynergyCircle"
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "spawn-another-object",
-							"objectClass": "Player",
-							"sid": 524697563646882,
-							"parameters": {
-								"object": "SynergyZone",
-								"layer": "0",
-								"image-point": "0",
-								"create-hierarchy": false,
-								"template-name": "\"\""
-							}
-						},
-						{
-							"id": "pin-to-object-properties",
-							"objectClass": "SynergyZone",
-							"sid": 848553810571061,
-							"behaviorType": "Pin",
-							"parameters": {
-								"pin-to": "Player",
-								"x": true,
-								"y": true,
-								"angle": true,
-								"width-type": "no",
-								"height-type": "no",
-								"z": false
-							}
-						},
-						{
-							"id": "set-size",
-							"objectClass": "SynergyZone",
-							"sid": 881118630805400,
-							"parameters": {
-								"width": "SynergyCircleSize",
-								"height": "SynergyCircleSize"
-							}
-						}
-					],
-					"sid": 615094625488168
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-two-values",
-							"objectClass": "System",
-							"sid": 928906295222078,
-							"parameters": {
-								"first-value": "SynergyZone.Count",
-								"comparison": 4,
-								"second-value": "1"
-							},
-							"isInverted": true
-						}
-					],
-					"actions": [],
-					"sid": 645867082563702,
+					"eventType": "group",
+					"disabled": false,
+					"title": "Parasite",
+					"description": "rounds bullshit",
+					"isActiveOnStart": true,
 					"children": [
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "Player",
-									"sid": 679283377350439,
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 548234779898814,
 									"parameters": {
-										"object": "SynergyZone"
-									}
-								},
-								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "MultiplayerPlayer",
-									"sid": 116061761266245,
-									"parameters": {
-										"object": "SynergyZone"
+										"tag": "\"ParasiteYes\""
 									}
 								}
 							],
 							"actions": [
 								{
-									"id": "set-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 878517564093106,
+									"id": "set-boolean-instvar",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 616224239372060,
 									"parameters": {
-										"variable": "SynergyEnabled",
+										"instance-variable": "Parasite",
 										"value": "true"
 									}
 								}
 							],
-							"sid": 871536187332711
+							"sid": 825003703032108
 						},
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "Player",
-									"sid": 779236354071470,
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 393253639929021,
 									"parameters": {
-										"object": "SynergyZone"
-									},
-									"isInverted": true
+										"tag": "\"ParasiteNo\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 365356135448155,
+									"parameters": {
+										"instance-variable": "Parasite",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 657786672076236
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 678000281992490,
+									"parameters": {
+										"variable": "Parasite"
+									}
 								},
 								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "MultiplayerPlayer",
-									"sid": 686134466401698,
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 744207226294525
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Send Message",
+									"sid": 372446118045785,
+									"parameters": [
+										"\"ParasiteYes\"",
+										"\"\""
+									]
+								}
+							],
+							"sid": 329655787177128
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 398087935264029
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 657867135405606,
 									"parameters": {
-										"object": "SynergyZone"
+										"variable": "Parasite"
 									},
 									"isInverted": true
 								}
 							],
 							"actions": [
 								{
-									"id": "set-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 280414246782146,
+									"callFunction": "Send Message",
+									"sid": 375578106769018,
+									"parameters": [
+										"\"ParasiteNo\"",
+										"\"\""
+									]
+								}
+							],
+							"sid": 641477400644220
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 257621542340161,
 									"parameters": {
-										"variable": "SynergyEnabled",
-										"value": "false"
+										"instance-variable": "Parasite"
 									}
 								}
 							],
-							"sid": 316598105184308,
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "Bullet2",
+									"sid": 298039327457685,
+									"parameters": {
+										"animation": "\"Parasite\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 452563884538008
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 241515598654866,
+									"parameters": {
+										"variable": "Parasite"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "Bullet",
+									"sid": 748378308933597,
+									"parameters": {
+										"animation": "\"Parasite\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 205592071583146,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "ParasiteBiting",
+											"sid": 175595318363772
+										}
+									],
+									"actions": [
+										{
+											"id": "sync-object-2",
+											"objectClass": "Multiplayer",
+											"sid": 509125796507934,
+											"parameters": {
+												"object": "ParasiteBiting",
+												"x": true,
+												"y": true,
+												"angle": true,
+												"precision": "low-int16-2-bytes",
+												"bandwidth": "normal-bandwidth-unpredictable"
+											}
+										}
+									],
+									"sid": 266819197272182
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-destroyed",
+											"objectClass": "Bullet",
+											"sid": 737921630900955
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Bullet",
+											"sid": 752549216639801,
+											"parameters": {
+												"object": "ParasiteBiting",
+												"layer": "\"Ground\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 689790279023792,
+									"disabled": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 901399560787259,
+											"parameters": {
+												"interval-seconds": "0.10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "subtract-from-instvar",
+											"objectClass": "ParasiteBiting",
+											"sid": 159551185568676,
+											"parameters": {
+												"instance-variable": "Timer",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 833287741795635
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ParasiteBiting",
+											"sid": 754014898330698,
+											"parameters": {
+												"object": "BossHitbox"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 143708371362613,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "add-child",
+													"objectClass": "BossHitbox",
+													"sid": 915054267197339,
+													"parameters": {
+														"child": "ParasiteBiting",
+														"transform-x": true,
+														"transform-y": true,
+														"transform-z-elevation": true,
+														"transform-w": true,
+														"transform-h": true,
+														"transform-d": true,
+														"transform-a": true,
+														"transform-o": false,
+														"transform-visibility": false,
+														"destroy-with-parent": false
+													}
+												}
+											],
+											"sid": 686881442084815
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 914781605940800,
+													"parameters": {
+														"interval-seconds": "0.10"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "Boss Damage",
+													"sid": 625261426317583,
+													"parameters": [
+														"ParasiteDamage"
+													]
+												},
+												{
+													"id": "add-to-eventvar",
+													"objectClass": "System",
+													"sid": 201450724657440,
+													"disabled": true,
+													"parameters": {
+														"variable": "Health",
+														"value": "0.1"
+													}
+												}
+											],
+											"sid": 830550570613152
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ParasiteBiting",
+											"sid": 206711890599970,
+											"parameters": {
+												"object": "MultiplayerPlayer"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 333220911511792,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 407207865612121
+												}
+											],
+											"actions": [
+												{
+													"id": "add-child",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 359334066545443,
+													"parameters": {
+														"child": "ParasiteBiting",
+														"transform-x": true,
+														"transform-y": true,
+														"transform-z-elevation": true,
+														"transform-w": true,
+														"transform-h": true,
+														"transform-d": true,
+														"transform-a": true,
+														"transform-o": true,
+														"transform-visibility": true,
+														"destroy-with-parent": true
+													}
+												}
+											],
+											"sid": 552315018157254
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 226407410291815,
+													"parameters": {
+														"interval-seconds": "0.10"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "add-to-eventvar",
+													"objectClass": "System",
+													"sid": 171378255971221,
+													"disabled": true,
+													"parameters": {
+														"variable": "Health",
+														"value": "0.1"
+													}
+												}
+											],
+											"sid": 940898806075304
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ParasiteBiting",
+											"sid": 953997356624718,
+											"parameters": {
+												"object": "Player"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 553858975358951,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 211715550848485
+												}
+											],
+											"actions": [
+												{
+													"id": "add-child",
+													"objectClass": "Player",
+													"sid": 756828950875824,
+													"parameters": {
+														"child": "ParasiteBiting",
+														"transform-x": true,
+														"transform-y": true,
+														"transform-z-elevation": true,
+														"transform-w": true,
+														"transform-h": true,
+														"transform-d": true,
+														"transform-a": true,
+														"transform-o": true,
+														"transform-visibility": true,
+														"destroy-with-parent": true
+													}
+												}
+											],
+											"sid": 450238987755132
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "every-x-seconds",
+													"objectClass": "System",
+													"sid": 877179036212715,
+													"parameters": {
+														"interval-seconds": "0.10"
+													}
+												}
+											],
+											"actions": [
+												{
+													"customAction": "Hurt",
+													"objectClass": "Player",
+													"sid": 474054047109591,
+													"parameters": [
+														"0.1"
+													]
+												}
+											],
+											"sid": 946188919489562
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ParasiteBiting",
+											"sid": 172082081790925,
+											"parameters": {
+												"instance-variable": "Timer",
+												"comparison": 3,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "ParasiteBiting",
+											"sid": 150110484949521
+										}
+									],
+									"sid": 997869621048767
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-destroyed",
+											"objectClass": "ParasiteBiting",
+											"sid": 995296814340517
+										}
+									],
+									"actions": [],
+									"sid": 289122278327414,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "repeat",
+													"objectClass": "System",
+													"sid": 850317189649112,
+													"parameters": {
+														"count": "3"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "ParasiteBiting",
+													"sid": 125682431316097,
+													"parameters": {
+														"object": "Blood",
+														"layer": "0",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "Blood",
+													"sid": 736765223112106,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "random(-600,100)"
+													}
+												},
+												{
+													"id": "set-vector-x",
+													"objectClass": "Blood",
+													"sid": 251300254656745,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-x": "choose(250,-250)"
+													}
+												}
+											],
+											"sid": 577966807647490
+										}
+									]
+								}
+							],
 							"isOrBlock": true
 						}
-					]
+					],
+					"sid": 433298446372206
 				},
 				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-two-values",
-							"objectClass": "System",
-							"sid": 732900191775540,
-							"parameters": {
-								"first-value": "SynergyZone.Count",
-								"comparison": 4,
-								"second-value": "1"
-							}
-						}
-					],
-					"actions": [],
-					"sid": 427014903540217,
+					"eventType": "group",
+					"disabled": false,
+					"title": "Globe of Synergy",
+					"description": "i REALLY hope i spelled synergy right in all of these",
+					"isActiveOnStart": true,
 					"children": [
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "SynergyZone",
-									"sid": 832499208961915,
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 270309611705698,
 									"parameters": {
-										"object": "SynergyZone"
+										"tag": "\"SynYes\""
 									}
 								}
 							],
 							"actions": [
 								{
-									"id": "set-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 600618888572517,
+									"id": "set-boolean-instvar",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 912244331007143,
 									"parameters": {
-										"variable": "SynergyEnabled",
+										"instance-variable": "SynCircle",
 										"value": "true"
 									}
 								}
 							],
-							"sid": 366037935651787
+							"sid": 716579255840236
 						},
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "is-overlapping-another-object",
-									"objectClass": "SynergyZone",
-									"sid": 728814181489834,
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 734160939638157,
 									"parameters": {
-										"object": "SynergyZone"
+										"tag": "\"SynNo\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 901549683010283,
+									"parameters": {
+										"instance-variable": "SynCircle",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 628544348446197
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 368394075949360,
+									"parameters": {
+										"instance-variable": "SynCircle"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 754316348051268
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 468940270967994,
+									"parameters": {
+										"object": "SynergyZone",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "pin-to-object-properties",
+									"objectClass": "SynergyZone",
+									"sid": 379784692328438,
+									"behaviorType": "Pin",
+									"parameters": {
+										"pin-to": "MultiplayerPlayer",
+										"x": true,
+										"y": true,
+										"angle": true,
+										"width-type": "no",
+										"height-type": "no",
+										"z": false
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "SynergyZone",
+									"sid": 823265886784852,
+									"parameters": {
+										"width": "SynergyCircleSize",
+										"height": "SynergyCircleSize"
+									}
+								}
+							],
+							"sid": 502613398667729
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 134635707066050,
+									"parameters": {
+										"variable": "SynergyCircle"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 936988253357205
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Send Message",
+									"sid": 847437083328535,
+									"parameters": [
+										"\"SynYes\"",
+										"\"\""
+									]
+								}
+							],
+							"sid": 365632204110855
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 962783585595891,
+									"parameters": {
+										"variable": "SynergyCircle"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 742916550552833
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Send Message",
+									"sid": 537840999847940,
+									"parameters": [
+										"\"SynNo\"",
+										"\"\""
+									]
+								}
+							],
+							"sid": 716710227712416
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 982612253581641
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 327983122444366,
+									"parameters": {
+										"variable": "SynergyCircle"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "Player",
+									"sid": 973371086573272,
+									"parameters": {
+										"object": "SynergyZone",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "pin-to-object-properties",
+									"objectClass": "SynergyZone",
+									"sid": 900813042711080,
+									"behaviorType": "Pin",
+									"parameters": {
+										"pin-to": "Player",
+										"x": true,
+										"y": true,
+										"angle": true,
+										"width-type": "no",
+										"height-type": "no",
+										"z": false
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "SynergyZone",
+									"sid": 667729096625179,
+									"parameters": {
+										"width": "SynergyCircleSize",
+										"height": "SynergyCircleSize"
+									}
+								}
+							],
+							"sid": 485803771233561
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 694759655126353,
+									"parameters": {
+										"first-value": "SynergyZone.Count",
+										"comparison": 4,
+										"second-value": "1"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 358699748715140,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "Player",
+											"sid": 115707875509613,
+											"parameters": {
+												"object": "SynergyZone"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 947509416026859,
+											"parameters": {
+												"object": "SynergyZone"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 662435585920028,
+											"parameters": {
+												"variable": "SynergyEnabled",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 738885389121359
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "Player",
+											"sid": 866897923298806,
+											"parameters": {
+												"object": "SynergyZone"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 124293563654626,
+											"parameters": {
+												"object": "SynergyZone"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 580803525209211,
+											"parameters": {
+												"variable": "SynergyEnabled",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 987770964129696,
+									"isOrBlock": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 909459437528467,
+									"parameters": {
+										"first-value": "SynergyZone.Count",
+										"comparison": 4,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 863910616008063,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "SynergyZone",
+											"sid": 121118977138523,
+											"parameters": {
+												"object": "SynergyZone"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 202718915829347,
+											"parameters": {
+												"variable": "SynergyEnabled",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 326785086640406
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "SynergyZone",
+											"sid": 231445771875671,
+											"parameters": {
+												"object": "SynergyZone"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 229824007590300,
+											"parameters": {
+												"variable": "SynergyEnabled",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 172190270359931,
+									"isOrBlock": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 612865881522062,
+									"parameters": {
+										"variable": "SynergyEnabled"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-default-color",
+									"objectClass": "Bullet",
+									"sid": 973766038395182,
+									"parameters": {
+										"color": "rgbEx(0, 255, 255)"
+									}
+								},
+								{
+									"id": "set-default-color",
+									"objectClass": "Bullet2",
+									"sid": 786285471453783,
+									"parameters": {
+										"color": "rgbEx(0, 255, 255)"
+									}
+								}
+							],
+							"sid": 388901071736443
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 573753378851367,
+									"parameters": {
+										"variable": "SynergyEnabled"
 									},
 									"isInverted": true
 								}
 							],
 							"actions": [
 								{
-									"id": "set-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 120396325775270,
+									"id": "set-default-color",
+									"objectClass": "Bullet",
+									"sid": 248622749133356,
 									"parameters": {
-										"variable": "SynergyEnabled",
-										"value": "false"
+										"color": "rgbEx(100, 100, 100)"
+									}
+								},
+								{
+									"id": "set-default-color",
+									"objectClass": "Bullet2",
+									"sid": 641480029685577,
+									"parameters": {
+										"color": "rgbEx(100, 100, 100)"
 									}
 								}
 							],
-							"sid": 817303106267091,
-							"isOrBlock": true
-						}
-					]
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-boolean-eventvar",
-							"objectClass": "System",
-							"sid": 877636348671369,
-							"parameters": {
-								"variable": "SynergyEnabled"
-							}
+							"sid": 288010789274209
 						}
 					],
-					"actions": [
-						{
-							"id": "set-default-color",
-							"objectClass": "Bullet",
-							"sid": 921096137257171,
-							"parameters": {
-								"color": "rgbEx(0, 255, 255)"
-							}
-						},
-						{
-							"id": "set-default-color",
-							"objectClass": "Bullet2",
-							"sid": 282001559894886,
-							"parameters": {
-								"color": "rgbEx(0, 255, 255)"
-							}
-						}
-					],
-					"sid": 479792270261964
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-boolean-eventvar",
-							"objectClass": "System",
-							"sid": 500964360520509,
-							"parameters": {
-								"variable": "SynergyEnabled"
-							},
-							"isInverted": true
-						}
-					],
-					"actions": [
-						{
-							"id": "set-default-color",
-							"objectClass": "Bullet",
-							"sid": 933380389389307,
-							"parameters": {
-								"color": "rgbEx(100, 100, 100)"
-							}
-						},
-						{
-							"id": "set-default-color",
-							"objectClass": "Bullet2",
-							"sid": 602125439209444,
-							"parameters": {
-								"color": "rgbEx(100, 100, 100)"
-							}
-						}
-					],
-					"sid": 491256632963281
+					"sid": 606321704848109
 				}
 			],
 			"sid": 820510379110003
