@@ -6,5 +6,10 @@
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
 	"behaviorTypes": [],
-	"effectTypes": []
+	"effectTypes": [
+		{
+			"effectId": "scanlines",
+			"name": "ScanLines"
+		}
+	]
 }

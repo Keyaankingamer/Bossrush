@@ -45,10 +45,12 @@ after break
 - Add dash and all functionallity related to such (intermission item) ☑️
 - Add staying close synergy item, staying close to the other player gives damage boosts ((intermission item)) ☑️
 - Add parasite and all functionallity relating to such (intermission item) ☑️
+(I decided to do this one a day early)
+- Add feedbacker and all functionallity relating to such (intermission item) ☑️
 
 12/16/2026 TASKS
 
-- Add feedbacker and all functionallity relating to such (intermission item)
+- Add sound effects (fun!!!)
 - Add spin and all functionallity relating to such (intermission item)
 - add one more normal boss
 - Improve intermission zone (target dummy, skip button, and controlled next)

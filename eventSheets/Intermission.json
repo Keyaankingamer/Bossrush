@@ -1251,9 +1251,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 624588014795279,
+											"sid": 485458559174701,
 											"parameters": {
-												"text": "\"Creates a circle around you. If all players are inside the circle, damage is buffed by 1.5x\""
+												"text": "\"Creates a circle around you. If all players are inside the circle, damage is buffed by 1.5x.\""
 											}
 										}
 									],
@@ -1386,9 +1386,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 439352168964168,
+											"sid": 168741048391928,
 											"parameters": {
-												"text": "\"Turns your bullets into parasites. Parasites leech onto enemies and slowly drain their health\""
+												"text": "\"Turns your bullets into parasites. Parasites leech onto enemies and slowly drain their health.\""
 											}
 										}
 									],
@@ -1472,6 +1472,15 @@
 												"comparison": 0,
 												"value": "\"Title\""
 											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 890264252775909,
+											"parameters": {
+												"variable": "Feedbacker"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -1482,13 +1491,51 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 931688724314348,
+											"sid": 339866013030125,
 											"parameters": {
-												"text": "\"TEST4\""
+												"text": "\"Wiffle Bat\""
 											}
 										}
 									],
 									"sid": 547884803241335
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 634421822320487,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 189125400134866,
+											"parameters": {
+												"variable": "Feedbacker"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 707192460900601,
+											"parameters": {
+												"text": "\"Another Wiffle Bat\""
+											}
+										}
+									],
+									"sid": 862525640515262
 								},
 								{
 									"eventType": "block",
@@ -1502,6 +1549,14 @@
 												"comparison": 0,
 												"value": "\"Desc\""
 											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 998925356741984,
+											"parameters": {
+												"variable": "Feedbacker"
+											}
 										}
 									],
 									"actions": [
@@ -1512,13 +1567,52 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 773567332114214,
+											"sid": 658832912240031,
 											"parameters": {
-												"text": "\"Does Nothing. dont buy this\""
+												"text": "\"Increases melee attack damage.\""
 											}
 										}
 									],
 									"sid": 533305692308208
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 731441231228342,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 219082106392498,
+											"parameters": {
+												"variable": "Feedbacker"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 373908884586431,
+											"parameters": {
+												"text": "\"Gives a melee attack by pressing F. Additionally allows one to parry projectiles by melee hitting it, additionally healing you.\""
+											}
+										}
+									],
+									"sid": 989923366658264
 								}
 							]
 						}
@@ -1858,6 +1952,80 @@
 										}
 									],
 									"sid": 583770139475572
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 904928285807050,
+									"parameters": {
+										"comparison": 0,
+										"number": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Wiffle Bat (Feedbacker)"
+								}
+							],
+							"sid": 200995418459918,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 857792539918302,
+											"parameters": {
+												"variable": "Feedbacker"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 287449125005648,
+											"parameters": {
+												"variable": "FeedbackerDamage",
+												"value": "30"
+											}
+										}
+									],
+									"sid": 567456880144428
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 411177286628721,
+											"parameters": {
+												"variable": "Feedbacker"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 164672231588243,
+											"parameters": {
+												"variable": "Feedbacker",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 477438854280226
 								}
 							]
 						}

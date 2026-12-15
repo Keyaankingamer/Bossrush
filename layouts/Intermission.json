@@ -836,7 +836,9 @@
 					"uid": 117,
 					"sid": 571943280893001,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Good": false
+					},
 					"behaviors": {
 						"Bullet": {
 							"properties": {
@@ -1066,7 +1068,7 @@
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "0",
-						"initial-frame": 0,
+						"initial-frame": 3,
 						"enable-collisions": true,
 						"live-preview": false
 					},
@@ -1109,7 +1111,7 @@
 						"text": "???",
 						"enable-bbcode": true,
 						"font": "VCR_OSD_MONO_1.001",
-						"size": 30,
+						"size": 25,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
@@ -1148,7 +1150,7 @@
 					"world": {
 						"x": 352,
 						"y": 288,
-						"width": 416,
+						"width": 512,
 						"height": 61,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -1206,9 +1208,9 @@
 					"locked": false,
 					"world": {
 						"x": 352,
-						"y": 352,
+						"y": 392,
 						"width": 416,
-						"height": 80,
+						"height": 160,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1269,7 +1271,7 @@
 						"text": "???",
 						"enable-bbcode": true,
 						"font": "VCR_OSD_MONO_1.001",
-						"size": 30,
+						"size": 25,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
@@ -1308,7 +1310,7 @@
 					"world": {
 						"x": 768,
 						"y": 288,
-						"width": 416,
+						"width": 512,
 						"height": 61,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -1366,9 +1368,9 @@
 					"locked": false,
 					"world": {
 						"x": 768,
-						"y": 352,
+						"y": 392,
 						"width": 416,
-						"height": 80,
+						"height": 160,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1386,7 +1388,7 @@
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "0",
-						"initial-frame": 3,
+						"initial-frame": 4,
 						"enable-collisions": true,
 						"live-preview": false
 					},
@@ -1429,7 +1431,7 @@
 						"text": "???",
 						"enable-bbcode": true,
 						"font": "VCR_OSD_MONO_1.001",
-						"size": 30,
+						"size": 25,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
@@ -1468,7 +1470,7 @@
 					"world": {
 						"x": 1184,
 						"y": 288,
-						"width": 416,
+						"width": 512,
 						"height": 61,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -1526,9 +1528,9 @@
 					"locked": false,
 					"world": {
 						"x": 1184,
-						"y": 352,
+						"y": 392,
 						"width": 416,
-						"height": 80,
+						"height": 160,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1722,7 +1724,8 @@
 						"Dashing": false,
 						"DashCooldown": false,
 						"SynCircle": false,
-						"Parasite": false
+						"Parasite": false,
+						"Feedbacker": false
 					},
 					"behaviors": {
 						"Tween": {
@@ -1829,15 +1832,15 @@
 					"properties": {
 						"text": "Text",
 						"enable-bbcode": true,
-						"font": "Arial",
+						"font": "VCR_OSD_MONO_1.001",
 						"size": 12,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							0,
-							0,
-							0,
+							1,
+							1,
+							1,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -1854,12 +1857,20 @@
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"effects": {
+						"ScanLines": {
+							"isEnabled": true,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 268,
-						"y": 324,
+						"x": 160,
+						"y": -128,
 						"width": 292,
 						"height": 30,
 						"originX": 0.5,
@@ -1868,7 +1879,7 @@
 							1,
 							1,
 							1,
-							1
+							0.8
 						],
 						"z": 0,
 						"angle": 0
@@ -1879,15 +1890,15 @@
 					"properties": {
 						"text": "Text",
 						"enable-bbcode": true,
-						"font": "Arial",
+						"font": "VCR_OSD_MONO_1.001",
 						"size": 12,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
 						"color": [
-							0,
-							0,
-							0,
+							1,
+							1,
+							1,
 							1
 						],
 						"horizontal-alignment": "center",
@@ -1904,12 +1915,20 @@
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"effects": {
+						"ScanLines": {
+							"isEnabled": true,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 446,
-						"y": 335,
+						"x": 160,
+						"y": -192,
 						"width": 200,
 						"height": 30,
 						"originX": 0.5,
@@ -1918,7 +1937,7 @@
 							1,
 							1,
 							1,
-							1
+							0.8
 						],
 						"z": 0,
 						"angle": 0

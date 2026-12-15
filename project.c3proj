@@ -267,7 +267,9 @@
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
 		"items": [
-			"SynergyZone"
+			"SynergyZone",
+			"Feedbacker",
+			"PARRY"
 		],
 		"subfolders": [
 			{

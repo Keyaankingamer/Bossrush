@@ -4,7 +4,15 @@
 	"sid": 234595109133443,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
-	"instanceVariables": [],
+	"instanceVariables": [
+		{
+			"name": "Good",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 140048023535060
+		}
+	],
 	"behaviorTypes": [
 		{
 			"behaviorId": "Bullet",

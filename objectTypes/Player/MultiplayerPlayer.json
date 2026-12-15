@@ -60,6 +60,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 400750167180773
+		},
+		{
+			"name": "Feedbacker",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 289792210578009
 		}
 	],
 	"behaviorTypes": [

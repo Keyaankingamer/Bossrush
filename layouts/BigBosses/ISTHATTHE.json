@@ -1969,7 +1969,8 @@
 						"Dashing": false,
 						"DashCooldown": false,
 						"SynCircle": false,
-						"Parasite": false
+						"Parasite": false,
+						"Feedbacker": false
 					},
 					"behaviors": {
 						"Tween": {
@@ -2101,6 +2102,14 @@
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"effects": {
+						"ScanLines": {
+							"isEnabled": true,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -2151,6 +2160,14 @@
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
+					"effects": {
+						"ScanLines": {
+							"isEnabled": true,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,

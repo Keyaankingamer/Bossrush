@@ -360,6 +360,70 @@
 			"sid": 793616513324369
 		},
 		{
+			"eventType": "comment",
+			"text": "- Feedbacker"
+		},
+		{
+			"eventType": "variable",
+			"name": "Feedbacker",
+			"type": "boolean",
+			"initialValue": "true",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 879246609629724
+		},
+		{
+			"eventType": "variable",
+			"name": "FeedbackerDamage",
+			"type": "number",
+			"initialValue": "150",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 528484345161153
+		},
+		{
+			"eventType": "variable",
+			"name": "SwingAimAngle",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 635263606052944
+		},
+		{
+			"eventType": "variable",
+			"name": "SwingRadius",
+			"type": "number",
+			"initialValue": "35",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 671379287382264
+		},
+		{
+			"eventType": "variable",
+			"name": "SwingAimAngleP2",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 741784633785671
+		},
+		{
+			"eventType": "variable",
+			"name": "SwingRadiusP2",
+			"type": "number",
+			"initialValue": "35",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 191912312181071
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -662,6 +726,14 @@
 					"sid": 842246158581659,
 					"parameters": {
 						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "PARRY",
+					"sid": 611453614537306,
+					"parameters": {
+						"visibility": "invisible"
 					}
 				}
 			],
@@ -12647,14 +12719,1018 @@
 			"sid": 982879425805998
 		},
 		{
-			"eventType": "variable",
-			"name": "DEBUGBulletAngle",
-			"type": "number",
-			"initialValue": "0",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 431709551027120
+			"eventType": "group",
+			"disabled": false,
+			"title": "Whiffle Bat",
+			"description": "december is that you",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 574969138902444,
+							"parameters": {
+								"tag": "\"Feedbacker\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "MultiplayerPlayer",
+							"sid": 997927186394947,
+							"parameters": {
+								"instance-variable": "Feedbacker",
+								"value": "true"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 471523485306458,
+							"parameters": {
+								"object-to-create": "Feedbacker",
+								"layer": "\"Player\"",
+								"x": "-100",
+								"y": "-100",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "Feedbacker",
+							"sid": 178855306113228,
+							"parameters": {
+								"instance-variable": "Other",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 960014128938964
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 905119780781352,
+							"parameters": {
+								"tag": "\"FeedbackerHit\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 126825992231502,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 154229488632913,
+									"parameters": {
+										"instance-variable": "Other"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Visuals"
+								}
+							],
+							"sid": 182405306996759,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 152399151261449,
+											"parameters": {
+												"variable": "SwingAimAngleP2",
+												"value": "GunOther.Angle"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "Feedbacker",
+											"sid": 315244795277643,
+											"parameters": {
+												"angle": "SwingAimAngleP2 - 90"
+											}
+										},
+										{
+											"id": "set-x",
+											"objectClass": "Feedbacker",
+											"sid": 496971534427103,
+											"parameters": {
+												"x": "GunOther.X + cos(SwingAimAngleP2 - 90) * SwingRadiusP2"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "Feedbacker",
+											"sid": 288473472496241,
+											"parameters": {
+												"y": "GunOther.Y + sin(SwingAimAngleP2 - 90) * SwingRadiusP2"
+											}
+										}
+									],
+									"sid": 876575380649344
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "tween-two-properties",
+											"objectClass": "Feedbacker",
+											"sid": 367074913013629,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "2",
+												"end-y": "2",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "Feedbacker",
+											"sid": 929716272995159,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "100",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 155610217336963
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "tween-value",
+											"objectClass": "Feedbacker",
+											"sid": 124354686953000,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"SwingP2\"",
+												"start-value": "0",
+												"end-value": "180",
+												"time": "0.30",
+												"ease": "easeinoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 600054669174672
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 227590973511008,
+											"parameters": {
+												"seconds": "0.30",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "Feedbacker",
+											"sid": 416338364568222,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "0",
+												"end-y": "0",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "Feedbacker",
+											"sid": 679794384092713,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 574390786577539
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 819246003407686
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 346085416958519,
+							"parameters": {
+								"variable": "Feedbacker"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 173365000036376,
+							"parameters": {
+								"object-to-create": "Feedbacker",
+								"layer": "\"Player\"",
+								"x": "0",
+								"y": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "Feedbacker",
+							"sid": 379966352851237,
+							"parameters": {
+								"object": "GunAngle",
+								"image-point-optional": "0"
+							}
+						},
+						{
+							"id": "add-child",
+							"objectClass": "GunAngle",
+							"sid": 656216109886596,
+							"disabled": true,
+							"parameters": {
+								"child": "Feedbacker",
+								"transform-x": true,
+								"transform-y": true,
+								"transform-z-elevation": true,
+								"transform-w": false,
+								"transform-h": false,
+								"transform-d": true,
+								"transform-a": false,
+								"transform-o": false,
+								"transform-visibility": false,
+								"destroy-with-parent": false
+							}
+						},
+						{
+							"id": "set-scale",
+							"objectClass": "Feedbacker",
+							"sid": 855897663866548,
+							"parameters": {
+								"scale": "0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "Feedbacker",
+							"sid": 410687244112565,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"callFunction": "Send Message",
+							"sid": 158620895394176,
+							"parameters": [
+								"\"Feedbacker\"",
+								"\"\""
+							]
+						}
+					],
+					"sid": 382947829867130
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "Feedbacker",
+							"sid": 170749346200192,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"SwingP2\""
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Feedbacker",
+							"sid": 774279321720296,
+							"parameters": {
+								"instance-variable": "Other"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-angle",
+							"objectClass": "Feedbacker",
+							"sid": 186042919841153,
+							"parameters": {
+								"angle": "SwingAimAngleP2 - 90 + Feedbacker.Tween.Value(\"SwingP2\")"
+							}
+						},
+						{
+							"id": "set-x",
+							"objectClass": "Feedbacker",
+							"sid": 616301723888659,
+							"parameters": {
+								"x": "GunOther.X + cos(SwingAimAngleP2 - 90 + Feedbacker.Tween.Value(\"SwingP2\")) * SwingRadiusP2"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "Feedbacker",
+							"sid": 596745976155837,
+							"parameters": {
+								"y": "GunOther.Y + sin(SwingAimAngleP2 - 90 + Feedbacker.Tween.Value(\"SwingP2\")) * SwingRadiusP2"
+							}
+						}
+					],
+					"sid": 813156976670300
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "Feedbacker",
+							"sid": 940396206270544,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"Swing\""
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Feedbacker",
+							"sid": 269762558177230,
+							"parameters": {
+								"instance-variable": "Other"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-angle",
+							"objectClass": "Feedbacker",
+							"sid": 345834316522624,
+							"parameters": {
+								"angle": "SwingAimAngle - 90 + Feedbacker.Tween.Value(\"Swing\")"
+							}
+						},
+						{
+							"id": "set-x",
+							"objectClass": "Feedbacker",
+							"sid": 675096342451435,
+							"parameters": {
+								"x": "GunAngle.X + cos(SwingAimAngle - 90 + Feedbacker.Tween.Value(\"Swing\")) * SwingRadius"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "Feedbacker",
+							"sid": 995638036900578,
+							"parameters": {
+								"y": "GunAngle.Y + sin(SwingAimAngle - 90 + Feedbacker.Tween.Value(\"Swing\")) * SwingRadius"
+							}
+						}
+					],
+					"sid": 111872375254627
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 316384155360789,
+							"parameters": {
+								"key": 70
+							}
+						},
+						{
+							"id": "is-any-playing",
+							"objectClass": "Feedbacker",
+							"sid": 795031038305258,
+							"behaviorType": "Tween",
+							"isInverted": true
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 568081764467159,
+							"parameters": {
+								"variable": "Feedbacker"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Feedbacker",
+							"sid": 432255785013992,
+							"parameters": {
+								"instance-variable": "Other"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Send Message",
+							"sid": 831258335537475,
+							"parameters": [
+								"\"FeedbackerHit\"",
+								"\"\""
+							]
+						}
+					],
+					"sid": 779536877418765,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Visuals"
+								}
+							],
+							"sid": 791912116097301,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 783911470773800,
+											"parameters": {
+												"variable": "SwingAimAngle",
+												"value": "GunAngle.Angle"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "Feedbacker",
+											"sid": 127259877567636,
+											"parameters": {
+												"angle": "SwingAimAngle - 90"
+											}
+										},
+										{
+											"id": "set-x",
+											"objectClass": "Feedbacker",
+											"sid": 929765707043496,
+											"parameters": {
+												"x": "GunAngle.X + cos(SwingAimAngle - 90) * SwingRadius"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "Feedbacker",
+											"sid": 926130400248081,
+											"parameters": {
+												"y": "\tGunAngle.Y + sin(SwingAimAngle - 90) * SwingRadius"
+											}
+										}
+									],
+									"sid": 835727516971366
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "tween-two-properties",
+											"objectClass": "Feedbacker",
+											"sid": 439781546631639,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "2",
+												"end-y": "2",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "Feedbacker",
+											"sid": 677981028512232,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "100",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 856056510608798
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "tween-value",
+											"objectClass": "Feedbacker",
+											"sid": 289166409583876,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"Swing\"",
+												"start-value": "0",
+												"end-value": "180",
+												"time": "0.30",
+												"ease": "easeinoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 899654539642605
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 124463043915321,
+											"parameters": {
+												"seconds": "0.30",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "Feedbacker",
+											"sid": 394964444944465,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "0",
+												"end-y": "0",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "Feedbacker",
+											"sid": 930153525837666,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 430000233688708
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Feedbacker",
+							"sid": 865719382583886,
+							"parameters": {
+								"object": "ORB"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Feedbacker",
+							"sid": 714416374147922,
+							"parameters": {
+								"instance-variable": "Other"
+							}
+						},
+						{
+							"id": "compare-opacity",
+							"objectClass": "Feedbacker",
+							"sid": 928795285110014,
+							"parameters": {
+								"comparison": 4,
+								"opacity": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "ORB",
+							"sid": 937623405821196,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "GunOther.Angle"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "ORB",
+							"sid": 832371184478205,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "1000"
+							}
+						},
+						{
+							"id": "set-animation-speed",
+							"objectClass": "ORB",
+							"sid": 480904010627532,
+							"parameters": {
+								"speed": "20"
+							}
+						}
+					],
+					"sid": 889732494964491
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-opacity",
+							"objectClass": "Feedbacker",
+							"sid": 536378940584948,
+							"parameters": {
+								"comparison": 4,
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Feedbacker",
+							"sid": 432532348444395,
+							"parameters": {
+								"instance-variable": "Other"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 759936709726878,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Feedbacker",
+									"sid": 260541302111932,
+									"parameters": {
+										"object": "BossHitbox"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 210125584240974,
+									"parameters": [
+										"FeedbackerDamage"
+									]
+								}
+							],
+							"sid": 681836197032530
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Feedbacker",
+									"sid": 335380193583366,
+									"parameters": {
+										"object": "ORB"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "ORB",
+									"sid": 526187606977161,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "GunAngle.Angle"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "ORB",
+									"sid": 558984538168654,
+									"parameters": {
+										"instance-variable": "Good",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "ORB",
+									"sid": 146878503871902,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "1000"
+									}
+								},
+								{
+									"id": "set-animation-speed",
+									"objectClass": "ORB",
+									"sid": 776930524709725,
+									"parameters": {
+										"speed": "20"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 726741596799450,
+									"parameters": {
+										"variable": "Health",
+										"value": "2"
+									}
+								},
+								{
+									"callFunction": "Send Message",
+									"sid": 763616751073365,
+									"parameters": [
+										"\"Hurt\"",
+										"str(-2)"
+									]
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "PARRY",
+									"sid": 349994129594626,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 934771985198062,
+									"parameters": {
+										"object": "Player",
+										"time-scale": "0.00001"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 436668108294694,
+									"parameters": {
+										"object": "Feedbacker",
+										"time-scale": "0.00001"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 690374478527166,
+									"parameters": {
+										"object": "ORB",
+										"time-scale": "0.00001"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 488641701079745,
+									"parameters": {
+										"seconds": "0.15",
+										"use-timescale": false
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 221740449945792,
+									"parameters": {
+										"object": "ORB",
+										"time-scale": "1"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 808668513629876,
+									"parameters": {
+										"object": "Player",
+										"time-scale": "1"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 875880076837434,
+									"parameters": {
+										"object": "Feedbacker",
+										"time-scale": "1"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "PARRY",
+									"sid": 292404281652388,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 686086909409039
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "ORB",
+							"sid": 353231769858755,
+							"parameters": {
+								"object": "BossHitbox"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "ORB",
+							"sid": 659909722433299,
+							"parameters": {
+								"instance-variable": "Good"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Boss Damage",
+							"sid": 312454662017938,
+							"parameters": [
+								"150"
+							]
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "ORB",
+							"sid": 420932109822414,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "ORB",
+							"sid": 228754909624602,
+							"parameters": {
+								"object": "OrbExplode",
+								"layer": "\"Player\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "ORB",
+							"sid": 340025592532583
+						}
+					],
+					"sid": 572051098309880
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "ORB",
+							"sid": 328002049896080,
+							"parameters": {
+								"object": "ORB"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "ORB",
+							"sid": 405111196930674,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "ORB",
+							"sid": 899602813241928,
+							"parameters": {
+								"object": "OrbExplode",
+								"layer": "\"Player\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "ORB",
+							"sid": 323524543527011
+						}
+					],
+					"sid": 348032337285623,
+					"disabled": true
+				}
+			],
+			"sid": 887279410382823
 		}
 	],
 	"sid": 109142284276880
