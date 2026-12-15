@@ -3192,6 +3192,13 @@
 											}
 										},
 										{
+											"callFunction": "SyncBullet",
+											"sid": 813560456039683,
+											"parameters": [
+												"GunClient.Angle"
+											]
+										},
+										{
 											"id": "shake",
 											"objectClass": "Camera",
 											"sid": 988839154868896,
@@ -3227,13 +3234,6 @@
 											"parameters": {
 												"frame-number": "0"
 											}
-										},
-										{
-											"callFunction": "SyncBullet",
-											"sid": 893859348465376,
-											"parameters": [
-												"0"
-											]
 										}
 									],
 									"sid": 991259245855769,
@@ -3255,6 +3255,55 @@
 											"children": [
 												{
 													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-host",
+															"objectClass": "Multiplayer",
+															"sid": 202845946252208
+														}
+													],
+													"actions": [
+														{
+															"id": "broadcast-message",
+															"objectClass": "Multiplayer",
+															"sid": 712680809018141,
+															"parameters": {
+																"from-id": "\"\"",
+																"tag": "\"BulletShotgun\"",
+																"message": "str(ShotgunSpread)",
+																"mode": "reliable-unordered"
+															}
+														}
+													],
+													"sid": 547353602388068
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-host",
+															"objectClass": "Multiplayer",
+															"sid": 600967957963023,
+															"isInverted": true
+														}
+													],
+													"actions": [
+														{
+															"id": "send-message",
+															"objectClass": "Multiplayer",
+															"sid": 188613036776447,
+															"parameters": {
+																"peer-id": "\"\"",
+																"tag": "\"BulletShotgun\"",
+																"message": "str(ShotgunSpread)",
+																"mode": "reliable-unordered"
+															}
+														}
+													],
+													"sid": 651664859766035
+												},
+												{
+													"eventType": "block",
 													"conditions": [],
 													"actions": [
 														{
@@ -3272,27 +3321,20 @@
 														{
 															"id": "wait",
 															"objectClass": "System",
-															"sid": 667486440573382,
+															"sid": 471889425636371,
 															"parameters": {
-																"seconds": "0.05",
+																"seconds": "0.01",
 																"use-timescale": true
 															}
 														},
 														{
 															"id": "set-angle-of-motion",
 															"objectClass": "Bullet",
-															"sid": 839829041123114,
+															"sid": 551260453945724,
 															"behaviorType": "Bullet",
 															"parameters": {
-																"angle": "Self.Bullet.AngleOfMotion+ShotgunSpread"
+																"angle": "Bullet.Bullet.AngleOfMotion+ShotgunSpread"
 															}
-														},
-														{
-															"callFunction": "SyncBullet",
-															"sid": 295402160244034,
-															"parameters": [
-																"Bullet.Bullet.AngleOfMotion"
-															]
 														}
 													],
 													"sid": 419442112389991
@@ -3316,27 +3358,20 @@
 														{
 															"id": "wait",
 															"objectClass": "System",
-															"sid": 879984647722700,
+															"sid": 294282169201333,
 															"parameters": {
-																"seconds": "0.05",
+																"seconds": "0.02",
 																"use-timescale": true
 															}
 														},
 														{
 															"id": "set-angle-of-motion",
 															"objectClass": "Bullet",
-															"sid": 313187344322060,
+															"sid": 437147143117142,
 															"behaviorType": "Bullet",
 															"parameters": {
-																"angle": "Self.Bullet.AngleOfMotion-ShotgunSpread"
+																"angle": "Bullet.Bullet.AngleOfMotion-ShotgunSpread"
 															}
-														},
-														{
-															"callFunction": "SyncBullet",
-															"sid": 894058219311584,
-															"parameters": [
-																"Bullet.Bullet.AngleOfMotion"
-															]
 														}
 													],
 													"sid": 595921164154179
@@ -3434,33 +3469,12 @@
 									],
 									"actions": [
 										{
-											"id": "spawn-another-object",
-											"objectClass": "GunOther",
-											"sid": 234400558798200,
-											"parameters": {
-												"object": "Bullet2",
-												"layer": "0",
-												"image-point": "1",
-												"create-hierarchy": false,
-												"template-name": "\"\""
-											}
-										},
-										{
 											"id": "set-animation",
 											"objectClass": "GunOther",
 											"sid": 435064211544976,
 											"parameters": {
 												"animation": "\"Shoot\"",
 												"from": "beginning"
-											}
-										},
-										{
-											"id": "set-angle-of-motion",
-											"objectClass": "Bullet2",
-											"sid": 322526626684387,
-											"behaviorType": "Bullet",
-											"parameters": {
-												"angle": "int(Multiplayer.Message)"
 											}
 										},
 										{
@@ -3479,9 +3493,121 @@
 											"parameters": {
 												"frame-number": "0"
 											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "GunOther",
+											"sid": 229312004905492,
+											"parameters": {
+												"object": "Bullet2",
+												"layer": "0",
+												"image-point": "1",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "Bullet2",
+											"sid": 360828252706313,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "float(Multiplayer.Message)"
+											}
 										}
 									],
 									"sid": 468863405570888
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-peer-message",
+											"objectClass": "Multiplayer",
+											"sid": 321220345952218,
+											"parameters": {
+												"tag": "\"BulletShotgun\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 634004789047273,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "GunOther",
+													"sid": 929579677158465,
+													"parameters": {
+														"object": "Bullet2",
+														"layer": "0",
+														"image-point": "1",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 827803214065531,
+													"parameters": {
+														"seconds": "0.01",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "Bullet2",
+													"sid": 151613522785486,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "Bullet2.Bullet.AngleOfMotion+ShotgunSpread"
+													}
+												}
+											],
+											"sid": 114319045518218
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "GunOther",
+													"sid": 841001132721059,
+													"parameters": {
+														"object": "Bullet2",
+														"layer": "0",
+														"image-point": "1",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 180429710857887,
+													"parameters": {
+														"seconds": "0.01",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "Bullet2",
+													"sid": 164059227016330,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "Bullet2.Bullet.AngleOfMotion-ShotgunSpread"
+													}
+												}
+											],
+											"sid": 877037900264130
+										}
+									]
 								}
 							],
 							"sid": 459810222468539
@@ -10279,6 +10405,16 @@
 				}
 			],
 			"sid": 982879425805998
+		},
+		{
+			"eventType": "variable",
+			"name": "DEBUGBulletAngle",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 431709551027120
 		}
 	],
 	"sid": 109142284276880

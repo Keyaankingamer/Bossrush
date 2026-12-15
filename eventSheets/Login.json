@@ -48,6 +48,16 @@
 					"id": "on-clicked",
 					"objectClass": "Join",
 					"sid": 408719341724496
+				},
+				{
+					"id": "compare-text",
+					"objectClass": "TextInput",
+					"sid": 194344923592325,
+					"parameters": {
+						"text": "\"\"",
+						"case": "case-insensitive"
+					},
+					"isInverted": true
 				}
 			],
 			"actions": [
