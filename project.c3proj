@@ -259,25 +259,7 @@
 	],
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
-		"items": [
-			"IntermissionItem",
-			"IntermissionItemInfo",
-			"IntermissionText",
-			"Trans",
-			"GoalBG",
-			"Spawn",
-			"SinsiterCircle",
-			"SinsiterCircleAfterimage",
-			"MultiplayerToggle",
-			"OrbExplode",
-			"DeathBG",
-			"DeathUIBG",
-			"DeathUIPoints",
-			"DeathText",
-			"LossBossesFought",
-			"LossBossFightX",
-			"Browser"
-		],
+		"items": [],
 		"subfolders": [
 			{
 				"items": [
@@ -318,7 +300,11 @@
 					"Username",
 					"Vignette",
 					"MultiplayerPlus",
-					"Goal"
+					"Goal",
+					"Spawn",
+					"OrbExplode",
+					"Trans",
+					"Browser"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -347,7 +333,8 @@
 					"RespawnZone",
 					"RespawnZone2",
 					"shockwave",
-					"Solid"
+					"Solid",
+					"ORB"
 				],
 				"subfolders": [],
 				"name": "Presets"
@@ -357,12 +344,11 @@
 				"subfolders": [
 					{
 						"items": [
-							"ORB",
 							"Shadow",
 							"TesterTesticle"
 						],
 						"subfolders": [],
-						"name": "BossTest"
+						"name": "Square"
 					},
 					{
 						"items": [
@@ -379,9 +365,40 @@
 						],
 						"subfolders": [],
 						"name": "TheKnight"
+					},
+					{
+						"items": [
+							"SinsiterCircle",
+							"SinsiterCircleAfterimage"
+						],
+						"subfolders": [],
+						"name": "Circle"
 					}
 				],
 				"name": "Bosses"
+			},
+			{
+				"items": [
+					"DeathBG",
+					"DeathText",
+					"DeathUIBG",
+					"DeathUIPoints",
+					"GoalBG",
+					"LossBossesFought",
+					"LossBossFightX",
+					"MultiplayerToggle"
+				],
+				"subfolders": [],
+				"name": "UI"
+			},
+			{
+				"items": [
+					"IntermissionItem",
+					"IntermissionItemInfo",
+					"IntermissionText"
+				],
+				"subfolders": [],
+				"name": "Intermission"
 			}
 		]
 	},

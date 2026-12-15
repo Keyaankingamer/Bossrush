@@ -340,13 +340,6 @@
 								"step": false,
 								"enabled": true
 							}
-						},
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
-							}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -392,13 +385,6 @@
 								"set-angle": true,
 								"step": false,
 								"enabled": true
-							}
-						},
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
 							}
 						}
 					},
@@ -2481,7 +2467,9 @@
 					"uid": 247,
 					"sid": 222750800254535,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": false
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {
@@ -2560,7 +2548,9 @@
 					"uid": 254,
 					"sid": 377377540201204,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": false
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {

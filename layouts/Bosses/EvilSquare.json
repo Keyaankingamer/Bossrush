@@ -408,13 +408,6 @@
 								"step": false,
 								"enabled": true
 							}
-						},
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
-							}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -423,8 +416,8 @@
 					"world": {
 						"x": -60,
 						"y": 281.9855969181388,
-						"width": 20.609444590992894,
-						"height": 10.403806163722374,
+						"width": 20,
+						"height": 10,
 						"originX": 0,
 						"originY": 0.5,
 						"color": [
@@ -460,13 +453,6 @@
 								"set-angle": true,
 								"step": false,
 								"enabled": true
-							}
-						},
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
 							}
 						}
 					},
@@ -2765,7 +2751,9 @@
 					"uid": 250,
 					"sid": 692084229551213,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": false
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {
@@ -2844,7 +2832,9 @@
 					"uid": 255,
 					"sid": 133206147647973,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Main": false
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {

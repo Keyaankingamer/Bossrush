@@ -133,24 +133,6 @@
 					],
 					"actions": [
 						{
-							"id": "set-enabled",
-							"objectClass": "Bullet",
-							"sid": 470964406793426,
-							"behaviorType": "Solid",
-							"parameters": {
-								"state": "disabled"
-							}
-						},
-						{
-							"id": "set-enabled",
-							"objectClass": "Bullet2",
-							"sid": 803719705941552,
-							"behaviorType": "Solid",
-							"parameters": {
-								"state": "disabled"
-							}
-						},
-						{
 							"id": "set-position-to-another-object",
 							"objectClass": "BossHitbox",
 							"sid": 280839555520104,

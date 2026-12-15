@@ -33,6 +33,59 @@
 					{
 						"width": 7,
 						"height": 5,
+						"originX": -8.571428571428571,
+						"originY": 2.2,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5017864,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.8571428571428571,
+								"y": 0.5
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 7,
+						"height": 5,
+						"originX": -8.857142857142858,
+						"originY": 2.2,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5278803,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.8571428571428571,
+								"y": 0.5
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 265708671625444,
+				"name": "Gun",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 7,
+						"height": 5,
 						"originX": -8.857142857142858,
 						"originY": 2.2,
 						"originalSource": "",
@@ -54,13 +107,13 @@
 					{
 						"width": 7,
 						"height": 5,
-						"originX": -8.571428571428571,
+						"originX": -8.857142857142858,
 						"originY": 2.2,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 666467,
+						"imageSpriteId": 8415066,
 						"useCollisionPoly": true,
 						"imagePoints": [
 							{
@@ -75,38 +128,6 @@
 				],
 				"sid": 389433414051816,
 				"name": "Shoot",
-				"isLooping": false,
-				"isPingPong": false,
-				"repeatCount": 1,
-				"repeatTo": 0,
-				"speed": 30
-			},
-			{
-				"frames": [
-					{
-						"width": 7,
-						"height": 5,
-						"originX": -8.571428571428571,
-						"originY": 2.2,
-						"originalSource": "",
-						"exportFormat": "lossless",
-						"exportQuality": 0.8,
-						"fileType": "image/png",
-						"imageSpriteId": 5017864,
-						"useCollisionPoly": true,
-						"imagePoints": [
-							{
-								"name": "Image Point 1",
-								"x": 0.8571428571428571,
-								"y": 0.5
-							}
-						],
-						"duration": 1,
-						"tag": ""
-					}
-				],
-				"sid": 265708671625444,
-				"name": "Gun",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

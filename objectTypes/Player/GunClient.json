@@ -50,6 +50,27 @@
 						],
 						"duration": 1,
 						"tag": ""
+					},
+					{
+						"width": 14,
+						"height": 10,
+						"originX": -2.142857142857143,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1089191,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.8571428571428571,
+								"y": 0.5
+							}
+						],
+						"duration": 1,
+						"tag": ""
 					}
 				],
 				"sid": 483906511122724,
@@ -72,6 +93,27 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 1551086,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.8571428571428571,
+								"y": 0.5
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 14,
+						"height": 10,
+						"originX": -2.142857142857143,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5239560,
 						"useCollisionPoly": true,
 						"imagePoints": [
 							{

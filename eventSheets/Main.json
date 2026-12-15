@@ -95,7 +95,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Upgrades"
+			"text": "Upgrades/Stats"
 		},
 		{
 			"eventType": "variable",
@@ -106,6 +106,26 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 210101494649952
+		},
+		{
+			"eventType": "variable",
+			"name": "ShotgunSpread",
+			"type": "number",
+			"initialValue": "15",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 876093025108269
+		},
+		{
+			"eventType": "variable",
+			"name": "BulletDamage",
+			"type": "number",
+			"initialValue": "50",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 386152414449427
 		},
 		{
 			"eventType": "comment",
@@ -2178,9 +2198,9 @@
 										},
 										{
 											"callFunction": "Boss Damage",
-											"sid": 416871573658554,
+											"sid": 282186787504652,
 											"parameters": [
-												"50"
+												"BulletDamage"
 											]
 										}
 									],
@@ -2413,60 +2433,6 @@
 										}
 									],
 									"sid": 340280550424144
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "on-peer-message",
-											"objectClass": "Multiplayer",
-											"sid": 456512741334985,
-											"parameters": {
-												"tag": "\"BulletH\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "spawn-another-object",
-											"objectClass": "GunOther",
-											"sid": 384437511824830,
-											"parameters": {
-												"object": "Bullet2",
-												"layer": "0",
-												"image-point": "1",
-												"create-hierarchy": false,
-												"template-name": "\"\""
-											}
-										},
-										{
-											"id": "set-animation",
-											"objectClass": "GunOther",
-											"sid": 290711704411096,
-											"parameters": {
-												"animation": "\"Shoot\"",
-												"from": "beginning"
-											}
-										},
-										{
-											"id": "set-animation",
-											"objectClass": "pew2",
-											"sid": 641424422486457,
-											"parameters": {
-												"animation": "\"pew\"",
-												"from": "beginning"
-											}
-										},
-										{
-											"id": "set-animation-frame",
-											"objectClass": "pew2",
-											"sid": 755376198999069,
-											"parameters": {
-												"frame-number": "0"
-											}
-										}
-									],
-									"sid": 211934083358263
 								},
 								{
 									"eventType": "block",
@@ -3202,12 +3168,6 @@
 											}
 										},
 										{
-											"id": "is-host",
-											"objectClass": "Multiplayer",
-											"sid": 369156707152144,
-											"isInverted": true
-										},
-										{
 											"id": "compare-eventvar",
 											"objectClass": "System",
 											"sid": 741104609497945,
@@ -3243,17 +3203,6 @@
 											}
 										},
 										{
-											"id": "send-message",
-											"objectClass": "Multiplayer",
-											"sid": 550549310012593,
-											"parameters": {
-												"peer-id": "\"\"",
-												"tag": "\"BulletH\"",
-												"message": "\"\"",
-												"mode": "reliable-ordered"
-											}
-										},
-										{
 											"id": "set-animation",
 											"objectClass": "GunClient",
 											"sid": 376045886574789,
@@ -3278,10 +3227,122 @@
 											"parameters": {
 												"frame-number": "0"
 											}
+										},
+										{
+											"callFunction": "SyncBullet",
+											"sid": 893859348465376,
+											"parameters": [
+												"0"
+											]
 										}
 									],
 									"sid": 991259245855769,
 									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 690150445303948,
+													"parameters": {
+														"variable": "Shotgun"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 467228447120581,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "spawn-another-object",
+															"objectClass": "GunClient",
+															"sid": 448530434606955,
+															"parameters": {
+																"object": "Bullet",
+																"layer": "0",
+																"image-point": "1",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 667486440573382,
+															"parameters": {
+																"seconds": "0.05",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "Bullet",
+															"sid": 839829041123114,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "Self.Bullet.AngleOfMotion+ShotgunSpread"
+															}
+														},
+														{
+															"callFunction": "SyncBullet",
+															"sid": 295402160244034,
+															"parameters": [
+																"Bullet.Bullet.AngleOfMotion"
+															]
+														}
+													],
+													"sid": 419442112389991
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "spawn-another-object",
+															"objectClass": "GunClient",
+															"sid": 999449816372352,
+															"parameters": {
+																"object": "Bullet",
+																"layer": "0",
+																"image-point": "1",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 879984647722700,
+															"parameters": {
+																"seconds": "0.05",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "Bullet",
+															"sid": 313187344322060,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "Self.Bullet.AngleOfMotion-ShotgunSpread"
+															}
+														},
+														{
+															"callFunction": "SyncBullet",
+															"sid": 894058219311584,
+															"parameters": [
+																"Bullet.Bullet.AngleOfMotion"
+															]
+														}
+													],
+													"sid": 595921164154179
+												}
+											]
+										},
 										{
 											"eventType": "block",
 											"conditions": [
@@ -3363,37 +3424,21 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "on-click",
-											"objectClass": "Mouse",
-											"sid": 486307424399110,
-											"parameters": {
-												"mouse-button": "left",
-												"click-type": "clicked"
-											}
-										},
-										{
-											"id": "is-host",
+											"id": "on-peer-message",
 											"objectClass": "Multiplayer",
-											"sid": 811002024626596
-										},
-										{
-											"id": "compare-eventvar",
-											"objectClass": "System",
-											"sid": 412461313621552,
+											"sid": 934510339678674,
 											"parameters": {
-												"variable": "Health",
-												"comparison": 4,
-												"value": "0"
+												"tag": "\"BulletH\""
 											}
 										}
 									],
 									"actions": [
 										{
 											"id": "spawn-another-object",
-											"objectClass": "GunClient",
-											"sid": 414043011096984,
+											"objectClass": "GunOther",
+											"sid": 234400558798200,
 											"parameters": {
-												"object": "Bullet",
+												"object": "Bullet2",
 												"layer": "0",
 												"image-point": "1",
 												"create-hierarchy": false,
@@ -3401,40 +3446,27 @@
 											}
 										},
 										{
-											"id": "shake",
-											"objectClass": "Camera",
-											"sid": 341064749037182,
-											"behaviorType": "ScrollTo",
-											"parameters": {
-												"magnitude": "5",
-												"duration": "0.1",
-												"mode": "reducing-magnitude"
-											}
-										},
-										{
-											"id": "broadcast-message",
-											"objectClass": "Multiplayer",
-											"sid": 931576279046600,
-											"parameters": {
-												"from-id": "\"\"",
-												"tag": "\"BulletH\"",
-												"message": "\"\"",
-												"mode": "reliable-ordered"
-											}
-										},
-										{
 											"id": "set-animation",
-											"objectClass": "GunClient",
-											"sid": 743262955508995,
+											"objectClass": "GunOther",
+											"sid": 435064211544976,
 											"parameters": {
 												"animation": "\"Shoot\"",
 												"from": "beginning"
 											}
 										},
 										{
+											"id": "set-angle-of-motion",
+											"objectClass": "Bullet2",
+											"sid": 322526626684387,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "int(Multiplayer.Message)"
+											}
+										},
+										{
 											"id": "set-animation",
-											"objectClass": "pew",
-											"sid": 880677627456853,
+											"objectClass": "pew2",
+											"sid": 152524479954584,
 											"parameters": {
 												"animation": "\"pew\"",
 												"from": "beginning"
@@ -3442,91 +3474,14 @@
 										},
 										{
 											"id": "set-animation-frame",
-											"objectClass": "pew",
-											"sid": 396360166265468,
+											"objectClass": "pew2",
+											"sid": 210037917061411,
 											"parameters": {
 												"frame-number": "0"
 											}
 										}
 									],
-									"sid": 608760397502338,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "is-between-angles",
-													"objectClass": "GunClient",
-													"sid": 891461659987268,
-													"parameters": {
-														"first-angle": "0",
-														"second-angle": "90"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle",
-													"objectClass": "GunClient",
-													"sid": 972767108057571,
-													"parameters": {
-														"angle": "Self.Angle-20"
-													}
-												}
-											],
-											"sid": 544201835235162
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "is-between-angles",
-													"objectClass": "GunClient",
-													"sid": 680148514090209,
-													"parameters": {
-														"first-angle": "90",
-														"second-angle": "270"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle",
-													"objectClass": "GunClient",
-													"sid": 592433356446123,
-													"parameters": {
-														"angle": "Self.Angle+20"
-													}
-												}
-											],
-											"sid": 916561878734937
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "is-between-angles",
-													"objectClass": "GunClient",
-													"sid": 538018811759523,
-													"parameters": {
-														"first-angle": "270",
-														"second-angle": "0"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-angle",
-													"objectClass": "GunClient",
-													"sid": 622094988455008,
-													"parameters": {
-														"angle": "Self.Angle-20"
-													}
-												}
-											],
-											"sid": 802073461024832
-										}
-									]
+									"sid": 468863405570888
 								}
 							],
 							"sid": 459810222468539
@@ -3621,6 +3576,30 @@
 								}
 							],
 							"sid": 903798855936804
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 903002517757341,
+									"parameters": {
+										"variable": "Shotgun"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "GunClient",
+									"sid": 244302668687120,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 915054052408067
 						}
 					],
 					"sid": 607344765223460
@@ -7304,6 +7283,78 @@
 			"isActiveOnStart": true,
 			"children": [
 				{
+					"functionName": "SyncBullet",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "AngleofMotion",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 645717061124866
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 528931329600989,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 265166132470012,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "send-message",
+									"objectClass": "Multiplayer",
+									"sid": 151019914177787,
+									"parameters": {
+										"peer-id": "\"\"",
+										"tag": "\"BulletH\"",
+										"message": "str(AngleofMotion)",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 840735277089459
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 322020579448253
+								}
+							],
+							"actions": [
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 851747385049509,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"BulletH\"",
+										"message": "str(AngleofMotion)",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 589794358814588
+						}
+					]
+				},
+				{
 					"functionName": "Loose",
 					"functionDescription": "",
 					"functionCategory": "",
@@ -7443,11 +7494,11 @@
 										{
 											"id": "compare-eventvar",
 											"objectClass": "System",
-											"sid": 437255453502662,
+											"sid": 511987926217506,
 											"parameters": {
 												"variable": "Boss",
 												"comparison": 0,
-												"value": "0"
+												"value": "1"
 											}
 										}
 									],
@@ -7470,11 +7521,11 @@
 										{
 											"id": "compare-eventvar",
 											"objectClass": "System",
-											"sid": 443256635556464,
+											"sid": 387568783213298,
 											"parameters": {
 												"variable": "Boss",
 												"comparison": 0,
-												"value": "1"
+												"value": "2"
 											}
 										}
 									],
@@ -7497,11 +7548,11 @@
 										{
 											"id": "compare-eventvar",
 											"objectClass": "System",
-											"sid": 709452808211378,
+											"sid": 240338116152822,
 											"parameters": {
 												"variable": "Boss",
 												"comparison": 0,
-												"value": "2"
+												"value": "3"
 											}
 										}
 									],
@@ -7524,11 +7575,11 @@
 										{
 											"id": "compare-eventvar",
 											"objectClass": "System",
-											"sid": 333008374373628,
+											"sid": 594179777403603,
 											"parameters": {
 												"variable": "Boss",
 												"comparison": 0,
-												"value": "3"
+												"value": "4"
 											}
 										}
 									],
@@ -7551,11 +7602,11 @@
 										{
 											"id": "compare-eventvar",
 											"objectClass": "System",
-											"sid": 940902826000517,
+											"sid": 506407436962019,
 											"parameters": {
 												"variable": "Boss",
 												"comparison": 0,
-												"value": "4"
+												"value": "5"
 											}
 										}
 									],

@@ -10,11 +10,6 @@
 			"behaviorId": "Bullet",
 			"name": "Bullet",
 			"sid": 212891341155048
-		},
-		{
-			"behaviorId": "solid",
-			"name": "Solid",
-			"sid": 771170685716838
 		}
 	],
 	"effectTypes": [],

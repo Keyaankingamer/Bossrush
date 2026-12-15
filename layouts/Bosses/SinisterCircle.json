@@ -340,13 +340,6 @@
 								"step": false,
 								"enabled": true
 							}
-						},
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
-							}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -392,13 +385,6 @@
 								"set-angle": true,
 								"step": false,
 								"enabled": true
-							}
-						},
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
 							}
 						}
 					},
