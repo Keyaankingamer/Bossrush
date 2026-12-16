@@ -259,6 +259,14 @@
 							"conditions": [],
 							"actions": [
 								{
+									"id": "stop",
+									"objectClass": "Audio",
+									"sid": 127967445418858,
+									"parameters": {
+										"tag": "\"Music\""
+									}
+								},
+								{
 									"id": "destroy",
 									"objectClass": "Bullet",
 									"sid": 735453529146614
@@ -281,6 +289,11 @@
 									"id": "destroy",
 									"objectClass": "KnightZone",
 									"sid": 828078718543373
+								},
+								{
+									"id": "destroy",
+									"objectClass": "ParasiteBiting",
+									"sid": 387005726439815
 								},
 								{
 									"id": "set-instvar-value",
@@ -327,10 +340,9 @@
 									"id": "play",
 									"objectClass": "Audio",
 									"sid": 740197366966136,
-									"disabled": true,
 									"parameters": {
 										"audio-file": {
-											"path": "SWOON"
+											"path": "Knight/SWOON"
 										},
 										"loop": "not-looping",
 										"volume": "0",
@@ -721,12 +733,32 @@
 									}
 								},
 								{
-									"id": "wait",
-									"objectClass": "System",
-									"sid": 499016881565115,
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 776998001460848,
 									"parameters": {
-										"seconds": "2",
-										"use-timescale": true
+										"audio-file": {
+											"path": "Knight/snd_knight_stretch"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 700288931057800,
+									"disabled": true,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knight_powerup_white"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
 									}
 								},
 								{
@@ -776,7 +808,7 @@
 								{
 									"id": "tween-two-properties",
 									"objectClass": "PurpleCircleThing",
-									"sid": 834646991545654,
+									"sid": 376036541783591,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"\"",
@@ -938,6 +970,20 @@
 									}
 								},
 								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 731138508227499,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knightroar"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
 									"id": "set-animation",
 									"objectClass": "RoaringKnightSpawn",
 									"sid": 991685382131459,
@@ -973,6 +1019,41 @@
 										"animation": "\"Prepare\"",
 										"from": "beginning"
 									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 295162522229423,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_weaponpull"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 803276197297995,
+									"parameters": {
+										"audio-file": {
+											"path": "30. Black Knife (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox(1)"
+										},
+										"loop": "looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"callFunction": "MusicToast",
+									"sid": 242476979435583,
+									"parameters": [
+										"\"Black Knife - Toby Fox\""
+									]
 								},
 								{
 									"id": "wait",

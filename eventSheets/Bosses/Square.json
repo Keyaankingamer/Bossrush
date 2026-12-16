@@ -883,6 +883,20 @@
 										"ping-pong": "no",
 										"repeat-count": "1"
 									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 661014935307701,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_jump(1)"
+										},
+										"loop": "not-looping",
+										"volume": "-10",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
 								}
 							],
 							"sid": 333584916473858
@@ -1449,6 +1463,20 @@
 												"image-point": "0",
 												"create-hierarchy": false,
 												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 796923585632509,
+											"parameters": {
+												"audio-file": {
+													"path": "LandingHeavy"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
 											}
 										},
 										{

@@ -178,6 +178,15 @@
 		},
 		{
 			"type": "behavior",
+			"id": "lgshake",
+			"name": "lg_Shake",
+			"author": "Luiz Gama, Kashin Ginn",
+			"bundled": true,
+			"version": "1.1.4.0",
+			"sdkVersion": 2
+		},
+		{
+			"type": "behavior",
 			"id": "salmanshh_pushoutsolid",
 			"name": "Push-Out and Slide",
 			"author": "SalmanShh",
@@ -316,7 +325,8 @@
 					"OrbExplode",
 					"Trans",
 					"Browser",
-					"PlayerShine"
+					"PlayerShine",
+					"Music"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -483,18 +493,602 @@
 		"sound": {
 			"items": [
 				{
-					"name": "SWOON.webm",
+					"name": "footstep_Marble_1.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 626726978925203,
+					"sid": 686751457520407,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "footstep_Marble_2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 129731529046062,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "footstep_Marble_3.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 776760448096967,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "footstep_Marble_4.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 156743985294782,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Shoot1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 455173573468771,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Dodge2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 248051532723801,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Dodge.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 724764497280104,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Steampunk Weapons - Shotgun 2 - Shot - 03.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 884734810909163,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Steampunk Weapons - Shotgun 2 - Shot - 05.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 858107073753507,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Dodge3.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 331956427133311,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "explosion.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 184479335971388,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "LandingHeavy.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 705333775693051,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_parry_fast_nodelay.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 836963191995089,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_power.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 292410170976402,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_select.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 842759167005266,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "parry-ultrakill.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 368864502209148,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "PunchSwoosh.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 642047334094149,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "universfield-wet-splat-impact-567197.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 334687566804341,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_locker.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 467356272576969,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "RailcannonFullClick.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 363140285513408,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "punch_projectile.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 323345341541592,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Dash1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 492687533151218,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Dash2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 165121619202142,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_jump(1).webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 405648367224059,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "undertale-spear-appearing.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 408243825628443,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Blood.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 213717707253752,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Blood2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 170895001359074,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Blood3.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 353662210217941,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Blood4.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 242334268873916,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "QuickTwirl.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 548807100566749,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "BloodHit1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 786262058859327,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "BloodHit2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 881427970311741,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "BloodHit3.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 978607760753071,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "BloodHit4.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 313746638906088,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "FleshEat.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 539382796053528,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "punch_grit_wet_impact_05.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 111736201385326,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_boost.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 953131334893631,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_glove_launch.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 513629353656578,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Filis.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 892146402411958,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "GORE_-_Head_Explode_6.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 137080695071009,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "HpGet.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 261051198331197,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Shoot2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 260509039653252,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_noise.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 107580901751126,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_item.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 289540998392404,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Eqiup.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 840803397767525,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "woosh.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 305864615048586,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "impact.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 967459545017764,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_weaponpull.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 830501001873113,
 					"file-info": {
 						"purpose": "none"
 					}
 				}
 			],
-			"subfolders": []
+			"subfolders": [
+				{
+					"items": [
+						{
+							"name": "SWOON.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 626726978925203,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_beam.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 689809050485227,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_boxbreak.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 283665764920244,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_cut.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 435541849197893,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_cut2.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 974207350427631,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_drawpower.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 170306454239211,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_fallingsword_big.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 271501827055701,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_hurt.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 383194714191300,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_hurtb.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 561104527131146,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_jump_quick.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 416284138550847,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_jump.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 988069611635109,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_laser.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 333993221209364,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_powerup_white.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 253221931818916,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_puff.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 229707822932210,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_pulse.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 710726901167473,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_pulse2.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 958653802912627,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_rotatingslash_line.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 605413361954902,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_star_explosion_close.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 645301005756265,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_stretch.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 880240537798735,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knightroar.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 957075515883298,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "snd_knight_teleport.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 542252406514979,
+							"file-info": {
+								"purpose": "none"
+							}
+						}
+					],
+					"subfolders": [],
+					"name": "Knight"
+				}
+			]
 		},
 		"music": {
-			"items": [],
+			"items": [
+				{
+					"name": "meganeko - The Cyber Grind (Ultrakill Soundtrack).webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 294511851822349,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "27. It’s TV Time! (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 580799009032151,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Unstoppable Force.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 579891774734211,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "30. Black Knife (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox(1).webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 568499243869784,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
 			"subfolders": []
 		},
 		"video": {

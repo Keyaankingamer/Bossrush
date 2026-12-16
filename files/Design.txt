@@ -50,7 +50,11 @@ after break
 
 12/16/2026 TASKS
 
-- Add sound effects (fun!!!)
+- Add sound effects for EVERYTHING (Intermission items, bosses, player, etc) ☑️
+- Add a music system with toasts and infinite playback ☑️
+
+12/17/2026 TASKS
+
 - Add spin and all functionallity relating to such (intermission item)
 - add one more normal boss
 - Improve intermission zone (target dummy, skip button, and controlled next)

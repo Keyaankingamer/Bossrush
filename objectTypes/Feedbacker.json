@@ -18,6 +18,11 @@
 			"behaviorId": "Tween",
 			"name": "Tween",
 			"sid": 857028838643654
+		},
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 715329525681616
 		}
 	],
 	"effectTypes": [],
@@ -36,6 +41,13 @@
 						"fileType": "image/png",
 						"imageSpriteId": 3503275,
 						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.8,
+								"y": 0.5333333333333333
+							}
+						],
 						"duration": 1,
 						"tag": ""
 					}

@@ -68,6 +68,20 @@
 					"parameters": {
 						"opacity": "0"
 					}
+				},
+				{
+					"id": "add-filter-effect",
+					"objectClass": "Audio",
+					"sid": 132906747190323,
+					"parameters": {
+						"tag": "\"Music\"",
+						"type": "low-pass",
+						"frequency": "200",
+						"detune": "0",
+						"q": "1",
+						"gain": "0",
+						"mix": "100"
+					}
 				}
 			],
 			"sid": 935340485653806
@@ -583,7 +597,36 @@
 							}
 						}
 					],
-					"sid": 787249870549596
+					"sid": 787249870549596,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 570807269771668
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 503854380145653,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_select"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 189971586742930
+						}
+					]
 				},
 				{
 					"eventType": "block",
@@ -678,6 +721,20 @@
 							"parameters": {
 								"variable": "Upgrades",
 								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 357179241125279,
+							"parameters": {
+								"audio-file": {
+									"path": "Eqiup"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
 							}
 						}
 					],
@@ -1077,9 +1134,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 293018865538275,
+											"sid": 176821936940150,
 											"parameters": {
-												"text": "\"Fast Feather\""
+												"text": "\"Electric Feather\""
 											}
 										}
 									],
@@ -1961,10 +2018,10 @@
 								{
 									"id": "compare-animation-frame",
 									"objectClass": "IntermissionItem",
-									"sid": 904928285807050,
+									"sid": 511208667448331,
 									"parameters": {
 										"comparison": 0,
-										"number": "3"
+										"number": "4"
 									}
 								}
 							],

@@ -284,6 +284,29 @@
 									],
 									"actions": [
 										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 460972923273752,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_parry_fast_nodelay"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"PP\""
+											}
+										},
+										{
+											"id": "set-playback-rate",
+											"objectClass": "Audio",
+											"sid": 711191227089610,
+											"parameters": {
+												"tag": "\"PP\"",
+												"playback-rate": "random(0.8,1,2)"
+											}
+										},
+										{
 											"id": "set-instvar-value",
 											"objectClass": "SinsiterCircle",
 											"sid": 759878627940195,
@@ -325,6 +348,29 @@
 										}
 									],
 									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 742419231133293,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_parry_fast_nodelay"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"PP\""
+											}
+										},
+										{
+											"id": "set-playback-rate",
+											"objectClass": "Audio",
+											"sid": 784133957935321,
+											"parameters": {
+												"tag": "\"PP\"",
+												"playback-rate": "random(0.8,1,2)"
+											}
+										},
 										{
 											"id": "set-instvar-value",
 											"objectClass": "SinsiterCircle",
@@ -368,6 +414,29 @@
 									],
 									"actions": [
 										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 429705608416792,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_parry_fast_nodelay"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"PP\""
+											}
+										},
+										{
+											"id": "set-playback-rate",
+											"objectClass": "Audio",
+											"sid": 600194582507577,
+											"parameters": {
+												"tag": "\"PP\"",
+												"playback-rate": "random(0.8,1,2)"
+											}
+										},
+										{
 											"id": "set-instvar-value",
 											"objectClass": "SinsiterCircle",
 											"sid": 843928141737931,
@@ -409,6 +478,29 @@
 										}
 									],
 									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 257687848385930,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_parry_fast_nodelay"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"PP\""
+											}
+										},
+										{
+											"id": "set-playback-rate",
+											"objectClass": "Audio",
+											"sid": 130608978177205,
+											"parameters": {
+												"tag": "\"PP\"",
+												"playback-rate": "random(0.8,1,2)"
+											}
+										},
 										{
 											"id": "set-instvar-value",
 											"objectClass": "SinsiterCircle",
@@ -468,6 +560,20 @@
 									"behaviorType": "MoveTo",
 									"parameters": {
 										"enabled": true
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 414688416933395,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_boost"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
 									}
 								}
 							],
@@ -650,6 +756,20 @@
 															}
 														},
 														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 652106910915291,
+															"parameters": {
+																"audio-file": {
+																	"path": "snd_glove_launch"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
+															}
+														},
+														{
 															"id": "wait",
 															"objectClass": "System",
 															"sid": 936555214522836,
@@ -720,6 +840,20 @@
 																"object": "MultiplayerPlayer",
 																"image-point": "0",
 																"mode": "direct"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 786135796733460,
+															"parameters": {
+																"audio-file": {
+																	"path": "snd_glove_launch"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
 															}
 														},
 														{
@@ -1207,6 +1341,254 @@
 				}
 			],
 			"sid": 767496949411226
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Feedbacker",
+					"sid": 272717581344050,
+					"parameters": {
+						"object": "SinsiterCircle"
+					}
+				},
+				{
+					"id": "compare-opacity",
+					"objectClass": "Feedbacker",
+					"sid": 614616025879586,
+					"parameters": {
+						"comparison": 4,
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "SinsiterCircle",
+					"sid": 710174748285364,
+					"parameters": {
+						"instance-variable": "Attack",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "fuck yeah this is awesome minos punch parry typs"
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "SinsiterCircle",
+					"sid": 901382158271530,
+					"parameters": {
+						"instance-variable": "TrajX",
+						"value": "-cos(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "SinsiterCircle",
+					"sid": 756185035469046,
+					"parameters": {
+						"instance-variable": "TrajY",
+						"value": "-sin(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "SinsiterCircle",
+					"sid": 960544350494616,
+					"parameters": {
+						"instance-variable": "Attack",
+						"value": "0"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 758009187040364,
+					"parameters": {
+						"audio-file": {
+							"path": "punch_projectile"
+						},
+						"loop": "not-looping",
+						"volume": "-10",
+						"stereo-pan": "0",
+						"tag-optional": "\"\""
+					}
+				},
+				{
+					"id": "shake",
+					"objectClass": "Camera",
+					"sid": 811946831679798,
+					"behaviorType": "ScrollTo",
+					"parameters": {
+						"magnitude": "20",
+						"duration": "0.4",
+						"mode": "reducing-magnitude"
+					}
+				},
+				{
+					"callFunction": "Boss Damage",
+					"sid": 230820678575702,
+					"parameters": [
+						"300",
+						true
+					]
+				}
+			],
+			"sid": 505268689509018,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 993793443899003,
+							"parameters": {
+								"variable": "Health",
+								"value": "2"
+							}
+						},
+						{
+							"callFunction": "Send Message",
+							"sid": 406351836714541,
+							"parameters": [
+								"\"Hurt\"",
+								"str(-2)"
+							]
+						},
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 494192963704600,
+							"parameters": {
+								"object": "Player",
+								"time-scale": "0.00001"
+							}
+						},
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 711607660002913,
+							"parameters": {
+								"object": "Feedbacker",
+								"time-scale": "0.00001"
+							}
+						},
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 347688627538837,
+							"parameters": {
+								"object": "ORB",
+								"time-scale": "0.00001"
+							}
+						},
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 898573622346686,
+							"parameters": {
+								"object": "SinsiterCircle",
+								"time-scale": "0.00001"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 260231067744239,
+							"parameters": {
+								"seconds": "0.15",
+								"use-timescale": false
+							}
+						},
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 682107626484638,
+							"parameters": {
+								"object": "SinsiterCircle",
+								"time-scale": "1"
+							}
+						},
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 558391434880832,
+							"parameters": {
+								"object": "ORB",
+								"time-scale": "1"
+							}
+						},
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 967775424894903,
+							"parameters": {
+								"object": "Player",
+								"time-scale": "1"
+							}
+						},
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 804815879832536,
+							"parameters": {
+								"object": "Feedbacker",
+								"time-scale": "1"
+							}
+						}
+					],
+					"sid": 662395430376588
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Feedbacker",
+							"sid": 270276096352791,
+							"parameters": {
+								"instance-variable": "Other"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "PARRY",
+							"sid": 577896114488522,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 435682183888334,
+							"parameters": {
+								"seconds": "0.15",
+								"use-timescale": false
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "PARRY",
+							"sid": 113937402737064,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						}
+					],
+					"sid": 877117509462207
+				}
+			]
 		}
 	],
 	"sid": 586998744601195
