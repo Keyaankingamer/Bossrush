@@ -20,13 +20,13 @@ For this first pretty plain boss I think it's better if I keep it mostly simple.
 
 I think for now I'll design everything around each boss having it's own layout.
 
-12/13/2026 TASKS (I might not do this everytime im just keeping myself organized for now)
+12/13/2026 TASKS ☑️
 
 - Add singeplayer support ☑️
 - Improve multiplayer ☑️
 - Add death/fail screen design ☑️
 
-12/14/2026 TASKS
+12/14/2026 TASKS ☑️
 
 - Add Death screen animations ☑️
 - Add death screen functionallity ☑️
@@ -39,7 +39,7 @@ after break
 
 - Organize all code ☑️
 
-12/15/2026 TASKS
+12/15/2026 TASKS ☑️
 
 - Add shotgun and all functionality related to such (intermission item) ☑️
 - Add dash and all functionallity related to such (intermission item) ☑️
@@ -48,13 +48,19 @@ after break
 (I decided to do this one a day early)
 - Add feedbacker and all functionallity relating to such (intermission item) ☑️
 
-12/16/2026 TASKS
+12/16/2026 TASKS ☑️
 
 - Add sound effects for EVERYTHING (Intermission items, bosses, player, etc) ☑️
 - Add a music system with toasts and infinite playback ☑️
 
 12/17/2026 TASKS
 
-- Add spin and all functionallity relating to such (intermission item)
 - add one more normal boss
+- fully code and add functionallity for The Roaring Knight boss fight
+
+12/18/2026 TASKS
+
+- Add spin and all functionallity relating to such (intermission item)
+- Add brick and all functionallity relating to such (intermission item) (semi usless without feedbacker, can be thrown with right click and by itself simply does heavy damage on a cooldown, with feedbacker allows you to parry it doing LARGE damage)
+- Add slam and all functionallity relating to such (intermission item) (this includes a jump and Z elevation system)
 - Improve intermission zone (target dummy, skip button, and controlled next)
