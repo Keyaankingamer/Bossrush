@@ -53,12 +53,12 @@ after break
 - Add sound effects for EVERYTHING (Intermission items, bosses, player, etc) ☑️
 - Add a music system with toasts and infinite playback ☑️
 
-12/17/2026 TASKS
+12/18/2026 TASKS
 
 - add one more normal boss
 - fully code and add functionallity for The Roaring Knight boss fight
 
-12/18/2026 TASKS
+12/19/2026 TASKS
 
 - Add spin and all functionallity relating to such (intermission item)
 - Add brick and all functionallity relating to such (intermission item) (semi usless without feedbacker, can be thrown with right click and by itself simply does heavy damage on a cooldown, with feedbacker allows you to parry it doing LARGE damage)

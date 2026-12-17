@@ -1772,10 +1772,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 232188815465068,
+									"sid": 324457974581908,
 									"parameters": {
 										"variable": "BulletDamage",
-										"value": "25"
+										"value": "10"
 									}
 								}
 							],

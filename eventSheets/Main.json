@@ -245,9 +245,19 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "BulletSpeed",
+			"type": "number",
+			"initialValue": "850",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 920958011980745
+		},
+		{
+			"eventType": "variable",
 			"name": "BulletDamage",
 			"type": "number",
-			"initialValue": "50",
+			"initialValue": "25",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -769,6 +779,14 @@
 					"parameters": {
 						"opacity": "0"
 					}
+				},
+				{
+					"callFunction": "Send Message",
+					"sid": 923848855025609,
+					"parameters": [
+						"\"BulletSpeed\"",
+						"str(BulletSpeed)"
+					]
 				}
 			],
 			"sid": 286021674849775,
@@ -2442,6 +2460,75 @@
 							"description": "like a shot to my heart 😔😔😔",
 							"isActiveOnStart": true,
 							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-peer-message",
+											"objectClass": "Multiplayer",
+											"sid": 131927350341428,
+											"parameters": {
+												"tag": "\"BulletSpeed\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 627175966020769,
+											"parameters": {
+												"instance-variable": "BulletSpeed",
+												"value": "float(Multiplayer.Message)"
+											}
+										}
+									],
+									"sid": 827776078599616
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "Bullet2",
+											"sid": 491331902107196
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "Bullet2",
+											"sid": 620158659145140,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "MultiplayerPlayer.BulletSpeed"
+											}
+										}
+									],
+									"sid": 597441410541649
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "Bullet",
+											"sid": 228136523750164
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "Bullet",
+											"sid": 534139121940995,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "BulletSpeed"
+											}
+										}
+									],
+									"sid": 645959465444745
+								},
 								{
 									"eventType": "block",
 									"conditions": [
@@ -10162,121 +10249,176 @@
 									"parameters": {
 										"state": "active"
 									}
-								},
-								{
-									"id": "wait",
-									"objectClass": "System",
-									"sid": 909738351342508,
-									"parameters": {
-										"seconds": "6",
-										"use-timescale": true
-									}
-								},
-								{
-									"id": "play",
-									"objectClass": "Audio",
-									"sid": 515483456708580,
-									"parameters": {
-										"audio-file": {
-											"path": "GORE_-_Head_Explode_6"
-										},
-										"loop": "not-looping",
-										"volume": "0",
-										"stereo-pan": "0",
-										"tag-optional": "\"\""
-									}
-								},
-								{
-									"id": "destroy",
-									"objectClass": "Boss",
-									"sid": 443948483784230
-								},
-								{
-									"id": "tween-one-property",
-									"objectClass": "BossHealth2",
-									"sid": 931799866686407,
-									"behaviorType": "Tween",
-									"parameters": {
-										"tags": "\"\"",
-										"property": "offsetWidth",
-										"end-value": "0",
-										"time": "1",
-										"ease": "easeoutexpo",
-										"destroy-on-complete": "yes",
-										"loop": "no",
-										"ping-pong": "no",
-										"repeat-count": "1"
-									}
-								},
-								{
-									"id": "tween-one-property",
-									"objectClass": "BossName",
-									"sid": 521702161022441,
-									"behaviorType": "Tween",
-									"parameters": {
-										"tags": "\"\"",
-										"property": "offsetWidth",
-										"end-value": "0",
-										"time": "1",
-										"ease": "easeoutexpo",
-										"destroy-on-complete": "yes",
-										"loop": "no",
-										"ping-pong": "no",
-										"repeat-count": "1"
-									}
 								}
 							],
 							"sid": 634280293441814,
 							"children": [
 								{
 									"eventType": "block",
-									"conditions": [
-										{
-											"id": "repeat",
-											"objectClass": "System",
-											"sid": 336665610751474,
-											"parameters": {
-												"count": "200"
-											}
-										}
-									],
+									"conditions": [],
 									"actions": [
 										{
-											"id": "spawn-another-object",
-											"objectClass": "Boss",
-											"sid": 641947335549069,
+											"id": "set-time-scale",
+											"objectClass": "System",
+											"sid": 721940636591882,
 											"parameters": {
-												"object": "Blood",
-												"layer": "0",
-												"image-point": "0",
-												"create-hierarchy": false,
-												"template-name": "\"\""
+												"time-scale": "0.01"
 											}
 										},
 										{
-											"id": "set-vector-x",
-											"objectClass": "Blood",
-											"sid": 163902942244628,
-											"behaviorType": "Platform",
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 834374721969695,
 											"parameters": {
-												"vector-x": "random(-1200,1200)"
+												"audio-file": {
+													"path": "gargamel10-sword-slashing-game-sound-effect-1-379228"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
 											}
 										},
 										{
-											"id": "set-vector-y",
-											"objectClass": "Blood",
-											"sid": 726827334254250,
-											"behaviorType": "Platform",
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 423349329844767,
 											"parameters": {
-												"vector-y": "random(-1200,800)"
+												"seconds": "0.30",
+												"use-timescale": true
 											}
 										},
 										{
-											"callFunction": "BossKilled",
-											"sid": 999169428095816
+											"id": "set-time-scale",
+											"objectClass": "System",
+											"sid": 815457260019978,
+											"parameters": {
+												"time-scale": "1"
+											}
 										}
 									],
-									"sid": 447591025484626
+									"sid": 507425708177647
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 817196572830406,
+											"parameters": {
+												"seconds": "6",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 957926884318000,
+											"parameters": {
+												"audio-file": {
+													"path": "GORE_-_Head_Explode_6"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "Boss",
+											"sid": 798829637696348
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "BossHealth2",
+											"sid": 623241311347318,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetWidth",
+												"end-value": "0",
+												"time": "1",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "yes",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "BossName",
+											"sid": 514098127742361,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetWidth",
+												"end-value": "0",
+												"time": "1",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "yes",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 790061356128970,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "repeat",
+													"objectClass": "System",
+													"sid": 397774341917007,
+													"parameters": {
+														"count": "200"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Boss",
+													"sid": 617451386204811,
+													"parameters": {
+														"object": "Blood",
+														"layer": "0",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-vector-x",
+													"objectClass": "Blood",
+													"sid": 377224019107014,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-x": "random(-1200,1200)"
+													}
+												},
+												{
+													"id": "set-vector-y",
+													"objectClass": "Blood",
+													"sid": 625750062248630,
+													"behaviorType": "Platform",
+													"parameters": {
+														"vector-y": "random(-1200,800)"
+													}
+												},
+												{
+													"callFunction": "BossKilled",
+													"sid": 537401595587866
+												}
+											],
+											"sid": 875900463127501
+										}
+									]
 								}
 							]
 						},

@@ -1380,7 +1380,8 @@
 						"DashCooldown": false,
 						"SynCircle": false,
 						"Parasite": false,
-						"Feedbacker": false
+						"Feedbacker": false,
+						"BulletSpeed": 0
 					},
 					"behaviors": {
 						"Tween": {

@@ -67,6 +67,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 289792210578009
+		},
+		{
+			"name": "BulletSpeed",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 216884870818721
 		}
 	],
 	"behaviorTypes": [

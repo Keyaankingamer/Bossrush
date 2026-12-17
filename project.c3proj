@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 51500,
+	"savedWithRelease": 51502,
 	"name": "Multiplayer Bossrush Shooter",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -872,6 +872,14 @@
 					"name": "snd_weaponpull.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 830501001873113,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "gargamel10-sword-slashing-game-sound-effect-1-379228.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 961790218495011,
 					"file-info": {
 						"purpose": "none"
 					}
