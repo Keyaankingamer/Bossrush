@@ -217,6 +217,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "blurvertical",
+			"name": "Blur vertical",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "federicoCalchera_Gradient",
 			"name": "Gradient",
 			"author": "Federico Calchera",
@@ -291,18 +298,8 @@
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
 		"items": [
-			"SynergyZone",
-			"Feedbacker",
-			"PARRY",
-			"BossKill",
-			"RoaringKnightStarstream",
-			"KnightStarstreamViewable",
-			"RoaringKnightLines",
-			"KnightWhiteThing",
-			"StarBullet",
-			"StarBulletExplode",
-			"StarChildren",
-			"Dummy"
+			"KnightSword",
+			"KnightSwordSlash"
 		],
 		"subfolders": [
 			{
@@ -314,7 +311,6 @@
 					"BossHealth",
 					"BossHealth2",
 					"BossHealthSemi",
-					"BossHitbox",
 					"BOSSZONE",
 					"BossName",
 					"caboom",
@@ -367,7 +363,9 @@
 					"Shotgun",
 					"SmokeDeath",
 					"SmokeRun",
-					"ParasiteBiting"
+					"ParasiteBiting",
+					"Feedbacker",
+					"SynergyZone"
 				],
 				"subfolders": [],
 				"name": "Player"
@@ -387,7 +385,10 @@
 				"name": "Presets"
 			},
 			{
-				"items": [],
+				"items": [
+					"BossHitbox",
+					"BossKill"
+				],
 				"subfolders": [
 					{
 						"items": [
@@ -408,7 +409,15 @@
 							"RoaringKnightSpawn",
 							"SlashDeltarune",
 							"SWOON",
-							"TesterTesticleFake"
+							"TesterTesticleFake",
+							"KnightStarstreamViewable",
+							"KnightWhiteThing",
+							"PARRY",
+							"RoaringKnightLines",
+							"RoaringKnightStarstream",
+							"StarBullet",
+							"StarBulletExplode",
+							"StarChildren"
 						],
 						"subfolders": [],
 						"name": "TheKnight"
