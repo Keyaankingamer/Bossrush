@@ -25,6 +25,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 236040203016737
+		},
+		{
+			"name": "Phase2",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 819111046083493
 		}
 	],
 	"behaviorTypes": [
@@ -1357,6 +1364,91 @@
 				"sid": 271446434393876,
 				"name": "SlashBarrage",
 				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
+			},
+			{
+				"frames": [
+					{
+						"width": 70,
+						"height": 82,
+						"originX": 0.4,
+						"originY": 0.1951219512195122,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3211310,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 3.1686011904761906,
+								"y": 0.7275914634146342
+							},
+							{
+								"name": "Image Point 2",
+								"x": 4.3309523809523816,
+								"y": 0.7398207135056424
+							},
+							{
+								"name": "Mouth",
+								"x": 0.34285714285714286,
+								"y": 0.23170731707317074
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 69,
+						"height": 80,
+						"originX": 0.391304347826087,
+						"originY": 0.175,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8665600,
+						"collisionPoly": {
+							"points": [
+								0.014492753623188406,
+								0,
+								1,
+								0,
+								1,
+								1,
+								0.014492753623188406,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 2.1420591787439616,
+								"y": 0.7207812500000002
+							},
+							{
+								"name": "Image Point 2",
+								"x": 3.321256038647343,
+								"y": 0.7333162313432834
+							},
+							{
+								"name": "Mouth",
+								"x": 0.3333333333333333,
+								"y": 0.2
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 257876463078651,
+				"name": "Laugh",
+				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,

@@ -1,0 +1,55 @@
+{
+	"name": "KnightBladeWarning",
+	"plugin-id": "Sprite",
+	"sid": 425780887343318,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 636802576824264
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_GradientAlpha",
+			"name": "GradientAlpha"
+		},
+		{
+			"effectId": "federicoCalchera_GradientAlpha",
+			"name": "GradientAlpha2"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6163609,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 407270611582473,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

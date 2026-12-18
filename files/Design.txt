@@ -55,16 +55,20 @@ after break
 
 12/18/2026 TASKS
 
-- Add An Actual Gun☑️
-- fully code and add functionallity for The Roaring Knight boss fight
+- Add An Actual Gun ☑️
+- fully code and add functionallity for The Roaring Knight boss fight phase 1 ☑️
 
 12/19/2026 TASKS
 
+- fully code and add functionallity for The Roaring Knight boss fight phase 2 
 - add one more normal boss
+
+12/20/2026 TASKS
+
 - Add spin and all functionallity relating to such (intermission item)
 - Add brick and all functionallity relating to such (intermission item) (semi usless without feedbacker, can be thrown with right click and by itself simply does heavy damage on a cooldown, with feedbacker allows you to parry it doing LARGE damage)
 
-12/20/2026 TASKS
+12/21/2026 TASKS
 
 - Add slam and all functionallity relating to such (intermission item) (this includes a jump and Z elevation system)
 - Improve intermission zone (target dummy, skip button, and controlled next)

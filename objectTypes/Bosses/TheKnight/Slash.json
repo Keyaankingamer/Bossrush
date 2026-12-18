@@ -1,0 +1,34 @@
+{
+	"name": "Slash",
+	"plugin-id": "TiledBg",
+	"sid": 684845126922739,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 933579645074865
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "glowhorizontal",
+			"name": "GlowHorizontal"
+		}
+	],
+	"image": {
+		"width": 28,
+		"height": 60,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 5294314,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

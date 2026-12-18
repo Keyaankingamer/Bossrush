@@ -298,8 +298,7 @@
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
 		"items": [
-			"KnightSword",
-			"KnightSwordSlash"
+			"DEBUG"
 		],
 		"subfolders": [
 			{
@@ -417,7 +416,14 @@
 							"RoaringKnightStarstream",
 							"StarBullet",
 							"StarBulletExplode",
-							"StarChildren"
+							"StarChildren",
+							"KnightBlade",
+							"KnightBladeWarning",
+							"KnightMouth",
+							"KnightSword",
+							"KnightSwordSlash",
+							"Slash",
+							"StarChildrenAfterimage"
 						],
 						"subfolders": [],
 						"name": "TheKnight"

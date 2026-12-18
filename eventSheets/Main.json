@@ -1483,6 +1483,7 @@
 					"id": "set-width",
 					"objectClass": "Health2",
 					"sid": 290011186597252,
+					"disabled": true,
 					"parameters": {
 						"width": "50 * (HealthP2 / MultiplayerPlayer.MaxHealth)"
 					}
@@ -1491,6 +1492,7 @@
 					"id": "set-width",
 					"objectClass": "Health",
 					"sid": 602886940918751,
+					"disabled": true,
 					"parameters": {
 						"width": "50 * (Health / MaxHealth)"
 					}
@@ -1546,6 +1548,26 @@
 			],
 			"sid": 326223943993714,
 			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 705245424893541,
+					"parameters": {
+						"interval-seconds": "30"
+					}
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "SyncStats",
+					"sid": 570262555265564
+				}
+			],
+			"sid": 327269074922095
 		},
 		{
 			"eventType": "group",
