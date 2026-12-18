@@ -887,13 +887,13 @@
 								{
 									"id": "play",
 									"objectClass": "Audio",
-									"sid": 661014935307701,
+									"sid": 996000480365490,
 									"parameters": {
 										"audio-file": {
 											"path": "snd_jump(1)"
 										},
 										"loop": "not-looping",
-										"volume": "-10",
+										"volume": "0",
 										"stereo-pan": "0",
 										"tag-optional": "\"\""
 									}

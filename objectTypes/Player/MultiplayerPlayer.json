@@ -74,6 +74,20 @@
 			"desc": "",
 			"show": true,
 			"sid": 216884870818721
+		},
+		{
+			"name": "MaxHealth",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 750184771542213
+		},
+		{
+			"name": "Cone",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 767176755778075
 		}
 	],
 	"behaviorTypes": [

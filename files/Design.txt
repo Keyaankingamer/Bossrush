@@ -55,8 +55,9 @@ after break
 
 12/18/2026 TASKS
 
-- add one more normal boss
+- Add An Actual Gun☑️
 - fully code and add functionallity for The Roaring Knight boss fight
+- add one more normal boss
 
 12/19/2026 TASKS
 

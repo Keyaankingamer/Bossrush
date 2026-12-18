@@ -58,7 +58,7 @@
 			"name": "DashCooldown",
 			"type": "boolean",
 			"desc": "",
-			"show": true,
+			"show": false,
 			"sid": 985539683724765
 		}
 	],

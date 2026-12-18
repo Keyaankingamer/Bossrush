@@ -94,6 +94,16 @@
 			"sid": 273612180946410
 		},
 		{
+			"eventType": "variable",
+			"name": "MaxHealth",
+			"type": "number",
+			"initialValue": "100",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 883025751674481
+		},
+		{
 			"eventType": "comment",
 			"text": "Boss"
 		},
@@ -262,6 +272,16 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 619697289353715
+		},
+		{
+			"eventType": "variable",
+			"name": "ActualGun",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 841708037658240
 		},
 		{
 			"eventType": "comment",
@@ -779,14 +799,6 @@
 					"parameters": {
 						"opacity": "0"
 					}
-				},
-				{
-					"callFunction": "Send Message",
-					"sid": 923848855025609,
-					"parameters": [
-						"\"BulletSpeed\"",
-						"str(BulletSpeed)"
-					]
 				}
 			],
 			"sid": 286021674849775,
@@ -1378,17 +1390,17 @@
 				{
 					"id": "set-width",
 					"objectClass": "Health2",
-					"sid": 225403991558208,
+					"sid": 490794833138156,
 					"parameters": {
-						"width": "HealthP2/2"
+						"width": "50 * (HealthP2 / MultiplayerPlayer.MaxHealth)"
 					}
 				},
 				{
 					"id": "set-width",
 					"objectClass": "Health",
-					"sid": 132911169767915,
+					"sid": 496969018852270,
 					"parameters": {
-						"width": "Health/2"
+						"width": "50 * (Health / MaxHealth)"
 					}
 				},
 				{
@@ -1431,6 +1443,109 @@
 				}
 			],
 			"sid": 428485021330231
+		},
+		{
+			"functionName": "SyncStats",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"callFunction": "Send Message",
+					"sid": 901586760573509,
+					"parameters": [
+						"\"MaxHealth\"",
+						"str(MaxHealth)"
+					]
+				},
+				{
+					"callFunction": "Send Message",
+					"sid": 698862667061449,
+					"parameters": [
+						"\"Cone\"",
+						"str(Shotgun)"
+					]
+				},
+				{
+					"callFunction": "Send Message",
+					"sid": 458570337674607,
+					"parameters": [
+						"\"BulletSpeed\"",
+						"str(BulletSpeed)"
+					]
+				},
+				{
+					"id": "set-width",
+					"objectClass": "Health2",
+					"sid": 290011186597252,
+					"parameters": {
+						"width": "50 * (HealthP2 / MultiplayerPlayer.MaxHealth)"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "Health",
+					"sid": 602886940918751,
+					"parameters": {
+						"width": "50 * (Health / MaxHealth)"
+					}
+				}
+			],
+			"sid": 870770483467174,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 781778283739914,
+							"parameters": {
+								"variable": "Feedbacker"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Send Message",
+							"sid": 226010434246306,
+							"parameters": [
+								"\"Feedbacker\"",
+								"\"\""
+							]
+						}
+					],
+					"sid": 901413731041739
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 737564570432896
+				},
+				{
+					"id": "on-peer-connected",
+					"objectClass": "Multiplayer",
+					"sid": 836957835071623
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "SyncStats",
+					"sid": 559552253394053
+				}
+			],
+			"sid": 326223943993714,
+			"isOrBlock": true
 		},
 		{
 			"eventType": "group",
@@ -3676,6 +3791,54 @@
 												{
 													"id": "compare-boolean-eventvar",
 													"objectClass": "System",
+													"sid": 951252298286762,
+													"parameters": {
+														"variable": "Shotgun"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 854534942948305,
+													"parameters": {
+														"variable": "ActualGun"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 719993934948393,
+													"parameters": {
+														"audio-file": {
+															"path": "u_62htdrvg4y-gun-shot-359196"
+														},
+														"loop": "not-looping",
+														"volume": "-20",
+														"stereo-pan": "-10",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 190771541305238,
+													"parameters": {
+														"tag": "\"SG\"",
+														"playback-rate": "random(0.8,1.2)"
+													}
+												}
+											],
+											"sid": 213324594513998
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
 													"sid": 690150445303948,
 													"parameters": {
 														"variable": "Shotgun"
@@ -4173,6 +4336,57 @@
 								}
 							],
 							"sid": 915054052408067
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 723339538082482,
+									"parameters": {
+										"instance-variable": "Cone",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "GunOther",
+									"sid": 873824421409866,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 567642111864452
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 425639090405039,
+									"parameters": {
+										"tag": "\"Cone\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 415155156205559,
+									"parameters": {
+										"instance-variable": "Cone",
+										"value": "int(Multiplayer.Message)"
+									}
+								}
+							],
+							"sid": 971324888003854
 						}
 					],
 					"sid": 607344765223460
@@ -4188,13 +4402,38 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 543141425244689,
+									"parameters": {
+										"tag": "\"MaxHealth\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 581162651894188,
+									"parameters": {
+										"instance-variable": "MaxHealth",
+										"value": "float(Multiplayer.Message)"
+									}
+								}
+							],
+							"sid": 499983637886342
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 713369177182507,
+									"sid": 332140559034148,
 									"parameters": {
 										"variable": "Health",
 										"comparison": 4,
-										"value": "100"
+										"value": "MaxHealth"
 									}
 								}
 							],
@@ -4202,10 +4441,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 265316400122999,
+									"sid": 241209372607384,
 									"parameters": {
 										"variable": "Health",
-										"value": "100"
+										"value": "MaxHealth"
 									}
 								}
 							],
@@ -4217,11 +4456,11 @@
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 517707906940649,
+									"sid": 718124717019526,
 									"parameters": {
 										"variable": "HealthP2",
 										"comparison": 4,
-										"value": "100"
+										"value": "MultiplayerPlayer.MaxHealth"
 									}
 								}
 							],
@@ -4229,10 +4468,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 535929174853095,
+									"sid": 380654653409701,
 									"parameters": {
 										"variable": "HealthP2",
-										"value": "100"
+										"value": "MultiplayerPlayer.MaxHealth"
 									}
 								}
 							],
@@ -6087,34 +6326,6 @@
 									"id": "destroy",
 									"objectClass": "MultiplayerPlayer",
 									"sid": 401224142525681
-								},
-								{
-									"id": "play",
-									"objectClass": "Audio",
-									"sid": 558556913001643,
-									"parameters": {
-										"audio-file": {
-											"path": "GORE_-_Head_Explode_6"
-										},
-										"loop": "not-looping",
-										"volume": "0",
-										"stereo-pan": "0",
-										"tag-optional": "\"\""
-									}
-								},
-								{
-									"id": "play",
-									"objectClass": "Audio",
-									"sid": 203332416314544,
-									"parameters": {
-										"audio-file": {
-											"path": "GORE_-_Head_Explode_6"
-										},
-										"loop": "not-looping",
-										"volume": "0",
-										"stereo-pan": "0",
-										"tag-optional": "\"\""
-									}
 								}
 							],
 							"sid": 426204001643644,
@@ -6164,6 +6375,33 @@
 										}
 									],
 									"sid": 112683355282522
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-on-screen",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 915908596505638
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 441912083997375,
+											"parameters": {
+												"audio-file": {
+													"path": "GORE_-_Head_Explode_6"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										}
+									],
+									"sid": 178162343858613
 								}
 							]
 						},
@@ -12331,14 +12569,6 @@
 									"parameters": {
 										"opacity": "0"
 									}
-								},
-								{
-									"callFunction": "Send Message",
-									"sid": 399362493508428,
-									"parameters": [
-										"\"Feedbacker\"",
-										"\"\""
-									]
 								}
 							],
 							"sid": 683280687400187

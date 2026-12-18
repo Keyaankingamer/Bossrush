@@ -980,6 +980,39 @@
 								}
 							],
 							"sid": 929489617624121
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 737455199098126,
+									"parameters": {
+										"variable": "ActualGun"
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 437764164110865,
+									"parameters": {
+										"comparison": 0,
+										"number": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 659415461372225,
+									"parameters": {
+										"frame-number": "random(0,Self.AnimationFrameCount)"
+									}
+								}
+							],
+							"sid": 896288471919462
 						}
 					]
 				},
@@ -1672,6 +1705,94 @@
 									"sid": 989923366658264
 								}
 							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 176626984471762,
+									"parameters": {
+										"comparison": 0,
+										"number": "5"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 637682943596185,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 901302959005483,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 150692169880602,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 397406502114307,
+											"parameters": {
+												"text": "\"An Actual Gun\""
+											}
+										}
+									],
+									"sid": 582796369472592
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 954154983218430,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 378367918292412,
+											"parameters": {
+												"text": "\"Increases bullet speed and damage greatly, though splits max health in half\""
+											}
+										}
+									],
+									"sid": 133773895419689
+								}
+							]
 						}
 					]
 				},
@@ -2085,6 +2206,83 @@
 									"sid": 477438854280226
 								}
 							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 403511834346282,
+									"parameters": {
+										"comparison": 0,
+										"number": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "An Actual Gun (ActualGun)"
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 276901993553815,
+									"parameters": {
+										"variable": "ActualGun",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 362180060954609,
+									"parameters": {
+										"variable": "BulletDamage",
+										"value": "80"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 126967970899410,
+									"parameters": {
+										"variable": "BulletSpeed",
+										"value": "3000"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 517540942229209,
+									"parameters": {
+										"variable": "MaxHealth",
+										"value": "MaxHealth/2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 556259602007431,
+									"parameters": {
+										"variable": "Health",
+										"value": "MaxHealth/2"
+									}
+								}
+							],
+							"sid": 650673057709811
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"callFunction": "SyncStats",
+									"sid": 463135588625400
+								}
+							],
+							"sid": 234627597544176
 						}
 					]
 				}

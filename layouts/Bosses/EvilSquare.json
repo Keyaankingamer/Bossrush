@@ -1791,7 +1791,9 @@
 						"SynCircle": false,
 						"Parasite": false,
 						"Feedbacker": false,
-						"BulletSpeed": 0
+						"BulletSpeed": 0,
+						"MaxHealth": 100,
+						"Cone": 0
 					},
 					"behaviors": {
 						"Tween": {
