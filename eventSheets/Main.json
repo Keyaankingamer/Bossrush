@@ -10454,6 +10454,24 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "on-any-animation-finished",
+									"objectClass": "BossKill",
+									"sid": 648751003295396
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "BossKill",
+									"sid": 983203229835980
+								}
+							],
+							"sid": 940041631125461
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
 									"sid": 125454300177340,
@@ -10518,12 +10536,24 @@
 											}
 										},
 										{
+											"id": "spawn-another-object",
+											"objectClass": "Boss",
+											"sid": 976937661252912,
+											"parameters": {
+												"object": "BossKill",
+												"layer": "\"Top\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
 											"id": "wait",
 											"objectClass": "System",
-											"sid": 423349329844767,
+											"sid": 165356810018867,
 											"parameters": {
 												"seconds": "0.30",
-												"use-timescale": true
+												"use-timescale": false
 											}
 										},
 										{
@@ -11623,6 +11653,135 @@
 							"sid": 857766017928899,
 							"parameters": {
 								"variable": "Boss5"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 246101129031272,
+							"parameters": {
+								"variable": "Feedbacker",
+								"value": "false"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 510397831526539,
+							"parameters": {
+								"variable": "ActualGun"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 700392319909062,
+							"parameters": {
+								"variable": "BulletDamage"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 715062506058195,
+							"parameters": {
+								"variable": "BulletSpeed"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 839635642340127,
+							"parameters": {
+								"variable": "Dash"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 117311406751165,
+							"parameters": {
+								"variable": "DashLength"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 632794042671909,
+							"parameters": {
+								"variable": "DashStrength"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 937574660513318,
+							"parameters": {
+								"variable": "FeedbackerDamage"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 500549782436748,
+							"parameters": {
+								"variable": "MaxHealth"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 203460337996774,
+							"parameters": {
+								"variable": "MaxSpeed"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 604906052397829,
+							"parameters": {
+								"variable": "Parasite"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 642311869168251,
+							"parameters": {
+								"variable": "ParasiteDamage"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 980896843088800,
+							"parameters": {
+								"variable": "Shotgun"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 512117121044238,
+							"parameters": {
+								"variable": "ShotgunSpread"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 169814314727686,
+							"parameters": {
+								"variable": "SynergyCircle"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 520476495409822,
+							"parameters": {
+								"variable": "SynergyCircleSize"
 							}
 						}
 					],

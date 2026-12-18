@@ -1,0 +1,29 @@
+{
+	"name": "RoaringKnightLines",
+	"plugin-id": "TiledBg",
+	"sid": 464488721416371,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 625219587103119
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 320,
+		"height": 240,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 2923457,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

@@ -486,7 +486,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 735,
 						"y": 435,
@@ -528,7 +528,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 765,
 						"y": 870,

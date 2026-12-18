@@ -1,0 +1,164 @@
+{
+	"name": "StarBulletExplode",
+	"plugin-id": "Sprite",
+	"sid": 102864741713575,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 120093567110945
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_GradientAlpha",
+			"name": "GradientAlpha"
+		},
+		{
+			"effectId": "federicoCalchera_GradientAlpha",
+			"name": "GradientAlpha2"
+		},
+		{
+			"effectId": "federicoCalchera_GradientAlpha",
+			"name": "GradientAlpha3"
+		},
+		{
+			"effectId": "federicoCalchera_GradientAlpha",
+			"name": "GradientAlpha4"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 164,
+						"height": 142,
+						"originX": 0.4878048780487805,
+						"originY": 0.5070422535211268,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8949912,
+						"collisionPoly": {
+							"points": [
+								0.275234521575985,
+								0.2605633802816901,
+								0.7195121951219512,
+								0.2605633802816901,
+								0.7195121951219512,
+								0.7535211267605634,
+								0.275234521575985,
+								0.7535211267605634
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 185,
+						"height": 159,
+						"originX": 0.4878048780487805,
+						"originY": 0.5070422535211268,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8691287,
+						"collisionPoly": {
+							"points": [
+								0.275234521575985,
+								0.2605633802816901,
+								0.7195121951219512,
+								0.2605633802816901,
+								0.7195121951219512,
+								0.7535211267605634,
+								0.275234521575985,
+								0.7535211267605634
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 161,
+						"height": 140,
+						"originX": 0.4878048780487805,
+						"originY": 0.5070422535211268,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2789541,
+						"collisionPoly": {
+							"points": [
+								0.275234521575985,
+								0.2605633802816901,
+								0.7195121951219512,
+								0.2605633802816901,
+								0.7195121951219512,
+								0.7535211267605634,
+								0.275234521575985,
+								0.7535211267605634
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 118860850900480,
+				"name": "Boom",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 24
+			},
+			{
+				"frames": [
+					{
+						"width": 164,
+						"height": 142,
+						"originX": 0.4878048780487805,
+						"originY": 0.5070422535211268,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3414861,
+						"collisionPoly": {
+							"points": [
+								0.275234521575985,
+								0.2605633802816901,
+								0.7195121951219512,
+								0.2605633802816901,
+								0.7195121951219512,
+								0.7535211267605634,
+								0.275234521575985,
+								0.7535211267605634
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 607317547682322,
+				"name": "BoomFill",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 24
+			}
+		],
+		"subfolders": []
+	}
+}

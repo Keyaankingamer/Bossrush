@@ -225,6 +225,14 @@
 		},
 		{
 			"type": "effect",
+			"id": "federicoCalchera_GradientAlpha",
+			"name": "Gradient Alpha",
+			"author": "Federico Calchera",
+			"bundled": true,
+			"version": "1.0.0.4"
+		},
+		{
+			"type": "effect",
 			"id": "glowhorizontal",
 			"name": "Glow horizontal",
 			"author": "Scirra",
@@ -267,6 +275,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "tint",
+			"name": "Tint",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "water",
 			"name": "Water",
 			"author": "Viktor Korsun",
@@ -278,7 +293,16 @@
 		"items": [
 			"SynergyZone",
 			"Feedbacker",
-			"PARRY"
+			"PARRY",
+			"BossKill",
+			"RoaringKnightStarstream",
+			"KnightStarstreamViewable",
+			"RoaringKnightLines",
+			"KnightWhiteThing",
+			"StarBullet",
+			"StarBulletExplode",
+			"StarChildren",
+			"Dummy"
 		],
 		"subfolders": [
 			{
@@ -888,6 +912,22 @@
 					"name": "u_62htdrvg4y-gun-shot-359196.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 273291809005803,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_stardrop.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 817037449072739,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_explosion_firework.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 774368230371978,
 					"file-info": {
 						"purpose": "none"
 					}

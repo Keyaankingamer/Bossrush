@@ -34,8 +34,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 0,
-						"y": 0,
+						"x": 8,
+						"y": 6,
 						"width": 1760,
 						"height": 960,
 						"originX": 0,
@@ -1138,10 +1138,10 @@
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
-						"x": 886,
-						"y": 11,
+						"x": 882,
+						"y": 17,
 						"width": 1124,
 						"height": 1102,
 						"originX": 0.5,
@@ -1154,6 +1154,40 @@
 						],
 						"z": 0,
 						"angle": 0.8058933059293013
+					}
+				},
+				{
+					"type": "BossKill",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Roaringknightstoeln",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 74,
+					"sid": 812083586393425,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 338,
+						"y": -275,
+						"width": 474,
+						"height": 446,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
 					}
 				}
 			],
@@ -1368,7 +1402,9 @@
 					"sid": 266279666035747,
 					"tags": "",
 					"instanceVariables": {
-						"Enabled": false
+						"Enabled": false,
+						"Attack": 0,
+						"Target": 0
 					},
 					"behaviors": {
 						"Sine": {
@@ -1383,6 +1419,11 @@
 								"magnitude-random": 0,
 								"enabled": true,
 								"live-preview": false
+							}
+						},
+						"Tween": {
+							"properties": {
+								"enabled": true
 							}
 						}
 					},
@@ -1404,8 +1445,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": -174,
-						"y": 970,
+						"x": 1288,
+						"y": 237,
 						"width": 172.4243955322591,
 						"height": 165.03477858087658,
 						"originX": 0.5857142857142857,
@@ -1855,10 +1896,290 @@
 			"global": false
 		},
 		{
+			"name": "KnightVFX",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
+				{
+					"type": "KnightStarstreamViewable",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 228,
+					"sid": 839891382724586,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": 1442,
+						"y": 437,
+						"width": 1274,
+						"height": 1558,
+						"originX": 0.496,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							0.7
+						],
+						"z": 0,
+						"angle": 4.71238898038469
+					}
+				},
+				{
+					"type": "RoaringKnightStarstream",
+					"properties": {
+						"initially-visible": true,
+						"origin": "top-left",
+						"wrap-horizontal": "repeat",
+						"wrap-vertical": "repeat",
+						"image-offset-x": 0,
+						"image-offset-y": 0,
+						"image-scale-x": 3,
+						"image-scale-y": 3,
+						"image-angle": 0,
+						"enable-tile-randomization": false,
+						"x-random": 1,
+						"y-random": 1,
+						"angle-random": 1,
+						"blend-margin-x": 0.1,
+						"blend-margin-y": 0.1
+					},
+					"uid": 117,
+					"sid": 281908273844871,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": -128,
+						"y": -51,
+						"width": 1960,
+						"height": 1094,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0,
+						"blendMode": "source-atop"
+					}
+				},
+				{
+					"type": "RoaringKnightLines",
+					"properties": {
+						"initially-visible": true,
+						"origin": "top-left",
+						"wrap-horizontal": "repeat",
+						"wrap-vertical": "repeat",
+						"image-offset-x": 0,
+						"image-offset-y": 0,
+						"image-scale-x": 3,
+						"image-scale-y": 3,
+						"image-angle": 0,
+						"enable-tile-randomization": false,
+						"x-random": 1,
+						"y-random": 1,
+						"angle-random": 1,
+						"blend-margin-x": 0.1,
+						"blend-margin-y": 0.1
+					},
+					"uid": 229,
+					"sid": 804445681819996,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": true,
+					"world": {
+						"x": -187,
+						"y": -72,
+						"width": 1960,
+						"height": 1094,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0,
+						"blendMode": "source-atop"
+					}
+				},
+				{
+					"type": "StarBullet",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Star",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 340,
+					"sid": 337809056363991,
+					"tags": "",
+					"instanceVariables": {
+						"In": false
+					},
+					"behaviors": {
+						"8Direction": {
+							"properties": {
+								"max-speed": 5000,
+								"acceleration": 600,
+								"deceleration": 20,
+								"directions": "dir-8",
+								"set-angle": "no",
+								"allow-sliding": false,
+								"default-controls": false,
+								"enabled": true
+							}
+						},
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Tint": {
+							"isEnabled": true,
+							"parameters": {
+								"color": [
+									1,
+									0,
+									0,
+									1
+								]
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1187,
+						"y": -231,
+						"width": 121,
+						"height": 113,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0,
+						"blendMode": "source-in"
+					}
+				}
+			],
+			"sid": 585628886831737,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.1607843137254902,
+				0.19215686274509805,
+				0.21176470588235294,
+				1
+			],
+			"isTransparent": true,
+			"sampling": "auto",
+			"parallaxX": 1,
+			"parallaxY": 1,
+			"scaleRate": 1,
+			"forceOwnTexture": true,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
 			"name": "Player",
 			"overriden": 0,
 			"subLayers": [],
 			"instances": [
+				{
+					"type": "Dummy",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 343,
+					"sid": 442347209249937,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1027,
+						"y": -269,
+						"width": 142,
+						"height": 141,
+						"originX": 0.5,
+						"originY": 0.5035460992907801,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
 				{
 					"type": "Player",
 					"properties": {
@@ -2037,6 +2358,185 @@
 						],
 						"z": 0,
 						"angle": 0
+					}
+				},
+				{
+					"type": "KnightWhiteThing",
+					"properties": {
+						"initially-visible": true,
+						"origin": "right",
+						"wrap-horizontal": "repeat",
+						"wrap-vertical": "repeat",
+						"image-offset-x": 0,
+						"image-offset-y": 0,
+						"image-scale-x": 1,
+						"image-scale-y": 1,
+						"image-angle": 0,
+						"enable-tile-randomization": false,
+						"x-random": 1,
+						"y-random": 1,
+						"angle-random": 1,
+						"blend-margin-x": 0.1,
+						"blend-margin-y": 0.1
+					},
+					"uid": 297,
+					"sid": 907048031829722,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1442,
+						"y": 438,
+						"width": 2372,
+						"height": -3,
+						"originX": 1,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.6
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "StarBulletExplode",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Boom",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 341,
+					"sid": 739964344826602,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"GradientAlpha": {
+							"isEnabled": true,
+							"parameters": {
+								"opacityStart": 1.5,
+								"opacityEnd": 0,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"GradientAlpha2": {
+							"isEnabled": true,
+							"parameters": {
+								"opacityStart": 1.5,
+								"opacityEnd": 0,
+								"angle": 90,
+								"smoothness": 0.5
+							}
+						},
+						"GradientAlpha3": {
+							"isEnabled": true,
+							"parameters": {
+								"opacityStart": 1.5,
+								"opacityEnd": 0,
+								"angle": 180,
+								"smoothness": 0.5
+							}
+						},
+						"GradientAlpha4": {
+							"isEnabled": true,
+							"parameters": {
+								"opacityStart": 1.5,
+								"opacityEnd": 0,
+								"angle": 270,
+								"smoothness": 0.5
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1380,
+						"y": -211,
+						"width": 240,
+						"height": 224,
+						"originX": 0.4878048780487805,
+						"originY": 0.5070422535211268,
+						"color": [
+							1,
+							1,
+							1,
+							0.7
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "StarChildren",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Star",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 346,
+					"sid": 859003583064441,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Bullet": {
+							"properties": {
+								"speed": 180,
+								"acceleration": -50,
+								"gravity": 0,
+								"bounce-off-solids": false,
+								"set-angle": true,
+								"step": false,
+								"enabled": true
+							}
+						},
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 942,
+						"y": -256,
+						"width": 24,
+						"height": 21,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 1.5707963267948966
 					}
 				}
 			],

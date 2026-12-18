@@ -1,0 +1,29 @@
+{
+	"name": "RoaringKnightStarstream",
+	"plugin-id": "TiledBg",
+	"sid": 690109744665381,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 152418800129398
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 320,
+		"height": 240,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 1654038,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

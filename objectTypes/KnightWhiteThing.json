@@ -1,0 +1,29 @@
+{
+	"name": "KnightWhiteThing",
+	"plugin-id": "TiledBg",
+	"sid": 112640539297292,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 685735374897431
+		}
+	],
+	"effectTypes": [],
+	"image": {
+		"width": 326,
+		"height": 240,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 5189053,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

@@ -1,0 +1,139 @@
+{
+	"name": "StarBullet",
+	"plugin-id": "Sprite",
+	"sid": 217592343572052,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "In",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 600793390025180
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "EightDir",
+			"name": "8Direction",
+			"sid": 241375089607046
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 404887057238508
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "tint",
+			"name": "Tint"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 63,
+						"height": 59,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1827470,
+						"collisionPoly": {
+							"points": [
+								0.35064939468626033,
+								0.3451463731668763,
+								0.6565656125287461,
+								0.34206469731264716,
+								0.6623377504114799,
+								0.6887518555063686,
+								0.3405483185298857,
+								0.6918335901386748
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 456526693355898,
+				"name": "Star",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 65,
+						"height": 61,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8121009,
+						"collisionPoly": {
+							"points": [
+								0.35064939468626033,
+								0.3451463731668763,
+								0.6565656125287461,
+								0.34206469731264716,
+								0.6623377504114799,
+								0.6887518555063686,
+								0.3405483185298857,
+								0.6918335901386748
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 74,
+						"height": 70,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5558703,
+						"collisionPoly": {
+							"points": [
+								0.35064939468626033,
+								0.3451463731668763,
+								0.6565656125287461,
+								0.34206469731264716,
+								0.6623377504114799,
+								0.6887518555063686,
+								0.3405483185298857,
+								0.6918335901386748
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 249589118426624,
+				"name": "Boom",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

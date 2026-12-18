@@ -150,6 +150,14 @@
 							"parameters": {
 								"speed": "Self.MoveTo.Speed"
 							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "BossHitbox",
+							"sid": 542693684818401,
+							"parameters": {
+								"angle": "SinsiterCircle.Angle"
+							}
 						}
 					],
 					"sid": 794532341087396,

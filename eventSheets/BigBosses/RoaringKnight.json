@@ -2,6 +2,36 @@
 	"name": "RoaringKnight",
 	"events": [
 		{
+			"eventType": "variable",
+			"name": "StarStream",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 324981122895028
+		},
+		{
+			"eventType": "variable",
+			"name": "StarSpeed",
+			"type": "number",
+			"initialValue": "-300",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 929962765935066
+		},
+		{
+			"eventType": "variable",
+			"name": "StarAmt",
+			"type": "number",
+			"initialValue": "22",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 334801663565810
+		},
+		{
 			"eventType": "include",
 			"includeSheet": "Main"
 		},
@@ -21,9 +51,299 @@
 					"parameters": [
 						"3"
 					]
+				},
+				{
+					"id": "set-width",
+					"objectClass": "KnightStarstreamViewable",
+					"sid": 473238595177873,
+					"parameters": {
+						"width": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "KnightWhiteThing",
+					"sid": 516255544063327,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "RoaringKnightStarstream",
+					"sid": 752148564578304,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-position-to-another-object",
+					"objectClass": "RoaringKnight",
+					"sid": 363364084951787,
+					"parameters": {
+						"object": "RoaringKnightSpawn",
+						"image-point-optional": "0"
+					}
+				},
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "RoaringKnight",
+					"sid": 357932095105234,
+					"parameters": {
+						"instance-variable": "Enabled",
+						"value": "true"
+					}
+				},
+				{
+					"id": "destroy",
+					"objectClass": "RoaringKnightSpawn",
+					"sid": 701019692362118
+				},
+				{
+					"id": "set-text",
+					"objectClass": "BossName",
+					"sid": 403014867850784,
+					"parameters": {
+						"text": "\"THE ROARING KNIGHT\""
+					}
+				},
+				{
+					"id": "destroy",
+					"objectClass": "BG",
+					"sid": 913843935610927
+				},
+				{
+					"id": "destroy",
+					"objectClass": "TesterTesticleFake",
+					"sid": 655535705293200
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "BossHitbox",
+					"sid": 145110366371002,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "sync-object-2",
+					"objectClass": "Multiplayer",
+					"sid": 498994362417704,
+					"parameters": {
+						"object": "RoaringKnight",
+						"x": true,
+						"y": true,
+						"angle": true,
+						"precision": "normal-float-4-bytes",
+						"bandwidth": "normal-bandwidth-unpredictable"
+					}
+				},
+				{
+					"id": "sync-instance-variable",
+					"objectClass": "Multiplayer",
+					"sid": 455075465884326,
+					"parameters": {
+						"object": "RoaringKnight",
+						"instance-variable": {
+							"name": "Attack",
+							"objectClass": "RoaringKnight"
+						},
+						"precision": "normal-float-4-bytes",
+						"interpolation": "none",
+						"client-value-tag": "\"\""
+					}
 				}
 			],
 			"sid": 874996692116973
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 699385103495419,
+					"parameters": {
+						"first-value": "RoaringKnight.Count",
+						"comparison": 4,
+						"second-value": "1"
+					}
+				},
+				{
+					"id": "pick-topbottom",
+					"objectClass": "RoaringKnight",
+					"sid": 711115501045964,
+					"parameters": {
+						"which": "bottom"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "RoaringKnight",
+					"sid": 645737545804502
+				}
+			],
+			"sid": 108068502446134
+		},
+		{
+			"eventType": "block",
+			"conditions": [],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "SWOON"
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 283521594472338,
+					"parameters": {
+						"audio-file": {
+							"path": "Knight/snd_knight_cut2"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Strea\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 977295172411158,
+					"parameters": {
+						"tag": "\"Strea\"",
+						"playback-rate": "0.236"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 542889425087068,
+					"parameters": {
+						"audio-file": {
+							"path": "Knight/snd_knight_cut2"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Strea1\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 498671903580550,
+					"parameters": {
+						"tag": "\"Strea1\"",
+						"playback-rate": "0.210"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 804920604276555,
+					"parameters": {
+						"audio-file": {
+							"path": "Knight/snd_knight_cut2"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Strea2\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 648161422922893,
+					"parameters": {
+						"tag": "\"Strea2\"",
+						"playback-rate": "0.177"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 766203219939500,
+					"parameters": {
+						"audio-file": {
+							"path": "Knight/snd_knight_cut2"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Strea3\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 341209442075454,
+					"parameters": {
+						"tag": "\"Strea3\"",
+						"playback-rate": "0.157"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 994168297149407,
+					"parameters": {
+						"audio-file": {
+							"path": "Knight/snd_knight_cut2"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Strea4\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 346963192220441,
+					"parameters": {
+						"tag": "\"Strea4\"",
+						"playback-rate": "0.140"
+					}
+				}
+			],
+			"sid": 571120430813843,
+			"disabled": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 310169723579104
+				}
+			],
+			"actions": [
+				{
+					"id": "set-position-to-another-object",
+					"objectClass": "KnightStarstreamViewable",
+					"sid": 518815171398859,
+					"parameters": {
+						"object": "RoaringKnight",
+						"image-point-optional": "1"
+					}
+				},
+				{
+					"id": "set-position-to-another-object",
+					"objectClass": "KnightWhiteThing",
+					"sid": 584836541375374,
+					"parameters": {
+						"object": "RoaringKnight",
+						"image-point-optional": "1"
+					}
+				}
+			],
+			"sid": 522119598170123
 		},
 		{
 			"eventType": "group",
@@ -97,10 +417,10 @@
 								{
 									"id": "set-position-to-another-object",
 									"objectClass": "BossHitbox",
-									"sid": 141726244010367,
+									"sid": 490762723919709,
 									"parameters": {
 										"object": "RoaringKnight",
-										"image-point-optional": "1"
+										"image-point-optional": "2"
 									}
 								}
 							],
@@ -195,6 +515,15 @@
 									"parameters": {
 										"object": "KnightZone"
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "RoaringKnight",
+									"sid": 239507313989678,
+									"parameters": {
+										"instance-variable": "Enabled"
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [
@@ -1243,6 +1572,1587 @@
 					"sid": 737898155373318
 				},
 				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "Star Child ",
+					"description": "holy fuck this took 3 hours",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "RoaringKnight",
+									"sid": 946391736656055,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "RoaringKnight",
+									"sid": 467450985185307,
+									"parameters": {
+										"animation": "\"Point\""
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 726745745201745,
+									"parameters": {
+										"variable": "StarStream"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 352416109705620,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "RoaringKnight",
+											"sid": 182886009642168,
+											"parameters": {
+												"instance-variable": "Target",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "tween-one-property",
+											"objectClass": "RoaringKnight",
+											"sid": 274460442829356,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetY",
+												"end-value": "Player.Y",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 817192896175511
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "RoaringKnight",
+											"sid": 954371745990433,
+											"parameters": {
+												"instance-variable": "Target",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "tween-one-property",
+											"objectClass": "RoaringKnight",
+											"sid": 418639759539296,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetY",
+												"end-value": "MultiplayerPlayer.Y",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 232895751972022
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "RoaringKnight",
+									"sid": 691426150578325,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 775007482421616
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "RoaringKnight",
+									"sid": 847459281115222,
+									"parameters": {
+										"animation": "\"TpOut\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 940648651580399,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knight_teleport"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 910480086415333,
+									"parameters": {
+										"seconds": "0.25",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "RoaringKnight",
+									"sid": 168214362805735,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"AT1\"",
+										"property": "position",
+										"end-x": "1632",
+										"end-y": "417",
+										"time": "0",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "RoaringKnight",
+									"sid": 943501232890490,
+									"parameters": {
+										"animation": "\"TpIn\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 907924064395834,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knight_teleport"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 862351769534095,
+									"parameters": {
+										"seconds": "0.25",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "RoaringKnight",
+									"sid": 837350329556764,
+									"parameters": {
+										"animation": "\"Point\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 634047698655132,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 593053054279105,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knight_drawpower"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "reset-eventvar",
+									"objectClass": "System",
+									"sid": 538100096403913,
+									"parameters": {
+										"variable": "StarAmt"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "KnightStarstreamViewable",
+									"sid": 900169565653543,
+									"parameters": {
+										"width": "0"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "KnightWhiteThing",
+									"sid": 905719646291594,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "KnightWhiteThing",
+									"sid": 612835259786608,
+									"parameters": {
+										"height": "-3"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "RoaringKnightStarstream",
+									"sid": 160303174519282,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "KnightWhiteThing",
+									"sid": 827187677125803,
+									"parameters": {
+										"opacity": "70"
+									}
+								},
+								{
+									"id": "move-to-layer",
+									"objectClass": "KnightWhiteThing",
+									"sid": 213999857759025,
+									"parameters": {
+										"layer": "\"KnightVFX\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 237071846848364,
+									"parameters": {
+										"seconds": "0.9",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 429239838504058,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knight_boxbreak"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "KnightWhiteThing",
+									"sid": 193098875114141,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.20",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "KnightStarstreamViewable",
+									"sid": 636721740224342,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetWidth",
+										"end-value": "1558",
+										"time": "1.1",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "RoaringKnightStarstream",
+									"sid": 887362730893951,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"Col\"",
+										"start-value": "300",
+										"end-value": "100",
+										"time": "1.1",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "RoaringKnightStarstream",
+									"sid": 620884710335778,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "1.1",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "RoaringKnightLines",
+									"sid": 661377377846105,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"Col\"",
+										"start-value": "300",
+										"end-value": "100",
+										"time": "1.1",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 352394346512342,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 463410040100673,
+									"parameters": {
+										"variable": "StarStream",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 284363156516751
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "RoaringKnightStarstream",
+									"sid": 604237189342209,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"Col\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-default-color",
+									"objectClass": "RoaringKnightStarstream",
+									"sid": 771355152055335,
+									"parameters": {
+										"color": "rgbEx(Self.Tween.Value(\"Col\"), Self.Tween.Value(\"Col\"), Self.Tween.Value(\"Col\"))"
+									}
+								}
+							],
+							"sid": 750282119928289
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "RoaringKnightLines",
+									"sid": 709707952208881,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"Col\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-default-color",
+									"objectClass": "RoaringKnightLines",
+									"sid": 546859348400525,
+									"parameters": {
+										"color": "rgbEx(Self.Tween.Value(\"Col\"), Self.Tween.Value(\"Col\"), Self.Tween.Value(\"Col\"))"
+									}
+								}
+							],
+							"sid": 912987245958067
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-playing",
+									"objectClass": "StarBullet",
+									"sid": 807922540827935,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"Col\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-effect-parameter",
+									"objectClass": "StarBullet",
+									"sid": 464654289559412,
+									"parameters": {
+										"effect": "\"Tint\"",
+										"parameter-index": "0",
+										"value": "rgbEx(Self.Tween.Value(\"Col\"),Self.Tween.Value(\"Col2\"),Self.Tween.Value(\"Col2\"))"
+									}
+								}
+							],
+							"sid": 757249398679490
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "StarBullet",
+									"sid": 877542838717593
+								}
+							],
+							"actions": [],
+							"sid": 129787221224215,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-on-screen",
+											"objectClass": "StarBullet",
+											"sid": 276443388934129
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 961759475443075,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_stardrop"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"Star\""
+											}
+										},
+										{
+											"id": "set-playback-rate",
+											"objectClass": "Audio",
+											"sid": 235356947494837,
+											"parameters": {
+												"tag": "\"Star\"",
+												"playback-rate": "0.7"
+											}
+										}
+									],
+									"sid": 536278172831540
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-vector-y",
+											"objectClass": "StarBullet",
+											"sid": 166630906621904,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"vector-y": "random(250,-250)"
+											}
+										},
+										{
+											"id": "set-effect-parameter",
+											"objectClass": "StarBullet",
+											"sid": 307968999781088,
+											"parameters": {
+												"effect": "\"Tint\"",
+												"parameter-index": "0",
+												"value": "rgbEx(100,100,100)"
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "StarBullet",
+											"sid": 565805879600927,
+											"parameters": {
+												"angle": "0"
+											}
+										},
+										{
+											"id": "set-scale",
+											"objectClass": "StarBullet",
+											"sid": 193421546971036,
+											"parameters": {
+												"scale": "0.5"
+											}
+										},
+										{
+											"id": "set-effect-enabled",
+											"objectClass": "StarBullet",
+											"sid": 235271421953305,
+											"parameters": {
+												"mode": "disable",
+												"effect": "\"Tint\""
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "StarBullet",
+											"sid": 586346356601306,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "1.5",
+												"end-y": "1.5",
+												"time": "1",
+												"ease": "easeinoutsine",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 648093414570776,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "StarBullet",
+											"sid": 756363374163420,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "2.5",
+												"end-y": "2.5",
+												"time": "2",
+												"ease": "easeinoutsine",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 468880020618769
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 257865083039866,
+									"parameters": {
+										"interval-seconds": "0.10"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "StarBullet",
+									"sid": 606105817649905,
+									"parameters": {
+										"instance-variable": "In"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-vector-x",
+									"objectClass": "StarBullet",
+									"sid": 429548896191935,
+									"behaviorType": "8Direction",
+									"parameters": {
+										"vector-x": "-500"
+									}
+								}
+							],
+							"sid": 465471493709061
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 105469243425596,
+									"parameters": {
+										"interval-seconds": "0.10"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "StarBullet",
+									"sid": 585319189179052,
+									"parameters": {
+										"instance-variable": "In"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-vector-x",
+									"objectClass": "StarBullet",
+									"sid": 296390946088525,
+									"behaviorType": "8Direction",
+									"parameters": {
+										"vector-x": "StarSpeed"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 728034485730083,
+									"parameters": {
+										"variable": "StarSpeed",
+										"value": "25"
+									}
+								}
+							],
+							"sid": 847100312109285
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 162531340553806,
+									"parameters": {
+										"variable": "StarStream"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 273917322827946,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 739424101577891,
+											"parameters": {
+												"variable": "StarAmt",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 797922746017271,
+											"parameters": {
+												"interval-seconds": "0.13"
+											}
+										},
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 402723615278071
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "KnightStarstreamViewable",
+											"sid": 209560801271513,
+											"parameters": {
+												"object": "StarBullet",
+												"layer": "\"KnightVFX\"",
+												"image-point": "1",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "subtract-from-eventvar",
+											"objectClass": "System",
+											"sid": 974724826416024,
+											"parameters": {
+												"variable": "StarAmt",
+												"value": "1"
+											}
+										},
+										{
+											"id": "sync-object-2",
+											"objectClass": "Multiplayer",
+											"sid": 401088305042812,
+											"parameters": {
+												"object": "StarBullet",
+												"x": true,
+												"y": true,
+												"angle": false,
+												"precision": "normal-float-4-bytes",
+												"bandwidth": "normal-bandwidth-unpredictable"
+											}
+										}
+									],
+									"sid": 375686480332724
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 939924073613888,
+											"parameters": {
+												"variable": "StarAmt",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 982010647610357
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 631155164020709,
+											"parameters": {
+												"seconds": "0.20",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "KnightStarstreamViewable",
+											"sid": 167414157977898,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetWidth",
+												"end-value": "0",
+												"time": "0.40",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "RoaringKnightStarstream",
+											"sid": 267542561007213,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"Col\"",
+												"start-value": "100",
+												"end-value": "300",
+												"time": "1.1",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "RoaringKnightStarstream",
+											"sid": 324042916576328,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "0.20",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-value",
+											"objectClass": "RoaringKnightLines",
+											"sid": 731910941590517,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"Col\"",
+												"start-value": "0",
+												"end-value": "300",
+												"time": "1.1",
+												"ease": "easeoutexpo",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 112317552712754,
+											"parameters": {
+												"variable": "StarStream",
+												"value": "false"
+											}
+										},
+										{
+											"customAction": "Explode",
+											"objectClass": "StarBullet",
+											"sid": 864152443980362
+										}
+									],
+									"sid": 972285886652838
+								}
+							]
+						},
+						{
+							"aceType": "action",
+							"aceName": "Explode",
+							"objectClass": "StarBullet",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [],
+							"eventType": "custom-ace-block",
+							"conditions": [],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Prep"
+								},
+								{
+									"id": "set-blend-mode",
+									"objectClass": "StarBullet",
+									"sid": 382259473890883,
+									"parameters": {
+										"blend-mode": "normal"
+									}
+								},
+								{
+									"id": "set-effect-enabled",
+									"objectClass": "StarBullet",
+									"sid": 921230096477034,
+									"parameters": {
+										"mode": "enable",
+										"effect": "\"Tint\""
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "StarBullet",
+									"sid": 667321984411950,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"Col\"",
+										"start-value": "100",
+										"end-value": "80",
+										"time": "1.5",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "StarBullet",
+									"sid": 355391708797004,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"Col2\"",
+										"start-value": "100",
+										"end-value": "0",
+										"time": "1.5",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "StarBullet",
+									"sid": 980524916052958,
+									"parameters": {
+										"instance-variable": "In",
+										"value": "true"
+									}
+								},
+								{
+									"id": "move-to-layer",
+									"objectClass": "StarBullet",
+									"sid": 129125094934413,
+									"parameters": {
+										"layer": "\"Player\""
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "StarBullet",
+									"sid": 838887398970067,
+									"parameters": {
+										"object": "StarBulletExplode",
+										"layer": "\"Player\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "StarBulletExplode",
+									"sid": 718755361092711,
+									"parameters": {
+										"opacity": "0"
+									}
+								},
+								{
+									"id": "add-child",
+									"objectClass": "StarBullet",
+									"sid": 585911610111775,
+									"parameters": {
+										"child": "StarBulletExplode",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-z-elevation": true,
+										"transform-w": true,
+										"transform-h": true,
+										"transform-d": true,
+										"transform-a": true,
+										"transform-o": false,
+										"transform-visibility": false,
+										"destroy-with-parent": false
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "StarBulletExplode",
+									"sid": 264245867412855,
+									"parameters": {
+										"width": "StarBullet.Width+119",
+										"height": "StarBullet.Height+111"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "StarBulletExplode",
+									"sid": 508097064878040,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "90",
+										"time": "0.30",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 213357600914735,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knight_star_explosion_close"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 999152736791378,
+									"parameters": {
+										"seconds": "1.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"type": "comment",
+									"text": "Kaboom"
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 436119398758812,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_explosion_firework"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"SB\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 910249557189805,
+									"parameters": {
+										"tag": "\"SB\"",
+										"playback-rate": "0.7"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "StarBulletExplode",
+									"sid": 632595399529713,
+									"parameters": {
+										"scale": "3"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "StarBulletExplode",
+									"sid": 774595617249587,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "StarBulletExplode",
+									"sid": 448005387827049,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.30",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-effect-enabled",
+									"objectClass": "StarBullet",
+									"sid": 201487134688117,
+									"parameters": {
+										"mode": "disable",
+										"effect": "\"Tint\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "StarBullet",
+									"sid": 829490081530277,
+									"parameters": {
+										"animation": "\"Boom\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "StarBullet",
+									"sid": 175111425626541,
+									"parameters": {
+										"scale": "3"
+									}
+								},
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "StarBullet",
+									"sid": 702960186027055,
+									"parameters": {
+										"collisions": "disabled"
+									}
+								},
+								{
+									"id": "set-max-speed",
+									"objectClass": "StarBullet",
+									"sid": 830542988389451,
+									"behaviorType": "8Direction",
+									"parameters": {
+										"max-speed": "0"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "StarBullet",
+									"sid": 417920591153514,
+									"parameters": {
+										"frame-number": "0"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 857627543180097,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "StarBullet",
+									"sid": 576355298706448,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.30",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "StarBullet",
+									"sid": 469022682123888,
+									"parameters": {
+										"frame-number": "1"
+									}
+								},
+								{
+									"customAction": "CycleAttack",
+									"objectClass": "RoaringKnight",
+									"sid": 550321412181397,
+									"parameters": [
+										"1"
+									]
+								}
+							],
+							"sid": 478404166259685,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"customAction": "SpawnStar",
+											"objectClass": "StarBullet",
+											"sid": 277689256345799,
+											"parameters": [
+												"270",
+												false
+											]
+										},
+										{
+											"customAction": "SpawnStar",
+											"objectClass": "StarBullet",
+											"sid": 947728187706335,
+											"parameters": [
+												"145",
+												false
+											]
+										},
+										{
+											"customAction": "SpawnStar",
+											"objectClass": "StarBullet",
+											"sid": 279132125653714,
+											"parameters": [
+												"45",
+												false
+											]
+										},
+										{
+											"customAction": "SpawnStar",
+											"objectClass": "StarBullet",
+											"sid": 660962733304870,
+											"parameters": [
+												"330",
+												true
+											]
+										},
+										{
+											"customAction": "SpawnStar",
+											"objectClass": "StarBullet",
+											"sid": 434674793541335,
+											"parameters": [
+												"190",
+												true
+											]
+										},
+										{
+											"customAction": "SpawnStar",
+											"objectClass": "StarBullet",
+											"sid": 641843630892572,
+											"parameters": [
+												"90",
+												true
+											]
+										}
+									],
+									"sid": 565212995227675
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "StarChildren",
+									"sid": 766996259079193
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "StarChildren",
+									"sid": 464217650563092,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "2",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "StarChildren",
+									"sid": 207043174466958,
+									"parameters": {
+										"scale": "1.5"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 400119702243991,
+									"parameters": {
+										"seconds": "2.2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "StarChildren",
+									"sid": 508473805417652
+								}
+							],
+							"sid": 168041552787614
+						},
+						{
+							"aceType": "action",
+							"aceName": "SpawnStar",
+							"objectClass": "StarBullet",
+							"functionDescription": "The shi construct makes me do for object picking bro",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "StarAngle",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 193329508135073
+								},
+								{
+									"name": "Late",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"sid": 931887345503715
+								}
+							],
+							"eventType": "custom-ace-block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "StarBullet",
+									"sid": 479448128412615,
+									"parameters": {
+										"object": "StarChildren",
+										"layer": "\"Player\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "StarChildren",
+									"sid": 681427417219341,
+									"parameters": {
+										"angle": "StarAngle"
+									}
+								}
+							],
+							"sid": 406912778872484,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 274007421541443,
+											"parameters": {
+												"variable": "Late"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-opacity",
+											"objectClass": "StarChildren",
+											"sid": 739061414288364,
+											"parameters": {
+												"opacity": "0"
+											}
+										},
+										{
+											"id": "set-collisions-enabled",
+											"objectClass": "StarChildren",
+											"sid": 536847643441391,
+											"parameters": {
+												"collisions": "disabled"
+											}
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "StarChildren",
+											"sid": 519314650958677,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"state": "disabled"
+											}
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "StarChildren",
+											"sid": 546150690417441,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "100"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 342265134351574,
+											"parameters": {
+												"seconds": "0.15",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "StarChildren",
+											"sid": 497953557632577,
+											"parameters": {
+												"opacity": "100"
+											}
+										},
+										{
+											"id": "set-collisions-enabled",
+											"objectClass": "StarChildren",
+											"sid": 262199767267158,
+											"parameters": {
+												"collisions": "enabled"
+											}
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "StarChildren",
+											"sid": 460434777790389,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"state": "enabled"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "StarChildren",
+											"sid": 921332813698287,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "2",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 334720431746817,
+											"parameters": {
+												"seconds": "2.2",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "StarChildren",
+											"sid": 965785846326989
+										}
+									],
+									"sid": 453434482430620
+								}
+							]
+						}
+					],
+					"sid": 764915971097062
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 389701267140064,
+							"parameters": {
+								"interval-seconds": "0.001"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-image-offset-x",
+							"objectClass": "RoaringKnightStarstream",
+							"sid": 116163756876784,
+							"parameters": {
+								"offset-x": "Self.ImageOffsetX-1.5"
+							}
+						},
+						{
+							"id": "set-image-offset-x",
+							"objectClass": "RoaringKnightLines",
+							"sid": 414986131638707,
+							"parameters": {
+								"offset-x": "Self.ImageOffsetX-3"
+							}
+						},
+						{
+							"id": "set-image-offset-y",
+							"objectClass": "KnightWhiteThing",
+							"sid": 185105604750803,
+							"parameters": {
+								"offset-y": "Self.ImageOffsetY-0.5"
+							}
+						}
+					],
+					"sid": 457724856452871
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
@@ -1305,6 +3215,31 @@
 						}
 					],
 					"sid": 295794606530299
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 241850659901325,
+							"parameters": {
+								"key": 71
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "RoaringKnight",
+							"sid": 508730947118387,
+							"parameters": {
+								"instance-variable": "Attack",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 524418421913370
 				},
 				{
 					"eventType": "block",
@@ -1408,6 +3343,267 @@
 				}
 			],
 			"sid": 829221446260343
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "StarChildren",
+					"sid": 115771349661789,
+					"parameters": {
+						"object": "Player"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "Player",
+					"sid": 665197220307301,
+					"parameters": [
+						"10"
+					]
+				}
+			],
+			"sid": 969259695078822
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "StarBullet",
+					"sid": 946053600605030,
+					"parameters": {
+						"object": "Player"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "Player",
+					"sid": 499192535246438,
+					"parameters": [
+						"10"
+					]
+				}
+			],
+			"sid": 875640988108148
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 351930758501157
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "RoaringKnight",
+					"sid": 943433134309781,
+					"parameters": {
+						"instance-variable": "Target",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "broadcast-message",
+					"objectClass": "Multiplayer",
+					"sid": 177522939969104,
+					"parameters": {
+						"from-id": "\"\"",
+						"tag": "\"RTar\"",
+						"message": "\"1\"",
+						"mode": "reliable-ordered"
+					}
+				}
+			],
+			"sid": 435517295041337
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 669296239291389
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "RoaringKnight",
+					"sid": 629911454211302,
+					"parameters": {
+						"instance-variable": "Target",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "broadcast-message",
+					"objectClass": "Multiplayer",
+					"sid": 917356027702027,
+					"parameters": {
+						"from-id": "\"\"",
+						"tag": "\"RTar\"",
+						"message": "\"0\"",
+						"mode": "reliable-ordered"
+					}
+				}
+			],
+			"sid": 585379463092235
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 667045254923513,
+					"parameters": {
+						"tag": "\"RTar\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "RoaringKnight",
+					"sid": 281244556139747,
+					"parameters": {
+						"instance-variable": "Target",
+						"value": "int(Multiplayer.Message)"
+					}
+				}
+			],
+			"sid": 189321418654592
+		},
+		{
+			"aceType": "action",
+			"aceName": "CycleAttack",
+			"objectClass": "RoaringKnight",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "LastAttack",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 345645861764934
+				}
+			],
+			"eventType": "custom-ace-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 420017152984397,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "Attack",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 708201128735421
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 366110204581834
+						}
+					],
+					"actions": [],
+					"sid": 272477863910717,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 357516170377069,
+									"parameters": {
+										"variable": "Attack",
+										"value": "LastAttack"
+									}
+								}
+							],
+							"sid": 842798652520348
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 384357649724573,
+									"parameters": {
+										"variable": "LastAttack",
+										"comparison": 0,
+										"value": "Attack"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 424989242948641,
+									"parameters": {
+										"variable": "Attack",
+										"value": "round(random(0,1))"
+									}
+								}
+							],
+							"sid": 308513681225321
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 299743795466948,
+									"parameters": {
+										"variable": "LastAttack",
+										"comparison": 0,
+										"value": "Attack"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "RoaringKnight",
+									"sid": 953607025611550,
+									"parameters": {
+										"instance-variable": "Attack",
+										"value": "Attack"
+									}
+								}
+							],
+							"sid": 854666341171016
+						}
+					]
+				}
+			]
 		}
 	],
 	"sid": 427583243967495
