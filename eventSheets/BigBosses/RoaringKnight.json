@@ -167,6 +167,7 @@
 					"id": "set-opacity",
 					"objectClass": "BossHitbox",
 					"sid": 119416882992810,
+					"disabled": true,
 					"parameters": {
 						"opacity": "0"
 					}
@@ -175,6 +176,7 @@
 					"id": "set-position-to-another-object",
 					"objectClass": "RoaringKnight",
 					"sid": 363364084951787,
+					"disabled": true,
 					"parameters": {
 						"object": "RoaringKnightSpawn",
 						"image-point-optional": "0"
@@ -184,6 +186,7 @@
 					"id": "set-boolean-instvar",
 					"objectClass": "RoaringKnight",
 					"sid": 357932095105234,
+					"disabled": true,
 					"parameters": {
 						"instance-variable": "Enabled",
 						"value": "true"
@@ -192,12 +195,14 @@
 				{
 					"id": "destroy",
 					"objectClass": "RoaringKnightSpawn",
-					"sid": 701019692362118
+					"sid": 701019692362118,
+					"disabled": true
 				},
 				{
 					"id": "set-text",
 					"objectClass": "BossName",
 					"sid": 403014867850784,
+					"disabled": true,
 					"parameters": {
 						"text": "\"THE ROARING KNIGHT\""
 					}
@@ -205,12 +210,14 @@
 				{
 					"id": "destroy",
 					"objectClass": "BG",
-					"sid": 913843935610927
+					"sid": 913843935610927,
+					"disabled": true
 				},
 				{
 					"id": "destroy",
 					"objectClass": "TesterTesticleFake",
-					"sid": 655535705293200
+					"sid": 655535705293200,
+					"disabled": true
 				}
 			],
 			"sid": 874996692116973
@@ -1581,7 +1588,6 @@
 									"id": "play",
 									"objectClass": "Audio",
 									"sid": 803276197297995,
-									"disabled": true,
 									"parameters": {
 										"audio-file": {
 											"path": "30. Black Knife (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox(1)"

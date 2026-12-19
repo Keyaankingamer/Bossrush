@@ -53,6 +53,7 @@
 					"id": "compare-text",
 					"objectClass": "TextInput",
 					"sid": 194344923592325,
+					"disabled": true,
 					"parameters": {
 						"text": "\"\"",
 						"case": "case-insensitive"

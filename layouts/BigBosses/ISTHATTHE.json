@@ -168,8 +168,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 384,
-						"y": 357,
+						"x": 1011,
+						"y": 991,
 						"width": 914,
 						"height": 176,
 						"originX": 0,
@@ -1292,8 +1292,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 600,
-						"y": 790,
+						"x": 854,
+						"y": 1071,
 						"width": 80,
 						"height": 92,
 						"originX": 0.5,

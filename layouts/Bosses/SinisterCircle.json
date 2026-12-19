@@ -943,8 +943,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 288,
-						"y": -64,
+						"x": 300,
+						"y": -60,
 						"width": 128,
 						"height": 64,
 						"originX": 0.5,

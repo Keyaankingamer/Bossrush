@@ -214,17 +214,17 @@
 								{
 									"id": "set-x",
 									"objectClass": "SinsiterCircle",
-									"sid": 969434978517658,
+									"sid": 203409457719846,
 									"parameters": {
-										"x": "Self.X+Self.TrajX"
+										"x": "Self.X + (Self.TrajX * 240 * dt)"
 									}
 								},
 								{
 									"id": "set-y",
 									"objectClass": "SinsiterCircle",
-									"sid": 109880995087159,
+									"sid": 598080073913930,
 									"parameters": {
-										"y": "Self.Y+Self.TrajY"
+										"y": "Self.Y + (Self.TrajY * 240 * dt)"
 									}
 								},
 								{
