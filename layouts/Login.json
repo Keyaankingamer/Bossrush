@@ -271,7 +271,9 @@
 					"uid": 342,
 					"sid": 254752708705118,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"AngleFood": 0
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {
@@ -292,6 +294,29 @@
 						"DestroyOutside": {
 							"properties": {
 								"region": "layout"
+							}
+						},
+						"Rotate": {
+							"properties": {
+								"speed": 500,
+								"acceleration": 0,
+								"rotation-type": "2d",
+								"enabled": true,
+								"live-preview": false
+							}
+						},
+						"Platform": {
+							"properties": {
+								"max-speed": 330,
+								"acceleration": 1500,
+								"deceleration": 1500,
+								"jump-strength": 650,
+								"gravity": 1500,
+								"max-fall-speed": 1000,
+								"double-jump": false,
+								"jump-sustain": 0,
+								"default-controls": false,
+								"enabled": true
 							}
 						}
 					},
@@ -332,8 +357,8 @@
 					"world": {
 						"x": 800,
 						"y": -146,
-						"width": 62,
-						"height": 152,
+						"width": 152,
+						"height": 62,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -343,7 +368,7 @@
 							1
 						],
 						"z": 0,
-						"angle": 3.141592653589793
+						"angle": 0
 					}
 				}
 			],

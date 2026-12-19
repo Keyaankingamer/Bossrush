@@ -1350,7 +1350,7 @@
 					}
 				},
 				{
-					"type": "KnightSpawnAfterimage",
+					"type": "KnighAfterimage",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Aurafarm",
@@ -2541,10 +2541,10 @@
 					"world": {
 						"x": 668,
 						"y": 990,
-						"width": 7,
-						"height": 407,
-						"originX": 0.5,
-						"originY": 0,
+						"width": 338,
+						"height": 14,
+						"originX": 0,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,

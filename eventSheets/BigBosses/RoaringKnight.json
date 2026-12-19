@@ -175,7 +175,6 @@
 					"id": "set-position-to-another-object",
 					"objectClass": "RoaringKnight",
 					"sid": 363364084951787,
-					"disabled": true,
 					"parameters": {
 						"object": "RoaringKnightSpawn",
 						"image-point-optional": "0"
@@ -185,7 +184,6 @@
 					"id": "set-boolean-instvar",
 					"objectClass": "RoaringKnight",
 					"sid": 357932095105234,
-					"disabled": true,
 					"parameters": {
 						"instance-variable": "Enabled",
 						"value": "true"
@@ -194,14 +192,12 @@
 				{
 					"id": "destroy",
 					"objectClass": "RoaringKnightSpawn",
-					"sid": 701019692362118,
-					"disabled": true
+					"sid": 701019692362118
 				},
 				{
 					"id": "set-text",
 					"objectClass": "BossName",
 					"sid": 403014867850784,
-					"disabled": true,
 					"parameters": {
 						"text": "\"THE ROARING KNIGHT\""
 					}
@@ -209,14 +205,12 @@
 				{
 					"id": "destroy",
 					"objectClass": "BG",
-					"sid": 913843935610927,
-					"disabled": true
+					"sid": 913843935610927
 				},
 				{
 					"id": "destroy",
 					"objectClass": "TesterTesticleFake",
-					"sid": 655535705293200,
-					"disabled": true
+					"sid": 655535705293200
 				}
 			],
 			"sid": 874996692116973
@@ -467,6 +461,44 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "on-created",
+									"objectClass": "KnighAfterimage",
+									"sid": 764845541272619
+								}
+							],
+							"actions": [
+								{
+									"id": "set-opacity",
+									"objectClass": "KnighAfterimage",
+									"sid": 291644567118535,
+									"parameters": {
+										"opacity": "50"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "KnighAfterimage",
+									"sid": 189201362584518,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.45",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 428534673253604
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "is-on-screen",
 									"objectClass": "RoaringKnight",
 									"sid": 291559571239888
@@ -483,14 +515,66 @@
 							"actions": [
 								{
 									"id": "spawn-another-object",
-									"objectClass": "RoaringKnightSpawn",
-									"sid": 390638979426519,
+									"objectClass": "RoaringKnight",
+									"sid": 878171341709079,
 									"parameters": {
-										"object": "KnightSpawnAfterimage",
-										"layer": "0",
+										"object": "KnighAfterimage",
+										"layer": "\"Objects\"",
 										"image-point": "0",
 										"create-hierarchy": false,
 										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "add-child",
+									"objectClass": "RoaringKnight",
+									"sid": 922700513693417,
+									"parameters": {
+										"child": "KnighAfterimage",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-z-elevation": true,
+										"transform-w": true,
+										"transform-h": true,
+										"transform-d": true,
+										"transform-a": true,
+										"transform-o": false,
+										"transform-visibility": false,
+										"destroy-with-parent": false
+									}
+								},
+								{
+									"id": "set-animation-speed",
+									"objectClass": "KnighAfterimage",
+									"sid": 241597384966371,
+									"parameters": {
+										"speed": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "KnighAfterimage",
+									"sid": 645408732177307,
+									"parameters": {
+										"animation": "RoaringKnight.AnimationName",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "KnighAfterimage",
+									"sid": 692666422611695,
+									"parameters": {
+										"frame-number": "RoaringKnight.AnimationFrame"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "KnighAfterimage",
+									"sid": 688683262699318,
+									"parameters": {
+										"width": "RoaringKnight.Width",
+										"height": "RoaringKnight.Height"
 									}
 								}
 							],
@@ -556,11 +640,37 @@
 									"objectClass": "RoaringKnightSpawn",
 									"sid": 414258291355196,
 									"parameters": {
-										"object": "KnightSpawnAfterimage",
+										"object": "KnighAfterimage",
 										"layer": "0",
 										"image-point": "0",
 										"create-hierarchy": false,
 										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "KnighAfterimage",
+									"sid": 986805186930441,
+									"parameters": {
+										"width": "RoaringKnightSpawn.Width",
+										"height": "RoaringKnightSpawn.Height"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "KnighAfterimage",
+									"sid": 377463177349855,
+									"parameters": {
+										"animation": "RoaringKnightSpawn.AnimationName",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "KnighAfterimage",
+									"sid": 170128297094378,
+									"parameters": {
+										"frame-number": "RoaringKnightSpawn.AnimationFrame"
 									}
 								}
 							],
@@ -572,7 +682,7 @@
 							"actions": [
 								{
 									"id": "set-x",
-									"objectClass": "KnightSpawnAfterimage",
+									"objectClass": "KnighAfterimage",
 									"sid": 324993196570841,
 									"parameters": {
 										"x": "Self.X+1"
@@ -1471,6 +1581,7 @@
 									"id": "play",
 									"objectClass": "Audio",
 									"sid": 803276197297995,
+									"disabled": true,
 									"parameters": {
 										"audio-file": {
 											"path": "30. Black Knife (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox(1)"
@@ -1927,20 +2038,6 @@
 									}
 								},
 								{
-									"id": "play",
-									"objectClass": "Audio",
-									"sid": 940648651580399,
-									"parameters": {
-										"audio-file": {
-											"path": "Knight/snd_knight_teleport"
-										},
-										"loop": "not-looping",
-										"volume": "0",
-										"stereo-pan": "0",
-										"tag-optional": "\"\""
-									}
-								},
-								{
 									"id": "wait",
 									"objectClass": "System",
 									"sid": 910480086415333,
@@ -1974,20 +2071,6 @@
 									"parameters": {
 										"animation": "\"TpIn\"",
 										"from": "beginning"
-									}
-								},
-								{
-									"id": "play",
-									"objectClass": "Audio",
-									"sid": 907924064395834,
-									"parameters": {
-										"audio-file": {
-											"path": "Knight/snd_knight_teleport"
-										},
-										"loop": "not-looping",
-										"volume": "0",
-										"stereo-pan": "0",
-										"tag-optional": "\"\""
 									}
 								},
 								{
@@ -2714,17 +2797,60 @@
 												"seconds": "1.1",
 												"use-timescale": true
 											}
-										},
-										{
-											"customAction": "CycleAttack",
-											"objectClass": "RoaringKnight",
-											"sid": 330872394862650,
-											"parameters": [
-												"1"
-											]
 										}
 									],
-									"sid": 972285886652838
+									"sid": 972285886652838,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "RoaringKnight",
+													"sid": 827942257062626,
+													"parameters": {
+														"animation": "\"TpOut\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "RoaringKnight",
+													"sid": 867082622518441,
+													"parameters": {
+														"instance-variable": "Attack",
+														"value": "choose(0,2)"
+													}
+												},
+												{
+													"id": "reset-eventvar",
+													"objectClass": "System",
+													"sid": 320223367107230,
+													"parameters": {
+														"variable": "StarSpeed"
+													}
+												},
+												{
+													"id": "reset-eventvar",
+													"objectClass": "System",
+													"sid": 810760960918390,
+													"parameters": {
+														"variable": "StarAmt"
+													}
+												},
+												{
+													"id": "reset-eventvar",
+													"objectClass": "System",
+													"sid": 291611454309679,
+													"parameters": {
+														"variable": "StarStream"
+													}
+												}
+											],
+											"sid": 594708203745559
+										}
+									]
 								}
 							]
 						},
@@ -3799,10 +3925,10 @@
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 656222510311206,
+											"sid": 386264367392531,
 											"parameters": {
 												"variable": "DistanceDiagonal",
-												"value": "KnightSword.Height"
+												"value": "KnightSword.Width"
 											}
 										}
 									],
@@ -3888,12 +4014,12 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 120062512897458,
+													"sid": 822059225609683,
 													"parameters": {
 														"object-to-create": "KnightSword",
 														"layer": "\"Player\"",
 														"x": "Player.X",
-														"y": "Player.Y-(KnightSword.Height*1.4)",
+														"y": "Player.Y-(KnightSword.Width*1.4)",
 														"create-hierarchy": false,
 														"template-name": "\"\""
 													}
@@ -3904,6 +4030,14 @@
 													"sid": 551916839137965,
 													"parameters": {
 														"angle": "0"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 701598229986755,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -3945,12 +4079,12 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 190685291794077,
+													"sid": 717740273008434,
 													"parameters": {
 														"object-to-create": "KnightSword",
 														"layer": "\"Player\"",
 														"x": "Player.X",
-														"y": "Player.Y+(KnightSword.Height*1.4)",
+														"y": "Player.Y+(KnightSword.Width*1.4)",
 														"create-hierarchy": false,
 														"template-name": "\"\""
 													}
@@ -3961,6 +4095,14 @@
 													"sid": 762219888581662,
 													"parameters": {
 														"angle": "180"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 808910935070408,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4002,11 +4144,11 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 412534438174475,
+													"sid": 398385819474951,
 													"parameters": {
 														"object-to-create": "KnightSword",
 														"layer": "\"Player\"",
-														"x": "Player.X+(KnightSword.Height*1.4)",
+														"x": "Player.X+(KnightSword.Width*1.4)",
 														"y": "Player.Y",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -4018,6 +4160,14 @@
 													"sid": 864486651527793,
 													"parameters": {
 														"angle": "90"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 436339131957380,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4059,11 +4209,11 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 710876860310146,
+													"sid": 717780034995812,
 													"parameters": {
 														"object-to-create": "KnightSword",
 														"layer": "\"Player\"",
-														"x": "Player.X-(KnightSword.Height*1.4)",
+														"x": "Player.X-(KnightSword.Width*1.4)",
 														"y": "Player.Y",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -4075,6 +4225,14 @@
 													"sid": 982141620070608,
 													"parameters": {
 														"angle": "270"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 756755405919702,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4135,6 +4293,14 @@
 													}
 												},
 												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 177004962059612,
+													"parameters": {
+														"angle": "Self.Angle+90"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "Player",
 													"sid": 335469088481435,
@@ -4189,6 +4355,14 @@
 													"sid": 501072907974606,
 													"parameters": {
 														"angle": "225"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 689996102252027,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4249,6 +4423,14 @@
 													}
 												},
 												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 204509718387930,
+													"parameters": {
+														"angle": "Self.Angle+90"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "Player",
 													"sid": 582572244328399,
@@ -4303,6 +4485,14 @@
 													"sid": 524188130399777,
 													"parameters": {
 														"angle": "45"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 580356285785789,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4408,12 +4598,12 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 474819175978003,
+													"sid": 369599097867363,
 													"parameters": {
 														"object-to-create": "KnightSword",
 														"layer": "\"Player\"",
 														"x": "MultiplayerPlayer.X",
-														"y": "MultiplayerPlayer.Y-(KnightSword.Height*1.4)",
+														"y": "MultiplayerPlayer.Y-(KnightSword.Width*1.4)",
 														"create-hierarchy": false,
 														"template-name": "\"\""
 													}
@@ -4424,6 +4614,14 @@
 													"sid": 553307349553913,
 													"parameters": {
 														"angle": "0"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 330665782371011,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4465,12 +4663,12 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 736106633070105,
+													"sid": 785065160428396,
 													"parameters": {
 														"object-to-create": "KnightSword",
 														"layer": "\"Player\"",
 														"x": "MultiplayerPlayer.X",
-														"y": "MultiplayerPlayer.Y+(KnightSword.Height*1.4)",
+														"y": "MultiplayerPlayer.Y+(KnightSword.Width*1.4)",
 														"create-hierarchy": false,
 														"template-name": "\"\""
 													}
@@ -4481,6 +4679,14 @@
 													"sid": 625673381698388,
 													"parameters": {
 														"angle": "180"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 138720151300860,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4522,11 +4728,11 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 192247607660212,
+													"sid": 934365427508152,
 													"parameters": {
 														"object-to-create": "KnightSword",
 														"layer": "\"Player\"",
-														"x": "MultiplayerPlayer.X+(KnightSword.Height*1.4)",
+														"x": "MultiplayerPlayer.X+(KnightSword.Width*1.4)",
 														"y": "MultiplayerPlayer.Y",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -4538,6 +4744,14 @@
 													"sid": 474034221974171,
 													"parameters": {
 														"angle": "90"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 189705430883833,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4579,11 +4793,11 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 110865514544607,
+													"sid": 326907396826313,
 													"parameters": {
 														"object-to-create": "KnightSword",
 														"layer": "\"Player\"",
-														"x": "MultiplayerPlayer.X-(KnightSword.Height*1.4)",
+														"x": "MultiplayerPlayer.X-(KnightSword.Width*1.4)",
 														"y": "MultiplayerPlayer.Y",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -4595,6 +4809,14 @@
 													"sid": 711054132950207,
 													"parameters": {
 														"angle": "270"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 981940646341013,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4655,6 +4877,14 @@
 													}
 												},
 												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 996218981241215,
+													"parameters": {
+														"angle": "Self.Angle+90"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "MultiplayerPlayer",
 													"sid": 428175324004160,
@@ -4709,6 +4939,14 @@
 													"sid": 890377296988181,
 													"parameters": {
 														"angle": "225"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 257974110399162,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -4769,6 +5007,14 @@
 													}
 												},
 												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 583476429697057,
+													"parameters": {
+														"angle": "Self.Angle+90"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "MultiplayerPlayer",
 													"sid": 864362104181460,
@@ -4823,6 +5069,14 @@
 													"sid": 719583917187899,
 													"parameters": {
 														"angle": "45"
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "KnightSword",
+													"sid": 466715517449192,
+													"parameters": {
+														"angle": "Self.Angle+90"
 													}
 												},
 												{
@@ -5002,6 +5256,33 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "compare-instance-variable",
+									"objectClass": "KnightSword",
+									"sid": 846160865464579,
+									"parameters": {
+										"instance-variable": "AngleFood",
+										"comparison": 1,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "KnightSword",
+									"sid": 669623689370950,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "Self.AngleFood"
+									}
+								}
+							],
+							"sid": 139366924142684
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "on-created",
 									"objectClass": "KnightSword",
 									"sid": 294919845857693
@@ -5104,6 +5385,15 @@
 									}
 								},
 								{
+									"id": "set-instvar-value",
+									"objectClass": "KnightSword",
+									"sid": 412713192400953,
+									"parameters": {
+										"instance-variable": "AngleFood",
+										"value": "Self.Angle"
+									}
+								},
+								{
 									"id": "set-animation-frame",
 									"objectClass": "KnightSword",
 									"sid": 258069003580816,
@@ -5115,15 +5405,6 @@
 									"id": "remove-from-parent",
 									"objectClass": "KnightSword",
 									"sid": 376066197737556
-								},
-								{
-									"id": "set-angle-of-motion",
-									"objectClass": "KnightSword",
-									"sid": 479223548712030,
-									"behaviorType": "Bullet",
-									"parameters": {
-										"angle": "Self.Angle+270"
-									}
 								},
 								{
 									"id": "wait",
@@ -5524,19 +5805,66 @@
 												"comparison": 5,
 												"value": "10"
 											}
-										}
-									],
-									"actions": [
+										},
 										{
-											"customAction": "CycleAttack",
-											"objectClass": "RoaringKnight",
-											"sid": 675718202219141,
-											"parameters": [
-												"0"
-											]
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 946168066000771
 										}
 									],
-									"sid": 869973915939155
+									"actions": [],
+									"sid": 869973915939155,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "RoaringKnight",
+													"sid": 234623846335432,
+													"parameters": {
+														"animation": "\"TpOut\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "RoaringKnight",
+													"sid": 421529327095500,
+													"parameters": {
+														"instance-variable": "Attack",
+														"value": "choose(1,2)"
+													}
+												},
+												{
+													"id": "reset-eventvar",
+													"objectClass": "System",
+													"sid": 977905154313806,
+													"parameters": {
+														"variable": "StarSpeed"
+													}
+												},
+												{
+													"id": "reset-eventvar",
+													"objectClass": "System",
+													"sid": 574065089211781,
+													"parameters": {
+														"variable": "StarAmt"
+													}
+												},
+												{
+													"id": "reset-eventvar",
+													"objectClass": "System",
+													"sid": 537980042376850,
+													"parameters": {
+														"variable": "StarStream"
+													}
+												}
+											],
+											"sid": 641263646483994
+										}
+									]
 								}
 							]
 						}
@@ -5689,6 +6017,32 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "RoaringKnight",
+									"sid": 328524339055224,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 1,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "stop",
+									"objectClass": "Audio",
+									"sid": 945560804761162,
+									"parameters": {
+										"tag": "\"SL\""
+									}
+								}
+							],
+							"sid": 400101093055537
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "RoaringKnight",
 									"sid": 280633270333480,
 									"parameters": {
 										"instance-variable": "Attack",
@@ -5720,8 +6074,53 @@
 											}
 										}
 									],
-									"actions": [],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "RoaringKnight",
+											"sid": 662882862560867,
+											"parameters": {
+												"animation": "\"Point\"",
+												"from": "beginning"
+											}
+										}
+									],
 									"sid": 297554884916483
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "RoaringKnight",
+											"sid": 710688672318028,
+											"parameters": {
+												"animation": "\"Point\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "RoaringKnight",
+											"sid": 655448960177849,
+											"parameters": {
+												"animation": "\"TpIn\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "RoaringKnight",
+											"sid": 584755670674610,
+											"parameters": {
+												"animation": "\"Point\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 469951141258169
 								},
 								{
 									"eventType": "block",
@@ -5783,6 +6182,20 @@
 											}
 										},
 										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 443628973679251,
+											"parameters": {
+												"audio-file": {
+													"path": "enemy-encounter-undertale"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
 											"id": "set-opacity",
 											"objectClass": "KnightBladeWarning",
 											"sid": 283034211617167,
@@ -5825,12 +6238,46 @@
 											}
 										},
 										{
-											"customAction": "CycleAttack",
+											"id": "set-animation",
 											"objectClass": "RoaringKnight",
-											"sid": 395762394885685,
-											"parameters": [
-												"2"
-											]
+											"sid": 863454700940715,
+											"parameters": {
+												"animation": "\"TpOut\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "RoaringKnight",
+											"sid": 745043988300257,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,1)"
+											}
+										},
+										{
+											"id": "reset-eventvar",
+											"objectClass": "System",
+											"sid": 221043438769023,
+											"parameters": {
+												"variable": "StarSpeed"
+											}
+										},
+										{
+											"id": "reset-eventvar",
+											"objectClass": "System",
+											"sid": 224242036408396,
+											"parameters": {
+												"variable": "StarAmt"
+											}
+										},
+										{
+											"id": "reset-eventvar",
+											"objectClass": "System",
+											"sid": 463970784169348,
+											"parameters": {
+												"variable": "StarStream"
+											}
 										}
 									],
 									"sid": 435986206128055
@@ -5855,6 +6302,20 @@
 											"parameters": {
 												"seconds": "3",
 												"use-timescale": true
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 203474414758005,
+											"parameters": {
+												"audio-file": {
+													"path": "Knight/snd_knight_rotatingslash_line"
+												},
+												"loop": "looping",
+												"volume": "20",
+												"stereo-pan": "0",
+												"tag-optional": "\"SL\""
 											}
 										}
 									],
@@ -5961,6 +6422,535 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "on-created",
+							"objectClass": "KnightSword",
+							"sid": 705271705280944
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "KnightSword",
+							"sid": 213530232442922,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "KnightSword",
+							"sid": 161875497157474,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"state": "disabled"
+							}
+						}
+					],
+					"sid": 487847616768627
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Feedbacker",
+							"sid": 565384797438968,
+							"parameters": {
+								"object": "StarBullet"
+							}
+						},
+						{
+							"id": "compare-opacity",
+							"objectClass": "Feedbacker",
+							"sid": 297523594112913,
+							"parameters": {
+								"comparison": 4,
+								"opacity": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 346499450154446,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_explosion_firework"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"SB\""
+							}
+						},
+						{
+							"id": "set-playback-rate",
+							"objectClass": "Audio",
+							"sid": 857142545905866,
+							"parameters": {
+								"tag": "\"SB\"",
+								"playback-rate": "0.7"
+							}
+						},
+						{
+							"id": "set-scale",
+							"objectClass": "StarBulletExplode",
+							"sid": 454663608574017,
+							"parameters": {
+								"scale": "3"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "StarBulletExplode",
+							"sid": 559263375871536,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "StarBulletExplode",
+							"sid": 693685411270611,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "StarBullet",
+							"sid": 665309959737168,
+							"parameters": {
+								"mode": "disable",
+								"effect": "\"Tint\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "StarBullet",
+							"sid": 956580681821441,
+							"parameters": {
+								"animation": "\"Boom\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-scale",
+							"objectClass": "StarBullet",
+							"sid": 774707094812995,
+							"parameters": {
+								"scale": "3"
+							}
+						},
+						{
+							"id": "set-collisions-enabled",
+							"objectClass": "StarBullet",
+							"sid": 867017539644644,
+							"parameters": {
+								"collisions": "disabled"
+							}
+						},
+						{
+							"id": "set-max-speed",
+							"objectClass": "StarBullet",
+							"sid": 606935542642799,
+							"behaviorType": "8Direction",
+							"parameters": {
+								"max-speed": "0"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "StarBullet",
+							"sid": 844184368087648,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 332140057489555,
+							"parameters": {
+								"seconds": "0.10",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "StarBullet",
+							"sid": 515724983427301,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "StarBullet",
+							"sid": 992890308364225,
+							"parameters": {
+								"frame-number": "1"
+							}
+						}
+					],
+					"sid": 263039724758316
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Feedbacker",
+							"sid": 191690593295558,
+							"parameters": {
+								"object": "KnightSwordSlash"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "Feedbacker",
+							"sid": 496228429840844,
+							"parameters": {
+								"object": "KnightSword"
+							}
+						},
+						{
+							"id": "compare-opacity",
+							"objectClass": "Feedbacker",
+							"sid": 651552997057397,
+							"parameters": {
+								"comparison": 4,
+								"opacity": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "KnightSwordSlash",
+							"sid": 606718309901107
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "KnightSword",
+							"sid": 858761064838506,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "enabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "KnightSword",
+							"sid": 600437117991298,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "KnightSword",
+							"sid": 987880429974770,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"state": "enabled"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "KnightSword",
+							"sid": 293198482833564,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "KnightSword",
+							"sid": 762446519982091,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "KnightSword",
+							"sid": 771597002844155,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "-500"
+							}
+						}
+					],
+					"sid": 419727236001804,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-angles",
+									"objectClass": "KnightSword",
+									"sid": 861430753677185,
+									"parameters": {
+										"first-angle": "180",
+										"second-angle": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-vector-x",
+									"objectClass": "KnightSword",
+									"sid": 524768906695807,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-x": "-800"
+									}
+								}
+							],
+							"sid": 891471386165480
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 354256495255092
+								}
+							],
+							"actions": [
+								{
+									"id": "set-vector-x",
+									"objectClass": "KnightSword",
+									"sid": 129382595086616,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-x": "800"
+									}
+								}
+							],
+							"sid": 539081136609438
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 974236591763774,
+									"parameters": {
+										"instance-variable": "Other"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 349688773865559,
+									"parameters": {
+										"audio-file": {
+											"path": "punch_projectile"
+										},
+										"loop": "not-looping",
+										"volume": "-10",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 675069740901418,
+									"parameters": {
+										"variable": "Health",
+										"value": "10"
+									}
+								},
+								{
+									"callFunction": "Send Message",
+									"sid": 142354298680886,
+									"parameters": [
+										"\"Hurt\"",
+										"str(-10)"
+									]
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "PARRY",
+									"sid": 383308659862960,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 893104644330982,
+									"parameters": {
+										"object": "Player",
+										"time-scale": "0.00001"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 294175458354339,
+									"parameters": {
+										"object": "Feedbacker",
+										"time-scale": "0.00001"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 548435664833183,
+									"parameters": {
+										"seconds": "0.15",
+										"use-timescale": false
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 584902849955158,
+									"parameters": {
+										"object": "Player",
+										"time-scale": "1"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 892731977005036,
+									"parameters": {
+										"object": "Feedbacker",
+										"time-scale": "1"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "PARRY",
+									"sid": 537466195425624,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 993395506891512
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 923364383820469,
+									"parameters": {
+										"seconds": "0.15",
+										"use-timescale": false
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 267344621148574,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_parry_fast_nodelay"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 257458603465841
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-animation-playing",
+							"objectClass": "RoaringKnight",
+							"sid": 459655151350141,
+							"parameters": {
+								"animation": "\"TpIn\""
+							}
+						},
+						{
+							"id": "is-animation-playing",
+							"objectClass": "RoaringKnight",
+							"sid": 467610303080717,
+							"parameters": {
+								"animation": "\"TpOut\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 848348955023050,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 128835575295192
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 379499171534363,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knight_teleport"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 446849903292061
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "compare-eventvar",
 							"objectClass": "System",
 							"sid": 223385410507352,
@@ -5982,7 +6972,36 @@
 							}
 						}
 					],
-					"sid": 580251599988208
+					"sid": 580251599988208,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 155326564076400
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 536862355389221,
+									"parameters": {
+										"audio-file": {
+											"path": "Knight/snd_knight_hurtb"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 248806758351544
+						}
+					]
 				},
 				{
 					"eventType": "block",
@@ -6031,70 +7050,6 @@
 						}
 					],
 					"sid": 457724856452871
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-created",
-							"objectClass": "KnightSpawnAfterimage",
-							"sid": 805581215918484
-						}
-					],
-					"actions": [
-						{
-							"id": "set-opacity",
-							"objectClass": "KnightSpawnAfterimage",
-							"sid": 514043689697994,
-							"parameters": {
-								"opacity": "50"
-							}
-						},
-						{
-							"id": "set-size",
-							"objectClass": "KnightSpawnAfterimage",
-							"sid": 415911806229182,
-							"parameters": {
-								"width": "RoaringKnightSpawn.Width",
-								"height": "RoaringKnightSpawn.Height"
-							}
-						},
-						{
-							"id": "set-animation",
-							"objectClass": "KnightSpawnAfterimage",
-							"sid": 354397639439455,
-							"parameters": {
-								"animation": "RoaringKnightSpawn.AnimationName",
-								"from": "beginning"
-							}
-						},
-						{
-							"id": "set-animation-frame",
-							"objectClass": "KnightSpawnAfterimage",
-							"sid": 635461304486360,
-							"parameters": {
-								"frame-number": "RoaringKnightSpawn.AnimationFrame"
-							}
-						},
-						{
-							"id": "tween-one-property",
-							"objectClass": "KnightSpawnAfterimage",
-							"sid": 966521598061015,
-							"behaviorType": "Tween",
-							"parameters": {
-								"tags": "\"\"",
-								"property": "offsetOpacity",
-								"end-value": "0",
-								"time": "0.45",
-								"ease": "default",
-								"destroy-on-complete": "yes",
-								"loop": "no",
-								"ping-pong": "no",
-								"repeat-count": "1"
-							}
-						}
-					],
-					"sid": 295794606530299
 				},
 				{
 					"eventType": "block",
@@ -6237,9 +7192,9 @@
 						{
 							"customAction": "Hurt",
 							"objectClass": "Player",
-							"sid": 346471649168825,
+							"sid": 576237471914415,
 							"parameters": [
-								"25"
+								"5"
 							]
 						}
 					],
@@ -6468,190 +7423,44 @@
 						}
 					],
 					"sid": 440977062489540
-				},
-				{
-					"eventType": "variable",
-					"name": "KnightAttackToChoose",
-					"type": "number",
-					"initialValue": "0",
-					"comment": "",
-					"isStatic": false,
-					"isConstant": false,
-					"sid": 272524261894927
-				},
-				{
-					"eventType": "variable",
-					"name": "KnightLastAttackUsed",
-					"type": "number",
-					"initialValue": "-1",
-					"comment": "",
-					"isStatic": false,
-					"isConstant": false,
-					"sid": 226261532481194
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-eventvar",
-							"objectClass": "System",
-							"sid": 947709748499056,
-							"parameters": {
-								"variable": "KnightLastAttackUsed",
-								"comparison": 0,
-								"value": "KnightAttackToChoose"
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-eventvar-value",
-							"objectClass": "System",
-							"sid": 146831028320467,
-							"parameters": {
-								"variable": "KnightAttackToChoose",
-								"value": "choose(0,1,2)"
-							}
-						}
-					],
-					"sid": 252118390314019
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-eventvar",
-							"objectClass": "System",
-							"sid": 758747539840863,
-							"parameters": {
-								"variable": "KnightLastAttackUsed",
-								"comparison": 0,
-								"value": "KnightAttackToChoose"
-							},
-							"isInverted": true
-						}
-					],
-					"actions": [
-						{
-							"id": "set-instvar-value",
-							"objectClass": "RoaringKnight",
-							"sid": 832203642200758,
-							"parameters": {
-								"instance-variable": "Attack",
-								"value": "KnightAttackToChoose"
-							}
-						}
-					],
-					"sid": 796040663924016
-				},
-				{
-					"aceType": "action",
-					"aceName": "CycleAttack",
-					"objectClass": "RoaringKnight",
-					"functionDescription": "",
-					"functionCategory": "",
-					"functionReturnType": "none",
-					"functionCopyPicked": false,
-					"functionIsAsync": false,
-					"functionParameters": [
-						{
-							"name": "LastAttack",
-							"type": "number",
-							"initialValue": "0",
-							"comment": "",
-							"sid": 345645861764934
-						}
-					],
-					"eventType": "custom-ace-block",
-					"conditions": [],
-					"actions": [
-						{
-							"id": "set-animation",
-							"objectClass": "RoaringKnight",
-							"sid": 131073793219484,
-							"parameters": {
-								"animation": "\"TpOut\"",
-								"from": "beginning"
-							}
-						},
-						{
-							"id": "reset-eventvar",
-							"objectClass": "System",
-							"sid": 474768669440308,
-							"parameters": {
-								"variable": "StarSpeed"
-							}
-						},
-						{
-							"id": "reset-eventvar",
-							"objectClass": "System",
-							"sid": 105246959955394,
-							"parameters": {
-								"variable": "StarAmt"
-							}
-						},
-						{
-							"id": "reset-eventvar",
-							"objectClass": "System",
-							"sid": 257154642375244,
-							"parameters": {
-								"variable": "StarStream"
-							}
-						},
-						{
-							"id": "reset-eventvar",
-							"objectClass": "System",
-							"sid": 588652875153342,
-							"parameters": {
-								"variable": "SwordsThrown"
-							}
-						}
-					],
-					"sid": 397404177856936,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-host",
-									"objectClass": "Multiplayer",
-									"sid": 172685222558983
-								}
-							],
-							"actions": [],
-							"sid": 248250854989511,
-							"children": [
-								{
-									"eventType": "block",
-									"conditions": [],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 253487555285295,
-											"parameters": {
-												"variable": "KnightLastAttackUsed",
-												"value": "LastAttack"
-											}
-										},
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 738005082210205,
-											"parameters": {
-												"variable": "KnightAttackToChoose",
-												"value": "LastAttack"
-											}
-										}
-									],
-									"sid": 351984134927936
-								}
-							]
-						}
-					]
 				}
 			],
 			"sid": 829221446260343
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-animation-playing",
+					"objectClass": "RoaringKnight",
+					"sid": 313219224560116,
+					"parameters": {
+						"animation": "\"Point\""
+					},
+					"isInverted": true
+				},
+				{
+					"id": "is-animation-playing",
+					"objectClass": "RoaringKnight",
+					"sid": 628462836286860,
+					"parameters": {
+						"animation": "\"TpIn\""
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "RoaringKnight",
+					"sid": 346411411469856,
+					"parameters": {
+						"animation": "\"Point\"",
+						"from": "beginning"
+					}
+				}
+			],
+			"sid": 973183584011855
 		}
 	],
 	"sid": 427583243967495

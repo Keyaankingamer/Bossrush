@@ -399,7 +399,7 @@
 					},
 					{
 						"items": [
-							"KnightSpawnAfterimage",
+							"KnighAfterimage",
 							"KnightCharge",
 							"KnightZone",
 							"PurpleCircleThing",
@@ -943,6 +943,14 @@
 					"name": "snd_explosion_firework.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 774368230371978,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "enemy-encounter-undertale.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 772920992874417,
 					"file-info": {
 						"purpose": "none"
 					}

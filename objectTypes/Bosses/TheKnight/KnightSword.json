@@ -4,7 +4,15 @@
 	"sid": 534769074875735,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
-	"instanceVariables": [],
+	"instanceVariables": [
+		{
+			"name": "AngleFood",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 959253499782760
+		}
+	],
 	"behaviorTypes": [
 		{
 			"behaviorId": "Tween",
@@ -20,6 +28,16 @@
 			"behaviorId": "destroy",
 			"name": "DestroyOutside",
 			"sid": 708101360422350
+		},
+		{
+			"behaviorId": "Rotate",
+			"name": "Rotate",
+			"sid": 149270809288687
+		},
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 951192809844015
 		}
 	],
 	"effectTypes": [
@@ -45,8 +63,8 @@
 			{
 				"frames": [
 					{
-						"width": 31,
-						"height": 76,
+						"width": 76,
+						"height": 31,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
@@ -54,20 +72,32 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 5777978,
+						"collisionPoly": {
+							"points": [
+								0,
+								1,
+								0,
+								0,
+								1,
+								0,
+								1,
+								1
+							]
+						},
 						"useCollisionPoly": true,
 						"imagePoints": [
 							{
 								"name": "Image Point 1",
-								"x": 0.5,
-								"y": 0.9868421052631579
+								"x": 0.9868421052631579,
+								"y": 0.5
 							}
 						],
 						"duration": 1,
 						"tag": ""
 					},
 					{
-						"width": 31,
-						"height": 76,
+						"width": 76,
+						"height": 31,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
@@ -75,12 +105,24 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 865394,
+						"collisionPoly": {
+							"points": [
+								0,
+								1,
+								0,
+								0,
+								1,
+								0,
+								1,
+								1
+							]
+						},
 						"useCollisionPoly": true,
 						"imagePoints": [
 							{
 								"name": "Image Point 1",
-								"x": 0.5,
-								"y": 0.9868421052631579
+								"x": 0.9868421052631579,
+								"y": 0.5
 							}
 						],
 						"duration": 1,
