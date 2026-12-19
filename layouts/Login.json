@@ -272,7 +272,8 @@
 					"sid": 254752708705118,
 					"tags": "",
 					"instanceVariables": {
-						"AngleFood": 0
+						"AngleFood": 0,
+						"Long": false
 					},
 					"behaviors": {
 						"Tween": {

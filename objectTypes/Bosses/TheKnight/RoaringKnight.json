@@ -1453,6 +1453,225 @@
 				"repeatCount": 1,
 				"repeatTo": 0,
 				"speed": 12
+			},
+			{
+				"frames": [
+					{
+						"width": 30,
+						"height": 34,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4795006,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 10.9,
+								"y": -22.911764705882355
+							},
+							{
+								"name": "Image Point 2",
+								"x": 19.06,
+								"y": -22.153204565408252
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 96,
+						"height": 83,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7269933,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 2.510416666666667,
+								"y": -9.012048192771086
+							},
+							{
+								"name": "Image Point 2",
+								"x": 5.060416666666667,
+								"y": -8.70131271354073
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 78,
+						"height": 87,
+						"originX": 0.5,
+						"originY": 0.5862068965517241,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3017836,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 1.8076923076923077,
+								"y": -8.540229885057473
+							},
+							{
+								"name": "Image Point 2",
+								"x": 4.946153846153845,
+								"y": -8.243781094527364
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 75,
+						"height": 75,
+						"originX": 0.5066666666666667,
+						"originY": 0.5066666666666667,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9223574,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.5466666666666666,
+								"y": -10.066666666666668
+							},
+							{
+								"name": "Image Point 2",
+								"x": 3.810666666666666,
+								"y": -9.722786069651741
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 73,
+						"height": 74,
+						"originX": 0.5068493150684932,
+						"originY": 0.4864864864864865,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8337857,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": -0.8082191780821918,
+								"y": -10.229729729729732
+							},
+							{
+								"name": "Image Point 2",
+								"x": 2.545205479452054,
+								"y": -9.881202097620008
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 80,
+						"height": 76,
+						"originX": 0.45,
+						"originY": 0.4868421052631579,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 994796,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": -2.0625,
+								"y": -9.960526315789474
+							},
+							{
+								"name": "Image Point 2",
+								"x": 0.9974999999999994,
+								"y": -9.621170463472113
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 59,
+						"height": 53,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5030393,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": -4.677966101694915,
+								"y": -14.547169811320757
+							},
+							{
+								"name": "Image Point 2",
+								"x": -0.5288135593220347,
+								"y": -14.06054632497888
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 48,
+						"height": 27,
+						"originX": 0.75,
+						"originY": 1.037037037037037,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9914437,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": -8.104166666666666,
+								"y": -28.44444444444445
+							},
+							{
+								"name": "Image Point 2",
+								"x": -3.0041666666666678,
+								"y": -27.48922056384743
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 237930001823549,
+				"name": "CrecentSlash",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
 			}
 		],
 		"subfolders": []

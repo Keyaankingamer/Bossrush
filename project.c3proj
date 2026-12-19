@@ -298,7 +298,9 @@
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
 		"items": [
-			"DEBUG"
+			"DEBUG",
+			"KnightCrescentSlash",
+			"KnightSpawn"
 		],
 		"subfolders": [
 			{

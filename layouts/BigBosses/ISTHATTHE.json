@@ -1205,6 +1205,108 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "KnightCrescentSlash",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 351,
+					"sid": 251550502066409,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 760,
+						"y": 1210,
+						"width": 76,
+						"height": 72,
+						"originX": 0.47368421052631576,
+						"originY": 0.6388888888888888,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "KnightCrescentSlash",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 352,
+					"sid": 318314330341038,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 760,
+						"y": 1290,
+						"width": 76,
+						"height": -72,
+						"originX": 0.47368421052631576,
+						"originY": 0.6388888888888888,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "KnightSpawn",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Idle",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 353,
+					"sid": 507306697400958,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 600,
+						"y": 790,
+						"width": 80,
+						"height": 92,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
 			"sid": 142583665784663,
@@ -2631,8 +2733,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 583,
-						"y": 1233,
+						"x": 520,
+						"y": 1156,
 						"width": 202,
 						"height": 58,
 						"originX": 0.5,
@@ -2651,8 +2753,8 @@
 					"type": "KnightBladeWarning",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
+						"initial-animation": "0",
+						"initial-frame": 1,
 						"enable-collisions": true,
 						"live-preview": false
 					},
@@ -2691,8 +2793,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 994,
-						"y": -361,
+						"x": 1110,
+						"y": -270,
 						"width": 2228,
 						"height": 218,
 						"originX": 0.5,

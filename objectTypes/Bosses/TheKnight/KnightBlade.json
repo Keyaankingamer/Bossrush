@@ -25,9 +25,35 @@
 							"points": [
 								0,
 								0,
-								0.743335779078208,
+								0.7433357790782079,
 								0,
 								0.7448592175079134,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 476,
+						"height": 29,
+						"originX": 0.8939075630252101,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2139468,
+						"collisionPoly": {
+							"points": [
+								0,
+								0,
+								0.9262207570453068,
+								0,
+								0.9292279411764706,
 								1,
 								0,
 								1
@@ -44,7 +70,7 @@
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,
-				"speed": 5
+				"speed": 0
 			}
 		],
 		"subfolders": []

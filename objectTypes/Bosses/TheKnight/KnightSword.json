@@ -11,6 +11,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 959253499782760
+		},
+		{
+			"name": "Long",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 700052413279432
 		}
 	],
 	"behaviorTypes": [

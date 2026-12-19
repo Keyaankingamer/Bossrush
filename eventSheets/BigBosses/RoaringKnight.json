@@ -5481,7 +5481,33 @@
 									"sid": 536870627056966
 								}
 							],
-							"sid": 713069855661039
+							"sid": 713069855661039,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "KnightSword",
+											"sid": 137848987045643,
+											"parameters": {
+												"instance-variable": "Long"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-width",
+											"objectClass": "KnightSwordSlash",
+											"sid": 410011753135252,
+											"parameters": {
+												"width": "LayoutWidth"
+											}
+										}
+									],
+									"sid": 979661794093614
+								}
+							]
 						},
 						{
 							"eventType": "block",
@@ -5570,6 +5596,15 @@
 											"parameters": {
 												"interval-seconds": "1.0-((SwordsThrown/100)*2)"
 											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "RoaringKnight",
+											"sid": 490734977363704,
+											"parameters": {
+												"instance-variable": "Phase2"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -5589,6 +5624,44 @@
 										}
 									],
 									"sid": 211624921086873
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 716173199084288,
+											"parameters": {
+												"interval-seconds": "1.0-((SwordsThrown/100)*4)"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "RoaringKnight",
+											"sid": 491277677074062,
+											"parameters": {
+												"instance-variable": "Phase2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"customAction": "SpawnSword",
+											"objectClass": "RoaringKnight",
+											"sid": 924045490651971
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 919920344138353,
+											"parameters": {
+												"variable": "SwordsThrown",
+												"value": "1"
+											}
+										}
+									],
+									"sid": 200786152396728
 								},
 								{
 									"eventType": "block",
@@ -6015,6 +6088,30 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "RoaringKnight",
+									"sid": 399271133498085,
+									"parameters": {
+										"instance-variable": "Phase2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "KnightBlade",
+									"sid": 652982906340234,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 921601808908073
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-instance-variable",
 									"objectClass": "RoaringKnight",
 									"sid": 328524339055224,
@@ -6036,6 +6133,30 @@
 								}
 							],
 							"sid": 400101093055537
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "KnightSword",
+									"sid": 151114242010551,
+									"parameters": {
+										"object": "Player"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Hurt",
+									"objectClass": "Player",
+									"sid": 841692072351300,
+									"parameters": [
+										"10"
+									]
+								}
+							],
+							"sid": 243991177198529
 						},
 						{
 							"eventType": "block",
@@ -6204,6 +6325,22 @@
 											}
 										},
 										{
+											"id": "set-height",
+											"objectClass": "KnightBladeWarning",
+											"sid": 495932908271511,
+											"parameters": {
+												"height": "218"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "KnightBladeWarning",
+											"sid": 206219146765992,
+											"parameters": {
+												"frame-number": "0"
+											}
+										},
+										{
 											"id": "tween-one-property",
 											"objectClass": "KnightBladeWarning",
 											"sid": 181953754954490,
@@ -6281,6 +6418,60 @@
 										}
 									],
 									"sid": 435986206128055
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 451459835553247,
+											"parameters": {
+												"variable": "KnightBladeOrigin",
+												"comparison": 3,
+												"value": "200"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 264470717700245,
+											"parameters": {
+												"variable": "KnightBladeOrigin",
+												"value": "10"
+											}
+										}
+									],
+									"sid": 912956114381545
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 384641293593457,
+											"parameters": {
+												"variable": "KnightBladeOrigin",
+												"comparison": 5,
+												"value": "LayoutHeight-200"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 649876327985258,
+											"parameters": {
+												"variable": "KnightBladeOrigin",
+												"value": "-10"
+											}
+										}
+									],
+									"sid": 831051637311356
 								},
 								{
 									"eventType": "block",
@@ -6417,6 +6608,301 @@
 						}
 					],
 					"sid": 309734992204206
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "RoaringKnight",
+							"sid": 998512909369132,
+							"parameters": {
+								"instance-variable": "Phase2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "KnightSword",
+							"sid": 704390279099768,
+							"parameters": {
+								"instance-variable": "Long",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 607401727200514,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 186975301441458
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 201994559238010,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "560",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 180735444987258,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 636391216229388,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "630",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 955384112108834,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 737444362261808,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "700",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 931859633982397,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 563572586042540,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "770",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 698976535472327,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 815075445307966,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "840",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 303786686610086,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 593434836113738,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "910",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 241127117497750,
+									"parameters": {
+										"seconds": "2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 948934423767171,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "70",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 723808638661479,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 480934816262651,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "70*2",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 983385855525452,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 694831781772119,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "70*3",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 870870164782902,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 885474517664616,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "70*4",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 820157137033350,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 520223397236761,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "70*5",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 247857646932557,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 835572236812274,
+									"parameters": {
+										"object-to-create": "KnightSword",
+										"layer": "\"Player\"",
+										"x": "110",
+										"y": "70*6",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 534371385899047
+						}
+					]
 				},
 				{
 					"eventType": "block",
@@ -6619,20 +7105,17 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-collision-with-another-object",
-							"objectClass": "Feedbacker",
-							"sid": 191690593295558,
-							"parameters": {
-								"object": "KnightSwordSlash"
-							}
-						},
-						{
 							"id": "is-overlapping-another-object",
 							"objectClass": "Feedbacker",
 							"sid": 496228429840844,
 							"parameters": {
 								"object": "KnightSword"
 							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 135275025035584
 						},
 						{
 							"id": "compare-opacity",
@@ -6704,6 +7187,7 @@
 						}
 					],
 					"sid": 419727236001804,
+					"disabled": true,
 					"children": [
 						{
 							"eventType": "block",
@@ -6729,7 +7213,8 @@
 									}
 								}
 							],
-							"sid": 891471386165480
+							"sid": 891471386165480,
+							"disabled": true
 						},
 						{
 							"eventType": "block",
@@ -6751,7 +7236,8 @@
 									}
 								}
 							],
-							"sid": 539081136609438
+							"sid": 539081136609438,
+							"disabled": true
 						},
 						{
 							"eventType": "block",
@@ -6860,7 +7346,8 @@
 									}
 								}
 							],
-							"sid": 993395506891512
+							"sid": 993395506891512,
+							"disabled": true
 						},
 						{
 							"eventType": "block",
@@ -6890,7 +7377,8 @@
 									}
 								}
 							],
-							"sid": 257458603465841
+							"sid": 257458603465841,
+							"disabled": true
 						}
 					]
 				},
@@ -7039,17 +7527,33 @@
 							"parameters": {
 								"offset-y": "Self.ImageOffsetY-0.5"
 							}
-						},
-						{
-							"id": "set-x",
-							"objectClass": "KnightBlade",
-							"sid": 723799705210492,
-							"parameters": {
-								"x": "Self.X-7"
-							}
 						}
 					],
 					"sid": 457724856452871
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 235482105131167,
+							"parameters": {
+								"interval-seconds": "0.01"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "KnightBlade",
+							"sid": 325322282719063,
+							"parameters": {
+								"x": "Self.X-20"
+							}
+						}
+					],
+					"sid": 496658316433583
 				},
 				{
 					"eventType": "block",
@@ -7317,6 +7821,16 @@
 								"comparison": 0,
 								"number": "0"
 							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "Feedbacker",
+							"sid": 556350013900591,
+							"disabled": true,
+							"parameters": {
+								"object": "KnightSword"
+							},
+							"isInverted": true
 						}
 					],
 					"actions": [
@@ -7461,6 +7975,31 @@
 				}
 			],
 			"sid": 973183584011855
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 514984066031079,
+					"parameters": {
+						"key": 71
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "RoaringKnight",
+					"sid": 782813854674037,
+					"parameters": {
+						"instance-variable": "Phase2",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 539141685393819
 		}
 	],
 	"sid": 427583243967495
