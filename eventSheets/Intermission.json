@@ -358,9 +358,9 @@
 										{
 											"id": "compare-two-values",
 											"objectClass": "System",
-											"sid": 611301808030176,
+											"sid": 472065656833031,
 											"parameters": {
-												"first-value": "Boss % 3",
+												"first-value": "Boss % 4",
 												"comparison": 0,
 												"second-value": "0"
 											}
@@ -413,9 +413,9 @@
 										{
 											"id": "compare-two-values",
 											"objectClass": "System",
-											"sid": 166232538944694,
+											"sid": 899208446433693,
 											"parameters": {
-												"first-value": "Boss % 4",
+												"first-value": "Boss % 5",
 												"comparison": 0,
 												"second-value": "0"
 											}

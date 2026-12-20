@@ -1403,6 +1403,16 @@
 									}
 								},
 								{
+									"id": "compare-z-elevation",
+									"objectClass": "TesterTesticle",
+									"sid": 184113455152420,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 0,
+										"z-elevation": "0"
+									}
+								},
+								{
 									"id": "is-host",
 									"objectClass": "Multiplayer",
 									"sid": 492823175303731
@@ -1463,6 +1473,16 @@
 									"sid": 400744958865395,
 									"parameters": {
 										"interval-seconds": "0.30"
+									}
+								},
+								{
+									"id": "compare-z-elevation",
+									"objectClass": "TesterTesticle",
+									"sid": 312222107890140,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 0,
+										"z-elevation": "0"
 									}
 								},
 								{
@@ -1538,6 +1558,16 @@
 										"instance-variable": "Phase",
 										"comparison": 0,
 										"value": "1"
+									}
+								},
+								{
+									"id": "compare-z-elevation",
+									"objectClass": "TesterTesticle",
+									"sid": 934085620007434,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 0,
+										"z-elevation": "0"
 									}
 								},
 								{
@@ -2297,9 +2327,9 @@
 										{
 											"id": "wait",
 											"objectClass": "System",
-											"sid": 569736014426464,
+											"sid": 749953379078549,
 											"parameters": {
-												"seconds": "1",
+												"seconds": "1.1",
 												"use-timescale": true
 											}
 										},
@@ -2327,6 +2357,14 @@
 												"volume": "-10",
 												"stereo-pan": "0",
 												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-z-elevation",
+											"objectClass": "TesterTesticle",
+											"sid": 164069050648949,
+											"parameters": {
+												"z": "0"
 											}
 										},
 										{

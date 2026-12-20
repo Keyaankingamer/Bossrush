@@ -21,6 +21,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 7005909,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.28571401323590956,
+								1,
+								0.5535714285714288,
+								0.007396449704142011,
+								0.4642857142857146
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -35,6 +45,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 265837,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.28571401323590956,
+								1,
+								0.5535714285714288,
+								0.007396449704142011,
+								0.4642857142857146
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -49,6 +69,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 2289819,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.28571401323590956,
+								1,
+								0.5535714285714288,
+								0.007396449704142011,
+								0.4642857142857146
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -63,6 +93,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 5633653,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.28571401323590956,
+								1,
+								0.5535714285714288,
+								0.007396449704142011,
+								0.4642857142857146
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -77,6 +117,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 8297704,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.28571401323590956,
+								1,
+								0.5535714285714288,
+								0.007396449704142011,
+								0.4642857142857146
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -91,6 +141,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 1164576,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.28571401323590956,
+								1,
+								0.5535714285714288,
+								0.007396449704142011,
+								0.4642857142857146
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -105,6 +165,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 73868,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.28571401323590956,
+								1,
+								0.5535714285714288,
+								0.007396449704142011,
+								0.4642857142857146
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
