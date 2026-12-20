@@ -100,6 +100,11 @@
 			"behaviorId": "Platform",
 			"name": "Platform",
 			"sid": 559210420092359
+		},
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 699198157002746
 		}
 	],
 	"effectTypes": [

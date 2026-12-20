@@ -467,6 +467,84 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 782209409884113,
+					"parameters": {
+						"first-value": "BossKill.Count",
+						"comparison": 4,
+						"second-value": "1"
+					}
+				},
+				{
+					"id": "pick-topbottom",
+					"objectClass": "BossKill",
+					"sid": 463773879454320,
+					"parameters": {
+						"which": "top"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "BossKill",
+					"sid": 144757480288147
+				}
+			],
+			"sid": 163669396378026
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "BloodFloor",
+					"sid": 267234943686097
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "BloodFloor",
+					"sid": 485173547841923,
+					"parameters": {
+						"opacity": "80"
+					}
+				},
+				{
+					"id": "set-scale",
+					"objectClass": "BloodFloor",
+					"sid": 852760427863217,
+					"parameters": {
+						"scale": "0.5"
+					}
+				},
+				{
+					"id": "tween-two-properties",
+					"objectClass": "BloodFloor",
+					"sid": 887256569542523,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "scale",
+						"end-x": "2",
+						"end-y": "2",
+						"time": "0.10",
+						"ease": "easeinsine",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 578661069715832
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "on-start-of-layout",
 					"objectClass": "System",
 					"sid": 999826630572303
@@ -13459,6 +13537,168 @@
 										}
 									],
 									"sid": 472196254161328
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "Feedbacker",
+											"sid": 103041401343875,
+											"parameters": {
+												"object": "TriBullet"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 583952493873092,
+											"parameters": {
+												"audio-file": {
+													"path": "punch_projectile"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "TriBullet",
+											"sid": 658556881032145,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "GunAngle.Angle"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "TriBullet",
+											"sid": 798017597791006,
+											"parameters": {
+												"instance-variable": "Good",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "TriBullet",
+											"sid": 233684003514239,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "1000"
+											}
+										},
+										{
+											"id": "set-bounce-off-solids",
+											"objectClass": "TriBullet",
+											"sid": 863810621199398,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"state": false
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 718320761119285,
+											"parameters": {
+												"variable": "Health",
+												"value": "2"
+											}
+										},
+										{
+											"callFunction": "Send Message",
+											"sid": 807044787654698,
+											"parameters": [
+												"\"Hurt\"",
+												"str(-2)"
+											]
+										},
+										{
+											"id": "set-visible",
+											"objectClass": "PARRY",
+											"sid": 311871873548193,
+											"parameters": {
+												"visibility": "visible"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 158408360347113,
+											"parameters": {
+												"object": "Player",
+												"time-scale": "0.00001"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 191650851135924,
+											"parameters": {
+												"object": "Feedbacker",
+												"time-scale": "0.00001"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 409859368800786,
+											"parameters": {
+												"object": "TriBullet",
+												"time-scale": "0.00001"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 812275501114642,
+											"parameters": {
+												"seconds": "0.15",
+												"use-timescale": false
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 620640021323401,
+											"parameters": {
+												"object": "TriBullet",
+												"time-scale": "1"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 237134443396638,
+											"parameters": {
+												"object": "Player",
+												"time-scale": "1"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 655446277453611,
+											"parameters": {
+												"object": "Feedbacker",
+												"time-scale": "1"
+											}
+										},
+										{
+											"id": "set-visible",
+											"objectClass": "PARRY",
+											"sid": 649187329732270,
+											"parameters": {
+												"visibility": "invisible"
+											}
+										}
+									],
+									"sid": 471511566573368
 								}
 							]
 						},
@@ -13519,6 +13759,55 @@
 								}
 							],
 							"sid": 895418423420847
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "TriBullet",
+									"sid": 417090041502809,
+									"parameters": {
+										"object": "BossHitbox"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "TriBullet",
+									"sid": 286603062982790,
+									"parameters": {
+										"instance-variable": "Good"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 804960455761602,
+									"parameters": [
+										"200",
+										true
+									]
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "TriBullet",
+									"sid": 348751899606274,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetHeight",
+										"end-value": "0",
+										"time": "0.10",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 723023258903870
 						},
 						{
 							"eventType": "block",

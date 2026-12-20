@@ -77,6 +77,11 @@
 			"behaviorId": "Tween",
 			"name": "Tween",
 			"sid": 350672714307767
+		},
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 476481445566722
 		}
 	],
 	"effectTypes": [

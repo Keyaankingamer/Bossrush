@@ -157,6 +157,13 @@
 		},
 		{
 			"type": "behavior",
+			"id": "Timer",
+			"name": "Timer",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
 			"id": "Tween",
 			"name": "Tween",
 			"author": "Scirra",
@@ -299,8 +306,8 @@
 	"objectTypes": {
 		"items": [
 			"DEBUG",
-			"KnightCrescentSlash",
-			"KnightSpawn"
+			"TriAngleHelper",
+			"TriBullet"
 		],
 		"subfolders": [
 			{
@@ -425,7 +432,9 @@
 							"KnightSword",
 							"KnightSwordSlash",
 							"Slash",
-							"StarChildrenAfterimage"
+							"StarChildrenAfterimage",
+							"KnightCrescentSlash",
+							"KnightSpawn"
 						],
 						"subfolders": [],
 						"name": "TheKnight"
@@ -437,6 +446,15 @@
 						],
 						"subfolders": [],
 						"name": "Circle"
+					},
+					{
+						"items": [
+							"Triangle",
+							"TriEdges",
+							"TriangleAfterimage"
+						],
+						"subfolders": [],
+						"name": "Triangle"
 					}
 				],
 				"name": "Bosses"
@@ -487,6 +505,7 @@
 			{
 				"items": [
 					"EvilSquare",
+					"Triangle",
 					"SinisterCircle"
 				],
 				"subfolders": [],
@@ -512,7 +531,8 @@
 			{
 				"items": [
 					"Square",
-					"Circle"
+					"Circle",
+					"Triangle"
 				],
 				"subfolders": [],
 				"name": "Bosses"
@@ -953,6 +973,22 @@
 					"name": "enemy-encounter-undertale.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 772920992874417,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "AnimeSlash.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 361498199952097,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "dragon-studio-steam-hissing-386157.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 756650000833691,
 					"file-info": {
 						"purpose": "none"
 					}

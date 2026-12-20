@@ -1,0 +1,136 @@
+{
+	"name": "Triangle",
+	"plugin-id": "Sprite",
+	"sid": 762140163378964,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Attack",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 719488161897454
+		},
+		{
+			"name": "Target",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 532493041938026
+		},
+		{
+			"name": "Flip",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 301482373534141
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 335986067949493
+		},
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 189311452857619
+		},
+		{
+			"behaviorId": "Rotate",
+			"name": "Rotate",
+			"sid": 705234399409544
+		},
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 419950840147363
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 76,
+						"height": 63,
+						"originX": 0.5,
+						"originY": 0.36507936507936506,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3677831,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.4868421052631579,
+								"y": 0.6984126984126984
+							},
+							{
+								"name": "Image Point 2",
+								"x": 0.19736842105263158,
+								"y": 0.015873015873015872
+							},
+							{
+								"name": "Image Point 3",
+								"x": 0.8026315789473685,
+								"y": 0.015873015873015872
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 76,
+						"height": 63,
+						"originX": 0.5,
+						"originY": 0.36507936507936506,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4332537,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.35526315789473684,
+								"y": 0.6984126984126984
+							},
+							{
+								"name": "Image Point 2",
+								"x": 0.19736842105263158,
+								"y": 0.015873015873015872
+							},
+							{
+								"name": "Image Point 3",
+								"x": 0.8026315789473685,
+								"y": 0.015873015873015872
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 598098408641709,
+				"name": "Tri",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

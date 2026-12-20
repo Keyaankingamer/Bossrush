@@ -25,8 +25,8 @@
 						"blend-margin-x": 0.1,
 						"blend-margin-y": 0.1
 					},
-					"uid": 45,
-					"sid": 526435587823180,
+					"uid": 354,
+					"sid": 488154615396841,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -59,8 +59,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 46,
-					"sid": 665482621850143,
+					"uid": 355,
+					"sid": 466354695706926,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -101,7 +101,7 @@
 					}
 				}
 			],
-			"sid": 488835117889655,
+			"sid": 625748215251997,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -145,8 +145,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 48,
-					"sid": 192907933298719,
+					"uid": 356,
+					"sid": 853575571767669,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -179,8 +179,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 49,
-					"sid": 279360247083337,
+					"uid": 357,
+					"sid": 799863980486199,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -213,8 +213,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 50,
-					"sid": 389427133489152,
+					"uid": 358,
+					"sid": 973325324570664,
 					"tags": "",
 					"instanceVariables": {
 						"AngleString": ""
@@ -269,8 +269,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 51,
-					"sid": 709398744569187,
+					"uid": 359,
+					"sid": 431865013036114,
 					"tags": "",
 					"instanceVariables": {
 						"TweenVal": 100
@@ -325,8 +325,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 52,
-					"sid": 468780273855456,
+					"uid": 360,
+					"sid": 642566350045570,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -371,8 +371,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 53,
-					"sid": 993998062594082,
+					"uid": 361,
+					"sid": 672162361974725,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -417,8 +417,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 54,
-					"sid": 163820991388797,
+					"uid": 362,
+					"sid": 497322638215223,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -459,8 +459,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 55,
-					"sid": 371656453717267,
+					"uid": 363,
+					"sid": 130759015447573,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -501,8 +501,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 56,
-					"sid": 765100311838095,
+					"uid": 364,
+					"sid": 911416134711112,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -535,8 +535,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 57,
-					"sid": 142852669292490,
+					"uid": 365,
+					"sid": 354261504856810,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -638,8 +638,8 @@
 						"destroy-mode": "fade-to-invisible",
 						"timeout": 1
 					},
-					"uid": 58,
-					"sid": 611667738981859,
+					"uid": 366,
+					"sid": 775928236844535,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -671,11 +671,17 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 59,
-					"sid": 305571133846000,
+					"uid": 367,
+					"sid": 457209524907297,
 					"tags": "",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -705,8 +711,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 60,
-					"sid": 271935214690167,
+					"uid": 368,
+					"sid": 641081775865574,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -759,8 +765,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 61,
-					"sid": 296278826649018,
+					"uid": 369,
+					"sid": 402172656711488,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -799,8 +805,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 62,
-					"sid": 683254185052028,
+					"uid": 370,
+					"sid": 934858458293191,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -862,8 +868,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 63,
-					"sid": 320592736646274,
+					"uid": 371,
+					"sid": 141059891325438,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -896,8 +902,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 64,
-					"sid": 570794940882368,
+					"uid": 372,
+					"sid": 495989202271033,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -930,8 +936,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 65,
-					"sid": 875618542394131,
+					"uid": 373,
+					"sid": 437549070174012,
 					"tags": "",
 					"instanceVariables": {
 						"BossName": "Sinister Circle",
@@ -968,8 +974,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 66,
-					"sid": 662771992104647,
+					"uid": 374,
+					"sid": 405984407070150,
 					"tags": "",
 					"instanceVariables": {
 						"Good": false
@@ -1044,8 +1050,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 67,
-					"sid": 295645982290188,
+					"uid": 375,
+					"sid": 821299195555094,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -1110,8 +1116,8 @@
 						"destroy-mode": "fade-to-invisible",
 						"timeout": 1
 					},
-					"uid": 69,
-					"sid": 121304680491621,
+					"uid": 376,
+					"sid": 950515299033306,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1160,8 +1166,8 @@
 						"destroy-mode": "fade-to-invisible",
 						"timeout": 0.4
 					},
-					"uid": 70,
-					"sid": 401470297512364,
+					"uid": 377,
+					"sid": 230647740338125,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1207,8 +1213,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 257,
-					"sid": 217842837663689,
+					"uid": 378,
+					"sid": 809041285875573,
 					"tags": "",
 					"instanceVariables": {
 						"Phase": 0,
@@ -1349,8 +1355,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 258,
-					"sid": 379681190611236,
+					"uid": 379,
+					"sid": 120347013667083,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -1391,8 +1397,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 259,
-					"sid": 156999036371580,
+					"uid": 380,
+					"sid": 194208465998012,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -1406,7 +1412,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": -128,
 						"y": 480,
@@ -1433,8 +1439,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 260,
-					"sid": 499832648676203,
+					"uid": 381,
+					"sid": 445553752579963,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -1475,8 +1481,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 261,
-					"sid": 435015171866021,
+					"uid": 382,
+					"sid": 566573709019260,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -1517,8 +1523,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 262,
-					"sid": 674306880108707,
+					"uid": 383,
+					"sid": 320196872281983,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -1570,9 +1576,93 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "Solid",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 437,
+					"sid": 320182344323500,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": false,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -135,
+						"y": 480,
+						"width": 250,
+						"height": 1024,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Solid",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 438,
+					"sid": 611821228785739,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": false,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 915,
+						"y": -135,
+						"width": 1888,
+						"height": 224,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
-			"sid": 887354955682500,
+			"sid": 105429004355885,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -1607,7 +1697,7 @@
 			"overriden": 0,
 			"subLayers": [],
 			"instances": [],
-			"sid": 464086611914962,
+			"sid": 590556804096394,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -1651,8 +1741,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 71,
-					"sid": 446204341759529,
+					"uid": 384,
+					"sid": 562598248564554,
 					"tags": "",
 					"instanceVariables": {
 						"XString": "",
@@ -1686,6 +1776,11 @@
 						"Tween": {
 							"properties": {
 								"enabled": true
+							}
+						},
+						"lg_Shake": {
+							"properties": {
+								"initial-state": "enabled"
 							}
 						}
 					},
@@ -1741,8 +1836,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 72,
-					"sid": 124574271147780,
+					"uid": 385,
+					"sid": 792488009296523,
 					"tags": "",
 					"instanceVariables": {
 						"XNumber": 0,
@@ -1776,6 +1871,11 @@
 								"jump-sustain": 0,
 								"default-controls": false,
 								"enabled": true
+							}
+						},
+						"lg_Shake": {
+							"properties": {
+								"initial-state": "enabled"
 							}
 						}
 					},
@@ -1823,7 +1923,7 @@
 					}
 				}
 			],
-			"sid": 415422931081076,
+			"sid": 623173556708139,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -1867,8 +1967,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 75,
-					"sid": 770951811704349,
+					"uid": 386,
+					"sid": 397043793558303,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1901,8 +2001,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 76,
-					"sid": 882190708115219,
+					"uid": 387,
+					"sid": 189430711425982,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -1935,8 +2035,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 77,
-					"sid": 437050107733262,
+					"uid": 388,
+					"sid": 753052005833089,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -1975,8 +2075,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 78,
-					"sid": 280431459935592,
+					"uid": 389,
+					"sid": 243877258875226,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2015,8 +2115,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 79,
-					"sid": 191898184938292,
+					"uid": 390,
+					"sid": 902505801300431,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2055,8 +2155,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 91,
-					"sid": 633572125349255,
+					"uid": 391,
+					"sid": 794651933871074,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2087,7 +2187,7 @@
 					}
 				}
 			],
-			"sid": 168254614641890,
+			"sid": 293802117018530,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -2131,8 +2231,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 94,
-					"sid": 742996630953179,
+					"uid": 392,
+					"sid": 885116608318189,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2171,8 +2271,8 @@
 						"id": "",
 						"class": ""
 					},
-					"uid": 95,
-					"sid": 727936979048696,
+					"uid": 393,
+					"sid": 554386131377298,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2208,8 +2308,8 @@
 						"id": "",
 						"class": ""
 					},
-					"uid": 96,
-					"sid": 886593565520261,
+					"uid": 394,
+					"sid": 244989697751567,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2243,8 +2343,8 @@
 						"id": "",
 						"class": ""
 					},
-					"uid": 116,
-					"sid": 533817962689433,
+					"uid": 395,
+					"sid": 570072904080529,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -2274,8 +2374,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 197,
-					"sid": 486406521977163,
+					"uid": 396,
+					"sid": 742535943177766,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2314,8 +2414,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 198,
-					"sid": 969690801759943,
+					"uid": 397,
+					"sid": 607041082672655,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2354,8 +2454,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 199,
-					"sid": 590181880444691,
+					"uid": 398,
+					"sid": 916951811135522,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2461,8 +2561,8 @@
 						"origin": "left",
 						"read-aloud": false
 					},
-					"uid": 200,
-					"sid": 442834932217112,
+					"uid": 399,
+					"sid": 673062522682196,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2524,8 +2624,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 201,
-					"sid": 298296605856567,
+					"uid": 400,
+					"sid": 972773865897752,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2569,8 +2669,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 202,
-					"sid": 364980724210679,
+					"uid": 401,
+					"sid": 441272639643718,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2629,8 +2729,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 251,
-					"sid": 581481611649825,
+					"uid": 402,
+					"sid": 428435790304001,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2708,8 +2808,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 252,
-					"sid": 131591600838646,
+					"uid": 403,
+					"sid": 152847983189337,
 					"tags": "",
 					"instanceVariables": {
 						"Main": false
@@ -2789,8 +2889,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 253,
-					"sid": 703567129849508,
+					"uid": 404,
+					"sid": 402280541490085,
 					"tags": "",
 					"instanceVariables": {
 						"Main": false
@@ -2846,7 +2946,7 @@
 					}
 				}
 			],
-			"sid": 951847224488149,
+			"sid": 119761098550793,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -2890,8 +2990,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 266,
-					"sid": 927434145892442,
+					"uid": 405,
+					"sid": 489033234393650,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -2939,8 +3039,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 267,
-					"sid": 966552696143300,
+					"uid": 406,
+					"sid": 859539025236998,
 					"tags": "",
 					"instanceVariables": {
 						"Main": true
@@ -2984,10 +3084,10 @@
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
 						"parent-uid": null,
-						"uid": 267,
+						"uid": 406,
 						"children": [
 							{
-								"uid": 280,
+								"uid": 431,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3003,7 +3103,7 @@
 								}
 							},
 							{
-								"uid": 279,
+								"uid": 430,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3019,7 +3119,7 @@
 								}
 							},
 							{
-								"uid": 278,
+								"uid": 429,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3035,7 +3135,7 @@
 								}
 							},
 							{
-								"uid": 277,
+								"uid": 428,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3051,7 +3151,7 @@
 								}
 							},
 							{
-								"uid": 269,
+								"uid": 418,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3067,7 +3167,7 @@
 								}
 							},
 							{
-								"uid": 270,
+								"uid": 410,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3083,7 +3183,7 @@
 								}
 							},
 							{
-								"uid": 282,
+								"uid": 416,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3099,7 +3199,7 @@
 								}
 							},
 							{
-								"uid": 271,
+								"uid": 411,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3115,7 +3215,7 @@
 								}
 							},
 							{
-								"uid": 272,
+								"uid": 412,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3131,7 +3231,7 @@
 								}
 							},
 							{
-								"uid": 274,
+								"uid": 413,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3147,7 +3247,7 @@
 								}
 							},
 							{
-								"uid": 275,
+								"uid": 414,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3163,7 +3263,7 @@
 								}
 							},
 							{
-								"uid": 276,
+								"uid": 415,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3179,7 +3279,7 @@
 								}
 							},
 							{
-								"uid": 281,
+								"uid": 432,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3195,7 +3295,7 @@
 								}
 							},
 							{
-								"uid": 283,
+								"uid": 426,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3211,7 +3311,7 @@
 								}
 							},
 							{
-								"uid": 284,
+								"uid": 427,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3227,7 +3327,7 @@
 								}
 							},
 							{
-								"uid": 285,
+								"uid": 409,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3299,8 +3399,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 268,
-					"sid": 306336659401817,
+					"uid": 407,
+					"sid": 224067954920004,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -3333,8 +3433,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 273,
-					"sid": 404207111496531,
+					"uid": 408,
+					"sid": 368706121013097,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
@@ -3373,8 +3473,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 285,
-					"sid": 124910328196650,
+					"uid": 409,
+					"sid": 287772876674432,
 					"tags": "",
 					"instanceVariables": {
 						"Main": false
@@ -3417,11 +3517,11 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 285,
+						"parent-uid": 406,
+						"uid": 409,
 						"children": [
 							{
-								"uid": 286,
+								"uid": 417,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3437,7 +3537,7 @@
 								}
 							},
 							{
-								"uid": 287,
+								"uid": 419,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3453,7 +3553,7 @@
 								}
 							},
 							{
-								"uid": 288,
+								"uid": 420,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3469,7 +3569,7 @@
 								}
 							},
 							{
-								"uid": 289,
+								"uid": 421,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3485,7 +3585,7 @@
 								}
 							},
 							{
-								"uid": 290,
+								"uid": 422,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3501,7 +3601,7 @@
 								}
 							},
 							{
-								"uid": 291,
+								"uid": 423,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3517,7 +3617,7 @@
 								}
 							},
 							{
-								"uid": 292,
+								"uid": 424,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3533,7 +3633,7 @@
 								}
 							},
 							{
-								"uid": 293,
+								"uid": 425,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -3621,8 +3721,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 270,
-					"sid": 943530809718245,
+					"uid": 410,
+					"sid": 437512872784949,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "misc",
@@ -3666,8 +3766,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 270,
+						"parent-uid": 406,
+						"uid": 410,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -3740,8 +3840,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 271,
-					"sid": 531705536304249,
+					"uid": 411,
+					"sid": 514284108463730,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "stage",
@@ -3785,8 +3885,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 271,
+						"parent-uid": 406,
+						"uid": 411,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -3859,8 +3959,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 272,
-					"sid": 720980545744887,
+					"uid": 412,
+					"sid": 970914138384934,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "upgrades",
@@ -3904,8 +4004,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 272,
+						"parent-uid": 406,
+						"uid": 412,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -3978,8 +4078,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 274,
-					"sid": 700984086229915,
+					"uid": 413,
+					"sid": 351085643513759,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "dam",
@@ -4023,8 +4123,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 274,
+						"parent-uid": 406,
+						"uid": 413,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4097,8 +4197,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 275,
-					"sid": 552225596610200,
+					"uid": 414,
+					"sid": 959128489953777,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "retry",
@@ -4142,8 +4242,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 275,
+						"parent-uid": 406,
+						"uid": 414,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4216,8 +4316,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 276,
-					"sid": 107933282024884,
+					"uid": 415,
+					"sid": 169347663339223,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "quit",
@@ -4261,8 +4361,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 276,
+						"parent-uid": 406,
+						"uid": 415,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4335,8 +4435,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 282,
-					"sid": 258245782530786,
+					"uid": 416,
+					"sid": 246092727397022,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "wave",
@@ -4380,8 +4480,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 282,
+						"parent-uid": 406,
+						"uid": 416,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4454,8 +4554,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 286,
-					"sid": 704397490966551,
+					"uid": 417,
+					"sid": 932503532117553,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "misc",
@@ -4499,8 +4599,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 285,
-						"uid": 286,
+						"parent-uid": 409,
+						"uid": 417,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4573,8 +4673,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 269,
-					"sid": 286346324331720,
+					"uid": 418,
+					"sid": 251271869911247,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "loss",
@@ -4618,8 +4718,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 269,
+						"parent-uid": 406,
+						"uid": 418,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4692,8 +4792,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 287,
-					"sid": 484440007042908,
+					"uid": 419,
+					"sid": 186445036386613,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "stat",
@@ -4737,8 +4837,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 285,
-						"uid": 287,
+						"parent-uid": 409,
+						"uid": 419,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4811,8 +4911,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 288,
-					"sid": 307715864438312,
+					"uid": 420,
+					"sid": 891122025353983,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "stage",
@@ -4856,8 +4956,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 285,
-						"uid": 288,
+						"parent-uid": 409,
+						"uid": 420,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4930,8 +5030,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 289,
-					"sid": 272173437726846,
+					"uid": 421,
+					"sid": 886912200353973,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "upgrades",
@@ -4975,8 +5075,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 285,
-						"uid": 289,
+						"parent-uid": 409,
+						"uid": 421,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5049,8 +5149,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 290,
-					"sid": 266448110201271,
+					"uid": 422,
+					"sid": 930468627056287,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "dam",
@@ -5094,8 +5194,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 285,
-						"uid": 290,
+						"parent-uid": 409,
+						"uid": 422,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5168,8 +5268,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 291,
-					"sid": 126076069902041,
+					"uid": 423,
+					"sid": 399360667886777,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "retry",
@@ -5213,8 +5313,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 285,
-						"uid": 291,
+						"parent-uid": 409,
+						"uid": 423,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5287,8 +5387,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 292,
-					"sid": 545672154697639,
+					"uid": 424,
+					"sid": 177771487131038,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "quit",
@@ -5332,8 +5432,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 285,
-						"uid": 292,
+						"parent-uid": 409,
+						"uid": 424,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5406,8 +5506,8 @@
 						"origin": "center",
 						"read-aloud": false
 					},
-					"uid": 293,
-					"sid": 332298742692859,
+					"uid": 425,
+					"sid": 223335424528107,
 					"tags": "",
 					"instanceVariables": {
 						"Type": "wave",
@@ -5451,8 +5551,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 285,
-						"uid": 293,
+						"parent-uid": 409,
+						"uid": 425,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5509,8 +5609,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 283,
-					"sid": 338908305942838,
+					"uid": 426,
+					"sid": 569091719238078,
 					"tags": "",
 					"instanceVariables": {
 						"Main": false
@@ -5553,8 +5653,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 283,
+						"parent-uid": 406,
+						"uid": 426,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5611,8 +5711,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 284,
-					"sid": 471815947234588,
+					"uid": 427,
+					"sid": 992967780695071,
 					"tags": "",
 					"instanceVariables": {
 						"Main": false
@@ -5655,8 +5755,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 284,
+						"parent-uid": 406,
+						"uid": 427,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5713,8 +5813,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 277,
-					"sid": 328711073867846,
+					"uid": 428,
+					"sid": 792085719210160,
 					"tags": "",
 					"instanceVariables": {
 						"Boss": 1
@@ -5728,8 +5828,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 277,
+						"parent-uid": 406,
+						"uid": 428,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5786,8 +5886,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 278,
-					"sid": 687379608600121,
+					"uid": 429,
+					"sid": 969321113372472,
 					"tags": "",
 					"instanceVariables": {
 						"Boss": 2
@@ -5801,8 +5901,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 278,
+						"parent-uid": 406,
+						"uid": 429,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5859,8 +5959,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 279,
-					"sid": 328517660540045,
+					"uid": 430,
+					"sid": 609829642102111,
 					"tags": "",
 					"instanceVariables": {
 						"Boss": 3
@@ -5874,8 +5974,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 279,
+						"parent-uid": 406,
+						"uid": 430,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -5932,8 +6032,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 280,
-					"sid": 105066141843269,
+					"uid": 431,
+					"sid": 217103262263447,
 					"tags": "",
 					"instanceVariables": {
 						"Boss": 4
@@ -5947,8 +6047,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 280,
+						"parent-uid": 406,
+						"uid": 431,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -6005,8 +6105,8 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 281,
-					"sid": 278727771926943,
+					"uid": 432,
+					"sid": 764642499908333,
 					"tags": "",
 					"instanceVariables": {
 						"Boss": 5
@@ -6020,8 +6120,8 @@
 					},
 					"materialSurfaceType": "smooth",
 					"sceneGraphData": {
-						"parent-uid": 267,
-						"uid": 281,
+						"parent-uid": 406,
+						"uid": 432,
 						"flags": {
 							"x": true,
 							"y": true,
@@ -6070,7 +6170,7 @@
 					}
 				}
 			],
-			"sid": 977147324757164,
+			"sid": 116500570348522,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -6105,7 +6205,7 @@
 			"overriden": 1,
 			"subLayers": [],
 			"instances": [],
-			"sid": 171062551477107,
+			"sid": 420759601531172,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
 			"isInitiallyInteractive": true,
@@ -6136,7 +6236,7 @@
 			"global": false
 		}
 	],
-	"sid": 548242232662841,
+	"sid": 361618431062875,
 	"nonworld-instances": [],
 	"effectTypes": [
 		{

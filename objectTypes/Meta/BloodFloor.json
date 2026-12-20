@@ -5,7 +5,13 @@
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
-	"behaviorTypes": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 952013693493927
+		}
+	],
 	"effectTypes": [],
 	"animations": {
 		"items": [
@@ -105,6 +111,32 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 5289003,
+						"collisionPoly": {
+							"points": [
+								0.2,
+								0.23333333333333334,
+								0.8,
+								0.23333333333333334,
+								0.8,
+								0.7666666666666667,
+								0.2,
+								0.7666666666666667
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 15,
+						"height": 15,
+						"originX": 0.7871794871794872,
+						"originY": 0.24603174603174605,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9257531,
 						"collisionPoly": {
 							"points": [
 								0.2,

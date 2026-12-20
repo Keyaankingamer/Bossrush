@@ -66,10 +66,15 @@ after break
 
 - add one more normal boss
 - Add brick and all functionallity relating to such (intermission item) (semi usless without feedbacker, can be thrown with right click and by itself simply does heavy damage on a cooldown, with feedbacker allows you to parry it doing LARGE damage)
-- Add spin and all functionallity relating to such (intermission item)
+- Add boss fought > 5 rollback system
 
 12/22/2026 TASKS
 
+- Add spin and all functionallity relating to such (intermission item)
 - Add slam and all functionallity relating to such (intermission item) (this includes a jump and Z elevation system)
 - Improve intermission zone
+
+12/23/2026 TASKS
+
 - Finish SPAWN and all functionallity
+- Work on Game Jam reqiurements

@@ -869,7 +869,13 @@
 					"sid": 429575440553140,
 					"tags": "",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -1724,6 +1730,11 @@
 							"properties": {
 								"enabled": true
 							}
+						},
+						"lg_Shake": {
+							"properties": {
+								"initial-state": "enabled"
+							}
 						}
 					},
 					"effects": {
@@ -1813,6 +1824,11 @@
 								"jump-sustain": 0,
 								"default-controls": false,
 								"enabled": true
+							}
+						},
+						"lg_Shake": {
+							"properties": {
+								"initial-state": "enabled"
 							}
 						}
 					},

@@ -1,0 +1,84 @@
+{
+	"name": "TriBullet",
+	"plugin-id": "Sprite",
+	"sid": 731517777653213,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Good",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 150720770552034
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 458263606645260
+		},
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 138862975128701
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 619726238504092
+		},
+		{
+			"behaviorId": "destroy",
+			"name": "DestroyOutside",
+			"sid": 847140628535248
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 33,
+						"height": 17,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5000514,
+						"collisionPoly": {
+							"points": [
+								0.19438287547492838,
+								0.1649927990337356,
+								0.6311898805966496,
+								0.45050216302639035,
+								0.20029562804228457,
+								0.8565279770444767
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 428593446266231,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}
