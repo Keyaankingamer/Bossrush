@@ -21,6 +21,14 @@
 					"parameters": [
 						"4"
 					]
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "BossHealth",
+					"sid": 425891597344455,
+					"parameters": {
+						"frame-number": "1"
+					}
 				}
 			],
 			"sid": 269130594883061

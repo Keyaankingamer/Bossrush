@@ -25,6 +25,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 232321316345688
+		},
+		{
+			"name": "Dir",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 918894372217057
 		}
 	],
 	"behaviorTypes": [
@@ -37,6 +44,16 @@
 			"behaviorId": "MoveTo",
 			"name": "MoveTo",
 			"sid": 938984172329543
+		},
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 703198255317340
+		},
+		{
+			"behaviorId": "bound",
+			"name": "BoundTo",
+			"sid": 505127593710095
 		}
 	],
 	"effectTypes": [

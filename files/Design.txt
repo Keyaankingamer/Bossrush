@@ -62,10 +62,15 @@ after break
 
 - fully code and add functionallity for The Roaring Knight boss fight phase 2 ☑️
 
-12/20/2026 - 12/21/2026 TASKS
+12/20/2026 TASKS
 
 - add Triangle boss ☑️
+- add one more attack to both existing bosses ☑️
+
+12/21/2026 TASKS
+
 - Add brick and all functionallity relating to such (intermission item) (semi usless without feedbacker, can be thrown with right click and by itself simply does heavy damage on a cooldown, with feedbacker allows you to parry it doing LARGE damage)
+- Add intermission itme synergys
 - Add boss fought > 5 rollback system
 
 12/22/2026 TASKS
@@ -78,4 +83,9 @@ after break
 
 - Add spin and all functionallity relating to such (intermission item)
 - Finish SPAWN and all functionallity
-- Work on Game Jam reqiurements (imagesa and sounds)
+- Work on 2 Game Jam reqiurements (imagesa and sounds)
+
+12/24/2026 TASKS
+
+- Add snake boss
+- Work on 2 Game Jam reqiurements (imagesa and sounds)

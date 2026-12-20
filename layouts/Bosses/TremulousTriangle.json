@@ -1,5 +1,5 @@
 {
-	"name": "Triangle",
+	"name": "TremulousTriangle",
 	"layers": [
 		{
 			"name": "Ground",
@@ -1135,7 +1135,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 864,
 						"y": -128,
@@ -1200,8 +1200,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 884,
-						"y": -320,
+						"x": 840,
+						"y": -336,
 						"width": 332.5,
 						"height": 283.5,
 						"originX": 0.5,
@@ -1460,7 +1460,7 @@
 					"behaviors": {
 						"Pin": {
 							"properties": {
-								"destroy": false
+								"destroy": true
 							}
 						},
 						"8Direction": {
@@ -2032,7 +2032,7 @@
 					"behaviors": {
 						"Pin": {
 							"properties": {
-								"destroy": false
+								"destroy": true
 							}
 						},
 						"8Direction": {
@@ -2078,7 +2078,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 756,
 						"y": 214,
@@ -2114,7 +2114,7 @@
 					"behaviors": {
 						"Pin": {
 							"properties": {
-								"destroy": false
+								"destroy": true
 							}
 						},
 						"8Direction": {
@@ -2160,7 +2160,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 953,
 						"y": 214,
@@ -2282,7 +2282,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 896,
 						"y": 1088,

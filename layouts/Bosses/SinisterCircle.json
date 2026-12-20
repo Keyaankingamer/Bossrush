@@ -1506,8 +1506,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 896,
-						"y": 1088,
+						"x": 885,
+						"y": 1080,
 						"width": 1888,
 						"height": 224,
 						"originX": 0.5,
@@ -1657,7 +1657,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 915,
+						"x": 900,
 						"y": -135,
 						"width": 1888,
 						"height": 224,
@@ -1668,6 +1668,132 @@
 							1,
 							1,
 							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "CircleBombAftermath",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 447,
+					"sid": 543034283324274,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									0,
+									1,
+									0.7019607843137254,
+									1
+								],
+								"opacityStart": 1,
+								"colorEnd": [
+									0,
+									1,
+									0.8823529411764706,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1140,
+						"y": 1020,
+						"width": 43.23,
+						"height": 86.46,
+						"originX": 0.9090909090909091,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "CircleBombAftermath",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 448,
+					"sid": 155128911489636,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									0,
+									1,
+									0.7019607843137254,
+									1
+								],
+								"opacityStart": 1,
+								"colorEnd": [
+									0,
+									1,
+									0.8823529411764706,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1140,
+						"y": 1020,
+						"width": -43.23,
+						"height": 86.46,
+						"originX": 0.9090909090909091,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
 						],
 						"z": 0,
 						"angle": 0

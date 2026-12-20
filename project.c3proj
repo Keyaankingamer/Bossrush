@@ -216,6 +216,13 @@
 			"bundled": false
 		},
 		{
+			"type": "behavior",
+			"id": "wrap",
+			"name": "Wrap",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
 			"type": "effect",
 			"id": "blurhorizontal",
 			"name": "Blur horizontal",
@@ -306,9 +313,9 @@
 	"objectTypes": {
 		"items": [
 			"DEBUG",
-			"TriAngleHelper",
-			"TriBullet",
-			"Steam"
+			"CircleBomb",
+			"CircleBombAftermath",
+			"CircleBombAfterimage"
 		],
 		"subfolders": [
 			{
@@ -355,7 +362,8 @@
 					"Trans",
 					"Browser",
 					"PlayerShine",
-					"Music"
+					"Music",
+					"DeathText"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -452,7 +460,10 @@
 						"items": [
 							"Triangle",
 							"TriEdges",
-							"TriangleAfterimage"
+							"TriangleAfterimage",
+							"Steam",
+							"TriAngleHelper",
+							"TriBullet"
 						],
 						"subfolders": [],
 						"name": "Triangle"
@@ -463,7 +474,6 @@
 			{
 				"items": [
 					"DeathBG",
-					"DeathText",
 					"DeathUIBG",
 					"DeathUIPoints",
 					"GoalBG",
@@ -506,7 +516,7 @@
 			{
 				"items": [
 					"EvilSquare",
-					"Triangle",
+					"TremulousTriangle",
 					"SinisterCircle"
 				],
 				"subfolders": [],
@@ -990,6 +1000,14 @@
 					"name": "dragon-studio-steam-hissing-386157.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 756650000833691,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "stonemove.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 415088306708742,
 					"file-info": {
 						"purpose": "none"
 					}

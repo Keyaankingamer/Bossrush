@@ -521,6 +521,332 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 892285807284645,
+									"parameters": {
+										"variable": "BossHealth",
+										"comparison": 3,
+										"value": "100"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "TriEdges",
+									"sid": 674206169510799,
+									"parameters": {
+										"instance-variable": "Active",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 872432961932062,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "TriEdges",
+											"sid": 523624959200508,
+											"parameters": {
+												"instance-variable": "Active"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 196069162944436
+										}
+									],
+									"actions": [
+										{
+											"id": "tween-one-property",
+											"objectClass": "TriEdges",
+											"sid": 793147819691148,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "0",
+												"time": "0.10",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "TriEdges",
+											"sid": 623609294064999,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"state": "disabled"
+											}
+										}
+									],
+									"sid": 931851795401052,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "TriEdges",
+													"sid": 912389997813334,
+													"parameters": {
+														"comparison": 0,
+														"number": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "tween-two-properties",
+													"objectClass": "TriEdges",
+													"sid": 681406935274344,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "position",
+														"end-x": "Triangle.ImagePointX(1)",
+														"end-y": "Triangle.ImagePointY(1)",
+														"time": "0.10",
+														"ease": "easeoutcirc",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 514968178181508
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "TriEdges",
+													"sid": 843673496664131,
+													"parameters": {
+														"comparison": 0,
+														"number": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "tween-two-properties",
+													"objectClass": "TriEdges",
+													"sid": 445969453653757,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "position",
+														"end-x": "Triangle.ImagePointX(2)",
+														"end-y": "Triangle.ImagePointY(2)",
+														"time": "0.10",
+														"ease": "easeoutcirc",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 102503612139713
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "TriEdges",
+													"sid": 378048780177104,
+													"parameters": {
+														"comparison": 0,
+														"number": "2"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "tween-two-properties",
+													"objectClass": "TriEdges",
+													"sid": 907128210724164,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "position",
+														"end-x": "Triangle.ImagePointX(3)",
+														"end-y": "Triangle.ImagePointY(3)",
+														"time": "0.10",
+														"ease": "easeoutcirc",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 389151732726527
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 241071837342048,
+													"parameters": {
+														"seconds": "1",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "pin-to-object-properties",
+													"objectClass": "TriEdges",
+													"sid": 729754811130819,
+													"behaviorType": "Pin",
+													"parameters": {
+														"pin-to": "Triangle",
+														"x": true,
+														"y": true,
+														"angle": true,
+														"width-type": "no",
+														"height-type": "no",
+														"z": false
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 320718186025416,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "2",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 257057223302384,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "3",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 608066226286471,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 143705612611474,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "5",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 111992177603724,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "6",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "TriEdges",
+													"sid": 459813227129343,
+													"parameters": {
+														"angle": "0"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 270793099552998,
+													"parameters": {
+														"audio-file": {
+															"path": "dragon-studio-steam-hissing-386157"
+														},
+														"loop": "not-looping",
+														"volume": "20",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												}
+											],
+											"sid": 749784244116769,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "Triangle",
+															"sid": 117674409193250,
+															"parameters": {
+																"instance-variable": "Attack",
+																"comparison": 0,
+																"value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "Triangle",
+															"sid": 990768889285638,
+															"parameters": {
+																"instance-variable": "Attack",
+																"value": "choose(2,1)"
+															}
+														}
+													],
+													"sid": 601947107307587
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-instance-variable",
 									"objectClass": "Triangle",
 									"sid": 141860886796955,
@@ -529,6 +855,17 @@
 										"comparison": 0,
 										"value": "0"
 									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 982442324455303,
+									"parameters": {
+										"variable": "BossHealth",
+										"comparison": 3,
+										"value": "100"
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [],

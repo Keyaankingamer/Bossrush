@@ -474,10 +474,10 @@
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 158824434918433,
+											"sid": 121519712239491,
 											"parameters": {
 												"variable": "LayoutToGoTo",
-												"value": "choose(\"EvilSquare\",\"SinisterCircle\")"
+												"value": "choose(\"EvilSquare\",\"SinisterCircle\",\"TremulousTriangle\")"
 											}
 										},
 										{

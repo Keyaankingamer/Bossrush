@@ -261,10 +261,10 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "SinsiterCircle",
-											"sid": 595937280740956,
+											"sid": 665687197722168,
 											"parameters": {
 												"instance-variable": "Attack",
-												"value": "choose(1,2)"
+												"value": "choose(2,3)"
 											}
 										}
 									],
@@ -1120,10 +1120,10 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "SinsiterCircle",
-											"sid": 768895618523106,
+											"sid": 553996823990613,
 											"parameters": {
 												"instance-variable": "Attack",
-												"value": "choose(0,1)"
+												"value": "choose(1,3)"
 											}
 										}
 									],
@@ -1214,6 +1214,211 @@
 								}
 							],
 							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SinsiterCircle",
+									"sid": 979008778973340,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-enabled",
+									"objectClass": "SinsiterCircle",
+									"sid": 603474412006105,
+									"behaviorType": "Rotate",
+									"parameters": {
+										"state": "enabled"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "SinsiterCircle",
+									"sid": 116168932164199,
+									"behaviorType": "Rotate",
+									"parameters": {
+										"speed": "200"
+									}
+								}
+							],
+							"sid": 495336522854774,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 694825964472731,
+											"parameters": {
+												"interval-seconds": "0.1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "SinsiterCircle",
+											"sid": 156916086984244,
+											"behaviorType": "Rotate",
+											"parameters": {
+												"speed": "Self.Rotate.Speed-50"
+											}
+										}
+									],
+									"sid": 415621261744593
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 993062210640570,
+											"parameters": {
+												"first-value": "SinsiterCircle.Rotate.Speed",
+												"comparison": 2,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "SinsiterCircle",
+											"sid": 147600736733737,
+											"behaviorType": "Rotate",
+											"parameters": {
+												"speed": "0"
+											}
+										}
+									],
+									"sid": 212477129239276
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 470048601484398
+										},
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 742226530555176
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "SinsiterCircle",
+											"sid": 973638535794265,
+											"parameters": {
+												"object": "CircleBomb",
+												"layer": "0",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 456161525581475,
+											"parameters": {
+												"audio-file": {
+													"path": "QuickTwirl"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "CircleBomb",
+											"sid": 714943175117291,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "random(0,360)"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 685988608783453,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "SinsiterCircle",
+											"sid": 627949873466464,
+											"parameters": {
+												"object": "CircleBomb",
+												"layer": "0",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 404262200856944,
+											"parameters": {
+												"audio-file": {
+													"path": "QuickTwirl"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "CircleBomb",
+											"sid": 154414353731723,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "random(0,360)"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 828778001943861,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SinsiterCircle",
+											"sid": 433722848445932,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,1,2)"
+											}
+										}
+									],
+									"sid": 252579517659734
+								}
+							]
 						}
 					]
 				},
@@ -1238,6 +1443,313 @@
 						}
 					],
 					"sid": 868564309211370
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "CircleBomb",
+							"sid": 701376630130819
+						}
+					],
+					"actions": [
+						{
+							"id": "sync-object-2",
+							"objectClass": "Multiplayer",
+							"sid": 432442548614544,
+							"parameters": {
+								"object": "CircleBomb",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"precision": "normal-float-4-bytes",
+								"bandwidth": "normal-bandwidth-unpredictable"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 648409754485390,
+							"parameters": {
+								"seconds": "3",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Explode",
+							"objectClass": "CircleBomb",
+							"sid": 379557513108578
+						}
+					],
+					"sid": 985510251437745
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "CircleBombAftermath",
+							"sid": 154606965093717
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 127614799985170,
+							"parameters": {
+								"seconds": "0.05",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "CircleBombAftermath",
+							"sid": 219408852620040,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "CircleBombAftermath",
+							"sid": 586240082977024,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": " Self.Width*1.5",
+								"end-y": "Self.Height*1.5",
+								"time": "0.35",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 875855259589294,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-mirrored",
+									"objectClass": "CircleBombAftermath",
+									"sid": 762760268720953,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "CircleBombAftermath",
+									"sid": 317348737128285,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "Self.X-15",
+										"time": "0.35",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 657150403290632
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-mirrored",
+									"objectClass": "CircleBombAftermath",
+									"sid": 371212413591932
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "CircleBombAftermath",
+									"sid": 317715700546035,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "Self.X+15",
+										"time": "0.35",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 286919555974417
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-on-screen",
+							"objectClass": "CircleBomb",
+							"sid": 899185892279131
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 772335781359806,
+							"parameters": {
+								"interval-seconds": "0.10"
+							}
+						},
+						{
+							"id": "compare-speed",
+							"objectClass": "CircleBomb",
+							"sid": 149307306839044,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 4,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "CircleBomb",
+							"sid": 902635621806168,
+							"parameters": {
+								"object": "CircleBombAfterimage",
+								"layer": "\"Ground\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "CircleBombAfterimage",
+							"sid": 707991294613463,
+							"parameters": {
+								"opacity": "50"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "CircleBombAfterimage",
+							"sid": 784035272639408,
+							"parameters": {
+								"width": "CircleBomb.Width",
+								"height": "CircleBomb.Height"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "CircleBombAfterimage",
+							"sid": 906440500856574,
+							"parameters": {
+								"angle": "CircleBomb.Angle"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "CircleBombAfterimage",
+							"sid": 436985607324144,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 585898783377274
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 868226738268118,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						},
+						{
+							"id": "compare-speed",
+							"objectClass": "CircleBomb",
+							"sid": 325890443515332,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 4,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "CircleBomb",
+							"sid": 450282865494984,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "Self.Bullet.Speed-50"
+							}
+						}
+					],
+					"sid": 618785957798044
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-speed",
+							"objectClass": "CircleBomb",
+							"sid": 991755064895287,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 2,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "CircleBomb",
+							"sid": 150507728917760,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "0"
+							}
+						}
+					],
+					"sid": 818759276821231
 				},
 				{
 					"eventType": "block",
@@ -1301,6 +1813,30 @@
 						}
 					],
 					"sid": 361636239729611
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Player",
+							"sid": 456489422957629,
+							"parameters": {
+								"object": "CircleBomb"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "Hurt",
+							"objectClass": "Player",
+							"sid": 163884531818776,
+							"parameters": [
+								"5"
+							]
+						}
+					],
+					"sid": 117601211126480
 				},
 				{
 					"eventType": "block",
@@ -1595,6 +2131,198 @@
 						}
 					],
 					"sid": 877117509462207
+				}
+			]
+		},
+		{
+			"aceType": "action",
+			"aceName": "Explode",
+			"objectClass": "CircleBomb",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "custom-ace-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 671058677386617,
+					"parameters": {
+						"audio-file": {
+							"path": "snd_explosion_firework"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"\""
+					}
+				}
+			],
+			"sid": 949513062570606,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for",
+							"objectClass": "System",
+							"sid": 398380026909779,
+							"parameters": {
+								"name": "\"OrbBomb\"",
+								"start-index": "0",
+								"end-index": "7"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "CircleBomb",
+							"sid": 987292825851309,
+							"parameters": {
+								"object": "ORB",
+								"layer": "\"Player\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "ORB",
+							"sid": 153418915443047,
+							"parameters": {
+								"angle": "0"
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "ORB",
+							"sid": 904482648843243,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "0"
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "ORB",
+							"sid": 437780483599357,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "45*loopindex(\"OrbBomb\")"
+							}
+						}
+					],
+					"sid": 168999202635416
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Visuals"
+						}
+					],
+					"sid": 280105196916950,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "CircleBomb",
+									"sid": 821448653746521,
+									"parameters": {
+										"object": "CircleBombAftermath",
+										"layer": "\"Player\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "CircleBombAftermath",
+									"sid": 255079307266989,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 718654877713284
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "CircleBomb",
+									"sid": 980892217085951,
+									"parameters": {
+										"object": "CircleBombAftermath",
+										"layer": "\"Player\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "CircleBombAftermath",
+									"sid": 400663199845919,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 440715789014801
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-visible",
+									"objectClass": "CircleBomb",
+									"sid": 913697228359784,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "CircleBomb",
+									"sid": 368431005271825,
+									"parameters": {
+										"collisions": "disabled"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 168124289065753,
+									"parameters": {
+										"seconds": "0.10",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "CircleBomb",
+									"sid": 889913166587902
+								}
+							],
+							"sid": 692782374246565
+						}
+					]
 				}
 			]
 		}
