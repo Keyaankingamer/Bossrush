@@ -64,17 +64,18 @@ after break
 
 12/20/2026 - 12/21/2026 TASKS
 
-- add one more normal boss
+- add Triangle boss ☑️
 - Add brick and all functionallity relating to such (intermission item) (semi usless without feedbacker, can be thrown with right click and by itself simply does heavy damage on a cooldown, with feedbacker allows you to parry it doing LARGE damage)
 - Add boss fought > 5 rollback system
 
 12/22/2026 TASKS
 
-- Add spin and all functionallity relating to such (intermission item)
+- Improve login screen multiplayer
 - Add slam and all functionallity relating to such (intermission item) (this includes a jump and Z elevation system)
 - Improve intermission zone
 
 12/23/2026 TASKS
 
+- Add spin and all functionallity relating to such (intermission item)
 - Finish SPAWN and all functionallity
-- Work on Game Jam reqiurements
+- Work on Game Jam reqiurements (imagesa and sounds)

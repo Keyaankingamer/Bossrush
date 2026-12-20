@@ -1358,7 +1358,9 @@
 					"uid": 379,
 					"sid": 120347013667083,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"B": false
+					},
 					"behaviors": {
 						"Solid": {
 							"properties": {
@@ -1400,7 +1402,9 @@
 					"uid": 380,
 					"sid": 194208465998012,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"B": false
+					},
 					"behaviors": {
 						"Solid": {
 							"properties": {
@@ -1442,7 +1446,9 @@
 					"uid": 381,
 					"sid": 445553752579963,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"B": false
+					},
 					"behaviors": {
 						"Solid": {
 							"properties": {
@@ -1484,7 +1490,9 @@
 					"uid": 382,
 					"sid": 566573709019260,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"B": false
+					},
 					"behaviors": {
 						"Solid": {
 							"properties": {
@@ -1589,7 +1597,9 @@
 					"uid": 437,
 					"sid": 320182344323500,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"B": false
+					},
 					"behaviors": {
 						"Solid": {
 							"properties": {
@@ -1631,7 +1641,9 @@
 					"uid": 438,
 					"sid": 611821228785739,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"B": false
+					},
 					"behaviors": {
 						"Solid": {
 							"properties": {

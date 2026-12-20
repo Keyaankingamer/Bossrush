@@ -14088,6 +14088,82 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "ParasiteBiting",
+									"sid": 640265858713821,
+									"parameters": {
+										"object": "TriEdges"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 297192823566302,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "add-child",
+											"objectClass": "TriEdges",
+											"sid": 811113311889279,
+											"parameters": {
+												"child": "ParasiteBiting",
+												"transform-x": true,
+												"transform-y": true,
+												"transform-z-elevation": true,
+												"transform-w": true,
+												"transform-h": true,
+												"transform-d": true,
+												"transform-a": true,
+												"transform-o": false,
+												"transform-visibility": false,
+												"destroy-with-parent": false
+											}
+										}
+									],
+									"sid": 731024168758031
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 967310101568655,
+											"parameters": {
+												"interval-seconds": "0.10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "Boss Damage",
+											"sid": 272964634318475,
+											"parameters": [
+												"ParasiteDamage",
+												false
+											]
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 599695128045297,
+											"disabled": true,
+											"parameters": {
+												"variable": "Health",
+												"value": "0.1"
+											}
+										}
+									],
+									"sid": 933129159041311
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "on-created",
 									"objectClass": "ParasiteBiting",
 									"sid": 513981692426480

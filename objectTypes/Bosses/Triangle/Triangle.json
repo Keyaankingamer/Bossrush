@@ -25,6 +25,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 301482373534141
+		},
+		{
+			"name": "Fin",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 230855003677714
 		}
 	],
 	"behaviorTypes": [
@@ -47,6 +54,11 @@
 			"behaviorId": "lgshake",
 			"name": "lg_Shake",
 			"sid": 419950840147363
+		},
+		{
+			"behaviorId": "bound",
+			"name": "BoundTo",
+			"sid": 555918637992318
 		}
 	],
 	"effectTypes": [
@@ -69,6 +81,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 3677831,
+						"collisionPoly": {
+							"points": [
+								0.2105262975373336,
+								0.07936502431894277,
+								0.7966509002247497,
+								0.08080808631269445,
+								0.48684199575031784,
+								0.7373737814106461
+							]
+						},
 						"useCollisionPoly": true,
 						"imagePoints": [
 							{
@@ -85,6 +107,11 @@
 								"name": "Image Point 3",
 								"x": 0.8026315789473685,
 								"y": 0.015873015873015872
+							},
+							{
+								"name": "Image Point 4",
+								"x": 0.5,
+								"y": 0.6984126984126984
 							}
 						],
 						"duration": 1,
@@ -100,6 +127,16 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 4332537,
+						"collisionPoly": {
+							"points": [
+								0.2105262975373336,
+								0.07936502431894277,
+								0.7966509002247497,
+								0.08080808631269445,
+								0.48684199575031784,
+								0.7373737814106461
+							]
+						},
 						"useCollisionPoly": true,
 						"imagePoints": [
 							{
@@ -116,6 +153,11 @@
 								"name": "Image Point 3",
 								"x": 0.8026315789473685,
 								"y": 0.015873015873015872
+							},
+							{
+								"name": "Image Point 4",
+								"x": 0.5,
+								"y": 0.6984126984126984
 							}
 						],
 						"duration": 1,

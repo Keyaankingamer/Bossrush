@@ -69,6 +69,31 @@
 								"interpolation": "none",
 								"client-value-tag": "\"\""
 							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "BossHitbox",
+							"sid": 850170998300521,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "TriAngleHelper",
+							"sid": 470777621855408,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "Triangle",
+							"sid": 997749289430953,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "disabled"
+							}
 						}
 					],
 					"sid": 653603491574610
@@ -649,10 +674,10 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "Triangle",
-											"sid": 371813583224354,
+											"sid": 616011068158049,
 											"parameters": {
 												"instance-variable": "Attack",
-												"value": "1"
+												"value": "choose(2,1)"
 											}
 										}
 									],
@@ -693,12 +718,153 @@
 											"eventType": "block",
 											"conditions": [
 												{
+													"id": "on-collision-with-another-object",
+													"objectClass": "Bullet2",
+													"sid": 770074136482874,
+													"parameters": {
+														"object": "TriEdges"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "destroy",
+													"objectClass": "Bullet2",
+													"sid": 133783392299134
+												}
+											],
+											"sid": 655968992303628
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-collision-with-another-object",
+													"objectClass": "Bullet",
+													"sid": 138741545004494,
+													"parameters": {
+														"object": "TriEdges"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "Boss Damage",
+													"sid": 935848360056562,
+													"parameters": [
+														"BulletDamage*1.3",
+														true
+													]
+												},
+												{
+													"id": "destroy",
+													"objectClass": "Bullet",
+													"sid": 210210965432770
+												}
+											],
+											"sid": 694109820095938
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 455335180427638
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation-frame",
+													"objectClass": "BossHitbox",
+													"sid": 729586370943236,
+													"parameters": {
+														"frame-number": "2"
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 317600975986395,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "2",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 246511935784938,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "3",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 617525977263121,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 491535615563532,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "5",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 354030808747661,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "6",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												}
+											],
+											"sid": 673577185339674
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
 													"id": "every-x-seconds",
 													"objectClass": "System",
 													"sid": 849467555737539,
 													"parameters": {
 														"interval-seconds": "3"
 													}
+												},
+												{
+													"id": "is-playing",
+													"objectClass": "TriEdges",
+													"sid": 274609189517430,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"C\""
+													},
+													"isInverted": true
 												}
 											],
 											"actions": [
@@ -852,24 +1018,15 @@
 									],
 									"actions": [
 										{
-											"id": "set-enabled",
-											"objectClass": "TriEdges",
-											"sid": 512794772541904,
-											"behaviorType": "8Direction",
-											"parameters": {
-												"state": "disabled"
-											}
-										},
-										{
 											"id": "tween-one-property",
 											"objectClass": "TriEdges",
-											"sid": 906995085117462,
+											"sid": 614634964786839,
 											"behaviorType": "Tween",
 											"parameters": {
 												"tags": "\"\"",
 												"property": "offsetAngle",
 												"end-value": "0",
-												"time": "0.30",
+												"time": "1",
 												"ease": "easeoutcirc",
 												"destroy-on-complete": "no",
 												"loop": "no",
@@ -897,14 +1054,14 @@
 												{
 													"id": "tween-two-properties",
 													"objectClass": "TriEdges",
-													"sid": 818805582676113,
+													"sid": 471871306141207,
 													"behaviorType": "Tween",
 													"parameters": {
 														"tags": "\"\"",
 														"property": "position",
 														"end-x": "Triangle.ImagePointX(1)",
 														"end-y": "Triangle.ImagePointY(1)",
-														"time": "0.30",
+														"time": "1",
 														"ease": "easeoutcirc",
 														"destroy-on-complete": "no",
 														"loop": "no",
@@ -932,14 +1089,14 @@
 												{
 													"id": "tween-two-properties",
 													"objectClass": "TriEdges",
-													"sid": 817309699038540,
+													"sid": 742490195750161,
 													"behaviorType": "Tween",
 													"parameters": {
 														"tags": "\"\"",
 														"property": "position",
 														"end-x": "Triangle.ImagePointX(2)",
 														"end-y": "Triangle.ImagePointY(2)",
-														"time": "0.30",
+														"time": "1",
 														"ease": "easeoutcirc",
 														"destroy-on-complete": "no",
 														"loop": "no",
@@ -967,14 +1124,14 @@
 												{
 													"id": "tween-two-properties",
 													"objectClass": "TriEdges",
-													"sid": 206389751897057,
+													"sid": 278006023186585,
 													"behaviorType": "Tween",
 													"parameters": {
 														"tags": "\"\"",
 														"property": "position",
 														"end-x": "Triangle.ImagePointX(3)",
 														"end-y": "Triangle.ImagePointY(3)",
-														"time": "0.30",
+														"time": "1",
 														"ease": "easeoutcirc",
 														"destroy-on-complete": "no",
 														"loop": "no",
@@ -992,9 +1149,9 @@
 												{
 													"id": "wait",
 													"objectClass": "System",
-													"sid": 905002498076363,
+													"sid": 785000698953947,
 													"parameters": {
-														"seconds": "0.30",
+														"seconds": "1.1",
 														"use-timescale": true
 													}
 												},
@@ -1012,11 +1169,144 @@
 														"height-type": "no",
 														"z": false
 													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 916024055383324,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "2",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 264034049306482,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "3",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 379353414263657,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 187565232489901,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "5",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TriEdges",
+													"sid": 437721956786566,
+													"parameters": {
+														"object": "Steam",
+														"layer": "\"Player\"",
+														"image-point": "6",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 941191895373847,
+													"parameters": {
+														"audio-file": {
+															"path": "dragon-studio-steam-hissing-386157"
+														},
+														"loop": "not-looping",
+														"volume": "20",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "TriEdges",
+													"sid": 894700395302813,
+													"parameters": {
+														"angle": "0"
+													}
 												}
 											],
 											"sid": 465757337556737
 										}
 									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "TriEdges",
+											"sid": 940140737990263,
+											"parameters": {
+												"instance-variable": "Active"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-enabled",
+											"objectClass": "TriEdges",
+											"sid": 368181059097037,
+											"behaviorType": "8Direction",
+											"parameters": {
+												"state": "disabled"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "TriEdges",
+											"sid": 687781272646367,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "0",
+												"time": "0.10",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "BossHitbox",
+											"sid": 343164746540086,
+											"parameters": {
+												"frame-number": "1"
+											}
+										}
+									],
+									"sid": 842936538102422
 								}
 							]
 						},
@@ -1067,7 +1357,7 @@
 										{
 											"id": "play",
 											"objectClass": "Audio",
-											"sid": 696872717614851,
+											"sid": 950073329382437,
 											"parameters": {
 												"audio-file": {
 													"path": "QuickTwirl"
@@ -1075,7 +1365,16 @@
 												"loop": "not-looping",
 												"volume": "0",
 												"stereo-pan": "0",
-												"tag-optional": "\"\""
+												"tag-optional": "\"QT\""
+											}
+										},
+										{
+											"id": "set-playback-rate",
+											"objectClass": "Audio",
+											"sid": 937215388867507,
+											"parameters": {
+												"tag": "\"QT\"",
+												"playback-rate": "0.7"
 											}
 										},
 										{
@@ -1127,6 +1426,23 @@
 											"parameters": {
 												"object": "Solid"
 											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Solid",
+											"sid": 752980128487015,
+											"parameters": {
+												"instance-variable": "B"
+											}
+										},
+										{
+											"id": "is-tag-playing",
+											"objectClass": "Audio",
+											"sid": 770279885984282,
+											"parameters": {
+												"tag": "\"LH\""
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -1208,7 +1524,7 @@
 										{
 											"id": "play",
 											"objectClass": "Audio",
-											"sid": 237195293158246,
+											"sid": 153566730703915,
 											"parameters": {
 												"audio-file": {
 													"path": "LandingHeavy"
@@ -1216,7 +1532,7 @@
 												"loop": "not-looping",
 												"volume": "0",
 												"stereo-pan": "0",
-												"tag-optional": "\"\""
+												"tag-optional": "\"LH\""
 											}
 										}
 									],
@@ -1275,6 +1591,37 @@
 													"parameters": {
 														"angle": "270"
 													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 133654168345847,
+													"parameters": {
+														"seconds": "0.30",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 119907304021272,
+													"parameters": {
+														"object-to-create": "ORB",
+														"layer": "\"Player\"",
+														"x": "-42+(126*I)",
+														"y": "1008",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "ORB",
+													"sid": 959577937839437,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "270"
+													}
 												}
 											],
 											"sid": 913595208551890
@@ -1286,23 +1633,763 @@
 												{
 													"id": "wait",
 													"objectClass": "System",
-													"sid": 317947455123503,
+													"sid": 892204392813964,
 													"parameters": {
-														"seconds": "5",
+														"seconds": "2",
 														"use-timescale": true
 													}
 												},
 												{
 													"id": "set-instvar-value",
 													"objectClass": "Triangle",
-													"sid": 917649591089694,
+													"sid": 520135943961788,
 													"parameters": {
 														"instance-variable": "Attack",
-														"value": "0"
+														"value": "2"
 													}
 												}
 											],
 											"sid": 270758065046896
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Triangle",
+									"sid": 889164447082795,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 514631754664841,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-enabled",
+											"objectClass": "Triangle",
+											"sid": 761562286614200,
+											"behaviorType": "Bullet",
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Triangle",
+											"sid": 223284955993992,
+											"parameters": {
+												"instance-variable": "Fin"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "tween-one-property",
+											"objectClass": "Triangle",
+											"sid": 375925904948507,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "TriAngleHelper.Angle+270",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 350079485485293,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "Triangle",
+													"sid": 682586850642055,
+													"parameters": {
+														"instance-variable": "Target",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-toward-position",
+													"objectClass": "TriAngleHelper",
+													"sid": 778706176707635,
+													"parameters": {
+														"x": "Player.X",
+														"y": "Player.Y"
+													}
+												}
+											],
+											"sid": 767956788225752
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "Triangle",
+													"sid": 311409945294980,
+													"parameters": {
+														"instance-variable": "Target",
+														"comparison": 0,
+														"value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-toward-position",
+													"objectClass": "TriAngleHelper",
+													"sid": 724085669939999,
+													"parameters": {
+														"x": "MultiplayerPlayer.X",
+														"y": "MultiplayerPlayer.Y"
+													}
+												}
+											],
+											"sid": 208673073497706
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-enabled",
+											"objectClass": "Triangle",
+											"sid": 114998297126919,
+											"behaviorType": "Bullet"
+										},
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 815285160790016,
+											"parameters": {
+												"interval-seconds": "0.10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Triangle",
+											"sid": 191122899411071,
+											"parameters": {
+												"object": "TriangleAfterimage",
+												"layer": "0",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "move-to-object",
+											"objectClass": "Triangle",
+											"sid": 554683706535149,
+											"parameters": {
+												"where": "behind",
+												"object": "Triangle"
+											}
+										}
+									],
+									"sid": 758687235752273
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 863265155037816
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "Triangle",
+											"sid": 761169824903215,
+											"parameters": {
+												"instance-variable": "Fin",
+												"value": "false"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 277111845498132,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"customAction": "RandomizeTarget",
+											"objectClass": "Triangle",
+											"sid": 816474081674202
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "Triangle",
+											"sid": 918292087823059,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"state": "enabled"
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "Triangle",
+											"sid": 817679693580532,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "TriAngleHelper.Angle"
+											}
+										},
+										{
+											"id": "play-by-name",
+											"objectClass": "Audio",
+											"sid": 654656850932118,
+											"parameters": {
+												"folder": "sounds",
+												"audio-file-name": "choose(\"Dodge\",\"Dodge2\",\"Dodge3\")",
+												"loop": "not-looping",
+												"volume": "5",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "play-by-name",
+											"objectClass": "Audio",
+											"sid": 493407491949224,
+											"parameters": {
+												"folder": "sounds",
+												"audio-file-name": "choose(\"Dash1\",\"Dash2\")",
+												"loop": "not-looping",
+												"volume": "5",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 555454376716136,
+											"parameters": {
+												"seconds": "0.40",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "Triangle",
+											"sid": 900910765577270,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"state": "disabled"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 931018513357012,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"customAction": "RandomizeTarget",
+											"objectClass": "Triangle",
+											"sid": 105554103064665
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "Triangle",
+											"sid": 131070373272321,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"state": "enabled"
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "Triangle",
+											"sid": 907455676769551,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "TriAngleHelper.Angle"
+											}
+										},
+										{
+											"id": "play-by-name",
+											"objectClass": "Audio",
+											"sid": 301306802348965,
+											"parameters": {
+												"folder": "sounds",
+												"audio-file-name": "choose(\"Dodge\",\"Dodge2\",\"Dodge3\")",
+												"loop": "not-looping",
+												"volume": "5",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "play-by-name",
+											"objectClass": "Audio",
+											"sid": 583100086336341,
+											"parameters": {
+												"folder": "sounds",
+												"audio-file-name": "choose(\"Dash1\",\"Dash2\")",
+												"loop": "not-looping",
+												"volume": "5",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 435393128731156,
+											"parameters": {
+												"seconds": "0.40",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "Triangle",
+											"sid": 881632905037678,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"state": "disabled"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "Triangle",
+											"sid": 148710162053504,
+											"parameters": {
+												"instance-variable": "Fin",
+												"value": "true"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 403053218634275,
+											"parameters": {
+												"seconds": "0.30",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "Triangle",
+											"sid": 584241201478432,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "0",
+												"time": "0.30",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 160684967539962,
+											"parameters": {
+												"seconds": "2",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "Triangle",
+											"sid": 561745765684832,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,3)"
+											}
+										}
+									],
+									"sid": 420130992301915
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Triangle",
+									"sid": 441087838623292,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 672331368765426,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-created",
+											"objectClass": "TriBullet",
+											"sid": 306473693600746
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "TriBullet",
+											"sid": 548852020352830,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "Triangle.Angle+90+(random(-30,30))"
+											}
+										}
+									],
+									"sid": 576108474111244
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 740140789670089
+										}
+									],
+									"actions": [],
+									"sid": 446449668068777,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "TriEdges",
+													"sid": 627423251423225,
+													"parameters": {
+														"comparison": 0,
+														"number": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "tween-one-property",
+													"objectClass": "TriEdges",
+													"sid": 513665766503751,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "offsetAngle",
+														"end-value": "130",
+														"time": "1",
+														"ease": "easeoutcirc",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 223262834254830,
+													"parameters": {
+														"audio-file": {
+															"path": "woosh"
+														},
+														"loop": "not-looping",
+														"volume": "-20",
+														"stereo-pan": "0",
+														"tag-optional": "\"W\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 662758738816382,
+													"parameters": {
+														"tag": "\"W\"",
+														"playback-rate": "2"
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 697130246237944,
+													"parameters": {
+														"seconds": "1.1",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Triangle",
+													"sid": 968547628889935,
+													"parameters": {
+														"object": "TriBullet",
+														"layer": "\"Player\"",
+														"image-point": "4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 480043204918644,
+													"parameters": {
+														"audio-file": {
+															"path": "AnimeSlash"
+														},
+														"loop": "not-looping",
+														"volume": "0",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 743527303002321,
+													"parameters": {
+														"seconds": "0.30",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Triangle",
+													"sid": 766498059354683,
+													"parameters": {
+														"object": "TriBullet",
+														"layer": "\"Player\"",
+														"image-point": "4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 147373906984006,
+													"parameters": {
+														"audio-file": {
+															"path": "AnimeSlash"
+														},
+														"loop": "not-looping",
+														"volume": "0",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 379370907406921,
+													"parameters": {
+														"seconds": "0.30",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Triangle",
+													"sid": 920218959732323,
+													"parameters": {
+														"object": "TriBullet",
+														"layer": "\"Player\"",
+														"image-point": "4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 978237382510801,
+													"parameters": {
+														"audio-file": {
+															"path": "AnimeSlash"
+														},
+														"loop": "not-looping",
+														"volume": "0",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 287377369481072,
+													"parameters": {
+														"seconds": "0.30",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Triangle",
+													"sid": 314272340691430,
+													"parameters": {
+														"object": "TriBullet",
+														"layer": "\"Player\"",
+														"image-point": "4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 856843885075538,
+													"parameters": {
+														"audio-file": {
+															"path": "AnimeSlash"
+														},
+														"loop": "not-looping",
+														"volume": "0",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 650128432594875,
+													"parameters": {
+														"seconds": "0.30",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Triangle",
+													"sid": 421475691200464,
+													"parameters": {
+														"object": "TriBullet",
+														"layer": "\"Player\"",
+														"image-point": "4",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 555948687215402,
+													"parameters": {
+														"audio-file": {
+															"path": "AnimeSlash"
+														},
+														"loop": "not-looping",
+														"volume": "0",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 801334440800652,
+													"parameters": {
+														"seconds": "1",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "tween-one-property",
+													"objectClass": "TriEdges",
+													"sid": 741234214510370,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "offsetAngle",
+														"end-value": "0",
+														"time": "1",
+														"ease": "easeoutcirc",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 294218082702614,
+													"parameters": {
+														"audio-file": {
+															"path": "woosh"
+														},
+														"loop": "not-looping",
+														"volume": "-20",
+														"stereo-pan": "0",
+														"tag-optional": "\"W\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 669928478552285,
+													"parameters": {
+														"tag": "\"W\"",
+														"playback-rate": "2"
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 258373122539651,
+													"parameters": {
+														"seconds": "2",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Triangle",
+													"sid": 531095005447940,
+													"parameters": {
+														"instance-variable": "Attack",
+														"value": "choose(0,1,2)"
+													}
+												}
+											],
+											"sid": 733826148112549
 										}
 									]
 								}
@@ -1349,13 +2436,13 @@
 				{
 					"id": "tween-value",
 					"objectClass": "TriEdges",
-					"sid": 528500594054575,
+					"sid": 125065633598041,
 					"behaviorType": "Tween",
 					"parameters": {
 						"tags": "\"C\"",
 						"start-value": "0",
 						"end-value": "100",
-						"time": "0.20",
+						"time": "0.40",
 						"ease": "easeoutcirc",
 						"destroy-on-complete": "no",
 						"loop": "no",
@@ -1405,6 +2492,89 @@
 			"conditions": [
 				{
 					"id": "on-created",
+					"objectClass": "Steam",
+					"sid": 488465165401042
+				}
+			],
+			"actions": [
+				{
+					"id": "tween-one-property",
+					"objectClass": "Steam",
+					"sid": 976581766481833,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "0",
+						"time": "0.45",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "Steam",
+					"sid": 392861831256549,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetAngle",
+						"end-value": "180",
+						"time": "1",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-two-properties",
+					"objectClass": "Steam",
+					"sid": 286075122113450,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "size",
+						"end-x": "0",
+						"end-y": "0",
+						"time": "1",
+						"ease": "default",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-two-properties",
+					"objectClass": "Steam",
+					"sid": 337524144902515,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "position",
+						"end-x": "Self.X+random(-10,10)",
+						"end-y": "Self.Y+random(-10,10)",
+						"time": "1",
+						"ease": "default",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 894152434658823
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
 					"objectClass": "TriBullet",
 					"sid": 447049180185117
 				}
@@ -1413,10 +2583,10 @@
 				{
 					"id": "start-timer",
 					"objectClass": "TriBullet",
-					"sid": 488831819908099,
+					"sid": 137943835124319,
 					"behaviorType": "Timer",
 					"parameters": {
-						"duration": "30",
+						"duration": "10",
 						"type": "once",
 						"tag": "\"Destroy\""
 					}
@@ -1536,7 +2706,125 @@
 					}
 				}
 			],
-			"sid": 725710443014689
+			"sid": 725710443014689,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 360650355270447,
+					"parameters": {
+						"variable": "Multiplayer"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Triangle",
+					"sid": 576578342940206,
+					"parameters": {
+						"instance-variable": "Target",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 902095096062778
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Player",
+					"sid": 585355171879814,
+					"parameters": {
+						"object": "Triangle"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "Player",
+					"sid": 392217959195438,
+					"parameters": [
+						"20"
+					]
+				}
+			],
+			"sid": 374477884065552,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 499999727594491,
+					"parameters": {
+						"variable": "BossHealth",
+						"comparison": 3,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "TriEdges",
+					"sid": 690101713510729,
+					"parameters": {
+						"instance-variable": "Active",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-bounce-off-solids",
+					"objectClass": "TriBullet",
+					"sid": 763118576468221,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"state": false
+					}
+				}
+			],
+			"sid": 357215622411454
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "TriangleAfterimage",
+					"sid": 847629480441709
+				}
+			],
+			"actions": [
+				{
+					"id": "tween-one-property",
+					"objectClass": "TriangleAfterimage",
+					"sid": 282034047602407,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "0",
+						"time": "1",
+						"ease": "default",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 434676645792502
 		},
 		{
 			"eventType": "block",

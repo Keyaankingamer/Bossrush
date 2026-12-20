@@ -307,7 +307,8 @@
 		"items": [
 			"DEBUG",
 			"TriAngleHelper",
-			"TriBullet"
+			"TriBullet",
+			"Steam"
 		],
 		"subfolders": [
 			{
