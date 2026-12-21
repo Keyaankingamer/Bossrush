@@ -75,6 +75,7 @@ after break
 - Fix intermission giving duplicates ☑️
 - Add boss fought > 5 rollback system ☑️
 - Improve intermission zone ☑️
+- Add the ENTIRE enemy rush system ☑️
 
 12/22/2026 TASKS
 

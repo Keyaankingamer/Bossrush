@@ -1,0 +1,76 @@
+{
+	"name": "Triyi",
+	"plugin-id": "Sprite",
+	"sid": 280075283604082,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Target",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 133473505629322
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "EightDir",
+			"name": "8Direction",
+			"sid": 196701118830168
+		},
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 897978679117896
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 26,
+						"height": 13,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8216850,
+						"collisionPoly": {
+							"points": [
+								1,
+								0,
+								1,
+								1,
+								0,
+								1,
+								0,
+								0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 653583033181386,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

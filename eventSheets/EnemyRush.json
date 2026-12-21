@@ -29,9 +29,2908 @@
 					"parameters": {
 						"frame-number": "1"
 					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 881268066296593,
+					"parameters": {
+						"seconds": "2",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 745756875459701,
+					"parameters": {
+						"object-to-create": "Enemies",
+						"layer": "\"Entitys\"",
+						"x": "random(LayoutWidth)",
+						"y": "random(LayoutHeight)",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 746690360696747,
+					"parameters": {
+						"seconds": "0.5",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 123358691509249,
+					"parameters": {
+						"object-to-create": "Enemies",
+						"layer": "\"Entitys\"",
+						"x": "random(LayoutWidth)",
+						"y": "random(LayoutHeight)",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 874222331458911,
+					"parameters": {
+						"seconds": "0.5",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 387949497366182,
+					"parameters": {
+						"object-to-create": "Enemies",
+						"layer": "\"Entitys\"",
+						"x": "random(LayoutWidth)",
+						"y": "random(LayoutHeight)",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
 				}
 			],
 			"sid": 269130594883061
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 828182220057662,
+					"parameters": {
+						"interval-seconds": "1.0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "Boss Damage",
+					"sid": 974504132317022,
+					"parameters": [
+						"1",
+						false
+					]
+				}
+			],
+			"sid": 469556074125881
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 238602431285949,
+					"parameters": {
+						"interval-seconds": "5"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 149420016935458,
+					"parameters": {
+						"object-to-create": "Enemies",
+						"layer": "\"Entitys\"",
+						"x": "random(LayoutWidth)",
+						"y": "random(LayoutHeight)",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 251973027526482,
+					"parameters": {
+						"seconds": "0.5",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 514193293523830,
+					"parameters": {
+						"object-to-create": "Enemies",
+						"layer": "\"Entitys\"",
+						"x": "random(LayoutWidth)",
+						"y": "random(LayoutHeight)",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 917460395349597,
+					"parameters": {
+						"seconds": "0.5",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 353618037724925,
+					"parameters": {
+						"object-to-create": "Enemies",
+						"layer": "\"Entitys\"",
+						"x": "random(LayoutWidth)",
+						"y": "random(LayoutHeight)",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				}
+			],
+			"sid": 990972508106196
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-playing",
+					"objectClass": "Enemies",
+					"sid": 397452925361067,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"COL\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-default-color",
+					"objectClass": "Enemies",
+					"sid": 658722159279444,
+					"parameters": {
+						"color": "rgbEx(Enemies.Tween.Value(\"COL\"),Enemies.Tween.Value(\"COL\"),Enemies.Tween.Value(\"COL\"))"
+					}
+				}
+			],
+			"sid": 876418458434633
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "Enemies",
+					"sid": 844163733882047
+				},
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 882834224385013
+				}
+			],
+			"actions": [
+				{
+					"id": "sync-object-2",
+					"objectClass": "Multiplayer",
+					"sid": 667434651902459,
+					"parameters": {
+						"object": "Enemies",
+						"x": true,
+						"y": true,
+						"angle": true,
+						"precision": "normal-float-4-bytes",
+						"bandwidth": "normal-bandwidth-unpredictable"
+					}
+				},
+				{
+					"id": "sync-instance-variable",
+					"objectClass": "Multiplayer",
+					"sid": 779747015151056,
+					"parameters": {
+						"object": "Enemies",
+						"instance-variable": {
+							"name": "Health",
+							"objectClass": "Enemies"
+						},
+						"precision": "normal-float-4-bytes",
+						"interpolation": "none",
+						"client-value-tag": "\"\""
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Enemies",
+					"sid": 501155772077126,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-object-time-scale",
+					"objectClass": "System",
+					"sid": 998884235397495,
+					"parameters": {
+						"object": "Enemies",
+						"time-scale": "0"
+					}
+				},
+				{
+					"customAction": "Spawn",
+					"objectClass": "Enemies",
+					"sid": 748028081866700
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 268073762109460,
+					"parameters": {
+						"seconds": "0.10",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Enemies",
+					"sid": 407699423976434,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-object-time-scale",
+					"objectClass": "System",
+					"sid": 853348977064659,
+					"parameters": {
+						"object": "Enemies",
+						"time-scale": "1"
+					}
+				}
+			],
+			"sid": 709119502618416
+		},
+		{
+			"aceType": "action",
+			"aceName": "Spawn",
+			"objectClass": "Enemies",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "custom-ace-block",
+			"conditions": [],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "Needs Juice"
+				},
+				{
+					"id": "play-at-object",
+					"objectClass": "Audio",
+					"sid": 104410516088011,
+					"parameters": {
+						"audio-file": {
+							"path": "Filis"
+						},
+						"loop": "not-looping",
+						"volume": "-10",
+						"object": "Enemies",
+						"inner-angle": "360",
+						"outer-angle": "360",
+						"outer-gain": "0",
+						"tag-optional": "\"\""
+					}
+				},
+				{
+					"id": "spawn-another-object",
+					"objectClass": "Enemies",
+					"sid": 267446169651852,
+					"parameters": {
+						"object": "Spawn",
+						"layer": "Boss.LayerName",
+						"image-point": "0",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-height",
+					"objectClass": "Spawn",
+					"sid": 789664297828226,
+					"parameters": {
+						"height": "Enemies.Height+30"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "Spawn",
+					"sid": 562248743214432,
+					"parameters": {
+						"width": "0"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "Spawn",
+					"sid": 662834010273939,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetWidth",
+						"end-value": "Enemies.Width+30",
+						"time": "0.10",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 432270594963589,
+					"parameters": {
+						"seconds": "0.10",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "Spawn",
+					"sid": 818154147506727,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetWidth",
+						"end-value": "0",
+						"time": "0.10",
+						"ease": "default",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 407498922093592
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Enemies",
+					"sid": 768168868721067,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 3,
+						"value": "0"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "Enemies",
+					"sid": 853324616358067
+				}
+			],
+			"actions": [
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 498538701030801,
+					"parameters": {
+						"audio-file": {
+							"path": "ragecore29-htf-flesh-impact-1-480118"
+						},
+						"loop": "not-looping",
+						"volume": "-5",
+						"stereo-pan": "0",
+						"tag-optional": "\"EK\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 223614061830357,
+					"parameters": {
+						"tag": "\"EK\"",
+						"playback-rate": "random(1,1,4)"
+					}
+				}
+			],
+			"sid": 824693622560338,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 711677991475708,
+							"parameters": {
+								"count": "30"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Enemies",
+							"sid": 800214870180211,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 931528613629692,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "random(-600,600)"
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 656566382047311,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-300,800)"
+							}
+						}
+					],
+					"sid": 283507392745113
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "Enemies",
+							"sid": 417075191689834,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-collisions-enabled",
+							"objectClass": "Enemies",
+							"sid": 117043720569142,
+							"parameters": {
+								"collisions": "disabled"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 421012878924444,
+							"parameters": {
+								"seconds": "0.10",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Enemies",
+							"sid": 312162742647076
+						}
+					],
+					"sid": 985923250592074
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Bullet",
+					"sid": 674301366190543,
+					"parameters": {
+						"object": "Enemies"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "Bullet",
+					"sid": 201602664698572
+				},
+				{
+					"id": "subtract-from-instvar",
+					"objectClass": "Enemies",
+					"sid": 542487424736244,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "BulletDamage"
+					}
+				},
+				{
+					"id": "tween-value",
+					"objectClass": "Enemies",
+					"sid": 237234185962993,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"COL\"",
+						"start-value": "255",
+						"end-value": "100",
+						"time": "0.40",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 579475389005459,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 864863885025521,
+							"parameters": {
+								"count": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Bullet",
+							"sid": 326885951516527,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 492855870344239,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-600,100)"
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 481557357738565,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "choose(250,-250)"
+							}
+						}
+					],
+					"sid": 788689391870938
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Bullet2",
+					"sid": 381179019109502,
+					"parameters": {
+						"object": "Enemies"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "Bullet2",
+					"sid": 918435208362032
+				},
+				{
+					"id": "tween-value",
+					"objectClass": "Enemies",
+					"sid": 304667436610122,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"COL\"",
+						"start-value": "255",
+						"end-value": "100",
+						"time": "0.40",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 143787677480282,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 595517131189325,
+							"parameters": {
+								"count": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Bullet",
+							"sid": 933491883990879,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 889507330440145,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-600,100)"
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 666822537717578,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "choose(250,-250)"
+							}
+						}
+					],
+					"sid": 798575008382647
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Cube",
+			"description": "why so square?",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-on-screen",
+							"objectClass": "Cube",
+							"sid": 647015989021630
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 888487936745955,
+							"parameters": {
+								"interval-seconds": "1.0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Cube",
+							"sid": 402422529492986,
+							"parameters": {
+								"object": "ORB",
+								"layer": "\"Player\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 338574033645063,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 551802217655799
+								}
+							],
+							"actions": [],
+							"sid": 232243953388449,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Cube",
+											"sid": 999417545546491,
+											"parameters": {
+												"instance-variable": "Target",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-toward-position",
+											"objectClass": "ORB",
+											"sid": 520085930070856,
+											"parameters": {
+												"x": "Player.x",
+												"y": "Player.Y"
+											}
+										}
+									],
+									"sid": 892019910541354
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Cube",
+											"sid": 425399013165977,
+											"parameters": {
+												"instance-variable": "Target",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-toward-position",
+											"objectClass": "ORB",
+											"sid": 524300687316483,
+											"parameters": {
+												"x": "MultiplayerPlayer.x",
+												"y": "MultiplayerPlayer.Y"
+											}
+										}
+									],
+									"sid": 182744110601014
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 154250396178641,
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 537798928359211,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Cube",
+											"sid": 201373736530874,
+											"parameters": {
+												"instance-variable": "Target",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-toward-position",
+											"objectClass": "ORB",
+											"sid": 177152235489491,
+											"parameters": {
+												"x": "MultiplayerPlayer.x",
+												"y": "MultiplayerPlayer.Y"
+											}
+										}
+									],
+									"sid": 214208524889413
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Cube",
+											"sid": 216959109429062,
+											"parameters": {
+												"instance-variable": "Target",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-angle-toward-position",
+											"objectClass": "ORB",
+											"sid": 379323207050132,
+											"parameters": {
+												"x": "Player.x",
+												"y": "Player.Y"
+											}
+										}
+									],
+									"sid": 138400133713189
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "Cube",
+							"sid": 997614938460796
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 370708637782642,
+							"parameters": {
+								"variable": "Multiplayer"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Cube",
+							"sid": 938133701721324,
+							"parameters": {
+								"instance-variable": "Target",
+								"value": "choose(0,1)"
+							}
+						},
+						{
+							"id": "sync-instance-variable",
+							"objectClass": "Multiplayer",
+							"sid": 193235168048239,
+							"parameters": {
+								"object": "Cube",
+								"instance-variable": {
+									"name": "Target",
+									"objectClass": "Cube"
+								},
+								"precision": "normal-float-4-bytes",
+								"interpolation": "none",
+								"client-value-tag": "\"\""
+							}
+						}
+					],
+					"sid": 546011621612355
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 803488573365821
+						}
+					],
+					"actions": [],
+					"sid": 997721955723307,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Cube",
+									"sid": 206867583522585,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 199038357731768,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 143817189096932,
+											"parameters": {
+												"comparison": 5,
+												"x-co-ordinate": "Player.X-30"
+											}
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 339896917366510,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "Player.X+30"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "Cube",
+											"sid": 969562314374558,
+											"parameters": {
+												"comparison": 4,
+												"y-co-ordinate": "Player.Y"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "Cube",
+											"sid": 532608701139289,
+											"parameters": {
+												"y": "Self.Y-Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 732427006586505
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 561114467329867
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 965573181764762,
+											"parameters": {
+												"comparison": 5,
+												"x-co-ordinate": "Player.X-30"
+											}
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 580451768645576,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "Player.X+30"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "Cube",
+											"sid": 590943065927352,
+											"parameters": {
+												"comparison": 2,
+												"y-co-ordinate": "Player.Y"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "Cube",
+											"sid": 749089393568450,
+											"parameters": {
+												"y": "Self.Y+Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 488350310420347
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 908349331725013
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 398222006642855,
+											"parameters": {
+												"comparison": 4,
+												"x-co-ordinate": "Player.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "Cube",
+											"sid": 936805979322607,
+											"parameters": {
+												"x": "Self.X-Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 316873158713580
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 740239638510504
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 301457285866288,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "Player.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "Cube",
+											"sid": 447632956904703,
+											"parameters": {
+												"x": "Self.X+Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 759558722129301
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Cube",
+									"sid": 229615926195681,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 835736653953944,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 190419090944716,
+											"parameters": {
+												"comparison": 5,
+												"x-co-ordinate": "MultiplayerPlayer.X-30"
+											}
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 773419312390913,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "MultiplayerPlayer.X+30"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "Cube",
+											"sid": 288518318570988,
+											"parameters": {
+												"comparison": 4,
+												"y-co-ordinate": "MultiplayerPlayer.Y"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "Cube",
+											"sid": 532747749522627,
+											"parameters": {
+												"y": "Self.Y-Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 673513373691711
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 412034407663558
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 131696839950161,
+											"parameters": {
+												"comparison": 5,
+												"x-co-ordinate": "MultiplayerPlayer.X-30"
+											}
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 132664742034195,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "MultiplayerPlayer.X+30"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "Cube",
+											"sid": 788285239730566,
+											"parameters": {
+												"comparison": 2,
+												"y-co-ordinate": "MultiplayerPlayer.Y"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "Cube",
+											"sid": 283893847922040,
+											"parameters": {
+												"y": "Self.Y+Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 807609231134939
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 635112595719448
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 718839380773733,
+											"parameters": {
+												"comparison": 4,
+												"x-co-ordinate": "MultiplayerPlayer.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "Cube",
+											"sid": 105970661861796,
+											"parameters": {
+												"x": "Self.X-Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 201671136843623
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 224649026992515
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 641365649454509,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "MultiplayerPlayer.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "Cube",
+											"sid": 190940448058187,
+											"parameters": {
+												"x": "Self.X+Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 243330626983912
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 574415872316172,
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 376137745249187,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Cube",
+									"sid": 901746394900013,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 503147532526449,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 703101637421802,
+											"parameters": {
+												"comparison": 5,
+												"x-co-ordinate": "Player.X-30"
+											}
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 631653041394983,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "Player.X+30"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "Cube",
+											"sid": 336533453889829,
+											"parameters": {
+												"comparison": 4,
+												"y-co-ordinate": "Player.Y"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "Cube",
+											"sid": 357551767354544,
+											"parameters": {
+												"y": "Self.Y-Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 332435029716869
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 807597538485629
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 653574207453848,
+											"parameters": {
+												"comparison": 5,
+												"x-co-ordinate": "Player.X-30"
+											}
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 336577653864099,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "Player.X+30"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "Cube",
+											"sid": 323770737612056,
+											"parameters": {
+												"comparison": 2,
+												"y-co-ordinate": "Player.Y"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "Cube",
+											"sid": 760360909842424,
+											"parameters": {
+												"y": "Self.Y+Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 904620872336133
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 164382641990971
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 371475751885679,
+											"parameters": {
+												"comparison": 4,
+												"x-co-ordinate": "Player.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "Cube",
+											"sid": 270134420441013,
+											"parameters": {
+												"x": "Self.X-Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 813335773678290
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 777714162229027
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 399975071689667,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "Player.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "Cube",
+											"sid": 872586418915306,
+											"parameters": {
+												"x": "Self.X+Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 598207070086329
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Cube",
+									"sid": 624372644045956,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 262120107118346,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 753776075731216,
+											"parameters": {
+												"comparison": 5,
+												"x-co-ordinate": "MultiplayerPlayer.X-30"
+											}
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 944440427404571,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "MultiplayerPlayer.X+30"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "Cube",
+											"sid": 340288283483054,
+											"parameters": {
+												"comparison": 4,
+												"y-co-ordinate": "MultiplayerPlayer.Y"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "Cube",
+											"sid": 317705028376177,
+											"parameters": {
+												"y": "Self.Y-Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 660381176488023
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 800739042237084
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 329185645401417,
+											"parameters": {
+												"comparison": 5,
+												"x-co-ordinate": "MultiplayerPlayer.X-30"
+											}
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 358724458289646,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "MultiplayerPlayer.X+30"
+											}
+										},
+										{
+											"id": "compare-y",
+											"objectClass": "Cube",
+											"sid": 452735765315829,
+											"parameters": {
+												"comparison": 2,
+												"y-co-ordinate": "MultiplayerPlayer.Y"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "Cube",
+											"sid": 961555633580378,
+											"parameters": {
+												"y": "Self.Y+Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 824270509072115
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 251613428614218
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 750515054517141,
+											"parameters": {
+												"comparison": 4,
+												"x-co-ordinate": "MultiplayerPlayer.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "Cube",
+											"sid": 494272383281513,
+											"parameters": {
+												"x": "Self.X-Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 979253147063097
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 562148327492070
+										},
+										{
+											"id": "compare-x",
+											"objectClass": "Cube",
+											"sid": 257415294994685,
+											"parameters": {
+												"comparison": 2,
+												"x-co-ordinate": "MultiplayerPlayer.X"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "Cube",
+											"sid": 897973694326175,
+											"parameters": {
+												"x": "Self.X+Self.Speed*240*dt"
+											}
+										}
+									],
+									"sid": 399464075036184
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 240523571581716
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Triyi",
+			"description": "boys just saying shi atp",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "Triyi",
+							"sid": 344262203260163
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 878062316998754,
+							"parameters": {
+								"variable": "Multiplayer"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Triyi",
+							"sid": 898142310510204,
+							"parameters": {
+								"instance-variable": "Target",
+								"value": "choose(0,1)"
+							}
+						},
+						{
+							"id": "sync-instance-variable",
+							"objectClass": "Multiplayer",
+							"sid": 243905779456797,
+							"parameters": {
+								"object": "Triyi",
+								"instance-variable": {
+									"name": "Target",
+									"objectClass": "Triyi"
+								},
+								"precision": "normal-float-4-bytes",
+								"interpolation": "none",
+								"client-value-tag": "\"\""
+							}
+						}
+					],
+					"sid": 366938977516935
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 907563839541108,
+							"parameters": {
+								"variable": "Multiplayer"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Triyi",
+							"sid": 355542886768808,
+							"parameters": {
+								"instance-variable": "Target",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 805597827748089
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-speed",
+							"objectClass": "Triyi",
+							"sid": 748725426008081,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 4,
+								"speed": "0"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 475254937762664,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "Triyi",
+							"sid": 502351943107487,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "Self.Bullet.Speed-50"
+							}
+						}
+					],
+					"sid": 602297495790556
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-speed",
+							"objectClass": "Triyi",
+							"sid": 798283284929004,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 2,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "Triyi",
+							"sid": 181810480741234,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "0"
+							}
+						}
+					],
+					"sid": 446713365784042
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "Triyi",
+							"sid": 167640958776822,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "Self.Angle+180"
+							}
+						}
+					],
+					"sid": 379524844684683
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 838291934786717,
+							"parameters": {
+								"interval-seconds": "5"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 412938198671649,
+							"parameters": {
+								"audio-file": {
+									"path": "AnimeSlash"
+								},
+								"loop": "not-looping",
+								"volume": "-10",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Triyi",
+							"sid": 161655649940206,
+							"parameters": {
+								"object": "TriBullet",
+								"layer": "\"Entitys\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-scale",
+							"objectClass": "TriBullet",
+							"sid": 218771927638275,
+							"parameters": {
+								"scale": "1"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "Triyi",
+							"sid": 303569422875628,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "200"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Triyi",
+							"sid": 366239485119521,
+							"parameters": {
+								"instance-variable": "Target",
+								"value": "choose(0,1)"
+							}
+						},
+						{
+							"id": "set-bounce-off-solids",
+							"objectClass": "TriBullet",
+							"sid": 570203014904224,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": false
+							}
+						}
+					],
+					"sid": 746574300228902
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "Triyi",
+							"sid": 750537450643299,
+							"parameters": {
+								"comparison": 5,
+								"x-co-ordinate": "Player.X-350"
+							}
+						},
+						{
+							"id": "compare-x",
+							"objectClass": "Triyi",
+							"sid": 406677088982385,
+							"parameters": {
+								"comparison": 3,
+								"x-co-ordinate": "Player.X+350"
+							}
+						},
+						{
+							"id": "compare-y",
+							"objectClass": "Triyi",
+							"sid": 226428800347081,
+							"parameters": {
+								"comparison": 3,
+								"y-co-ordinate": "Player.Y+350"
+							}
+						},
+						{
+							"id": "compare-y",
+							"objectClass": "Triyi",
+							"sid": 980182557854313,
+							"parameters": {
+								"comparison": 5,
+								"y-co-ordinate": "Player.Y-350"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "Triyi",
+							"sid": 835914203428513,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "200"
+							}
+						}
+					],
+					"sid": 146213708158085
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 309523589610449
+						}
+					],
+					"actions": [],
+					"sid": 899849688764684,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Triyi",
+									"sid": 442089596651014,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "Triyi",
+									"sid": 777204580314599,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "angle(Self.X,Self.Y,Player.X,Player.Y)",
+										"time": "0.10",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 387568221667089
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Triyi",
+									"sid": 637466719918349,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "1\n"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "Triyi",
+									"sid": 325746244390018,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "angle(Self.X,Self.Y,MultiplayerPlayer.X,MultiplayerPlayer.Y)",
+										"time": "0.10",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 783802690056441
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 225933515061096,
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 225011000041858,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Triyi",
+									"sid": 614219439294277,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "1\n"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "Triyi",
+									"sid": 270976132663407,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "angle(Self.X,Self.Y,Player.X,Player.Y)",
+										"time": "0.10",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 532483488112177
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Triyi",
+									"sid": 824947973438748,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "Triyi",
+									"sid": 502823216147980,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "angle(Self.X,Self.Y,MultiplayerPlayer.X,MultiplayerPlayer.Y)",
+										"time": "0.10",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 384829226429297
+						}
+					]
+				}
+			],
+			"sid": 421429153724999
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Small Sphere",
+			"description": "well actually its not a sphere cuz its not 3d ",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "SmallSphere",
+							"sid": 487975336784580,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"speed": "Self.MoveTo.Speed/1.5"
+							}
+						}
+					],
+					"sid": 241955327425021
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-speed",
+							"objectClass": "SmallSphere",
+							"sid": 447141050005152,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 4,
+								"speed": "0"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 502153015974328,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "SmallSphere",
+							"sid": 862899084001279,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "Self.Bullet.Speed-100"
+							}
+						}
+					],
+					"sid": 915702201922603
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-speed",
+							"objectClass": "SmallSphere",
+							"sid": 847883816040436,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 2,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "SmallSphere",
+							"sid": 324066006982165,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "0"
+							}
+						}
+					],
+					"sid": 538476569133676
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "SmallSphere",
+							"sid": 255695701955764,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "Self.Angle+180"
+							}
+						}
+					],
+					"sid": 962173001977481,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 634536274780507,
+							"parameters": {
+								"variable": "Multiplayer"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "SmallSphere",
+							"sid": 107907497485673,
+							"parameters": {
+								"instance-variable": "Target",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 548926738633278
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 387215625726286
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SmallSphere",
+							"sid": 718725191883561,
+							"parameters": {
+								"instance-variable": "Shooting"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-speed",
+							"objectClass": "SmallSphere",
+							"sid": 711371437297069,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 3,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 148701342820386,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SmallSphere",
+									"sid": 972676714865972,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "SmallSphere",
+									"sid": 482800694644574,
+									"parameters": {
+										"instance-variable": "TargetX",
+										"value": "Player.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "SmallSphere",
+									"sid": 682315234283602,
+									"parameters": {
+										"instance-variable": "TargetY",
+										"value": "Player.Y"
+									}
+								}
+							],
+							"sid": 702417476969167
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SmallSphere",
+									"sid": 158030134803965,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "SmallSphere",
+									"sid": 740277553533760,
+									"parameters": {
+										"instance-variable": "TargetX",
+										"value": "MultiplayerPlayer.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "SmallSphere",
+									"sid": 457128408792098,
+									"parameters": {
+										"instance-variable": "TargetY",
+										"value": "MultiplayerPlayer.Y"
+									}
+								}
+							],
+							"sid": 263920849157903
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 207687887018763,
+							"isInverted": true
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SmallSphere",
+							"sid": 542383126140336,
+							"parameters": {
+								"instance-variable": "Shooting"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-speed",
+							"objectClass": "SmallSphere",
+							"sid": 771323058097596,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 3,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 238633025026854,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SmallSphere",
+									"sid": 942314520513821,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "SmallSphere",
+									"sid": 620581109731771,
+									"parameters": {
+										"instance-variable": "TargetX",
+										"value": "Player.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "SmallSphere",
+									"sid": 163868796348329,
+									"parameters": {
+										"instance-variable": "TargetY",
+										"value": "Player.Y"
+									}
+								}
+							],
+							"sid": 789767707999131
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SmallSphere",
+									"sid": 730720189774765,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "SmallSphere",
+									"sid": 574445323959276,
+									"parameters": {
+										"instance-variable": "TargetX",
+										"value": "MultiplayerPlayer.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "SmallSphere",
+									"sid": 930188446812819,
+									"parameters": {
+										"instance-variable": "TargetY",
+										"value": "MultiplayerPlayer.Y"
+									}
+								}
+							],
+							"sid": 767509698276522
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SmallSphere",
+							"sid": 693314809704008,
+							"parameters": {
+								"instance-variable": "Ready"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SmallSphere",
+							"sid": 267938097346644,
+							"parameters": {
+								"instance-variable": "WithinDash"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SmallSphere",
+							"sid": 755162192388332,
+							"parameters": {
+								"instance-variable": "WithinDash",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SmallSphere",
+							"sid": 184890892778519,
+							"parameters": {
+								"instance-variable": "Ready",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "SmallSphere",
+							"sid": 372694449447766,
+							"parameters": {
+								"instance-variable": "Target",
+								"value": "choose(0,1)"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 104147363851926,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_boost"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "SmallSphere",
+							"sid": 796620299902313,
+							"parameters": {
+								"object": "SinsiterCircleAfterimage",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "SinsiterCircleAfterimage",
+							"sid": 936262930488420,
+							"parameters": {
+								"width": "SmallSphere.Width",
+								"height": "SmallSphere.Height"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "SinsiterCircleAfterimage",
+							"sid": 634611810858670,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "2",
+								"end-y": "2",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "SinsiterCircleAfterimage",
+							"sid": 885834915933927,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "SinsiterCircleAfterimage",
+							"sid": 946174964207408,
+							"parameters": {
+								"frame-number": "1"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "SinsiterCircleAfterimage",
+							"sid": 826527782469815,
+							"parameters": {
+								"frame-number": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 171626483660295,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 307087498727862,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_glove_launch"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SmallSphere",
+							"sid": 336416447593858,
+							"parameters": {
+								"instance-variable": "Shooting",
+								"value": "true"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 105341250203215,
+							"parameters": {
+								"seconds": "3",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SmallSphere",
+							"sid": 862299126339663,
+							"parameters": {
+								"instance-variable": "WithinDash",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 944410113208709
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SmallSphere",
+							"sid": 480699868263599,
+							"parameters": {
+								"instance-variable": "Shooting"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "move-to-position",
+							"objectClass": "SmallSphere",
+							"sid": 692784795704888,
+							"behaviorType": "MoveTo",
+							"parameters": {
+								"x": "Self.targetX",
+								"y": "Self.TargetY",
+								"mode": "add-waypoint"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "SmallSphere",
+							"sid": 649846908912948,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "disabled"
+							}
+						}
+					],
+					"sid": 506681860744045
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-arrived",
+							"objectClass": "SmallSphere",
+							"sid": 826165621639729,
+							"behaviorType": "MoveTo"
+						},
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "SmallSphere",
+							"sid": 178214067805093,
+							"parameters": {
+								"object": "Solid"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SmallSphere",
+							"sid": 219076947969281,
+							"parameters": {
+								"instance-variable": "Shooting",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "SmallSphere",
+							"sid": 850754192126058,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "1000"
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "SmallSphere",
+							"sid": 846933754113003,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "Self.MoveTo.MovingAngle"
+							}
+						}
+					],
+					"sid": 293218044593395,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SmallSphere",
+							"sid": 897769730294551,
+							"parameters": {
+								"instance-variable": "Shooting"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "stop",
+							"objectClass": "SmallSphere",
+							"sid": 718655276846643,
+							"behaviorType": "MoveTo"
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "SmallSphere",
+							"sid": 718552909443241,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "enabled"
+							}
+						}
+					],
+					"sid": 417510977594684
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-speed",
+							"objectClass": "SmallSphere",
+							"sid": 964197444440142,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 3,
+								"speed": "0"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SmallSphere",
+							"sid": 902880994225681,
+							"parameters": {
+								"instance-variable": "Ready"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SmallSphere",
+							"sid": 788875597593356,
+							"parameters": {
+								"instance-variable": "Ready",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 855372215000755
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-moving",
+							"objectClass": "SmallSphere",
+							"sid": 302399515045825,
+							"behaviorType": "MoveTo"
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SmallSphere",
+							"sid": 145861469497828,
+							"parameters": {
+								"instance-variable": "Ready",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 950835777396250,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 632260402257437,
+									"parameters": {
+										"interval-seconds": "0.20"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "SmallSphere",
+									"sid": 896168172092384,
+									"parameters": {
+										"object": "SinsiterCircleAfterimage",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "SinsiterCircleAfterimage",
+									"sid": 632376651472325,
+									"parameters": {
+										"width": "SmallSphere.Width",
+										"height": "SmallSphere.Height"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "SinsiterCircleAfterimage",
+									"sid": 906021491543135,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.30",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "SinsiterCircleAfterimage",
+									"sid": 278359564353156,
+									"parameters": {
+										"frame-number": "1"
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "SinsiterCircleAfterimage",
+									"sid": 423288806104663,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 567373437770046
+						}
+					]
+				}
+			],
+			"sid": 372503667764360
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Player",
+					"sid": 871832691868625,
+					"parameters": {
+						"object": "SmallSphere"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "Player",
+					"sid": 498484855495727,
+					"parameters": [
+						"10"
+					]
+				}
+			],
+			"sid": 871537348386669
 		}
 	],
 	"sid": 524764543481731

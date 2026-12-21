@@ -1204,6 +1204,11 @@
 								"enabled": false,
 								"live-preview": true
 							}
+						},
+						"DestroyOutside": {
+							"properties": {
+								"region": "layout"
+							}
 						}
 					},
 					"effects": {

@@ -1,0 +1,37 @@
+{
+	"name": "Enemies",
+	"plugin-id": "Sprite",
+	"sid": 304080030413894,
+	"instanceVariables": [
+		{
+			"name": "Health",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 398975210932644
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 957839725889978
+		},
+		{
+			"behaviorId": "bound",
+			"name": "BoundTo",
+			"sid": 818949312041341
+		},
+		{
+			"behaviorId": "destroy",
+			"name": "DestroyOutside",
+			"sid": 127256098603230
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"Cube",
+		"Triyi",
+		"SmallSphere"
+	]
+}

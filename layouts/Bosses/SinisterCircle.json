@@ -1010,6 +1010,11 @@
 								"enabled": false,
 								"live-preview": false
 							}
+						},
+						"DestroyOutside": {
+							"properties": {
+								"region": "layout"
+							}
 						}
 					},
 					"effects": {
@@ -1531,7 +1536,7 @@
 					"type": "SinsiterCircleAfterimage",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "0",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -1662,8 +1667,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 900,
-						"y": -135,
+						"x": 870,
+						"y": -120,
 						"width": 1888,
 						"height": 224,
 						"originX": 0.5,

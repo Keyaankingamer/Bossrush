@@ -1,0 +1,118 @@
+{
+	"name": "SmallSphere",
+	"plugin-id": "Sprite",
+	"sid": 383154083687115,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Target",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 867341959708845
+		},
+		{
+			"name": "Ready",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 769773258299218
+		},
+		{
+			"name": "TargetX",
+			"type": "number",
+			"desc": "",
+			"show": false,
+			"sid": 984953217091006
+		},
+		{
+			"name": "TargetY",
+			"type": "number",
+			"desc": "",
+			"show": false,
+			"sid": 219568684959798
+		},
+		{
+			"name": "Shooting",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 200136343234422
+		},
+		{
+			"name": "WithinDash",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 926642529630179
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Rotate",
+			"name": "Rotate",
+			"sid": 882965765104981
+		},
+		{
+			"behaviorId": "MoveTo",
+			"name": "MoveTo",
+			"sid": 597198897419855
+		},
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 951508055958664
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 20,
+						"height": 20,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9513489,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 20,
+						"height": 20,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5355524,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 184227070922428,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

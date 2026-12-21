@@ -391,7 +391,7 @@
 								"speed": 700,
 								"acceleration": 0,
 								"gravity": 0,
-								"bounce-off-solids": false,
+								"bounce-off-solids": true,
 								"set-angle": false,
 								"step": false,
 								"enabled": true

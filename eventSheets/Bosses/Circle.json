@@ -1045,6 +1045,14 @@
 											}
 										},
 										{
+											"id": "set-animation-frame",
+											"objectClass": "SinsiterCircleAfterimage",
+											"sid": 358852081316797,
+											"parameters": {
+												"frame-number": "0"
+											}
+										},
+										{
 											"id": "tween-two-properties",
 											"objectClass": "SinsiterCircleAfterimage",
 											"sid": 486691994371409,
