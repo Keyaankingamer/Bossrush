@@ -11715,6 +11715,69 @@
 										}
 									],
 									"sid": 286246031670966
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 142420933108800,
+											"parameters": {
+												"variable": "Boss",
+												"comparison": 5,
+												"value": "6"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 515027584258355,
+											"parameters": {
+												"variable": "Boss1",
+												"value": "Boss2"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 878035523773163,
+											"parameters": {
+												"variable": "Boss2",
+												"value": "Boss3"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 617591073120071,
+											"parameters": {
+												"variable": "Boss3",
+												"value": "Boss4"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 400844086284816,
+											"parameters": {
+												"variable": "Boss4",
+												"value": "Boss5"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 847332867753016,
+											"parameters": {
+												"variable": "Boss5",
+												"value": "Boss"
+											}
+										}
+									],
+									"sid": 285814531365369
 								}
 							]
 						}

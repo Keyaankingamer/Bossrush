@@ -1141,7 +1141,7 @@
 					"instanceVariables": {
 						"BossName": "The Evil Square",
 						"Title": "Kill that square!",
-						"BossHealth": 8000
+						"BossHealth": 5000
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
@@ -2274,7 +2274,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": 900,
 						"y": -90,

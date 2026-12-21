@@ -357,6 +357,31 @@
 					"sid": 995696082041520,
 					"children": [
 						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Player",
+									"sid": 193975271018683,
+									"parameters": {
+										"object": "Triangle"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Hurt",
+									"objectClass": "Player",
+									"sid": 852576452847857,
+									"parameters": [
+										"20"
+									]
+								}
+							],
+							"sid": 790181283621397,
+							"isOrBlock": true
+						},
+						{
 							"aceType": "action",
 							"aceName": "RandomizeTarget",
 							"objectClass": "Triangle",
@@ -3071,31 +3096,6 @@
 				}
 			],
 			"sid": 902095096062778
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "on-collision-with-another-object",
-					"objectClass": "Player",
-					"sid": 585355171879814,
-					"parameters": {
-						"object": "Triangle"
-					}
-				}
-			],
-			"actions": [
-				{
-					"customAction": "Hurt",
-					"objectClass": "Player",
-					"sid": 392217959195438,
-					"parameters": [
-						"20"
-					]
-				}
-			],
-			"sid": 374477884065552,
-			"isOrBlock": true
 		},
 		{
 			"eventType": "block",

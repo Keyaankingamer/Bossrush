@@ -73,13 +73,13 @@ after break
 - Add BOOM Bullets and all functionallity relating to such (intermission item)☑️
 - Add intermission itme synergys ☑️
 - Fix intermission giving duplicates ☑️
-- Add boss fought > 5 rollback system
+- Add boss fought > 5 rollback system ☑️
+- Improve intermission zone ☑️
 
 12/22/2026 TASKS
 
 - Improve login screen multiplayer
 - Add slam and all functionallity relating to such (intermission item) (this includes a jump and Z elevation system)
-- Improve intermission zone
 
 12/23/2026 TASKS
 

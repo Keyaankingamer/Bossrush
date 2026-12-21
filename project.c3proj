@@ -313,9 +313,7 @@
 	"objectTypes": {
 		"items": [
 			"DEBUG",
-			"ExplosiveBulletShard",
-			"ExplosiveBulletExplosion",
-			"Pboomhelper"
+			"IntermissionBG"
 		],
 		"subfolders": [
 			{
@@ -384,7 +382,10 @@
 					"ParasiteBiting",
 					"Feedbacker",
 					"SynergyZone",
-					"Brick"
+					"Brick",
+					"ExplosiveBulletExplosion",
+					"ExplosiveBulletShard",
+					"Pboomhelper"
 				],
 				"subfolders": [],
 				"name": "Player"
@@ -493,7 +494,10 @@
 				"items": [
 					"IntermissionItem",
 					"IntermissionItemInfo",
-					"IntermissionText"
+					"IntermissionText",
+					"IntermissionItemPedastals",
+					"IntermissionItemShadow",
+					"IntermissionSpotlight"
 				],
 				"subfolders": [],
 				"name": "Intermission"
@@ -1038,6 +1042,14 @@
 					"name": "smw_thud.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 141689186323058,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Landing.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 108380311753933,
 					"file-info": {
 						"purpose": "none"
 					}

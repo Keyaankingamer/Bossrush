@@ -176,6 +176,38 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "Player",
+									"sid": 420720194808563,
+									"parameters": {
+										"object": "SinsiterCircle"
+									}
+								},
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 316140353030274,
+									"parameters": {
+										"interval-seconds": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Hurt",
+									"objectClass": "Player",
+									"sid": 587505868703105,
+									"parameters": [
+										"30"
+									]
+								}
+							],
+							"sid": 897773591169084
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-instance-variable",
 									"objectClass": "SinsiterCircle",
 									"sid": 525937554390270,
@@ -1781,38 +1813,6 @@
 						}
 					],
 					"sid": 309525780887793
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "is-overlapping-another-object",
-							"objectClass": "Player",
-							"sid": 131018263571744,
-							"parameters": {
-								"object": "SinsiterCircle"
-							}
-						},
-						{
-							"id": "every-x-seconds",
-							"objectClass": "System",
-							"sid": 785128812221873,
-							"parameters": {
-								"interval-seconds": "2"
-							}
-						}
-					],
-					"actions": [
-						{
-							"customAction": "Hurt",
-							"objectClass": "Player",
-							"sid": 856357928658068,
-							"parameters": [
-								"30"
-							]
-						}
-					],
-					"sid": 361636239729611
 				},
 				{
 					"eventType": "block",

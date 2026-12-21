@@ -39,12 +39,115 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "is-playing",
+					"objectClass": "IntermissionSpotlight",
+					"sid": 275628495913807,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"LO\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-layer-opacity",
+					"objectClass": "System",
+					"sid": 899790635259181,
+					"parameters": {
+						"layer": "\"TransIntermission\"",
+						"opacity": "IntermissionSpotlight.Tween.Value(\"LO\")"
+					}
+				}
+			],
+			"sid": 750314018546310
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-y",
+					"objectClass": "Player",
+					"sid": 546318674638902,
+					"parameters": {
+						"comparison": 5,
+						"y-co-ordinate": "IntermissionItemPedastals.Y"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "move-to-object",
+					"objectClass": "IntermissionItemPedastals",
+					"sid": 346780734307353,
+					"parameters": {
+						"where": "behind",
+						"object": "Player"
+					}
+				}
+			],
+			"sid": 455383818142135
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-y",
+					"objectClass": "Player",
+					"sid": 529014837169630,
+					"parameters": {
+						"comparison": 2,
+						"y-co-ordinate": "IntermissionItemPedastals.Y"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "move-to-object",
+					"objectClass": "IntermissionItemPedastals",
+					"sid": 401263297865242,
+					"parameters": {
+						"where": "in-front",
+						"object": "Player"
+					}
+				}
+			],
+			"sid": 327251959647284
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "on-start-of-layout",
 					"objectClass": "System",
 					"sid": 636048991723260
 				}
 			],
 			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 909199316381067,
+					"parameters": {
+						"tag": "\"SM\""
+					}
+				},
+				{
+					"id": "set-layer-opacity",
+					"objectClass": "System",
+					"sid": 972693801392143,
+					"parameters": {
+						"layer": "\"TransIntermission\"",
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "IntermissionSpotlight",
+					"sid": 897057989637681,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
 				{
 					"id": "reset-eventvar",
 					"objectClass": "System",
@@ -112,7 +215,221 @@
 					}
 				}
 			],
-			"sid": 935340485653806
+			"sid": 935340485653806,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "IntroCutscene"
+						}
+					],
+					"sid": 926086961078983,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "Interval",
+							"type": "number",
+							"initialValue": "0.3",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 286163118025775
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionSpotlight",
+									"sid": 517377360987848,
+									"parameters": {
+										"instance-variable": "ID",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 991270133380385,
+									"parameters": {
+										"seconds": "Interval",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-layer-opacity",
+									"objectClass": "System",
+									"sid": 230187390442564,
+									"parameters": {
+										"layer": "\"TransIntermission\"",
+										"opacity": "99"
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "IntermissionSpotlight",
+									"sid": 583134586095431,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 530854156970415,
+									"parameters": {
+										"audio-file": {
+											"path": "Landing"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 967606020616122
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionSpotlight",
+									"sid": 451862500664299,
+									"parameters": {
+										"instance-variable": "ID",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 633823290426884,
+									"parameters": {
+										"seconds": "Interval+(Interval)",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "IntermissionSpotlight",
+									"sid": 960087323336025,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 437550923880171,
+									"parameters": {
+										"audio-file": {
+											"path": "Landing"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 349277614374144
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionSpotlight",
+									"sid": 119157106109524,
+									"parameters": {
+										"instance-variable": "ID",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 241831299359211,
+									"parameters": {
+										"seconds": "Interval+(Interval*2)",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-opacity",
+									"objectClass": "IntermissionSpotlight",
+									"sid": 338094727490329,
+									"parameters": {
+										"opacity": "100"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 279567121877854,
+									"parameters": {
+										"audio-file": {
+											"path": "Landing"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 176631661342701
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 183519565853461,
+									"parameters": {
+										"seconds": "Interval+(Interval*3)",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-value",
+									"objectClass": "IntermissionSpotlight",
+									"sid": 431615402521192,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"LO\"",
+										"start-value": "99",
+										"end-value": "20",
+										"time": "1",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 249253642703479
+						}
+					]
+				}
+			]
 		},
 		{
 			"eventType": "block",
@@ -138,6 +455,15 @@
 					"sid": 805897478867759,
 					"parameters": {
 						"variable": "HealthP2"
+					}
+				},
+				{
+					"id": "move-to-object",
+					"objectClass": "IntermissionItem",
+					"sid": 642687490533722,
+					"parameters": {
+						"where": "in-front",
+						"object": "IntermissionItemPedastals"
 					}
 				}
 			],
@@ -285,11 +611,35 @@
 					],
 					"actions": [
 						{
-							"callFunction": "Transition",
-							"sid": 605513957557726,
-							"parameters": [
-								false
-							]
+							"id": "set-layer-opacity",
+							"objectClass": "System",
+							"sid": 623822114011315,
+							"parameters": {
+								"layer": "\"TransIntermission\"",
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 611354064884950,
+							"parameters": {
+								"audio-file": {
+									"path": "Landing"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "IntermissionSpotlight",
+							"sid": 195368108158077,
+							"parameters": {
+								"opacity": "0"
+							}
 						},
 						{
 							"id": "wait",

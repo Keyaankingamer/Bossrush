@@ -65,6 +65,40 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Player",
+									"sid": 344250282385832,
+									"parameters": {
+										"object": "TesterTesticle"
+									}
+								},
+								{
+									"id": "compare-z-elevation",
+									"objectClass": "TesterTesticle",
+									"sid": 957593337880666,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 0,
+										"z-elevation": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Hurt",
+									"objectClass": "Player",
+									"sid": 996683427145315,
+									"parameters": [
+										"20"
+									]
+								}
+							],
+							"sid": 370360221243662
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "every-x-seconds",
 									"objectClass": "System",
 									"sid": 750955440929647,
@@ -780,9 +814,9 @@
 										{
 											"id": "every-x-seconds",
 											"objectClass": "System",
-											"sid": 745936911091749,
+											"sid": 201270155216300,
 											"parameters": {
-												"interval-seconds": "2"
+												"interval-seconds": "1"
 											}
 										},
 										{
@@ -841,21 +875,11 @@
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "compare-instance-variable",
-											"objectClass": "TesterTesticle",
-											"sid": 454640151465193,
-											"parameters": {
-												"instance-variable": "Attack",
-												"comparison": 0,
-												"value": "2"
-											}
-										},
-										{
 											"id": "every-x-seconds",
 											"objectClass": "System",
-											"sid": 554085722783345,
+											"sid": 498314046188205,
 											"parameters": {
-												"interval-seconds": "0.30"
+												"interval-seconds": "1"
 											}
 										},
 										{
