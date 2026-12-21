@@ -378,7 +378,10 @@
 					"uid": 208,
 					"sid": 638341080232852,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"ForceAngle": 0,
+						"New": true
+					},
 					"behaviors": {
 						"Bullet": {
 							"properties": {
@@ -424,7 +427,9 @@
 					"uid": 209,
 					"sid": 391393916318950,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"New": false
+					},
 					"behaviors": {
 						"Bullet": {
 							"properties": {
@@ -1375,6 +1380,9 @@
 							"properties": {
 								"initial-state": "enabled"
 							}
+						},
+						"Timer": {
+							"properties": {}
 						}
 					},
 					"effects": {
@@ -1444,7 +1452,8 @@
 						"Feedbacker": false,
 						"BulletSpeed": 0,
 						"MaxHealth": 100,
-						"Cone": 0
+						"Cone": 0,
+						"BoomBullets": false
 					},
 					"behaviors": {
 						"Tween": {

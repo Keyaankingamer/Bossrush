@@ -1,0 +1,11 @@
+{
+	"name": "IntermissionItemOther",
+	"plugin-id": "Sprite",
+	"sid": 392947630638522,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"IntermissionItem"
+	]
+}

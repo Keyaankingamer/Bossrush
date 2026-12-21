@@ -69,8 +69,10 @@ after break
 
 12/21/2026 TASKS
 
-- Add brick and all functionallity relating to such (intermission item) (semi usless without feedbacker, can be thrown with right click and by itself simply does heavy damage on a cooldown, with feedbacker allows you to parry it doing LARGE damage)
-- Add intermission itme synergys
+- Add brick and all functionallity relating to such (intermission item) (semi usless without feedbacker, can be thrown with right click and by itself simply does heavy damage on a cooldown, with feedbacker allows you to parry it doing LARGE damage) ☑️
+- Add BOOM Bullets and all functionallity relating to such (intermission item)☑️
+- Add intermission itme synergys ☑️
+- Fix intermission giving duplicates ☑️
 - Add boss fought > 5 rollback system
 
 12/22/2026 TASKS

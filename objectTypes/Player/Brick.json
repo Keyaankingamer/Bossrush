@@ -1,0 +1,257 @@
+{
+	"name": "Brick",
+	"plugin-id": "Sprite",
+	"sid": 531608847096548,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Timeout",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 229481789745036
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 716339259842759
+		},
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 494216083835079
+		},
+		{
+			"behaviorId": "Rotate",
+			"name": "Rotate",
+			"sid": 213650921823559
+		},
+		{
+			"behaviorId": "destroy",
+			"name": "DestroyOutside",
+			"sid": 953598515586029
+		},
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 590484586794830
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 34,
+						"height": 23,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7507763,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 351005247491573,
+				"name": "Normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 36,
+						"height": 25,
+						"originX": 0.5,
+						"originY": 0.52,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7103624,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 37,
+						"height": 26,
+						"originX": 0.5135135135135135,
+						"originY": 0.5384615384615384,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1259914,
+						"collisionPoly": {
+							"points": [
+								0.02702702702702703,
+								0,
+								1,
+								0,
+								1,
+								1,
+								0.02702702702702703,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 38,
+						"height": 25,
+						"originX": 0.5,
+						"originY": 0.52,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5963665,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 537917253737410,
+				"name": "Parasitic",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
+			},
+			{
+				"frames": [
+					{
+						"width": 17,
+						"height": 22,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5997976,
+						"collisionPoly": {
+							"points": [
+								0.06072114948077283,
+								0.3343108392530873,
+								0.937381346266455,
+								0.3299119954934217,
+								0.9658443443689219,
+								0.9120234604105567,
+								0.064516157986317,
+								0.9105572071243241
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.23529411764705882,
+								"y": 0.36363636363636365
+							},
+							{
+								"name": "Image Point 2",
+								"x": 0.7647058823529411,
+								"y": 0.36363636363636365
+							},
+							{
+								"name": "Image Point 4",
+								"x": 0.7647058823529411,
+								"y": 0.8636363636363636
+							},
+							{
+								"name": "Image Point 3",
+								"x": 0.23529411764705882,
+								"y": 0.8636363636363636
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 548885130809916,
+				"name": "Bomb",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 17,
+						"height": 22,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3270856,
+						"collisionPoly": {
+							"points": [
+								0.06072114948077283,
+								0.3343108392530873,
+								0.937381346266455,
+								0.3299119954934217,
+								0.9658443443689219,
+								0.9120234604105567,
+								0.064516157986317,
+								0.9105572071243241
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.23529411764705882,
+								"y": 0.36363636363636365
+							},
+							{
+								"name": "Image Point 2",
+								"x": 0.7647058823529411,
+								"y": 0.36363636363636365
+							},
+							{
+								"name": "Image Point 3",
+								"x": 0.23529411764705882,
+								"y": 0.8636363636363636
+							},
+							{
+								"name": "Image Point 4",
+								"x": 0.7647058823529411,
+								"y": 0.8636363636363636
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 828593978195940,
+				"name": "BombParasite",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -313,9 +313,9 @@
 	"objectTypes": {
 		"items": [
 			"DEBUG",
-			"CircleBomb",
-			"CircleBombAftermath",
-			"CircleBombAfterimage"
+			"ExplosiveBulletShard",
+			"ExplosiveBulletExplosion",
+			"Pboomhelper"
 		],
 		"subfolders": [
 			{
@@ -363,7 +363,8 @@
 					"Browser",
 					"PlayerShine",
 					"Music",
-					"DeathText"
+					"DeathText",
+					"BrickBreak"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -382,7 +383,8 @@
 					"SmokeRun",
 					"ParasiteBiting",
 					"Feedbacker",
-					"SynergyZone"
+					"SynergyZone",
+					"Brick"
 				],
 				"subfolders": [],
 				"name": "Player"
@@ -451,7 +453,10 @@
 					{
 						"items": [
 							"SinsiterCircle",
-							"SinsiterCircleAfterimage"
+							"SinsiterCircleAfterimage",
+							"CircleBomb",
+							"CircleBombAfterimage",
+							"CircleBombAftermath"
 						],
 						"subfolders": [],
 						"name": "Circle"
@@ -501,7 +506,8 @@
 	"families": {
 		"items": [
 			"Players",
-			"Boss"
+			"Boss",
+			"IntermissionItemOther"
 		],
 		"subfolders": []
 	},
@@ -1008,6 +1014,30 @@
 					"name": "stonemove.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 415088306708742,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Boulder_impact_on_stones_14.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 741822281871276,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "ClockWindup.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 896706562215127,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "smw_thud.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 141689186323058,
 					"file-info": {
 						"purpose": "none"
 					}

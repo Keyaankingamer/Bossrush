@@ -328,7 +328,10 @@
 					"uid": 52,
 					"sid": 468780273855456,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"ForceAngle": 0,
+						"New": true
+					},
 					"behaviors": {
 						"Bullet": {
 							"properties": {
@@ -374,7 +377,9 @@
 					"uid": 53,
 					"sid": 993998062594082,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"New": false
+					},
 					"behaviors": {
 						"Bullet": {
 							"properties": {
@@ -1137,8 +1142,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 864,
-						"y": -128,
+						"x": 840,
+						"y": -126,
 						"width": 1856,
 						"height": 224,
 						"originX": 0.5,
@@ -1610,6 +1615,9 @@
 							"properties": {
 								"initial-state": "enabled"
 							}
+						},
+						"Timer": {
+							"properties": {}
 						}
 					},
 					"effects": {
@@ -1679,7 +1687,8 @@
 						"Feedbacker": false,
 						"BulletSpeed": 0,
 						"MaxHealth": 100,
-						"Cone": 0
+						"Cone": 0,
+						"BoomBullets": false
 					},
 					"behaviors": {
 						"Tween": {

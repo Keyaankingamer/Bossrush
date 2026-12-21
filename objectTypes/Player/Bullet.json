@@ -4,7 +4,22 @@
 	"sid": 720256029490333,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
-	"instanceVariables": [],
+	"instanceVariables": [
+		{
+			"name": "ForceAngle",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 642336931150427
+		},
+		{
+			"name": "New",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 209292583369814
+		}
+	],
 	"behaviorTypes": [
 		{
 			"behaviorId": "Bullet",
@@ -52,6 +67,18 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 8671813,
+						"collisionPoly": {
+							"points": [
+								0.8581729118640598,
+								0,
+								1,
+								0,
+								1,
+								1,
+								0.8581730952629675,
+								1
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -66,6 +93,18 @@
 						"exportQuality": 0.8,
 						"fileType": "image/png",
 						"imageSpriteId": 1480393,
+						"collisionPoly": {
+							"points": [
+								0.8581729118640598,
+								0,
+								1,
+								0,
+								1,
+								1,
+								0.8581730952629675,
+								1
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""
@@ -73,6 +112,92 @@
 				],
 				"sid": 489752583617714,
 				"name": "Parasite",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 8
+			},
+			{
+				"frames": [
+					{
+						"width": 10,
+						"height": 10,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3132815,
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Image Point 1",
+								"x": 0.3,
+								"y": 0.3
+							},
+							{
+								"name": "Image Point 2",
+								"x": 0.7,
+								"y": 0.3
+							},
+							{
+								"name": "Image Point 3",
+								"x": 0.7,
+								"y": 0.7
+							},
+							{
+								"name": "Image Point 4",
+								"x": 0.3,
+								"y": 0.7
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 772400937015319,
+				"name": "Explosive",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 12,
+						"height": 12,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8932804,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 13,
+						"height": 13,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3054378,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 557258780971332,
+				"name": "ExplosiveParasite",
 				"isLooping": true,
 				"isPingPong": false,
 				"repeatCount": 1,

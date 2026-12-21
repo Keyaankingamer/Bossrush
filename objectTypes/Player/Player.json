@@ -82,6 +82,11 @@
 			"behaviorId": "lgshake",
 			"name": "lg_Shake",
 			"sid": 476481445566722
+		},
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 603291690627179
 		}
 	],
 	"effectTypes": [

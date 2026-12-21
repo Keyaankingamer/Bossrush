@@ -22,6 +22,16 @@
 			"sid": 300142226926428
 		},
 		{
+			"eventType": "variable",
+			"name": "Start",
+			"type": "boolean",
+			"initialValue": "true",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 516596671004382
+		},
+		{
 			"eventType": "include",
 			"includeSheet": "Main"
 		},
@@ -81,6 +91,24 @@
 						"q": "1",
 						"gain": "0",
 						"mix": "100"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 370223986692865,
+					"parameters": {
+						"seconds": "0.10",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 111339288066887,
+					"parameters": {
+						"variable": "Start",
+						"value": "false"
 					}
 				}
 			],
@@ -536,9 +564,9 @@
 								{
 									"id": "set-animation-frame",
 									"objectClass": "IntermissionItem",
-									"sid": 770992953385336,
+									"sid": 654839885144803,
 									"parameters": {
-										"frame-number": "random(0,Self.AnimationFrameCount)"
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
 									}
 								}
 							],
@@ -905,7 +933,63 @@
 				},
 				{
 					"eventType": "block",
-					"conditions": [],
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 458367084174836,
+							"parameters": {
+								"object": "IntermissionItem"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 546083759255077,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "while",
+									"objectClass": "System",
+									"sid": 672294893310332
+								},
+								{
+									"id": "pick-by-evaluate",
+									"objectClass": "System",
+									"sid": 312657607061560,
+									"parameters": {
+										"object": "IntermissionItemOther",
+										"expression": "IntermissionItemOther.UID <> IntermissionItem.UID & IntermissionItemOther.AnimationFrame = IntermissionItem.AnimationFrame\n\n"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 587563568740397,
+									"parameters": {
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
+									}
+								}
+							],
+							"sid": 305805474776537
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 401067793097650,
+							"parameters": {
+								"variable": "Start"
+							}
+						}
+					],
 					"actions": [
 						{
 							"type": "comment",
@@ -939,9 +1023,9 @@
 								{
 									"id": "set-animation-frame",
 									"objectClass": "IntermissionItem",
-									"sid": 848147320284979,
+									"sid": 207966717514971,
 									"parameters": {
-										"frame-number": "random(0,Self.AnimationFrameCount)"
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
 									}
 								}
 							],
@@ -973,9 +1057,9 @@
 								{
 									"id": "set-animation-frame",
 									"objectClass": "IntermissionItem",
-									"sid": 977151363540250,
+									"sid": 723774155664773,
 									"parameters": {
-										"frame-number": "random(0,Self.AnimationFrameCount)"
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
 									}
 								}
 							],
@@ -1006,13 +1090,79 @@
 								{
 									"id": "set-animation-frame",
 									"objectClass": "IntermissionItem",
-									"sid": 659415461372225,
+									"sid": 293389421702100,
 									"parameters": {
-										"frame-number": "random(0,Self.AnimationFrameCount)"
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
 									}
 								}
 							],
 							"sid": 896288471919462
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 167371101059800,
+									"parameters": {
+										"variable": "Brick"
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 580804335761418,
+									"parameters": {
+										"comparison": 0,
+										"number": "6"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 807820010259674,
+									"parameters": {
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
+									}
+								}
+							],
+							"sid": 604197060798614
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 447455396013545,
+									"parameters": {
+										"variable": "BoomBullets"
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 626552349542153,
+									"parameters": {
+										"comparison": 0,
+										"number": "7"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 466743900390581,
+									"parameters": {
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
+									}
+								}
+							],
+							"sid": 652027264859612
 						}
 					]
 				},
@@ -1476,9 +1626,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 168741048391928,
+											"sid": 611298041294487,
 											"parameters": {
-												"text": "\"Turns your bullets into parasites. Parasites leech onto enemies and slowly drain their health.\""
+												"text": "\"Turns your bullets into parasites. Parasites leech onto enemies and slowly drain their health while slighty healing you.\""
 											}
 										}
 									],
@@ -1793,6 +1943,229 @@
 									"sid": 133773895419689
 								}
 							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 738293876652886,
+									"parameters": {
+										"comparison": 0,
+										"number": "6"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 748411064797366,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 316106638594374,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 261097922748921,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 698859444556640,
+											"parameters": {
+												"text": "\"A Brick\""
+											}
+										}
+									],
+									"sid": 501046274998127
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 459713203512422,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 715304047425372,
+											"parameters": {
+												"text": "\"Lets you click RMB to throw a brick. Seems useless doesn't it?\""
+											}
+										}
+									],
+									"sid": 836573481459688
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 531608592088780,
+									"parameters": {
+										"comparison": 0,
+										"number": "7"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 653785153211138,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 927670997348508,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 870156650226530,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 231140456637453,
+											"parameters": {
+												"text": "\"BOOM! Bullets™\""
+											}
+										}
+									],
+									"sid": 538215209362390
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 957778585922926,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 401031825952245,
+											"parameters": {
+												"variable": "Parasite"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 508943482084261,
+											"parameters": {
+												"text": "\"Turns your bullets explosive. Slightly lowers health\""
+											}
+										}
+									],
+									"sid": 975653879579907
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 561071622209872,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 719952592884678,
+											"parameters": {
+												"variable": "Parasite"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 173220925352807,
+											"parameters": {
+												"text": "\"Turns your bullets explosive. Slightly lowers health and weakens parasites\""
+											}
+										}
+									],
+									"sid": 930672592020656
+								}
+							]
 						}
 					]
 				},
@@ -2096,7 +2469,7 @@
 										{
 											"id": "add-to-eventvar",
 											"objectClass": "System",
-											"sid": 469170969560873,
+											"sid": 417782720446165,
 											"parameters": {
 												"variable": "ParasiteDamage",
 												"value": "5"
@@ -2116,6 +2489,14 @@
 												"variable": "Parasite"
 											},
 											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 859102615483377,
+											"parameters": {
+												"variable": "BoomBullets"
+											}
 										}
 									],
 									"actions": [
@@ -2130,6 +2511,41 @@
 										}
 									],
 									"sid": 583770139475572
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 779616813834720,
+											"parameters": {
+												"variable": "Parasite"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 649964786833873,
+											"parameters": {
+												"variable": "BoomBullets"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 683079389589899,
+											"parameters": {
+												"variable": "Parasite",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 586436550345264
 								}
 							]
 						},
@@ -2269,20 +2685,86 @@
 										"variable": "Health",
 										"value": "MaxHealth/2"
 									}
+								},
+								{
+									"callFunction": "SyncStats",
+									"sid": 692935933988744
 								}
 							],
 							"sid": 650673057709811
 						},
 						{
 							"eventType": "block",
-							"conditions": [],
-							"actions": [
+							"conditions": [
 								{
-									"callFunction": "SyncStats",
-									"sid": 463135588625400
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 608715005818477,
+									"parameters": {
+										"comparison": 0,
+										"number": "6"
+									}
 								}
 							],
-							"sid": 234627597544176
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Brick (...brick?)"
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 378240665903997,
+									"parameters": {
+										"variable": "Brick",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 106930869598302
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 648765081749283,
+									"parameters": {
+										"comparison": 0,
+										"number": "7"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "BOOM! Bullets™ (BoomBullets)"
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 988056100165969,
+									"parameters": {
+										"variable": "BoomBullets",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 683028423906391,
+									"parameters": {
+										"variable": "MaxHealth",
+										"value": "MaxHealth-15"
+									}
+								},
+								{
+									"callFunction": "SyncStats",
+									"sid": 324288695077049
+								}
+							],
+							"sid": 398542471575161
 						}
 					]
 				}

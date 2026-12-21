@@ -1,0 +1,103 @@
+{
+	"name": "ExplosiveBulletExplosion",
+	"plugin-id": "Sprite",
+	"sid": 362520361792319,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Bullet",
+			"name": "Bullet",
+			"sid": 210406841901238
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 656395854528290
+		},
+		{
+			"behaviorId": "destroy",
+			"name": "DestroyOutside",
+			"sid": 572662925897565
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "glowhorizontal",
+			"name": "GlowHorizontal"
+		},
+		{
+			"effectId": "glowvertical",
+			"name": "GlowVertical"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 9,
+						"height": 9,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9302812,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.8888888888888888,
+								0.11111111111111116,
+								0.8888888888888888,
+								0.11111111111111116,
+								0.11111111111111116,
+								1,
+								0.11111111111111116
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 9,
+						"height": 9,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 22609,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.8888888888888888,
+								0.11111111111111116,
+								0.8888888888888888,
+								0.11111111111111116,
+								0.11111111111111116,
+								1,
+								0.11111111111111116
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 997349230289482,
+				"name": "fire",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 8
+			}
+		],
+		"subfolders": []
+	}
+}

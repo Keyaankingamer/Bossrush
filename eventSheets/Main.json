@@ -274,6 +274,10 @@
 			"sid": 619697289353715
 		},
 		{
+			"eventType": "comment",
+			"text": "-  No Parameter Upgrades"
+		},
+		{
 			"eventType": "variable",
 			"name": "ActualGun",
 			"type": "boolean",
@@ -282,6 +286,26 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 841708037658240
+		},
+		{
+			"eventType": "variable",
+			"name": "Brick",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 942335982759974
+		},
+		{
+			"eventType": "variable",
+			"name": "BoomBullets",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 641223028116841
 		},
 		{
 			"eventType": "comment",
@@ -10397,64 +10421,60 @@
 							],
 							"eventType": "function-block",
 							"conditions": [],
-							"actions": [
-								{
-									"id": "subtract-from-eventvar",
-									"objectClass": "System",
-									"sid": 289630207888959,
-									"parameters": {
-										"variable": "BossHealth",
-										"value": "Damage"
-									}
-								},
-								{
-									"id": "shake",
-									"objectClass": "Camera",
-									"sid": 226447517858408,
-									"behaviorType": "ScrollTo",
-									"parameters": {
-										"magnitude": "3",
-										"duration": "0.2",
-										"mode": "reducing-magnitude"
-									}
-								},
-								{
-									"id": "wait",
-									"objectClass": "System",
-									"sid": 372180956950962,
-									"parameters": {
-										"seconds": "0.10",
-										"use-timescale": true
-									}
-								},
-								{
-									"id": "tween-one-property",
-									"objectClass": "BossHealthSemi",
-									"sid": 874640607891327,
-									"behaviorType": "Tween",
-									"parameters": {
-										"tags": "\"\"",
-										"property": "offsetWidth",
-										"end-value": "BossHealth.Width",
-										"time": "1",
-										"ease": "easeinoutsine",
-										"destroy-on-complete": "no",
-										"loop": "no",
-										"ping-pong": "no",
-										"repeat-count": "1"
-									}
-								},
-								{
-									"callFunction": "Send Message",
-									"sid": 669675998458716,
-									"parameters": [
-										"\"Bosshit\"",
-										"str(BossHealth)"
-									]
-								}
-							],
+							"actions": [],
 							"sid": 705996207144281,
 							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 273154299056169,
+											"parameters": {
+												"variable": "BoomBullets"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "subtract-from-eventvar",
+											"objectClass": "System",
+											"sid": 704096307724050,
+											"parameters": {
+												"variable": "BossHealth",
+												"value": "Damage"
+											}
+										}
+									],
+									"sid": 293841051649314
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 745164281290542,
+											"parameters": {
+												"variable": "BoomBullets"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "subtract-from-eventvar",
+											"objectClass": "System",
+											"sid": 698133582654659,
+											"parameters": {
+												"variable": "BossHealth",
+												"value": "Damage/2"
+											}
+										}
+									],
+									"sid": 925911929412252
+								},
 								{
 									"eventType": "block",
 									"conditions": [
@@ -10483,6 +10503,58 @@
 										}
 									],
 									"sid": 643627355487122
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "shake",
+											"objectClass": "Camera",
+											"sid": 607120080555541,
+											"behaviorType": "ScrollTo",
+											"parameters": {
+												"magnitude": "3",
+												"duration": "0.2",
+												"mode": "reducing-magnitude"
+											}
+										},
+										{
+											"callFunction": "Send Message",
+											"sid": 742031109890452,
+											"parameters": [
+												"\"Bosshit\"",
+												"str(BossHealth)"
+											]
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 412617228399889,
+											"parameters": {
+												"seconds": "0.10",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "BossHealthSemi",
+											"sid": 508425752003182,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetWidth",
+												"end-value": "BossHealth.Width",
+												"time": "1",
+												"ease": "easeinoutsine",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 216333565373344
 								}
 							]
 						},
@@ -11883,6 +11955,22 @@
 							"parameters": {
 								"variable": "SynergyCircleSize"
 							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 777368409098890,
+							"parameters": {
+								"variable": "Brick"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 224537521952027,
+							"parameters": {
+								"variable": "BoomBullets"
+							}
 						}
 					],
 					"sid": 257720129044359
@@ -13246,6 +13334,131 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Feedbacker",
+									"sid": 206078810306390,
+									"parameters": {
+										"object": "TriBullet"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 765309838623391,
+									"parameters": {
+										"instance-variable": "Other"
+									}
+								},
+								{
+									"id": "compare-opacity",
+									"objectClass": "Feedbacker",
+									"sid": 693902128965516,
+									"parameters": {
+										"comparison": 4,
+										"opacity": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "TriBullet",
+									"sid": 210096575565472,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "GunOther.Angle"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "TriBullet",
+									"sid": 621594655916216,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "1000"
+									}
+								},
+								{
+									"id": "set-bounce-off-solids",
+									"objectClass": "TriBullet",
+									"sid": 122766052177944,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"state": false
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "TriBullet",
+									"sid": 436266169481831,
+									"parameters": {
+										"instance-variable": "Good",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 943139543012157
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Feedbacker",
+									"sid": 199713531882326,
+									"parameters": {
+										"object": "Brick"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 112793037406635,
+									"parameters": {
+										"instance-variable": "Other"
+									}
+								},
+								{
+									"id": "compare-opacity",
+									"objectClass": "Feedbacker",
+									"sid": 825666992581793,
+									"parameters": {
+										"comparison": 4,
+										"opacity": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 913005838865000,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_parry_fast_nodelay"
+										},
+										"loop": "not-looping",
+										"volume": "-10",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "Brick",
+									"sid": 957252027901144,
+									"parameters": {
+										"instance-variable": "Timeout",
+										"value": "5"
+									}
+								}
+							],
+							"sid": 213536427377930
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-opacity",
 									"objectClass": "Feedbacker",
 									"sid": 702160729437782,
@@ -13376,6 +13589,173 @@
 											"sid": 541642977692763
 										}
 									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "Feedbacker",
+											"sid": 755049521722821,
+											"parameters": {
+												"object": "Brick"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 316467642178690,
+											"parameters": {
+												"audio-file": {
+													"path": "punch_projectile"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "Brick",
+											"sid": 737334465838128,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "700+Brick.Bullet.Speed*2"
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "Brick",
+											"sid": 168794019730395,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "GunAngle.Angle"
+											}
+										},
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 441030236102309,
+											"parameters": {
+												"variable": "Health",
+												"value": "2"
+											}
+										},
+										{
+											"callFunction": "Send Message",
+											"sid": 235377709732531,
+											"parameters": [
+												"\"Hurt\"",
+												"str(-2)"
+											]
+										},
+										{
+											"id": "set-visible",
+											"objectClass": "PARRY",
+											"sid": 489565122824708,
+											"parameters": {
+												"visibility": "visible"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 741396619612241,
+											"parameters": {
+												"object": "Player",
+												"time-scale": "0.00001"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 625779264602012,
+											"parameters": {
+												"object": "Feedbacker",
+												"time-scale": "0.00001"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 900601976561318,
+											"parameters": {
+												"object": "Brick",
+												"time-scale": "0.00001"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 655668276795509,
+											"parameters": {
+												"seconds": "0.15",
+												"use-timescale": false
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 472084332704006,
+											"parameters": {
+												"object": "Brick",
+												"time-scale": "1"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 314994406952332,
+											"parameters": {
+												"object": "Player",
+												"time-scale": "1"
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 289878047937207,
+											"parameters": {
+												"object": "Feedbacker",
+												"time-scale": "1"
+											}
+										},
+										{
+											"id": "set-visible",
+											"objectClass": "PARRY",
+											"sid": 665063142775553,
+											"parameters": {
+												"visibility": "invisible"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 685733686300025,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_parry_fast_nodelay"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "Brick",
+											"sid": 497432198672876,
+											"parameters": {
+												"instance-variable": "Timeout",
+												"value": "5"
+											}
+										}
+									],
+									"sid": 403093078014044
 								},
 								{
 									"eventType": "block",
@@ -13922,19 +14302,31 @@
 												"ParasiteDamage",
 												false
 											]
-										},
+										}
+									],
+									"sid": 214919552502018
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 411319392877425
+										}
+									],
+									"actions": [
 										{
 											"id": "add-to-eventvar",
 											"objectClass": "System",
-											"sid": 141528434868678,
-											"disabled": true,
+											"sid": 333204433179521,
 											"parameters": {
 												"variable": "Health",
 												"value": "0.1"
 											}
 										}
 									],
-									"sid": 214919552502018
+									"sid": 361431384072531
 								}
 							]
 						},
@@ -14009,6 +14401,28 @@
 										}
 									],
 									"sid": 460977606422088
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 550098157553891
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 258071408189545,
+											"parameters": {
+												"variable": "Health",
+												"value": "0.1"
+											}
+										}
+									],
+									"sid": 283207250717811
 								}
 							]
 						},
@@ -14144,19 +14558,31 @@
 												"ParasiteDamage",
 												false
 											]
-										},
+										}
+									],
+									"sid": 933129159041311
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 990273025264743
+										}
+									],
+									"actions": [
 										{
 											"id": "add-to-eventvar",
 											"objectClass": "System",
-											"sid": 599695128045297,
-											"disabled": true,
+											"sid": 334384886202262,
 											"parameters": {
 												"variable": "Health",
 												"value": "0.1"
 											}
 										}
 									],
-									"sid": 933129159041311
+									"sid": 855807174993768
 								}
 							]
 						},
@@ -14424,17 +14850,7 @@
 									}
 								}
 							],
-							"actions": [
-								{
-									"id": "set-animation",
-									"objectClass": "Bullet2",
-									"sid": 298039327457685,
-									"parameters": {
-										"animation": "\"Parasite\"",
-										"from": "beginning"
-									}
-								}
-							],
+							"actions": [],
 							"sid": 452563884538008,
 							"children": [
 								{
@@ -14444,6 +14860,24 @@
 											"id": "on-destroyed",
 											"objectClass": "Bullet2",
 											"sid": 520986885366885
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Bullet2",
+											"sid": 603203416301920,
+											"parameters": {
+												"instance-variable": "New"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Bullet2",
+											"sid": 348639462851393,
+											"parameters": {
+												"animation": "\"Explosive\""
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -14461,6 +14895,32 @@
 										}
 									],
 									"sid": 685242267354212
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 106143409000566,
+											"parameters": {
+												"instance-variable": "BoomBullets"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet2",
+											"sid": 161221956311167,
+											"parameters": {
+												"animation": "\"Parasite\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 235281946340894
 								}
 							]
 						},
@@ -14476,17 +14936,7 @@
 									}
 								}
 							],
-							"actions": [
-								{
-									"id": "set-animation",
-									"objectClass": "Bullet",
-									"sid": 748378308933597,
-									"parameters": {
-										"animation": "\"Parasite\"",
-										"from": "beginning"
-									}
-								}
-							],
+							"actions": [],
 							"sid": 205592071583146,
 							"children": [
 								{
@@ -14496,6 +14946,24 @@
 											"id": "on-destroyed",
 											"objectClass": "Bullet",
 											"sid": 737921630900955
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "Bullet",
+											"sid": 407087422577632,
+											"parameters": {
+												"instance-variable": "New"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Bullet",
+											"sid": 960498369857137,
+											"parameters": {
+												"animation": "\"Explosive\""
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -14513,9 +14981,34 @@
 										}
 									],
 									"sid": 689790279023792
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 521868145061863,
+											"parameters": {
+												"variable": "BoomBullets"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet",
+											"sid": 992357419745157,
+											"parameters": {
+												"animation": "\"Parasite\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 654887492051102
 								}
-							],
-							"isOrBlock": true
+							]
 						}
 					],
 					"sid": 433298446372206
@@ -14999,6 +15492,2001 @@
 						}
 					],
 					"sid": 606321704848109
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "Brick",
+					"description": "ed up",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Brick",
+									"sid": 539300602041398,
+									"parameters": {
+										"object": "BossHitbox"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 281691051123105,
+									"parameters": [
+										"Brick.Bullet.Speed/2.2",
+										true
+									]
+								},
+								{
+									"customAction": "Break",
+									"objectClass": "Brick",
+									"sid": 406322627066726
+								}
+							],
+							"sid": 368211481398177
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Brick",
+									"sid": 342294444605296,
+									"parameters": {
+										"object": "TriEdges"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 637925308979997,
+									"parameters": [
+										"Brick.Bullet.Speed/2",
+										true
+									]
+								},
+								{
+									"customAction": "Break",
+									"objectClass": "Brick",
+									"sid": 774068537655653
+								}
+							],
+							"sid": 445490275419850
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-outside-layout",
+									"objectClass": "ParasiteBiting",
+									"sid": 826647611327756
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "ParasiteBiting",
+									"sid": 337951626892940
+								}
+							],
+							"sid": 552210198906658
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "ParasiteBiting",
+									"sid": 379760961563068,
+									"parameters": {
+										"object": "Brick"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "ParasiteBiting",
+									"sid": 106290789150819
+								}
+							],
+							"sid": 165316563336540,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Brick",
+									"sid": 623224694727701,
+									"parameters": {
+										"object": "Bullet"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Bullet",
+									"sid": 931155304620807
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 510554081974214,
+									"parameters": {
+										"seconds": "0.05",
+										"use-timescale": true
+									}
+								},
+								{
+									"customAction": "Break",
+									"objectClass": "Brick",
+									"sid": 246679961339256
+								}
+							],
+							"sid": 161877155351413,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Brick",
+									"sid": 977790737936909,
+									"parameters": {
+										"object": "Bullet2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Bullet2",
+									"sid": 919000398615645
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 115397372400616,
+									"parameters": {
+										"seconds": "0.05",
+										"use-timescale": true
+									}
+								},
+								{
+									"customAction": "Break",
+									"objectClass": "Brick",
+									"sid": 730195640724669
+								}
+							],
+							"sid": 963528450793824,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Bullet",
+									"sid": 662845828825388,
+									"parameters": {
+										"instance-variable": "ForceAngle",
+										"comparison": 1,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "Bullet",
+									"sid": 872219493304532,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "Self.ForceAngle"
+									}
+								}
+							],
+							"sid": 508638605047581
+						},
+						{
+							"aceType": "action",
+							"aceName": "Break",
+							"objectClass": "Brick",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [],
+							"eventType": "custom-ace-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 609415585803518,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Brick",
+											"sid": 461687986145125,
+											"parameters": {
+												"animation": "\"Parasitic\""
+											}
+										},
+										{
+											"id": "for",
+											"objectClass": "System",
+											"sid": 122968270445129,
+											"parameters": {
+												"name": "\"PBomb\"",
+												"start-index": "0",
+												"end-index": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Brick",
+											"sid": 375765020024865,
+											"parameters": {
+												"object": "Bullet",
+												"layer": "\"Player\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet",
+											"sid": 469580282101444,
+											"parameters": {
+												"animation": "\"Parasite\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "Bullet",
+											"sid": 359781248385340,
+											"parameters": {
+												"instance-variable": "ForceAngle",
+												"value": "180+(45*loopindex(\"PBomb\"))"
+											}
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "Bullet",
+											"sid": 265753754226883,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "300"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 719895020960045,
+											"parameters": {
+												"seconds": "0.10",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "Bullet",
+											"sid": 829802184063364,
+											"parameters": {
+												"instance-variable": "ForceAngle",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-gravity",
+											"objectClass": "Bullet",
+											"sid": 928299973043536,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"gravity": "1500"
+											}
+										}
+									],
+									"sid": 437424502598990
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Brick",
+											"sid": 151802349849616,
+											"parameters": {
+												"animation": "\"Bomb\""
+											}
+										},
+										{
+											"id": "for",
+											"objectClass": "System",
+											"sid": 472571844996371,
+											"parameters": {
+												"name": "\"Shards\"",
+												"start-index": "1",
+												"end-index": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Fire"
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Brick",
+											"sid": 651316423769237,
+											"parameters": {
+												"object": "ExplosiveBulletExplosion",
+												"layer": "\"Player\"",
+												"image-point": "loopindex(\"Shards\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 377704160131656,
+											"parameters": {
+												"angle": "90*(loopindex(\"Shards\")-1)"
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 421661294152920,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "Self.Angle+45"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 699914695405989,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "12",
+												"end-y": "12",
+												"time": "0.30",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 599089022226541,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "0.30",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 201116913356176,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "250"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 721302624345085,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_explosion_firework"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										}
+									],
+									"sid": 765919559914539
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Brick",
+											"sid": 109121310405619,
+											"parameters": {
+												"animation": "\"BombParasite\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 362561469971770,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for",
+													"objectClass": "System",
+													"sid": 752730174364925,
+													"parameters": {
+														"name": "\"Shards\"",
+														"start-index": "1",
+														"end-index": "4"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "Fire"
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Brick",
+													"sid": 786007993091871,
+													"parameters": {
+														"object": "ExplosiveBulletExplosion",
+														"layer": "\"Player\"",
+														"image-point": "loopindex(\"Shards\")",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "ExplosiveBulletExplosion",
+													"sid": 718398312829724,
+													"parameters": {
+														"angle": "90*(loopindex(\"Shards\")-1)"
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "ExplosiveBulletExplosion",
+													"sid": 938498151914396,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "Self.Angle+45"
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "ExplosiveBulletExplosion",
+													"sid": 965119451635935,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "scale",
+														"end-x": "12",
+														"end-y": "12",
+														"time": "0.30",
+														"ease": "default",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "tween-one-property",
+													"objectClass": "ExplosiveBulletExplosion",
+													"sid": 418476003425123,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "offsetOpacity",
+														"end-value": "0",
+														"time": "0.30",
+														"ease": "default",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "set-speed",
+													"objectClass": "ExplosiveBulletExplosion",
+													"sid": 488629642286660,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"speed": "250"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 841089847349677,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_explosion_firework"
+														},
+														"loop": "not-looping",
+														"volume": "-10",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												}
+											],
+											"sid": 925376312955939
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for",
+													"objectClass": "System",
+													"sid": 830468315868634,
+													"parameters": {
+														"name": "\"PBomb\"",
+														"start-index": "0",
+														"end-index": "4"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Brick",
+													"sid": 778767062699806,
+													"parameters": {
+														"object": "Bullet",
+														"layer": "\"Player\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-animation",
+													"objectClass": "Bullet",
+													"sid": 960359525498270,
+													"parameters": {
+														"animation": "\"Parasite\"",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Bullet",
+													"sid": 368215315341649,
+													"parameters": {
+														"instance-variable": "ForceAngle",
+														"value": "180+(45*loopindex(\"PBomb\"))"
+													}
+												},
+												{
+													"id": "set-speed",
+													"objectClass": "Bullet",
+													"sid": 331013373156847,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"speed": "300"
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 641763927397494,
+													"parameters": {
+														"seconds": "0.10",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Bullet",
+													"sid": 334407082090265,
+													"parameters": {
+														"instance-variable": "ForceAngle",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-gravity",
+													"objectClass": "Bullet",
+													"sid": 189548661185540,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"gravity": "1500"
+													}
+												}
+											],
+											"sid": 514161294918851
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Brick",
+											"sid": 606677848645024,
+											"parameters": {
+												"animation": "\"Bomb\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Brick",
+											"sid": 897449622914998,
+											"parameters": {
+												"animation": "\"BombParasite\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Brick",
+											"sid": 991629157165440,
+											"parameters": {
+												"object": "BrickBreak",
+												"layer": "0",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-object-time-scale",
+											"objectClass": "System",
+											"sid": 201497398982691,
+											"parameters": {
+												"object": "BrickBreak",
+												"time-scale": "2"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 805550862410281,
+											"parameters": {
+												"audio-file": {
+													"path": "Boulder_impact_on_stones_14"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										}
+									],
+									"sid": 830540946353901
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-visible",
+											"objectClass": "Brick",
+											"sid": 228425223933217,
+											"parameters": {
+												"visibility": "invisible"
+											}
+										},
+										{
+											"id": "set-collisions-enabled",
+											"objectClass": "Brick",
+											"sid": 440882378865065,
+											"parameters": {
+												"collisions": "disabled"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 117073467963400,
+											"parameters": {
+												"seconds": "0.10",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "Brick",
+											"sid": 348372624643589
+										}
+									],
+									"sid": 705527345657835
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Brick",
+									"sid": 601035088097708,
+									"parameters": {
+										"object": "Brick"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Break",
+									"objectClass": "Brick",
+									"sid": 975711115494840
+								}
+							],
+							"sid": 158323218307309
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 481122150807063,
+									"parameters": {
+										"interval-seconds": "1.0"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 985360021965854
+								}
+							],
+							"actions": [
+								{
+									"id": "subtract-from-instvar",
+									"objectClass": "Brick",
+									"sid": 826149125332490,
+									"parameters": {
+										"instance-variable": "Timeout",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 483828124630633
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Brick",
+									"sid": 132474343851922,
+									"parameters": {
+										"instance-variable": "Timeout",
+										"comparison": 3,
+										"value": "0"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 863862848143471
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Break",
+									"objectClass": "Brick",
+									"sid": 197106967790058
+								}
+							],
+							"sid": 549264117679101
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "Brick",
+									"sid": 517044697991789
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "Brick",
+									"sid": 221994753272804,
+									"parameters": {
+										"instance-variable": "Timeout",
+										"value": "5"
+									}
+								}
+							],
+							"sid": 616068551422454
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-timer",
+									"objectClass": "Player",
+									"sid": 147221641143829,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"Brick\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 302033078468266,
+									"parameters": {
+										"audio-file": {
+											"path": "ClockWindup"
+										},
+										"loop": "not-looping",
+										"volume": "-10",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 403655251813708
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 505132476359357,
+									"parameters": {
+										"mouse-button": "right",
+										"click-type": "clicked"
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 494015141183235,
+									"parameters": {
+										"variable": "Brick"
+									}
+								},
+								{
+									"id": "is-timer-running",
+									"objectClass": "Player",
+									"sid": 673021541164684,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"Brick\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 666551925068885,
+									"parameters": {
+										"audio-file": {
+											"path": "woosh"
+										},
+										"loop": "not-looping",
+										"volume": "-20",
+										"stereo-pan": "0",
+										"tag-optional": "\"W\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 878739142226309,
+									"parameters": {
+										"tag": "\"W\"",
+										"playback-rate": "random(1.8,2,2)"
+									}
+								},
+								{
+									"id": "sync-object-2",
+									"objectClass": "Multiplayer",
+									"sid": 999096485133420,
+									"parameters": {
+										"object": "Brick",
+										"x": true,
+										"y": true,
+										"angle": true,
+										"precision": "low-int16-2-bytes",
+										"bandwidth": "normal-bandwidth-unpredictable"
+									}
+								},
+								{
+									"id": "sync-instance-variable",
+									"objectClass": "Multiplayer",
+									"sid": 560846105437867,
+									"parameters": {
+										"object": "Brick",
+										"instance-variable": {
+											"name": "Timeout",
+											"objectClass": "Brick"
+										},
+										"precision": "low-int16-2-bytes",
+										"interpolation": "none",
+										"client-value-tag": "\"\""
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "GunClient",
+									"sid": 104925888435448,
+									"parameters": {
+										"object": "Brick",
+										"layer": "3",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "Brick",
+									"sid": 567560075880992,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "GunClient.Angle"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "Brick",
+									"sid": 700487139648608,
+									"parameters": {
+										"scale": "0"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "Brick",
+									"sid": 171863547892957,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "2",
+										"end-y": "2",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "start-timer",
+									"objectClass": "Player",
+									"sid": 540942497758383,
+									"behaviorType": "Timer",
+									"parameters": {
+										"duration": "2",
+										"type": "once",
+										"tag": "\"Brick\""
+									}
+								},
+								{
+									"callFunction": "Send Message",
+									"sid": 961211923087228,
+									"parameters": [
+										"\"BrickSpawned\"",
+										"\"\""
+									]
+								}
+							],
+							"sid": 754131800137964,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 191299987497866,
+											"parameters": {
+												"variable": "Parasite"
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 551178598813992,
+											"parameters": {
+												"variable": "BoomBullets"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Brick",
+											"sid": 800423817215515,
+											"parameters": {
+												"animation": "\"BombParasite\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 425921023821028
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 316984241144580
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 403424489538047,
+											"parameters": {
+												"variable": "Parasite"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Brick",
+											"sid": 311325443374456,
+											"parameters": {
+												"animation": "\"Parasitic\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 881451821624077
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 226350748280827
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 913396183129433,
+											"parameters": {
+												"variable": "BoomBullets"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Brick",
+											"sid": 236498809960570,
+											"parameters": {
+												"animation": "\"Bomb\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 461292272166240
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 272067827317419,
+									"parameters": {
+										"tag": "\"BrickSpawned\""
+									}
+								},
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 865711285971709
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 938866407271766,
+									"parameters": {
+										"audio-file": {
+											"path": "woosh"
+										},
+										"loop": "not-looping",
+										"volume": "-20",
+										"stereo-pan": "0",
+										"tag-optional": "\"W\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 761230285279904,
+									"parameters": {
+										"tag": "\"W\"",
+										"playback-rate": "random(1.8,2,2)"
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "GunOther",
+									"sid": 680156100956856,
+									"parameters": {
+										"object": "Brick",
+										"layer": "3",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "Brick",
+									"sid": 632874740351483,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "GunOther.Angle"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "Brick",
+									"sid": 238921785501886,
+									"parameters": {
+										"scale": "0"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "Brick",
+									"sid": 815374436911415,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "2",
+										"end-y": "2",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 304162842858766
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 820494661672626,
+									"parameters": {
+										"interval-seconds": "0.1"
+									}
+								},
+								{
+									"id": "compare-speed",
+									"objectClass": "Brick",
+									"sid": 992605343694416,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"comparison": 4,
+										"speed": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-speed",
+									"objectClass": "Brick",
+									"sid": 514122888428652,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "Brick.Bullet.Speed-50"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "Brick",
+									"sid": 373423664458469,
+									"behaviorType": "Rotate",
+									"parameters": {
+										"speed": "Self.Bullet.Speed/1.5"
+									}
+								}
+							],
+							"sid": 917637805284268
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-speed",
+									"objectClass": "Brick",
+									"sid": 461833620844791,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"comparison": 2,
+										"speed": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-speed",
+									"objectClass": "Brick",
+									"sid": 102104819239740,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "0"
+									}
+								}
+							],
+							"sid": 171842521278126
+						}
+					],
+					"sid": 349308729586652
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "BOOM! Bullets™",
+					"description": "Those are some explosive bullets buster",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "Bullet",
+									"sid": 784683596533487
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "Bullet",
+									"sid": 251973986778917,
+									"parameters": {
+										"instance-variable": "New",
+										"value": "true"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 380011529376408,
+									"parameters": {
+										"seconds": "0.05",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "Bullet",
+									"sid": 180672919401057,
+									"parameters": {
+										"instance-variable": "New",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 267670655124304
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "Bullet2",
+									"sid": 812502268065503
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "Bullet2",
+									"sid": 751751390804870,
+									"parameters": {
+										"instance-variable": "New",
+										"value": "true"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 217378008733422,
+									"parameters": {
+										"seconds": "0.05",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "Bullet2",
+									"sid": 321752957648835,
+									"parameters": {
+										"instance-variable": "New",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 470985259115675
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 722728294299733,
+									"parameters": {
+										"instance-variable": "BoomBullets"
+									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "Bullet2",
+									"sid": 709512922725755,
+									"parameters": {
+										"animation": "\"Parasite\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 395253427130298,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 268130410851570,
+											"parameters": {
+												"instance-variable": "Parasite"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet2",
+											"sid": 426064865048815,
+											"parameters": {
+												"animation": "\"ExplosiveParasite\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 597221341627732
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 776363384237939,
+											"parameters": {
+												"instance-variable": "Parasite"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet2",
+											"sid": 312051140747033,
+											"parameters": {
+												"animation": "\"Explosive\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 337494153354807
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 731635333376440,
+									"parameters": {
+										"variable": "BoomBullets"
+									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "Bullet",
+									"sid": 115131780263198,
+									"parameters": {
+										"animation": "\"Parasite\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 497286553476971,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 649956667223511,
+											"parameters": {
+												"variable": "Parasite"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet",
+											"sid": 763795745922239,
+											"parameters": {
+												"animation": "\"ExplosiveParasite\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 181748584180301
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 963092721290077,
+											"parameters": {
+												"variable": "Parasite"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet",
+											"sid": 737072901231876,
+											"parameters": {
+												"animation": "\"Explosive\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 412492547087483
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "ExplosiveBulletExplosion",
+									"sid": 907824302393934,
+									"parameters": {
+										"object": "BossHitbox"
+									}
+								},
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 750061534165642,
+									"parameters": {
+										"interval-seconds": "0.10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 108067631019624,
+									"parameters": [
+										"BulletDamage/3",
+										false
+									]
+								}
+							],
+							"sid": 500807756695684
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "ExplosiveBulletExplosion",
+									"sid": 758488692792452,
+									"parameters": {
+										"object": "TriEdges"
+									}
+								},
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 804214276154648,
+									"parameters": {
+										"interval-seconds": "0.10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 518983556932919,
+									"parameters": [
+										"BulletDamage/2.8",
+										false
+									]
+								}
+							],
+							"sid": 253853952258449
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "Pboomhelper",
+									"sid": 380426790433541
+								}
+							],
+							"actions": [],
+							"sid": 904972630908692,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for",
+											"objectClass": "System",
+											"sid": 617317538893416,
+											"parameters": {
+												"name": "\"PBomb\"",
+												"start-index": "0",
+												"end-index": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Parasites"
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Pboomhelper",
+											"sid": 627203091259128,
+											"parameters": {
+												"object": "Bullet",
+												"layer": "\"Player\"",
+												"image-point": "1",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet",
+											"sid": 801916658102336,
+											"parameters": {
+												"animation": "\"Parasite\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "Bullet",
+											"sid": 757665818222802,
+											"parameters": {
+												"instance-variable": "ForceAngle",
+												"value": "0+(120*loopindex(\"PBomb\"))+random(-10,10)"
+											}
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "Bullet",
+											"sid": 395950978788215,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "300"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 226435545506852,
+											"parameters": {
+												"seconds": "0.10",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "Bullet",
+											"sid": 809497896719819,
+											"parameters": {
+												"instance-variable": "ForceAngle",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-gravity",
+											"objectClass": "Bullet",
+											"sid": 884434930485575,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"gravity": "1500"
+											}
+										}
+									],
+									"sid": 884303392512710
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 847098109467895,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "Pboomhelper",
+											"sid": 789516311652411
+										}
+									],
+									"sid": 114487654465516
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-destroyed",
+									"objectClass": "Bullet",
+									"sid": 447876484046541
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Bullet",
+									"sid": 308229704270516,
+									"parameters": {
+										"instance-variable": "New"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "Bullet",
+									"sid": 250416131198428,
+									"parameters": {
+										"object": "Brick"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 857128943008498,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Bullet",
+											"sid": 714183042525358,
+											"parameters": {
+												"animation": "\"Explosive\""
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Bullet",
+											"sid": 949697475403570,
+											"parameters": {
+												"animation": "\"ExplosiveParasite\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Shell"
+										}
+									],
+									"sid": 702745060259870,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for",
+													"objectClass": "System",
+													"sid": 429886573637737,
+													"parameters": {
+														"name": "\"Shards\"",
+														"start-index": "1",
+														"end-index": "4"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "Bullet",
+													"sid": 188347833223379,
+													"parameters": {
+														"object": "ExplosiveBulletShard",
+														"layer": "\"Player\"",
+														"image-point": "loopindex(\"Shards\")",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-angle",
+													"objectClass": "ExplosiveBulletShard",
+													"sid": 323396767754163,
+													"parameters": {
+														"angle": "90*(loopindex(\"Shards\")-1)"
+													}
+												},
+												{
+													"id": "set-enabled",
+													"objectClass": "ExplosiveBulletShard",
+													"sid": 332096482104779,
+													"behaviorType": "Rotate",
+													"parameters": {
+														"state": "enabled"
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "ExplosiveBulletShard",
+													"sid": 250015095448576,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "Self.Angle+45"
+													}
+												},
+												{
+													"id": "tween-one-property",
+													"objectClass": "ExplosiveBulletShard",
+													"sid": 239318546515868,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "offsetOpacity",
+														"end-value": "0",
+														"time": "0.30",
+														"ease": "default",
+														"destroy-on-complete": "yes",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												}
+											],
+											"sid": 927355459654565
+										}
+									],
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Bullet",
+											"sid": 870208602263667,
+											"parameters": {
+												"animation": "\"Explosive\""
+											}
+										},
+										{
+											"id": "for",
+											"objectClass": "System",
+											"sid": 240287674874614,
+											"parameters": {
+												"name": "\"Boom\"",
+												"start-index": "1",
+												"end-index": "4"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Fire"
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Bullet",
+											"sid": 547807583571368,
+											"parameters": {
+												"object": "ExplosiveBulletExplosion",
+												"layer": "\"Player\"",
+												"image-point": "loopindex(\"Boom\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-angle",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 186816893271413,
+											"parameters": {
+												"angle": "90*(loopindex(\"Boom\")-1)"
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 145107787480169,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "Self.Angle+45"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 697337697689661,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "7",
+												"end-y": "7",
+												"time": "0.30",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "ExplosiveBulletExplosion",
+											"sid": 812937184427909,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "0.30",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 403375368931547,
+											"parameters": {
+												"audio-file": {
+													"path": "smw_thud"
+												},
+												"loop": "not-looping",
+												"volume": "-10",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										}
+									],
+									"sid": 835668104035896
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Bullet",
+											"sid": 385507446718560,
+											"parameters": {
+												"animation": "\"ExplosiveParasite\""
+											}
+										},
+										{
+											"id": "is-outside-layout",
+											"objectClass": "Bullet",
+											"sid": 291830314034711,
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Parasites"
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "Bullet",
+											"sid": 658641106803199,
+											"parameters": {
+												"object": "Pboomhelper",
+												"layer": "\"Player\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 252519056259732
+								}
+							]
+						}
+					],
+					"sid": 240625520369671
 				}
 			],
 			"sid": 820510379110003

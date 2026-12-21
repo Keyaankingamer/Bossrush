@@ -2495,10 +2495,10 @@
 												{
 													"id": "spawn-another-object",
 													"objectClass": "Triangle",
-													"sid": 968547628889935,
+													"sid": 455179483566307,
 													"parameters": {
 														"object": "TriBullet",
-														"layer": "\"Player\"",
+														"layer": "\"Ground\"",
 														"image-point": "4",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -2530,10 +2530,10 @@
 												{
 													"id": "spawn-another-object",
 													"objectClass": "Triangle",
-													"sid": 766498059354683,
+													"sid": 821674621015914,
 													"parameters": {
 														"object": "TriBullet",
-														"layer": "\"Player\"",
+														"layer": "\"Ground\"",
 														"image-point": "4",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -2565,10 +2565,10 @@
 												{
 													"id": "spawn-another-object",
 													"objectClass": "Triangle",
-													"sid": 920218959732323,
+													"sid": 583377806719312,
 													"parameters": {
 														"object": "TriBullet",
-														"layer": "\"Player\"",
+														"layer": "\"Ground\"",
 														"image-point": "4",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -2600,10 +2600,10 @@
 												{
 													"id": "spawn-another-object",
 													"objectClass": "Triangle",
-													"sid": 314272340691430,
+													"sid": 642573023215972,
 													"parameters": {
 														"object": "TriBullet",
-														"layer": "\"Player\"",
+														"layer": "\"Ground\"",
 														"image-point": "4",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -2635,10 +2635,10 @@
 												{
 													"id": "spawn-another-object",
 													"objectClass": "Triangle",
-													"sid": 421475691200464,
+													"sid": 309258431068013,
 													"parameters": {
 														"object": "TriBullet",
-														"layer": "\"Player\"",
+														"layer": "\"Ground\"",
 														"image-point": "4",
 														"create-hierarchy": false,
 														"template-name": "\"\""

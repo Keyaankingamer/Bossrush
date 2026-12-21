@@ -88,6 +88,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 767176755778075
+		},
+		{
+			"name": "BoomBullets",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 659735938682095
 		}
 	],
 	"behaviorTypes": [
