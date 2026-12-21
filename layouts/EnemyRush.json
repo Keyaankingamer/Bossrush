@@ -134,8 +134,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 645,
-						"y": 720,
+						"x": 195,
+						"y": 1650,
 						"width": 914,
 						"height": 176,
 						"originX": 0,
@@ -204,8 +204,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1120,
-						"y": 928,
+						"x": 1455,
+						"y": 1485,
 						"width": 32,
 						"height": 32,
 						"originX": 0.5333333333333333,
@@ -238,8 +238,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 896,
-						"y": 928,
+						"x": 90,
+						"y": 75,
 						"width": 32,
 						"height": 32,
 						"originX": 0.5333333333333333,
@@ -1277,7 +1277,7 @@
 					"sid": 897356894448163,
 					"tags": "",
 					"instanceVariables": {
-						"Health": 100,
+						"Health": 200,
 						"Target": 0,
 						"Speed": 1
 					},
@@ -1375,7 +1375,7 @@
 					"sid": 406932782742109,
 					"tags": "",
 					"instanceVariables": {
-						"Health": 150,
+						"Health": 100,
 						"Target": 0
 					},
 					"behaviors": {

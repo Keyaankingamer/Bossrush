@@ -461,6 +461,7 @@
 					"id": "move-to-object",
 					"objectClass": "IntermissionItem",
 					"sid": 642687490533722,
+					"disabled": true,
 					"parameters": {
 						"where": "in-front",
 						"object": "IntermissionItemPedastals"

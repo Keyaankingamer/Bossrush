@@ -2518,16 +2518,19 @@
 							}
 						},
 						{
-							"id": "play",
+							"id": "play-at-object",
 							"objectClass": "Audio",
-							"sid": 104147363851926,
+							"sid": 542257623869988,
 							"parameters": {
 								"audio-file": {
 									"path": "snd_boost"
 								},
 								"loop": "not-looping",
-								"volume": "0",
-								"stereo-pan": "0",
+								"volume": "-5",
+								"object": "SmallSphere",
+								"inner-angle": "360",
+								"outer-angle": "360",
+								"outer-gain": "0",
 								"tag-optional": "\"\""
 							}
 						},
