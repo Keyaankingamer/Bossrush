@@ -1514,6 +1514,40 @@
 								}
 							],
 							"sid": 652027264859612
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 196231271068235,
+									"parameters": {
+										"variable": "Jump"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 584653870692216,
+									"parameters": {
+										"comparison": 0,
+										"number": "9"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 551927448089834,
+									"parameters": {
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
+									}
+								}
+							],
+							"sid": 429850377300851
 						}
 					]
 				},
@@ -2470,9 +2504,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 508943482084261,
+											"sid": 397752679666891,
 											"parameters": {
-												"text": "\"Turns your bullets explosive. Slightly lowers health\""
+												"text": "\"'Give your ammunition that boom you always knew it needed!'. Turns your bullets explosive. Slightly lowers health\""
 											}
 										}
 									],
@@ -2515,6 +2549,364 @@
 										}
 									],
 									"sid": 930672592020656
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 773371751490556,
+									"parameters": {
+										"comparison": 0,
+										"number": "8"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 335615434565552,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 984721032227781,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 633249346283624,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 500087406984175,
+											"parameters": {
+												"text": "\"Talaria Boots\""
+											}
+										}
+									],
+									"sid": 731693255731926
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 448832226993594,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 903386165466413,
+											"parameters": {
+												"variable": "Jump"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 506875234569035,
+											"parameters": {
+												"text": "\"Allows the wearer to jump over obstacles by pressing space\" "
+											}
+										}
+									],
+									"sid": 283157783974225
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 453340242813462,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 278211522355733,
+											"parameters": {
+												"variable": "Jump"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 712434867849442,
+											"parameters": {
+												"text": "\"Increases airtime when jumping\""
+											}
+										}
+									],
+									"sid": 494885216715038
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 840528424809823,
+									"parameters": {
+										"comparison": 0,
+										"number": "9"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 407313516549204,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 957565447567156,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 353583542457726,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 852845068640959,
+											"parameters": {
+												"text": "\"Interchangeable Weights\""
+											}
+										}
+									],
+									"sid": 358953825922483
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 387583691348666,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 563979807002390,
+											"parameters": {
+												"variable": "Slam"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 215577850873015,
+											"parameters": {
+												"text": "\"'Change the weight of your plates at will!'. Lets you slam while mid-air by pressing C using the Talaria Boots\""
+											}
+										}
+									],
+									"sid": 779400917157286
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 928563755729462,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 856424913715530,
+											"parameters": {
+												"variable": "Slam"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 884682391020440,
+											"parameters": {
+												"text": "\"Increases slam damage\""
+											}
+										}
+									],
+									"sid": 792215408133607
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 105096297278720,
+									"parameters": {
+										"comparison": 0,
+										"number": "10"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 276228001586097,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 767068696783972,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 746548668496515,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 925661341416289,
+											"parameters": {
+												"text": "\"\"\"Medcine\"\"\""
+											}
+										}
+									],
+									"sid": 491076515402825
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 669243061743521,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 210218031905882,
+											"parameters": {
+												"text": "\"Doubles health, halves movement speed\""
+											}
+										}
+									],
+									"sid": 673852992501687
 								}
 							]
 						}
@@ -3031,10 +3423,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 466537776328097,
+									"sid": 745440212627645,
 									"parameters": {
 										"variable": "Health",
-										"value": "MaxHealth/2.2"
+										"value": "MaxHealth"
 									}
 								},
 								{
@@ -3116,6 +3508,206 @@
 								}
 							],
 							"sid": 398542471575161
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 916882979696315,
+									"parameters": {
+										"comparison": 0,
+										"number": "8"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Talaria boots (Jump)"
+								}
+							],
+							"sid": 204187395644413,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 130278642171431,
+											"parameters": {
+												"variable": "Jump"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 460302245833300,
+											"parameters": {
+												"variable": "Airtime",
+												"value": "0.1"
+											}
+										}
+									],
+									"sid": 803723187973822
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 151529781275331,
+											"parameters": {
+												"variable": "Jump"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 998370137985815,
+											"parameters": {
+												"variable": "Jump",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 574657316129491
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 448673383096918,
+									"parameters": {
+										"comparison": 0,
+										"number": "9"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Interchangeable Weights (Slam)"
+								}
+							],
+							"sid": 396053791627270,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 745441234422609,
+											"parameters": {
+												"variable": "Slam"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 811774642480744,
+											"parameters": {
+												"variable": "SlamDamage",
+												"value": "40"
+											}
+										}
+									],
+									"sid": 524864953330124
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 527884811344222,
+											"parameters": {
+												"variable": "Slam"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 833684544201521,
+											"parameters": {
+												"variable": "Slam",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 753248945367383
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 481985059219535,
+									"parameters": {
+										"comparison": 0,
+										"number": "10"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "\"Medicine\" (Tank)"
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 897201000771252,
+									"parameters": {
+										"variable": "MaxHealth",
+										"value": "MaxHealth*1.8"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 547128331595988,
+									"parameters": {
+										"variable": "Health",
+										"value": "MaxHealth"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 657024194167014,
+									"parameters": {
+										"variable": "MaxSpeed",
+										"value": "MaxSpeed/1.5"
+									}
+								},
+								{
+									"callFunction": "SyncStats",
+									"sid": 569800807008010
+								}
+							],
+							"sid": 481863240724105
 						}
 					]
 				}

@@ -313,7 +313,8 @@
 	"objectTypes": {
 		"items": [
 			"DEBUG",
-			"IntermissionBG"
+			"IntermissionBG",
+			"PlayerShadow"
 		],
 		"subfolders": [
 			{
@@ -1462,7 +1463,7 @@
 		"renderingMode": "auto",
 		"anisotropicFiltering": "auto",
 		"zNear": 1,
-		"zFar": 3000,
+		"zFar": 5000,
 		"maxSpriteSheetSize": 2048,
 		"loaderStyle": "progress",
 		"preloadSounds": true,

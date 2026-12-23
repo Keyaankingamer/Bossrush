@@ -4047,6 +4047,14 @@
 													}
 												},
 												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 983995153377763,
+													"parameters": {
+														"z": "Player.Z"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "Player",
 													"sid": 984297274063391,
@@ -4109,6 +4117,14 @@
 													"sid": 808910935070408,
 													"parameters": {
 														"angle": "Self.Angle+90"
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 789400051890602,
+													"parameters": {
+														"z": "Player.Z"
 													}
 												},
 												{
@@ -4177,6 +4193,14 @@
 													}
 												},
 												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 565318116253743,
+													"parameters": {
+														"z": "Player.Z"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "Player",
 													"sid": 690901538297621,
@@ -4239,6 +4263,14 @@
 													"sid": 756755405919702,
 													"parameters": {
 														"angle": "Self.Angle+90"
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 715122900529296,
+													"parameters": {
+														"z": "Player.Z"
 													}
 												},
 												{
@@ -4307,6 +4339,14 @@
 													}
 												},
 												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 985864123106606,
+													"parameters": {
+														"z": "Player.Z"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "Player",
 													"sid": 335469088481435,
@@ -4369,6 +4409,14 @@
 													"sid": 689996102252027,
 													"parameters": {
 														"angle": "Self.Angle+90"
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 844534596462299,
+													"parameters": {
+														"z": "Player.Z"
 													}
 												},
 												{
@@ -4437,6 +4485,14 @@
 													}
 												},
 												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 653018283303050,
+													"parameters": {
+														"z": "Player.Z"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "Player",
 													"sid": 582572244328399,
@@ -4499,6 +4555,14 @@
 													"sid": 580356285785789,
 													"parameters": {
 														"angle": "Self.Angle+90"
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 460539854466742,
+													"parameters": {
+														"z": "Player.Z"
 													}
 												},
 												{
@@ -4631,6 +4695,14 @@
 													}
 												},
 												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 806695093960936,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "MultiplayerPlayer",
 													"sid": 382817878181119,
@@ -4693,6 +4765,14 @@
 													"sid": 138720151300860,
 													"parameters": {
 														"angle": "Self.Angle+90"
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 252117021017355,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
 													}
 												},
 												{
@@ -4761,6 +4841,14 @@
 													}
 												},
 												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 162521743359087,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "MultiplayerPlayer",
 													"sid": 254693419516544,
@@ -4823,6 +4911,14 @@
 													"sid": 981940646341013,
 													"parameters": {
 														"angle": "Self.Angle+90"
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 132629795425127,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
 													}
 												},
 												{
@@ -4891,6 +4987,14 @@
 													}
 												},
 												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 822538691479528,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "MultiplayerPlayer",
 													"sid": 428175324004160,
@@ -4953,6 +5057,14 @@
 													"sid": 257974110399162,
 													"parameters": {
 														"angle": "Self.Angle+90"
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 546765525448801,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
 													}
 												},
 												{
@@ -5021,6 +5133,14 @@
 													}
 												},
 												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 148377407811480,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
+													}
+												},
+												{
 													"id": "add-child",
 													"objectClass": "MultiplayerPlayer",
 													"sid": 864362104181460,
@@ -5083,6 +5203,14 @@
 													"sid": 466715517449192,
 													"parameters": {
 														"angle": "Self.Angle+90"
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "KnightSword",
+													"sid": 210427175416567,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
 													}
 												},
 												{

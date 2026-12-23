@@ -1850,13 +1850,13 @@
 										{
 											"id": "shake0",
 											"objectClass": "Triangle",
-											"sid": 605756779085386,
+											"sid": 675892616673598,
 											"behaviorType": "lg_Shake",
 											"parameters": {
 												"magnitude0": "10",
 												"duration1": "0.5",
 												"mode4": "reducing magnitude",
-												"enforce_position7": "do not enforce position",
+												"enforce_position7": "enforce position",
 												"axis0": "X,Y",
 												"angle_magnitude": "0",
 												"enforce_angle": "do not enforce angle"

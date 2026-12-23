@@ -488,6 +488,50 @@
 			"sid": 191912312181071
 		},
 		{
+			"eventType": "comment",
+			"text": "- Jump"
+		},
+		{
+			"eventType": "variable",
+			"name": "Jump",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 361251909110425
+		},
+		{
+			"eventType": "variable",
+			"name": "Slam",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 525877001744536
+		},
+		{
+			"eventType": "variable",
+			"name": "Airtime",
+			"type": "number",
+			"initialValue": "0.3",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 546513610658628
+		},
+		{
+			"eventType": "variable",
+			"name": "SlamDamage",
+			"type": "number",
+			"initialValue": "100",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 669926170152404
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -900,6 +944,15 @@
 					"sid": 528972333713207,
 					"parameters": {
 						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 107984247913473,
+					"parameters": {
+						"variable": "Health",
+						"value": "MaxHealth"
 					}
 				}
 			],
@@ -5264,6 +5317,14 @@
 																"create-hierarchy": false,
 																"template-name": "\"\""
 															}
+														},
+														{
+															"id": "set-z-elevation",
+															"objectClass": "PlayerAfterimage",
+															"sid": 559587369308802,
+															"parameters": {
+																"z": "MultiplayerPlayer.Z"
+															}
 														}
 													],
 													"sid": 478585523865126
@@ -5388,6 +5449,14 @@
 														"image-point": "1",
 														"create-hierarchy": false,
 														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "PlayerAfterimage",
+													"sid": 111254392789357,
+													"parameters": {
+														"z": "MultiplayerPlayer.Z"
 													}
 												}
 											],
@@ -5771,6 +5840,14 @@
 														"create-hierarchy": false,
 														"template-name": "\"\""
 													}
+												},
+												{
+													"id": "set-z-elevation",
+													"objectClass": "PlayerAfterimage",
+													"sid": 852099600717900,
+													"parameters": {
+														"z": "Player.Z"
+													}
 												}
 											],
 											"sid": 431487412457685
@@ -5880,6 +5957,14 @@
 												"image-point": "1",
 												"create-hierarchy": false,
 												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-z-elevation",
+											"objectClass": "PlayerAfterimage",
+											"sid": 271565975656897,
+											"parameters": {
+												"z": "Player.Z"
 											}
 										},
 										{
@@ -17593,12 +17678,165 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "on-created",
+									"objectClass": "Player",
+									"sid": 571468402835563
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "Player",
+									"sid": 738344869692548,
+									"parameters": {
+										"object": "PlayerShadow",
+										"layer": "\"Ground\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "add-child",
+									"objectClass": "Player",
+									"sid": 599908391767438,
+									"parameters": {
+										"child": "PlayerShadow",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-z-elevation": false,
+										"transform-w": true,
+										"transform-h": true,
+										"transform-d": true,
+										"transform-a": true,
+										"transform-o": false,
+										"transform-visibility": true,
+										"destroy-with-parent": true
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "PlayerShadow",
+									"sid": 754960865959874,
+									"parameters": {
+										"instance-variable": "Other",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 250746816458705
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 559059392771833
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 544619843275157,
+									"parameters": {
+										"object": "PlayerShadow",
+										"layer": "\"Ground\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "add-child",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 285721696545354,
+									"parameters": {
+										"child": "PlayerShadow",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-z-elevation": false,
+										"transform-w": true,
+										"transform-h": true,
+										"transform-d": true,
+										"transform-a": true,
+										"transform-o": false,
+										"transform-visibility": true,
+										"destroy-with-parent": true
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "PlayerShadow",
+									"sid": 975007386498787,
+									"parameters": {
+										"instance-variable": "Other",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 823308840935772
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "PlayerShadow",
+									"sid": 226550303540872,
+									"parameters": {
+										"instance-variable": "Other"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-scale",
+									"objectClass": "PlayerShadow",
+									"sid": 211593678823066,
+									"parameters": {
+										"scale": "Player.Z/37"
+									}
+								}
+							],
+							"sid": 848309518087808
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "PlayerShadow",
+									"sid": 977390623960209,
+									"parameters": {
+										"instance-variable": "Other"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-scale",
+									"objectClass": "PlayerShadow",
+									"sid": 409338850524607,
+									"parameters": {
+										"scale": "MultiplayerPlayer.Z/37"
+									}
+								}
+							],
+							"sid": 125793838109214
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-z-elevation",
 									"objectClass": "Player",
-									"sid": 362461777982712,
+									"sid": 589740641146852,
 									"parameters": {
 										"which": "z-elevation",
-										"comparison": 3,
+										"comparison": 4,
 										"z-elevation": "5"
 									}
 								},
@@ -17626,10 +17864,10 @@
 								{
 									"id": "compare-z-elevation",
 									"objectClass": "Player",
-									"sid": 160390708634754,
+									"sid": 319271246054615,
 									"parameters": {
 										"which": "z-elevation",
-										"comparison": 4,
+										"comparison": 3,
 										"z-elevation": "5"
 									}
 								},
@@ -17663,6 +17901,14 @@
 									}
 								},
 								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 454602674214747,
+									"parameters": {
+										"variable": "Jump"
+									}
+								},
+								{
 									"id": "compare-z-elevation",
 									"objectClass": "Player",
 									"sid": 809424897000905,
@@ -17691,13 +17937,13 @@
 								{
 									"id": "tween-one-property",
 									"objectClass": "Player",
-									"sid": 810866496756512,
+									"sid": 200940762124587,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"UP\"",
 										"property": "offsetZElevation",
 										"end-value": "80",
-										"time": "0.30",
+										"time": "Airtime",
 										"ease": "easeoutcirc",
 										"destroy-on-complete": "no",
 										"loop": "no",
@@ -17725,13 +17971,13 @@
 								{
 									"id": "tween-one-property",
 									"objectClass": "Player",
-									"sid": 179628689073605,
+									"sid": 628329188951087,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"DOWN\"",
 										"property": "offsetZElevation",
 										"end-value": "0",
-										"time": "0.30",
+										"time": "Airtime",
 										"ease": "easeincirc",
 										"destroy-on-complete": "no",
 										"loop": "no",
@@ -17751,6 +17997,14 @@
 									"sid": 731411681333399,
 									"parameters": {
 										"key": 67
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 774903598048584,
+									"parameters": {
+										"variable": "Slam"
 									}
 								},
 								{
@@ -17803,6 +18057,134 @@
 								}
 							],
 							"sid": 993929614956472
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Player",
+									"sid": 562791069725464,
+									"parameters": {
+										"instance-variable": "Dashing"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "pause-tweens",
+									"objectClass": "Player",
+									"sid": 144055624263694,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"DOWN\""
+									}
+								},
+								{
+									"id": "pause-tweens",
+									"objectClass": "Player",
+									"sid": 727869820767653,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"UP\""
+									}
+								}
+							],
+							"sid": 566404923690601,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-playing",
+											"objectClass": "Player",
+											"sid": 367179205817970,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"SLAM\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "stop-tweens",
+											"objectClass": "Player",
+											"sid": 191689217066410,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"SLAM\""
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "Player",
+											"sid": 254904276006448,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"DOWN\"",
+												"property": "offsetZElevation",
+												"end-value": "0",
+												"time": "0.30",
+												"ease": "easeincirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "pause-tweens",
+											"objectClass": "Player",
+											"sid": 897102942979016,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"DOWN\""
+											}
+										}
+									],
+									"sid": 679273542945715
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Player",
+									"sid": 264228067473731,
+									"parameters": {
+										"instance-variable": "Dashing"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 709839942406669
+								}
+							],
+							"actions": [
+								{
+									"id": "resume-tweens",
+									"objectClass": "Player",
+									"sid": 331763732533686,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"DOWN\""
+									}
+								},
+								{
+									"id": "resume-tweens",
+									"objectClass": "Player",
+									"sid": 504367516821402,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"UP\""
+									}
+								}
+							],
+							"sid": 533548131098237
 						},
 						{
 							"eventType": "block",
@@ -17948,9 +18330,9 @@
 							"actions": [
 								{
 									"callFunction": "Boss Damage",
-									"sid": 227587751319584,
+									"sid": 811872762775975,
 									"parameters": [
-										"100",
+										"SlamDamage",
 										true
 									]
 								}
