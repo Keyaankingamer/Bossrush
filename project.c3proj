@@ -400,7 +400,8 @@
 					"RespawnZone2",
 					"shockwave",
 					"Solid",
-					"ORB"
+					"ORB",
+					"slamshockwave"
 				],
 				"subfolders": [],
 				"name": "Presets"
@@ -1069,6 +1070,22 @@
 					"name": "ragecore29-htf-flesh-impact-1-480118.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 219437902110757,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Jump.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 819289441045850,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_bounceflower_quick.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 908253593666283,
 					"file-info": {
 						"purpose": "none"
 					}

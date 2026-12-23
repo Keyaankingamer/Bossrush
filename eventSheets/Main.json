@@ -87,7 +87,7 @@
 			"eventType": "variable",
 			"name": "HealthP2",
 			"type": "number",
-			"initialValue": "100",
+			"initialValue": "125",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -1672,6 +1672,51 @@
 			"sid": 327269074922095
 		},
 		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 258998024593973,
+					"parameters": {
+						"variable": "Multiplayer"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "P2Username",
+					"sid": 602414002066612
+				}
+			],
+			"sid": 597488132679596
+		},
+		{
+			"eventType": "block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-z-elevation",
+					"objectClass": "P2Username",
+					"sid": 629512702478409,
+					"parameters": {
+						"z": "MultiplayerPlayer.Z"
+					}
+				},
+				{
+					"id": "set-z-elevation",
+					"objectClass": "Username",
+					"sid": 460796126682102,
+					"parameters": {
+						"z": "Player.Z"
+					}
+				}
+			],
+			"sid": 365514389192239
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "Multiplayer",
@@ -1858,6 +1903,30 @@
 						},
 						{
 							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 441054274130820,
+									"parameters": {
+										"tag": "\"Z\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-z-elevation",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 118309856514148,
+									"parameters": {
+										"z": "float(Multiplayer.Message)"
+									}
+								}
+							],
+							"sid": 873949240251316
+						},
+						{
+							"eventType": "block",
 							"conditions": [],
 							"actions": [
 								{
@@ -1879,6 +1948,17 @@
 										"from-id": "\"\"",
 										"tag": "\"Y\"",
 										"message": "Player.YString",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 537347505471154,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"Z\"",
+										"message": "str(Player.Z)",
 										"mode": "reliable-ordered"
 									}
 								}
@@ -2038,6 +2118,30 @@
 						},
 						{
 							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 519460270347985,
+									"parameters": {
+										"tag": "\"Z\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-z-elevation",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 601683785071887,
+									"parameters": {
+										"z": "float(Multiplayer.Message)"
+									}
+								}
+							],
+							"sid": 188703891790970
+						},
+						{
+							"eventType": "block",
 							"conditions": [],
 							"actions": [
 								{
@@ -2059,6 +2163,17 @@
 										"peer-id": "\"\"",
 										"tag": "\"Y\"",
 										"message": "Player.YString",
+										"mode": "reliable-ordered"
+									}
+								},
+								{
+									"id": "send-message",
+									"objectClass": "Multiplayer",
+									"sid": 102468275400351,
+									"parameters": {
+										"peer-id": "\"\"",
+										"tag": "\"Z\"",
+										"message": "str(Player.Z)",
 										"mode": "reliable-ordered"
 									}
 								}
@@ -17466,6 +17581,494 @@
 						}
 					],
 					"sid": 240625520369671
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "Slam",
+					"description": "wha BHAM ",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-z-elevation",
+									"objectClass": "Player",
+									"sid": 362461777982712,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 3,
+										"z-elevation": "5"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 768588045276735
+								}
+							],
+							"actions": [
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "Player",
+									"sid": 128916961584580,
+									"parameters": {
+										"collisions": "disabled"
+									}
+								}
+							],
+							"sid": 322892367555532
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-z-elevation",
+									"objectClass": "Player",
+									"sid": 160390708634754,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 4,
+										"z-elevation": "5"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 473687575546628
+								}
+							],
+							"actions": [
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "Player",
+									"sid": 631637548595583,
+									"parameters": {
+										"collisions": "enabled"
+									}
+								}
+							],
+							"sid": 700798126474073
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Keyboard",
+									"sid": 911965171429604,
+									"parameters": {
+										"key": 32
+									}
+								},
+								{
+									"id": "compare-z-elevation",
+									"objectClass": "Player",
+									"sid": 809424897000905,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 0,
+										"z-elevation": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 838852779203118,
+									"parameters": {
+										"audio-file": {
+											"path": "Jump"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "Player",
+									"sid": 810866496756512,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"UP\"",
+										"property": "offsetZElevation",
+										"end-value": "80",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 550658430569984
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-tweens-finished",
+									"objectClass": "Player",
+									"sid": 989917756767395,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"UP\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "Player",
+									"sid": 179628689073605,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"DOWN\"",
+										"property": "offsetZElevation",
+										"end-value": "0",
+										"time": "0.30",
+										"ease": "easeincirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 305163170155366
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-key-pressed",
+									"objectClass": "Keyboard",
+									"sid": 731411681333399,
+									"parameters": {
+										"key": 67
+									}
+								},
+								{
+									"id": "compare-z-elevation",
+									"objectClass": "Player",
+									"sid": 200015302062630,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 0,
+										"z-elevation": "0"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-tweens",
+									"objectClass": "Player",
+									"sid": 403344346721826,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"DOWN\""
+									}
+								},
+								{
+									"id": "stop-tweens",
+									"objectClass": "Player",
+									"sid": 180038769794123,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"UP\""
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "Player",
+									"sid": 428366619759736,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"SLAM\"",
+										"property": "offsetZElevation",
+										"end-value": "0",
+										"time": "0.10",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 993929614956472
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-tweens-finished",
+									"objectClass": "Player",
+									"sid": 566204860428377,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"DOWN\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play-by-name",
+									"objectClass": "Audio",
+									"sid": 631535452202963,
+									"parameters": {
+										"folder": "sounds",
+										"audio-file-name": "choose(\"footstep_Marble_1\",\"footstep_Marble_2\",\"footstep_Marble_3\",\"footstep_Marble_4\")",
+										"loop": "not-looping",
+										"volume": "-20",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 945237610520798,
+									"parameters": {
+										"seconds": "0.05",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "play-by-name",
+									"objectClass": "Audio",
+									"sid": 811836058595551,
+									"parameters": {
+										"folder": "sounds",
+										"audio-file-name": "choose(\"footstep_Marble_1\",\"footstep_Marble_2\",\"footstep_Marble_3\",\"footstep_Marble_4\")",
+										"loop": "not-looping",
+										"volume": "-20",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 653933269716555
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-tweens-finished",
+									"objectClass": "Player",
+									"sid": 474902924892836,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"SLAM\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "shake0",
+									"objectClass": "Player",
+									"sid": 769682992218758,
+									"disabled": true,
+									"behaviorType": "lg_Shake",
+									"parameters": {
+										"magnitude0": "5",
+										"duration1": "0.5",
+										"mode4": "reducing magnitude",
+										"enforce_position7": "do not enforce position",
+										"axis0": "X,Y",
+										"angle_magnitude": "0",
+										"enforce_angle": "do not enforce angle"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 162878195887997,
+									"parameters": {
+										"audio-file": {
+											"path": "Landing"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "Player",
+									"sid": 722539856859169,
+									"parameters": {
+										"object": "slamshockwave",
+										"layer": "\"Ground\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "slamshockwave",
+									"sid": 747108914117477,
+									"parameters": {
+										"instance-variable": "Other",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 651597274149011
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "slamshockwave",
+									"sid": 151662855401210,
+									"parameters": {
+										"object": "BossHitbox"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "slamshockwave",
+									"sid": 792352173296243,
+									"parameters": {
+										"instance-variable": "Other"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 227587751319584,
+									"parameters": [
+										"100",
+										true
+									]
+								}
+							],
+							"sid": 279204372635348
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "slamshockwave",
+									"sid": 351408518196490
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "slamshockwave",
+									"sid": 913447584985539,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "6",
+										"end-y": "6",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "slamshockwave",
+									"sid": 764519829276757,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.30",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "slamshockwave",
+									"sid": 864515151437941,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "360",
+										"time": "0.30",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"callFunction": "Send Message",
+									"sid": 315574009567126,
+									"parameters": [
+										"\"Shockwave\"",
+										"\"\""
+									]
+								}
+							],
+							"sid": 808479154158693
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 633898996155311,
+									"parameters": {
+										"tag": "\"Shockwave\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 356108083675325,
+									"parameters": {
+										"object": "shockwave",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "slamshockwave",
+									"sid": 886626886208679,
+									"parameters": {
+										"instance-variable": "Other",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 130323747074826
+						}
+					],
+					"sid": 980290461359582
 				}
 			],
 			"sid": 820510379110003
