@@ -1228,7 +1228,7 @@
 					"tags": "",
 					"instanceVariables": {
 						"Phase": 0,
-						"Attack": 2,
+						"Attack": 0,
 						"TrajX": 2,
 						"TrajY": 2
 					},

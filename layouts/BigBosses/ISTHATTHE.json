@@ -162,7 +162,9 @@
 					"uid": 349,
 					"sid": 952169362469317,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"ID": 0
+					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,

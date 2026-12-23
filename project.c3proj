@@ -362,7 +362,8 @@
 					"PlayerShine",
 					"Music",
 					"DeathText",
-					"BrickBreak"
+					"BrickBreak",
+					"Cancel"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -1412,7 +1413,7 @@
 		"fov": 0.7853981633974483,
 		"useLoaderLayout": false,
 		"fullscreenMode": "letterbox-scale",
-		"fullscreenQuality": "high",
+		"fullscreenQuality": "low",
 		"viewportFit": "cover",
 		"backgroundColor": [
 			0,
@@ -1444,7 +1445,7 @@
 		"renderingMode": "auto",
 		"anisotropicFiltering": "auto",
 		"zNear": 1,
-		"zFar": 10000,
+		"zFar": 3000,
 		"maxSpriteSheetSize": 2048,
 		"loaderStyle": "progress",
 		"preloadSounds": true,

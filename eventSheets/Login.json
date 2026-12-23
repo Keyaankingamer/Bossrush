@@ -5,7 +5,7 @@
 			"eventType": "variable",
 			"name": "Username",
 			"type": "string",
-			"initialValue": "User",
+			"initialValue": "Lonely Person",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -15,7 +15,7 @@
 			"eventType": "variable",
 			"name": "GAME_NAME",
 			"type": "string",
-			"initialValue": "shooter",
+			"initialValue": "MULTIBOSS",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": true,
@@ -42,45 +42,669 @@
 			"sid": 176659527135874
 		},
 		{
+			"eventType": "variable",
+			"name": "Waiting",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 247740758934051
+		},
+		{
+			"eventType": "variable",
+			"name": "Disconnecting",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 497567608063159
+		},
+		{
+			"eventType": "variable",
+			"name": "p1Ready",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 948078794274745
+		},
+		{
+			"eventType": "variable",
+			"name": "p2Ready",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 473469281639742
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "on-clicked",
-					"objectClass": "Join",
-					"sid": 408719341724496
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 643692716161315
 				},
 				{
-					"id": "compare-text",
-					"objectClass": "TextInput",
-					"sid": 194344923592325,
-					"disabled": true,
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 646853285721015,
 					"parameters": {
-						"text": "\"\"",
-						"case": "case-insensitive"
+						"variable": "p1Ready"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 492974585969563
+				}
+			],
+			"actions": [
+				{
+					"id": "broadcast-message",
+					"objectClass": "Multiplayer",
+					"sid": 234352058065118,
+					"parameters": {
+						"from-id": "\"\"",
+						"tag": "\"p1ready\"",
+						"message": "\"\"",
+						"mode": "reliable-ordered"
+					}
+				}
+			],
+			"sid": 508174992608304
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 649316568752966
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 495827503282669,
+					"parameters": {
+						"variable": "p1Ready"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 285092713509396
+				}
+			],
+			"actions": [
+				{
+					"id": "broadcast-message",
+					"objectClass": "Multiplayer",
+					"sid": 431026919414351,
+					"parameters": {
+						"from-id": "\"\"",
+						"tag": "\"p1readynot\"",
+						"message": "\"\"",
+						"mode": "reliable-ordered"
+					}
+				}
+			],
+			"sid": 829725632863333
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 700265688414321,
+					"isInverted": true
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 686452127733210,
+					"parameters": {
+						"variable": "p2Ready"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 930663550617133
+				}
+			],
+			"actions": [
+				{
+					"id": "send-message",
+					"objectClass": "Multiplayer",
+					"sid": 474813125220105,
+					"parameters": {
+						"peer-id": "\"\"",
+						"tag": "\"p2ready\"",
+						"message": "\"\"",
+						"mode": "reliable-ordered"
+					}
+				}
+			],
+			"sid": 655724989494798
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 934763732115137,
+					"isInverted": true
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 287872724178054,
+					"parameters": {
+						"variable": "p2Ready"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 521936115800423
+				}
+			],
+			"actions": [
+				{
+					"id": "send-message",
+					"objectClass": "Multiplayer",
+					"sid": 395988662924244,
+					"parameters": {
+						"peer-id": "\"\"",
+						"tag": "\"p2readynot\"",
+						"message": "\"\"",
+						"mode": "reliable-ordered"
+					}
+				}
+			],
+			"sid": 311712572715682
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 505165959506978,
+					"parameters": {
+						"tag": "\"p1ready\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 549609721436162,
+					"parameters": {
+						"variable": "p1Ready",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 482608800803437
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 786369757325274,
+					"parameters": {
+						"tag": "\"p1readynot\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 123075352627727,
+					"parameters": {
+						"variable": "p1Ready",
+						"value": "false"
+					}
+				}
+			],
+			"sid": 709996758438538
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 628144535135678,
+					"parameters": {
+						"tag": "\"p2ready\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 390592447064748,
+					"parameters": {
+						"variable": "p2Ready",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 920225774815280
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 874229415369569,
+					"parameters": {
+						"tag": "\"p2readynot\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 407408121739189,
+					"parameters": {
+						"variable": "p2Ready",
+						"value": "false"
+					}
+				}
+			],
+			"sid": 727464812144941
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 777614600471933,
+					"parameters": {
+						"variable": "p1Ready"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 856564096236579,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 907228839108363,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 546680137690090
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 320606895574770,
+					"parameters": {
+						"variable": "p1Ready"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 521865558888273,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 519428866919186,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 994302490034632
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 195877538453325,
+					"parameters": {
+						"variable": "p2Ready"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 902384319247129,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 318353306885339,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 687567468775022
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 856082198642564,
+					"parameters": {
+						"variable": "p2Ready"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 157977926045248,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 131663622889455,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 311231417366969
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 164989548010060,
+					"parameters": {
+						"variable": "Waiting"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "Cancel",
+					"sid": 798025072446142,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "MultiplayerToggle",
+					"sid": 631624830176506,
+					"parameters": {
+						"mode": "disabled"
+					}
+				},
+				{
+					"id": "set-read-only",
+					"objectClass": "TextInput",
+					"sid": 767099394641207,
+					"parameters": {
+						"mode": "read-only"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "TextInput",
+					"sid": 184620600095684,
+					"parameters": {
+						"mode": "disabled"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "Cancel",
+					"sid": 551995690881549,
+					"parameters": {
+						"mode": "enabled"
+					}
+				}
+			],
+			"sid": 570166980206588,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-in-room",
+							"objectClass": "Multiplayer",
+							"sid": 584127097906050
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "Join",
+							"sid": 247329657172465,
+							"parameters": {
+								"mode": "enabled"
+							}
+						}
+					],
+					"sid": 682582997146349,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 414037242819961
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "Join",
+									"sid": 311389435278496,
+									"parameters": {
+										"text": "\"Ready\"\n"
+									}
+								}
+							],
+							"sid": 468122060819893
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-in-room",
+							"objectClass": "Multiplayer",
+							"sid": 193066375814462,
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "Join",
+							"sid": 356924332415332,
+							"parameters": {
+								"text": "\"Join\"\n"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "Join",
+							"sid": 777535673790624,
+							"parameters": {
+								"mode": "disabled"
+							}
+						}
+					],
+					"sid": 591077506748139
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 735872887999025,
+					"parameters": {
+						"variable": "Waiting"
 					},
 					"isInverted": true
 				}
 			],
 			"actions": [
 				{
-					"id": "tween-one-property",
-					"objectClass": "Trans",
-					"sid": 364143118488366,
-					"behaviorType": "Tween",
+					"id": "set-visible",
+					"objectClass": "Cancel",
+					"sid": 234480890004810,
 					"parameters": {
-						"tags": "\"\"",
-						"property": "offsetOpacity",
-						"end-value": "100",
-						"time": "0.30",
-						"ease": "default",
-						"destroy-on-complete": "no",
-						"loop": "no",
-						"ping-pong": "no",
-						"repeat-count": "1"
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "MultiplayerToggle",
+					"sid": 333108367038390,
+					"parameters": {
+						"mode": "enabled"
+					}
+				},
+				{
+					"id": "set-read-only",
+					"objectClass": "TextInput",
+					"sid": 224786770044305,
+					"parameters": {
+						"mode": "not-read-only"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "TextInput",
+					"sid": 670881366986951,
+					"parameters": {
+						"mode": "enabled"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "Cancel",
+					"sid": 805966821395096,
+					"parameters": {
+						"mode": "disabled"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "Join",
+					"sid": 903459201285360,
+					"parameters": {
+						"text": "\"Join\"\n"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "Join",
+					"sid": 278945277926521,
+					"parameters": {
+						"mode": "enabled"
 					}
 				}
 			],
-			"sid": 154535392200448,
+			"sid": 113129547240235
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-clicked",
+					"objectClass": "Join",
+					"sid": 832075697461428
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 100992917277467,
+					"parameters": {
+						"variable": "Disconnecting"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-text",
+					"objectClass": "Join",
+					"sid": 621739590609389,
+					"parameters": {
+						"text-to-compare": "\"Join\"",
+						"case-sensitivity": "ignore-case"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 458080251798227,
 			"children": [
 				{
 					"eventType": "block",
@@ -88,7 +712,7 @@
 						{
 							"id": "compare-instance-variable",
 							"objectClass": "TextInput",
-							"sid": 353861739764462,
+							"sid": 429982571588915,
 							"parameters": {
 								"instance-variable": "Purpose",
 								"comparison": 0,
@@ -98,24 +722,75 @@
 						{
 							"id": "compare-boolean-eventvar",
 							"objectClass": "System",
-							"sid": 510193134216657,
+							"sid": 640518039442641,
 							"parameters": {
 								"variable": "Multiplayer"
 							}
 						}
 					],
-					"actions": [
+					"actions": [],
+					"sid": 272664496809554,
+					"children": [
 						{
-							"id": "set-eventvar-value",
-							"objectClass": "System",
-							"sid": 938159379329930,
-							"parameters": {
-								"variable": "Username",
-								"value": "TextInput.Text"
-							}
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-text",
+									"objectClass": "TextInput",
+									"sid": 366209911540774,
+									"parameters": {
+										"text": "\"\"",
+										"case": "case-insensitive"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "shake0",
+									"objectClass": "TextInput",
+									"sid": 734875791101470,
+									"behaviorType": "lg_Shake",
+									"parameters": {
+										"magnitude0": "10",
+										"duration1": "0.5",
+										"mode4": "reducing magnitude",
+										"enforce_position7": "enforce position",
+										"axis0": "X,Y",
+										"angle_magnitude": "0",
+										"enforce_angle": "do not enforce angle"
+									}
+								}
+							],
+							"sid": 387787017407775
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-text",
+									"objectClass": "TextInput",
+									"sid": 587393459692240,
+									"parameters": {
+										"text": "\"\"",
+										"case": "case-insensitive"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 299208237866599,
+									"parameters": {
+										"variable": "Username",
+										"value": "TextInput.Text"
+									}
+								}
+							],
+							"sid": 365168449061170
 						}
-					],
-					"sid": 637801856993264
+					]
 				},
 				{
 					"eventType": "block",
@@ -123,7 +798,7 @@
 						{
 							"id": "compare-instance-variable",
 							"objectClass": "TextInput",
-							"sid": 206324198236234,
+							"sid": 108809447917629,
 							"parameters": {
 								"instance-variable": "Purpose",
 								"comparison": 0,
@@ -133,7 +808,111 @@
 						{
 							"id": "compare-boolean-eventvar",
 							"objectClass": "System",
-							"sid": 699790173771223,
+							"sid": 412146953848111,
+							"parameters": {
+								"variable": "Multiplayer"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 309713461845984,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-text",
+									"objectClass": "TextInput",
+									"sid": 641335916951430,
+									"parameters": {
+										"text": "\"\"",
+										"case": "case-insensitive"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "shake0",
+									"objectClass": "TextInput",
+									"sid": 547692296761746,
+									"behaviorType": "lg_Shake",
+									"parameters": {
+										"magnitude0": "10",
+										"duration1": "0.5",
+										"mode4": "reducing magnitude",
+										"enforce_position7": "enforce position",
+										"axis0": "X,Y",
+										"angle_magnitude": "0",
+										"enforce_angle": "do not enforce angle"
+									}
+								}
+							],
+							"sid": 360569373587775
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-text",
+									"objectClass": "TextInput",
+									"sid": 391708632647478,
+									"parameters": {
+										"text": "\"\"",
+										"case": "case-insensitive"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 420048867199516,
+									"parameters": {
+										"variable": "RoomName",
+										"value": "TextInput.Text"
+									}
+								}
+							],
+							"sid": 815484194249496
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-connected",
+							"objectClass": "Multiplayer",
+							"sid": 890814817338172,
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 647188468841384,
+							"parameters": {
+								"variable": "Username",
+								"comparison": 0,
+								"value": "\"ERROR\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 204979959116902,
+							"parameters": {
+								"variable": "RoomName",
+								"comparison": 0,
+								"value": "\"ERROR\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 278873412526452,
 							"parameters": {
 								"variable": "Multiplayer"
 							}
@@ -141,40 +920,396 @@
 					],
 					"actions": [
 						{
-							"id": "set-eventvar-value",
+							"id": "set-boolean-eventvar",
 							"objectClass": "System",
-							"sid": 462179502475299,
+							"sid": 225677716011500,
 							"parameters": {
-								"variable": "RoomName",
-								"value": "TextInput.Text"
-							}
-						}
-					],
-					"sid": 636350381836846
-				},
-				{
-					"eventType": "block",
-					"conditions": [],
-					"actions": [
-						{
-							"id": "wait",
-							"objectClass": "System",
-							"sid": 750185805471074,
-							"parameters": {
-								"seconds": "0.30",
-								"use-timescale": true
+								"variable": "Connecting",
+								"value": "true"
 							}
 						},
 						{
-							"id": "go-to-layout",
-							"objectClass": "System",
-							"sid": 224946373346531,
+							"id": "set-text",
+							"objectClass": "ChatLog",
+							"sid": 244241787158708,
 							"parameters": {
-								"layout": "Intermission"
+								"text": "\"Connecting to server...\""
+							}
+						},
+						{
+							"id": "connect",
+							"objectClass": "Multiplayer",
+							"sid": 822397674560767,
+							"parameters": {
+								"server": "\"wss://multiplayer.construct.net\""
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 455400246306929,
+							"parameters": {
+								"group-name": "\"Host\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 783228610505501,
+							"parameters": {
+								"group-name": "\"Peer\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 289894389346665,
+							"parameters": {
+								"variable": "Waiting",
+								"value": "true"
 							}
 						}
 					],
-					"sid": 489013340357346
+					"sid": 481686062171127
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-connected",
+							"objectClass": "Multiplayer",
+							"sid": 134341069508682,
+							"isInverted": true
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 296118046859533,
+							"parameters": {
+								"variable": "Multiplayer"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 392187251731464,
+							"parameters": {
+								"variable": "Connecting",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "ChatLog",
+							"sid": 631911950096332,
+							"parameters": {
+								"text": "\"Connecting to server...\""
+							}
+						},
+						{
+							"id": "connect",
+							"objectClass": "Multiplayer",
+							"sid": 836629291032194,
+							"parameters": {
+								"server": "\"wss://multiplayer.construct.net\""
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 640308333601540,
+							"parameters": {
+								"group-name": "\"Host\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 350748244291925,
+							"parameters": {
+								"group-name": "\"Peer\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 745578073907212,
+							"parameters": {
+								"variable": "Waiting",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 651201732420931
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 685192790001088,
+					"parameters": {
+						"variable": "Disconnecting"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 634628128772809,
+					"parameters": {
+						"variable": "Connecting"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 978714275161374,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-in-room",
+							"objectClass": "Multiplayer",
+							"sid": 781938704794460
+						},
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 479781276605971
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "Player",
+							"sid": 425838738595131,
+							"parameters": {
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 453622493975471
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-connected",
+							"objectClass": "Multiplayer",
+							"sid": 139678672967396
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "ChatLog",
+							"sid": 475383303157175,
+							"parameters": {
+								"text": "\"Logging in...\""
+							}
+						},
+						{
+							"id": "log-in",
+							"objectClass": "Multiplayer",
+							"sid": 587374852967481,
+							"parameters": {
+								"alias": "Username"
+							}
+						}
+					],
+					"sid": 800693111327898
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-logged-in",
+							"objectClass": "Multiplayer",
+							"sid": 858568494157211
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 584814381796987,
+							"parameters": {
+								"variable": "Multiplayer"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "ChatLog",
+							"sid": 781448861123826,
+							"parameters": {
+								"text": "\"Joining \" & RoomName & \"...\""
+							}
+						},
+						{
+							"id": "join-room",
+							"objectClass": "Multiplayer",
+							"sid": 343779084035015,
+							"parameters": {
+								"game": "GAME_NAME",
+								"instance": "INSTANCE_NAME",
+								"room": "lowercase(RoomName)",
+								"max-peers": "1"
+							}
+						}
+					],
+					"sid": 967305998755091
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-logged-in",
+							"objectClass": "Multiplayer",
+							"sid": 727387278473059
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 899047837640628,
+							"parameters": {
+								"variable": "Multiplayer"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "ChatLog",
+							"sid": 494171692919509,
+							"parameters": {
+								"text": "\"Joining \" & RoomName & \"...\""
+							}
+						},
+						{
+							"id": "join-room",
+							"objectClass": "Multiplayer",
+							"sid": 343221823492545,
+							"parameters": {
+								"game": "GAME_NAME",
+								"instance": "INSTANCE_NAME & \"-Singeplayer\" & random(-1000,10000)",
+								"room": "lowercase(RoomName)",
+								"max-peers": "1"
+							}
+						}
+					],
+					"sid": 743961411711304
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-joined-room",
+							"objectClass": "Multiplayer",
+							"sid": 697361370830463
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "ChatLog",
+							"sid": 454991631077596,
+							"parameters": {
+								"text": "\"Connected to \" & Multiplayer.CurrentRoom"
+							}
+						},
+						{
+							"callFunction": "Send Message",
+							"sid": 248807856524186,
+							"parameters": [
+								"\"Username\"",
+								"\"Username\""
+							]
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 262000455478899,
+							"parameters": {
+								"variable": "Connecting",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 230871724851767,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 759443052604241
+								}
+							],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 334159585538168,
+									"parameters": {
+										"group-name": "\"Host\"",
+										"state": "activated"
+									}
+								},
+								{
+									"id": "add-item",
+									"objectClass": "Peerlsit",
+									"sid": 774389265467388,
+									"parameters": {
+										"text": "Username & \" (Host)\""
+									}
+								}
+							],
+							"sid": 627201764958102
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 322524420150496
+								}
+							],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 953540973476665,
+									"parameters": {
+										"group-name": "\"Peer\"",
+										"state": "activated"
+									}
+								},
+								{
+									"id": "add-item",
+									"objectClass": "Peerlsit",
+									"sid": 117875013319018,
+									"parameters": {
+										"text": "Username"
+									}
+								}
+							],
+							"sid": 224783206454703
+						}
+					]
 				}
 			]
 		},
@@ -214,6 +1349,74 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "compare-text",
+					"objectClass": "TextInput",
+					"sid": 466331263792066,
+					"parameters": {
+						"text": "\"\"",
+						"case": "case-insensitive"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 337141807416439,
+					"parameters": {
+						"variable": "Multiplayer"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 691951295168635,
+					"parameters": {
+						"variable": "Username",
+						"value": "\"ERROR\""
+					}
+				}
+			],
+			"sid": 201933481712350
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-text",
+					"objectClass": "TextInput",
+					"sid": 330462594472454,
+					"parameters": {
+						"text": "\"\"",
+						"case": "case-insensitive"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 759532040059267,
+					"parameters": {
+						"variable": "Multiplayer"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 596950199395464,
+					"parameters": {
+						"variable": "RoomName",
+						"value": "\"ERROR\""
+					}
+				}
+			],
+			"sid": 483508028592175
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "compare-boolean-eventvar",
 					"objectClass": "System",
 					"sid": 115242621049726,
@@ -239,6 +1442,15 @@
 					"parameters": {
 						"text": "\"Multiplayer: OFF\""
 					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 257081634882042,
+					"parameters": {
+						"variable": "Username",
+						"value": "\"Lonely Person\""
+					}
 				}
 			],
 			"sid": 161505227571346
@@ -263,6 +1475,1335 @@
 				}
 			],
 			"sid": 735997504667299
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 659036597310134
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "Player",
+					"sid": 782192697482889,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 306618441926079,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 960451135580414,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 109151251136984
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-connected",
+					"objectClass": "Multiplayer",
+					"sid": 706117734025274
+				},
+				{
+					"id": "compare-peer-count",
+					"objectClass": "Multiplayer",
+					"sid": 487066284875802,
+					"parameters": {
+						"comparison": 4,
+						"count": "2"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "disconnect-room",
+					"objectClass": "Multiplayer",
+					"sid": 499611980054647
+				},
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 453863099135648,
+					"parameters": {
+						"group-name": "\"Host\"",
+						"state": "activated"
+					}
+				},
+				{
+					"id": "add-item",
+					"objectClass": "Peerlsit",
+					"sid": 506048397187211,
+					"parameters": {
+						"text": "Username & \" (Host)\""
+					}
+				}
+			],
+			"sid": 753039124388354,
+			"disabled": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-clicked",
+					"objectClass": "Cancel",
+					"sid": 323574993820263
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "DisconnectLogin",
+					"sid": 314195049384206
+				}
+			],
+			"sid": 929697427949894
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 160917739024871,
+					"parameters": {
+						"variable": "Waiting"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "is-connected",
+					"objectClass": "Multiplayer",
+					"sid": 847531358140250
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "DisconnectLogin",
+					"sid": 437871577355128
+				}
+			],
+			"sid": 837905743448178
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 794281053332771,
+					"parameters": {
+						"variable": "p1Ready"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 896966788856312,
+					"parameters": {
+						"variable": "Multiplayer"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [],
+			"sid": 827997078087112,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "Trans",
+							"sid": 203512140276888,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 699206453620322,
+							"parameters": {
+								"seconds": "0.30",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 639656237067906,
+							"parameters": {
+								"layout": "Intermission"
+							}
+						}
+					],
+					"sid": 480592620680008
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 271031804540111,
+					"parameters": {
+						"variable": "p1Ready"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 795776586337315,
+					"parameters": {
+						"variable": "p2Ready"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 388915409422490,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "Trans",
+							"sid": 892699295068697,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 556730800627567,
+							"parameters": {
+								"seconds": "0.30",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 598265004086577,
+							"parameters": {
+								"layout": "Intermission"
+							}
+						}
+					],
+					"sid": 598862729028248
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 972861804691929,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "2"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 550820168499206,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 242013660638881
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DEBUG",
+							"sid": 276474754530482,
+							"parameters": {
+								"text": "Username"
+							}
+						}
+					],
+					"sid": 248340505662611
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 428284304448851,
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DEBUG",
+							"sid": 954066667144306,
+							"parameters": {
+								"text": "P2Name"
+							}
+						}
+					],
+					"sid": 250603707519632
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 587265681460058,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 766711719007515,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 412554567646273
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DEBUG",
+							"sid": 728718939314704,
+							"parameters": {
+								"text": "P2Name"
+							}
+						}
+					],
+					"sid": 969573315705775
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 546142080674977,
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DEBUG",
+							"sid": 657097875714121,
+							"parameters": {
+								"text": "Username"
+							}
+						}
+					],
+					"sid": 154937295286605
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-visible",
+					"objectClass": "Player",
+					"sid": 111535088613501
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 563464997136784,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "2"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 499621031475359,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 190917968860886
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-visible",
+					"objectClass": "Player",
+					"sid": 792519152093710,
+					"isInverted": true
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 826744961703030,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "2"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 945677763268495,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 970433244569717
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 133094882315040
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 353119822087731,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 299884393840340,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 626180723461744
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 888393298399608,
+					"isInverted": true
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "DEBUG",
+					"sid": 338637749815966,
+					"parameters": {
+						"instance-variable": "ID",
+						"comparison": 0,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "DEBUG",
+					"sid": 404833829761126,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 714819915814505
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-joined-room",
+					"objectClass": "Multiplayer",
+					"sid": 311113868333752
+				},
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 200764920068615,
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "Player",
+					"sid": 494871490160552,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 612049670149463,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 261325398071205
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-joined-room",
+					"objectClass": "Multiplayer",
+					"sid": 488302931183596
+				},
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 374649698722170
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "Player",
+					"sid": 695447535733112,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 514393152358096
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-connected",
+					"objectClass": "Multiplayer",
+					"sid": 711329795430390
+				},
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 561701115519065
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 265401964224643,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 911262531065504
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-disconnected",
+					"objectClass": "Multiplayer",
+					"sid": 644715032860818
+				},
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 508591061741759
+				},
+				{
+					"id": "is-in-room",
+					"objectClass": "Multiplayer",
+					"sid": 885847303426208
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 916755348594654,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 549943445041480
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-disconnected",
+					"objectClass": "Multiplayer",
+					"sid": 387736968443432
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 846053243834126,
+					"parameters": {
+						"variable": "P2Name",
+						"value": "\"\""
+					}
+				}
+			],
+			"sid": 199898850753697
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-host-disconnected",
+					"objectClass": "Multiplayer",
+					"sid": 692224242649856
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "DisconnectLogin",
+					"sid": 499266957772883
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 997725640989243,
+					"parameters": {
+						"variable": "P2Name",
+						"value": "\"\""
+					}
+				}
+			],
+			"sid": 124072325443078
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 936136429879964,
+					"parameters": {
+						"first-value": "Multiplayer.PeerCount",
+						"comparison": 2,
+						"second-value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 563675035501569,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 875690546560052
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-disconnected",
+					"objectClass": "Multiplayer",
+					"sid": 197370662845354
+				},
+				{
+					"id": "on-disconnected",
+					"objectClass": "Multiplayer",
+					"sid": 462021264936420
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 804899294715751,
+					"parameters": {
+						"variable": "Waiting"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 678624734831896,
+					"parameters": {
+						"variable": "p1Ready",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 538201057529743,
+					"parameters": {
+						"variable": "p2Ready",
+						"value": "false"
+					}
+				}
+			],
+			"sid": 551625110202230,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-clicked",
+					"objectClass": "Join",
+					"sid": 257366561471256
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 526051689966005,
+					"parameters": {
+						"variable": "Waiting"
+					}
+				},
+				{
+					"id": "is-in-room",
+					"objectClass": "Multiplayer",
+					"sid": 221471370471037
+				}
+			],
+			"actions": [],
+			"sid": 951086649277584,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 874362552692024
+						}
+					],
+					"actions": [
+						{
+							"id": "toggle-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 140348014074014,
+							"parameters": {
+								"variable": "p1Ready"
+							}
+						}
+					],
+					"sid": 316731690844942,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 813912186341150,
+									"parameters": {
+										"variable": "p1Ready"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "Join",
+									"sid": 216481148582289,
+									"parameters": {
+										"text": "\"Unready\""
+									}
+								}
+							],
+							"sid": 107295618765521
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 560303553214174,
+									"parameters": {
+										"variable": "p1Ready"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "Join",
+									"sid": 226651463492054,
+									"parameters": {
+										"text": "\"Ready\""
+									}
+								}
+							],
+							"sid": 918534916903273
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 261327896574970,
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "toggle-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 633724208258082,
+							"parameters": {
+								"variable": "p2Ready"
+							}
+						}
+					],
+					"sid": 128134339544447,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 917207490603375,
+									"parameters": {
+										"variable": "p2Ready"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "Join",
+									"sid": 422066303342578,
+									"parameters": {
+										"text": "\"Unready\""
+									}
+								}
+							],
+							"sid": 538508856572074
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 910907915017453,
+									"parameters": {
+										"variable": "p2Ready"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "Join",
+									"sid": 830881340449572,
+									"parameters": {
+										"text": "\"Ready\""
+									}
+								}
+							],
+							"sid": 958794346705040
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 586291892511505
+				}
+			],
+			"actions": [],
+			"sid": 761684139132297,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 117815975646037,
+							"parameters": {
+								"variable": "P2Name",
+								"comparison": 0,
+								"value": "\"Unkown\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 186358449690432,
+							"parameters": {
+								"variable": "P2Name",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "broadcast-message",
+							"objectClass": "Multiplayer",
+							"sid": 788953850067910,
+							"parameters": {
+								"from-id": "\"\"",
+								"tag": "\"Username\"",
+								"message": "Username",
+								"mode": "reliable-ordered"
+							}
+						}
+					],
+					"sid": 222405846091721,
+					"isOrBlock": true
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 755573713822758,
+					"isInverted": true
+				}
+			],
+			"actions": [],
+			"sid": 466942997553644,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 811737987970407,
+							"parameters": {
+								"variable": "P2Name",
+								"comparison": 0,
+								"value": "\"Unkown\""
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 676208549454016,
+							"parameters": {
+								"variable": "P2Name",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "send-message",
+							"objectClass": "Multiplayer",
+							"sid": 798151655214577,
+							"parameters": {
+								"peer-id": "\"\"",
+								"tag": "\"Username\"",
+								"message": "Username",
+								"mode": "reliable-ordered"
+							}
+						}
+					],
+					"sid": 640991070505405,
+					"isOrBlock": true
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 339382905004629,
+					"parameters": {
+						"tag": "\"Username\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 650823932742805,
+					"parameters": {
+						"variable": "P2Name",
+						"value": "Multiplayer.Message"
+					}
+				}
+			],
+			"sid": 598000914670956
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 496245060290376,
+					"parameters": {
+						"variable": "Disconnecting"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "wait-for-previous-actions",
+					"objectClass": "System",
+					"sid": 832905305436267
+				},
+				{
+					"id": "disconnect-signalling",
+					"objectClass": "Multiplayer",
+					"sid": 166493520185514
+				}
+			],
+			"sid": 484606894391219,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-in-room",
+							"objectClass": "Multiplayer",
+							"sid": 220029523400173
+						}
+					],
+					"actions": [
+						{
+							"id": "disconnect-room",
+							"objectClass": "Multiplayer",
+							"sid": 532292924747536
+						}
+					],
+					"sid": 589239449943436
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 911547762832075
+						},
+						{
+							"id": "is-connected",
+							"objectClass": "Multiplayer",
+							"sid": 962166437058258
+						}
+					],
+					"actions": [
+						{
+							"id": "disconnect-signalling",
+							"objectClass": "Multiplayer",
+							"sid": 220301644807005
+						}
+					],
+					"sid": 520238249060205
+				}
+			]
+		},
+		{
+			"functionName": "DisconnectLogin",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 885809412454423,
+					"parameters": {
+						"variable": "Disconnecting",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Player",
+					"sid": 940683965744696,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 115144843724234,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "ChatLog",
+					"sid": 500478009763335,
+					"parameters": {
+						"text": "\"Disconnecting from server\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 328812418765703,
+					"parameters": {
+						"variable": "RoomName",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 189801532153409,
+					"parameters": {
+						"variable": "Username",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "disconnect-room",
+					"objectClass": "Multiplayer",
+					"sid": 475809776312909
+				},
+				{
+					"id": "wait-for-previous-actions",
+					"objectClass": "System",
+					"sid": 836994966873379
+				},
+				{
+					"id": "disconnect-signalling",
+					"objectClass": "Multiplayer",
+					"sid": 875843824392278
+				},
+				{
+					"id": "wait-for-previous-actions",
+					"objectClass": "System",
+					"sid": 107100760171747
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 179158071744179,
+					"parameters": {
+						"variable": "Waiting",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "ChatLog",
+					"sid": 391372298639371,
+					"parameters": {
+						"text": "\"Disconnected!\""
+					}
+				}
+			],
+			"sid": 561928898867017
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-in-room",
+					"objectClass": "Multiplayer",
+					"sid": 219337372837647,
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "Player",
+					"sid": 948439264267775,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 204689528687332,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 197929981139969
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-connected",
+					"objectClass": "Multiplayer",
+					"sid": 234446183281430,
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 835094684079339,
+					"parameters": {
+						"variable": "Disconnecting",
+						"value": "false"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 986153800249529,
+					"parameters": {
+						"variable": "p1Ready"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 613056588463293,
+					"parameters": {
+						"variable": "P2Name"
+					}
+				}
+			],
+			"sid": 972804769116873
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-joined-room",
+					"objectClass": "Multiplayer",
+					"sid": 298000395593603
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "ChatLog",
+					"sid": 731475718134121,
+					"parameters": {
+						"text": "\"Connected to \" & Multiplayer.CurrentRoom"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 866902029669270,
+					"parameters": {
+						"variable": "p1Ready"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 784409220654364,
+					"parameters": {
+						"variable": "P2Name"
+					}
+				}
+			],
+			"sid": 393676166723159
 		}
 	],
 	"sid": 289972680964399

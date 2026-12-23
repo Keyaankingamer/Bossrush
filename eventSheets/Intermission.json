@@ -3022,19 +3022,19 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 517540942229209,
+									"sid": 120980915923655,
 									"parameters": {
 										"variable": "MaxHealth",
-										"value": "MaxHealth/2"
+										"value": "MaxHealth/2.2"
 									}
 								},
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 556259602007431,
+									"sid": 466537776328097,
 									"parameters": {
 										"variable": "Health",
-										"value": "MaxHealth/2"
+										"value": "MaxHealth/2.2"
 									}
 								},
 								{

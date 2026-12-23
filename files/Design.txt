@@ -77,18 +77,19 @@ after break
 - Improve intermission zone ☑️
 - Add the ENTIRE enemy rush system ☑️
 
-12/22/2026 TASKS
+12/24/2026 TASKS
 
-- Improve login screen multiplayer
+- Improve login screen multiplayer ☑️
+- Add an Anti Auto Clicker cooldown ☑️
 - Add slam and all functionallity relating to such (intermission item) (this includes a jump and Z elevation system)
 
-12/23/2026 TASKS
+12/24/2026 TASKS
 
 - Add spin and all functionallity relating to such (intermission item)
 - Finish SPAWN and all functionallity
 - Work on 2 Game Jam reqiurements (imagesa and sounds)
 
-12/24/2026 TASKS
+12/25/2026 TASKS
 
 - Add snake boss
 - Work on 2 Game Jam reqiurements (imagesa and sounds)

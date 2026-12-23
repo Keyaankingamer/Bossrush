@@ -77,7 +77,7 @@
 			"eventType": "variable",
 			"name": "Health",
 			"type": "number",
-			"initialValue": "100",
+			"initialValue": "125",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -97,7 +97,7 @@
 			"eventType": "variable",
 			"name": "MaxHealth",
 			"type": "number",
-			"initialValue": "100",
+			"initialValue": "125",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -1884,46 +1884,6 @@
 								}
 							],
 							"sid": 626587273967453
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-eventvar",
-									"objectClass": "System",
-									"sid": 824909215736235,
-									"parameters": {
-										"variable": "P2Name",
-										"comparison": 0,
-										"value": "\"Unkown\""
-									}
-								},
-								{
-									"id": "compare-eventvar",
-									"objectClass": "System",
-									"sid": 238420150968245,
-									"parameters": {
-										"variable": "P2Name",
-										"comparison": 0,
-										"value": "\"\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "broadcast-message",
-									"objectClass": "Multiplayer",
-									"sid": 945068365916503,
-									"parameters": {
-										"from-id": "\"\"",
-										"tag": "\"Username\"",
-										"message": "Username",
-										"mode": "reliable-ordered"
-									}
-								}
-							],
-							"sid": 946051322102765,
-							"isOrBlock": true
 						}
 					],
 					"sid": 966266494678444
@@ -2104,46 +2064,6 @@
 								}
 							],
 							"sid": 398322626578807
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-eventvar",
-									"objectClass": "System",
-									"sid": 689233836909576,
-									"parameters": {
-										"variable": "P2Name",
-										"comparison": 0,
-										"value": "\"Unkown\""
-									}
-								},
-								{
-									"id": "compare-eventvar",
-									"objectClass": "System",
-									"sid": 259507295893726,
-									"parameters": {
-										"variable": "P2Name",
-										"comparison": 0,
-										"value": "\"\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "send-message",
-									"objectClass": "Multiplayer",
-									"sid": 859351341641002,
-									"parameters": {
-										"peer-id": "\"\"",
-										"tag": "\"Username\"",
-										"message": "Username",
-										"mode": "reliable-ordered"
-									}
-								}
-							],
-							"sid": 289129763808753,
-							"isOrBlock": true
 						}
 					],
 					"sid": 531650569179022
@@ -2365,10 +2285,10 @@
 						{
 							"id": "join-room",
 							"objectClass": "Multiplayer",
-							"sid": 804760552055817,
+							"sid": 298870917013104,
 							"parameters": {
 								"game": "GAME_NAME",
-								"instance": "INSTANCE_NAME & \"-Singeplayer\"",
+								"instance": "INSTANCE_NAME & \"-Singeplayer\" & random(-1000,10000)",
 								"room": "lowercase(RoomName)",
 								"max-peers": "1"
 							}
@@ -2438,31 +2358,6 @@
 						}
 					],
 					"sid": 517246269576060
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-peer-message",
-							"objectClass": "Multiplayer",
-							"sid": 569424431724842,
-							"parameters": {
-								"tag": "\"Username\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-eventvar-value",
-							"objectClass": "System",
-							"sid": 484233992736312,
-							"parameters": {
-								"variable": "P2Name",
-								"value": "Multiplayer.Message"
-							}
-						}
-					],
-					"sid": 861950155018665
 				},
 				{
 					"eventType": "block",
@@ -3808,6 +3703,16 @@
 												"comparison": 4,
 												"value": "0"
 											}
+										},
+										{
+											"id": "is-timer-running",
+											"objectClass": "Player",
+											"sid": 704033876378394,
+											"behaviorType": "Timer",
+											"parameters": {
+												"tag": "\"BC\""
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -3865,6 +3770,17 @@
 											"sid": 461852995844845,
 											"parameters": {
 												"frame-number": "0"
+											}
+										},
+										{
+											"id": "start-timer",
+											"objectClass": "Player",
+											"sid": 695871268393368,
+											"behaviorType": "Timer",
+											"parameters": {
+												"duration": "0.1",
+												"type": "once",
+												"tag": "\"BC\""
 											}
 										}
 									],

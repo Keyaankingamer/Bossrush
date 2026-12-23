@@ -13,5 +13,11 @@
 			"sid": 178196274559919
 		}
 	],
-	"behaviorTypes": []
+	"behaviorTypes": [
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 999825032780745
+		}
+	]
 }

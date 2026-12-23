@@ -1,0 +1,9 @@
+{
+	"name": "Cancel",
+	"plugin-id": "Button",
+	"sid": 309159013790143,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": []
+}

@@ -1587,7 +1587,7 @@
 								{
 									"id": "play",
 									"objectClass": "Audio",
-									"sid": 803276197297995,
+									"sid": 122533937673635,
 									"parameters": {
 										"audio-file": {
 											"path": "30. Black Knife (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox(1)"
@@ -1595,7 +1595,7 @@
 										"loop": "looping",
 										"volume": "0",
 										"stereo-pan": "0",
-										"tag-optional": "\"\""
+										"tag-optional": "\"Music\""
 									}
 								},
 								{
