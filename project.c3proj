@@ -245,6 +245,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "bulge",
+			"name": "Bulge",
+			"author": "Brad Larson",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "federicoCalchera_Gradient",
 			"name": "Gradient",
 			"author": "Federico Calchera",
@@ -289,6 +296,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "pixellate",
+			"name": "Pixellate",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "radialblur",
 			"name": "Radial blur",
 			"author": "Scirra",
@@ -319,14 +333,7 @@
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
 		"items": [
-			"DEBUG",
-			"IntermissionBG",
-			"PlayerShadow",
-			"Food",
-			"PlayerHealed",
-			"HealSparkle",
-			"skull",
-			"3DModel"
+			"DEBUG"
 		],
 		"subfolders": [
 			{
@@ -399,7 +406,10 @@
 					"Brick",
 					"ExplosiveBulletExplosion",
 					"ExplosiveBulletShard",
-					"Pboomhelper"
+					"Pboomhelper",
+					"HealSparkle",
+					"PlayerHealed",
+					"PlayerShadow"
 				],
 				"subfolders": [],
 				"name": "Player"
@@ -521,10 +531,25 @@
 					"IntermissionText",
 					"IntermissionItemPedastals",
 					"IntermissionItemShadow",
-					"IntermissionSpotlight"
+					"IntermissionSpotlight",
+					"NextUp",
+					"NextUpBG",
+					"NextupNoise",
+					"IntermissionNEXTUP",
+					"IntermissionBG",
+					"Whitenoise"
 				],
 				"subfolders": [],
 				"name": "Intermission"
+			},
+			{
+				"items": [
+					"Food",
+					"3DModel",
+					"skull"
+				],
+				"subfolders": [],
+				"name": "Jam"
 			}
 		]
 	},
@@ -1131,6 +1156,14 @@
 					"name": "freesound_community-sniper-rifle-5989.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 919143436080722,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "universfield-tv-static-noise-152056.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 652086904789327,
 					"file-info": {
 						"purpose": "none"
 					}

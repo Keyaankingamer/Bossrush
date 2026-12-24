@@ -471,7 +471,7 @@
 			"eventType": "variable",
 			"name": "Feedbacker",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -579,7 +579,7 @@
 			"eventType": "variable",
 			"name": "Truck",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -3060,6 +3060,35 @@
 												}
 											],
 											"sid": 347648406587176
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 664165127231137
+												},
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 121033712947179,
+													"parameters": {
+														"variable": "BoomBullets"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "Boss Damage",
+													"sid": 991839568025020,
+													"parameters": [
+														"BulletDamage/2",
+														true
+													]
+												}
+											],
+											"sid": 563364181052100
 										},
 										{
 											"eventType": "block",
@@ -10746,60 +10775,19 @@
 							],
 							"eventType": "function-block",
 							"conditions": [],
-							"actions": [],
+							"actions": [
+								{
+									"id": "subtract-from-eventvar",
+									"objectClass": "System",
+									"sid": 158605277296237,
+									"parameters": {
+										"variable": "BossHealth",
+										"value": "Damage"
+									}
+								}
+							],
 							"sid": 705996207144281,
 							"children": [
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 273154299056169,
-											"parameters": {
-												"variable": "BoomBullets"
-											},
-											"isInverted": true
-										}
-									],
-									"actions": [
-										{
-											"id": "subtract-from-eventvar",
-											"objectClass": "System",
-											"sid": 704096307724050,
-											"parameters": {
-												"variable": "BossHealth",
-												"value": "Damage"
-											}
-										}
-									],
-									"sid": 293841051649314
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 745164281290542,
-											"parameters": {
-												"variable": "BoomBullets"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "subtract-from-eventvar",
-											"objectClass": "System",
-											"sid": 698133582654659,
-											"parameters": {
-												"variable": "BossHealth",
-												"value": "Damage/2"
-											}
-										}
-									],
-									"sid": 925911929412252
-								},
 								{
 									"eventType": "block",
 									"conditions": [

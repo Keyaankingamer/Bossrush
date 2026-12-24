@@ -473,6 +473,27 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "is-host",
+							"objectClass": "Multiplayer",
+							"sid": 691962101516744
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Boss Damage",
+							"sid": 208960191370351,
+							"parameters": [
+								"3",
+								false
+							]
+						}
+					],
+					"sid": 200068744008705
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "repeat",
 							"objectClass": "System",
 							"sid": 711677991475708,

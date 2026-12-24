@@ -32,6 +32,26 @@
 			"sid": 516596671004382
 		},
 		{
+			"eventType": "variable",
+			"name": "NextBoss",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 266807348122310
+		},
+		{
+			"eventType": "variable",
+			"name": "LastBoss",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 372185764559002
+		},
+		{
 			"eventType": "include",
 			"includeSheet": "Main"
 		},
@@ -117,12 +137,335 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 758176266627133,
+					"parameters": {
+						"variable": "LastBoss",
+						"comparison": 0,
+						"value": "NextBoss"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "Choosing the next boss"
+				}
+			],
+			"sid": 644309993945984,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 447808723337837,
+							"parameters": {
+								"first-value": "Boss",
+								"comparison": 0,
+								"second-value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "First Boss (Easy)"
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 384869356574175,
+							"parameters": {
+								"variable": "NextBoss",
+								"value": "choose(\"EvilSquare\",\"SinisterCircle\")"
+							}
+						}
+					],
+					"sid": 274156946086317
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 589297585328504
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 758734937756405,
+							"parameters": {
+								"first-value": "Boss % 4",
+								"comparison": 0,
+								"second-value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Enemy Rush"
+						},
+						{
+							"id": "broadcast-message",
+							"objectClass": "Multiplayer",
+							"sid": 724287610752335,
+							"parameters": {
+								"from-id": "\"\"",
+								"tag": "\"LayoutToGoTo\"",
+								"message": "\"EnemyRush\"",
+								"mode": "reliable-ordered"
+							}
+						}
+					],
+					"sid": 391120188159350
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 389932566158360
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 569064534592957,
+							"parameters": {
+								"first-value": "Boss % 4",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Big Boss"
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 399220539334626,
+							"parameters": {
+								"variable": "NextBoss",
+								"value": "\"ISTHATTHE\""
+							}
+						}
+					],
+					"sid": 208268861115373
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 938355899806279
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Normal Boss"
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 706861663617441,
+							"parameters": {
+								"variable": "NextBoss",
+								"value": "choose(\"EvilSquare\",\"SinisterCircle\",\"TremulousTriangle\")"
+							}
+						}
+					],
+					"sid": 178764389088074
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Show that on NEXT UP"
+						}
+					],
+					"sid": 279682253934669,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 843505354677574,
+									"parameters": {
+										"variable": "NextBoss",
+										"comparison": 0,
+										"value": "\"EvilSquare\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "NextUp",
+									"sid": 639026539710167,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 417341404103752
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 468365570345200,
+									"parameters": {
+										"variable": "NextBoss",
+										"comparison": 0,
+										"value": "\"SinisterCircle\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "NextUp",
+									"sid": 541451285948078,
+									"parameters": {
+										"frame-number": "2"
+									}
+								}
+							],
+							"sid": 322183308924133
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 781638536793663,
+									"parameters": {
+										"variable": "NextBoss",
+										"comparison": 0,
+										"value": "\"TremulousTriangle\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "NextUp",
+									"sid": 904145908169225,
+									"parameters": {
+										"frame-number": "5"
+									}
+								}
+							],
+							"sid": 670719352440919
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 644166894716855,
+									"parameters": {
+										"variable": "NextBoss",
+										"comparison": 0,
+										"value": "\"EnemyRush\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "NextUp",
+									"sid": 231926394865666,
+									"parameters": {
+										"frame-number": "4"
+									}
+								}
+							],
+							"sid": 841567210311022
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 987553644942287,
+									"parameters": {
+										"variable": "NextBoss",
+										"comparison": 0,
+										"value": "\"ISTHATTHE\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "NextUp",
+									"sid": 625173394507220,
+									"parameters": {
+										"frame-number": "3"
+									}
+								}
+							],
+							"sid": 779116766827806
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "on-start-of-layout",
 					"objectClass": "System",
 					"sid": 636048991723260
 				}
 			],
 			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 781088528378276,
+					"parameters": {
+						"variable": "LastBoss",
+						"value": "NextBoss"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "NextUpBG",
+					"sid": 206327272303284,
+					"parameters": {
+						"y": "-233"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "ChatLog",
+					"sid": 913242068127811,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
 				{
 					"id": "stop",
 					"objectClass": "Audio",
@@ -213,6 +556,14 @@
 						"variable": "Start",
 						"value": "false"
 					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "Whitenoise",
+					"sid": 729268063501863,
+					"parameters": {
+						"opacity": "100"
+					}
 				}
 			],
 			"sid": 935340485653806,
@@ -226,7 +577,7 @@
 							"text": "IntroCutscene"
 						}
 					],
-					"sid": 926086961078983,
+					"sid": 474347687505217,
 					"children": [
 						{
 							"eventType": "variable",
@@ -236,7 +587,7 @@
 							"comment": "",
 							"isStatic": false,
 							"isConstant": false,
-							"sid": 286163118025775
+							"sid": 139268647035010
 						},
 						{
 							"eventType": "block",
@@ -244,7 +595,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "IntermissionSpotlight",
-									"sid": 517377360987848,
+									"sid": 858058351945461,
 									"parameters": {
 										"instance-variable": "ID",
 										"comparison": 0,
@@ -256,7 +607,7 @@
 								{
 									"id": "wait",
 									"objectClass": "System",
-									"sid": 991270133380385,
+									"sid": 463305038517337,
 									"parameters": {
 										"seconds": "Interval",
 										"use-timescale": true
@@ -265,7 +616,7 @@
 								{
 									"id": "set-layer-opacity",
 									"objectClass": "System",
-									"sid": 230187390442564,
+									"sid": 703824705251069,
 									"parameters": {
 										"layer": "\"TransIntermission\"",
 										"opacity": "99"
@@ -274,7 +625,7 @@
 								{
 									"id": "set-opacity",
 									"objectClass": "IntermissionSpotlight",
-									"sid": 583134586095431,
+									"sid": 758754543833309,
 									"parameters": {
 										"opacity": "100"
 									}
@@ -282,7 +633,7 @@
 								{
 									"id": "play",
 									"objectClass": "Audio",
-									"sid": 530854156970415,
+									"sid": 214187766937678,
 									"parameters": {
 										"audio-file": {
 											"path": "Landing"
@@ -294,7 +645,7 @@
 									}
 								}
 							],
-							"sid": 967606020616122
+							"sid": 907219577644294
 						},
 						{
 							"eventType": "block",
@@ -302,7 +653,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "IntermissionSpotlight",
-									"sid": 451862500664299,
+									"sid": 375000282083586,
 									"parameters": {
 										"instance-variable": "ID",
 										"comparison": 0,
@@ -314,7 +665,7 @@
 								{
 									"id": "wait",
 									"objectClass": "System",
-									"sid": 633823290426884,
+									"sid": 188264424215730,
 									"parameters": {
 										"seconds": "Interval+(Interval)",
 										"use-timescale": true
@@ -323,7 +674,7 @@
 								{
 									"id": "set-opacity",
 									"objectClass": "IntermissionSpotlight",
-									"sid": 960087323336025,
+									"sid": 624225220624212,
 									"parameters": {
 										"opacity": "100"
 									}
@@ -331,7 +682,7 @@
 								{
 									"id": "play",
 									"objectClass": "Audio",
-									"sid": 437550923880171,
+									"sid": 226546287467705,
 									"parameters": {
 										"audio-file": {
 											"path": "Landing"
@@ -343,7 +694,7 @@
 									}
 								}
 							],
-							"sid": 349277614374144
+							"sid": 798508106700704
 						},
 						{
 							"eventType": "block",
@@ -351,7 +702,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "IntermissionSpotlight",
-									"sid": 119157106109524,
+									"sid": 317895576190969,
 									"parameters": {
 										"instance-variable": "ID",
 										"comparison": 0,
@@ -363,7 +714,7 @@
 								{
 									"id": "wait",
 									"objectClass": "System",
-									"sid": 241831299359211,
+									"sid": 199944295541832,
 									"parameters": {
 										"seconds": "Interval+(Interval*2)",
 										"use-timescale": true
@@ -372,7 +723,7 @@
 								{
 									"id": "set-opacity",
 									"objectClass": "IntermissionSpotlight",
-									"sid": 338094727490329,
+									"sid": 771310284784060,
 									"parameters": {
 										"opacity": "100"
 									}
@@ -380,7 +731,7 @@
 								{
 									"id": "play",
 									"objectClass": "Audio",
-									"sid": 279567121877854,
+									"sid": 263241658989883,
 									"parameters": {
 										"audio-file": {
 											"path": "Landing"
@@ -392,7 +743,7 @@
 									}
 								}
 							],
-							"sid": 176631661342701
+							"sid": 551613434885016
 						},
 						{
 							"eventType": "block",
@@ -401,7 +752,7 @@
 								{
 									"id": "wait",
 									"objectClass": "System",
-									"sid": 183519565853461,
+									"sid": 144146875146125,
 									"parameters": {
 										"seconds": "Interval+(Interval*3)",
 										"use-timescale": true
@@ -410,7 +761,7 @@
 								{
 									"id": "tween-value",
 									"objectClass": "IntermissionSpotlight",
-									"sid": 431615402521192,
+									"sid": 868286040747857,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"LO\"",
@@ -423,13 +774,252 @@
 										"ping-pong": "no",
 										"repeat-count": "1"
 									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 809819948126833,
+									"parameters": {
+										"audio-file": {
+											"path": "universfield-tv-static-noise-152056"
+										},
+										"loop": "not-looping",
+										"volume": "-100",
+										"stereo-pan": "0",
+										"tag-optional": "\"NOISE\""
+									}
+								},
+								{
+									"id": "fade-volume",
+									"objectClass": "Audio",
+									"sid": 356145703084691,
+									"parameters": {
+										"tag": "\"NOISE\"",
+										"db": "-10",
+										"duration": "0.20",
+										"ending": "keep-playing"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "NextUpBG",
+									"sid": 595147173911081,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "-137",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "NextUpBG",
+									"sid": 454758774547053,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "351.9",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 858754227183346,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "NextUpBG",
+									"sid": 335579591762409,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "-142",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 753163681599259,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "NextUpBG",
+									"sid": 417118326728196,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetY",
+										"end-value": "-14",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "NextUpBG",
+									"sid": 423467982688369,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "0",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 990434928548557,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "fade-volume",
+									"objectClass": "Audio",
+									"sid": 628210175279215,
+									"parameters": {
+										"tag": "\"NOISE\"",
+										"db": "-100",
+										"duration": "0.10",
+										"ending": "keep-playing"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "Whitenoise",
+									"sid": 368814231572919
+								},
+								{
+									"id": "set-effect-enabled",
+									"objectClass": "NextupNoise",
+									"sid": 805689687311862,
+									"parameters": {
+										"mode": "enable",
+										"effect": "\"Bulge\""
+									}
 								}
 							],
-							"sid": 249253642703479
+							"sid": 633139095575030
 						}
 					]
 				}
 			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "Player",
+					"sid": 849428623475022,
+					"parameters": {
+						"object": "NextUpBG"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 733794451931304
+				}
+			],
+			"actions": [
+				{
+					"id": "tween-one-property",
+					"objectClass": "NextUpBG",
+					"sid": 320073104907584,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "50",
+						"time": "0.10",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 782141909563969
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "Player",
+					"sid": 233243111506272,
+					"parameters": {
+						"object": "NextUpBG"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 775803227512824
+				}
+			],
+			"actions": [
+				{
+					"id": "tween-one-property",
+					"objectClass": "NextUpBG",
+					"sid": 734815967214027,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "100",
+						"time": "0.10",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 568680022420811
 		},
 		{
 			"eventType": "block",
@@ -480,9 +1070,93 @@
 						"width": "300",
 						"height": "300"
 					}
+				},
+				{
+					"id": "set-image-offset-y",
+					"objectClass": "NextupNoise",
+					"sid": 453354040573714,
+					"parameters": {
+						"offset-y": "Self.ImageOffsetY-0.2*240*dt"
+					}
 				}
 			],
 			"sid": 605565229276201
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 100912610236296,
+					"parameters": {
+						"first-value": "Boss",
+						"comparison": 0,
+						"second-value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "Confirmed First Loadout"
+				}
+			],
+			"sid": 300267542516402,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItem",
+							"sid": 411435288085686,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "IntermissionItem",
+							"sid": 320426562472488,
+							"parameters": {
+								"frame-number": "4"
+							}
+						}
+					],
+					"sid": 946613667461262
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "IntermissionItem",
+							"sid": 757875948575668,
+							"parameters": {
+								"instance-variable": "ITEM",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "IntermissionItem",
+							"sid": 847424611514736,
+							"parameters": {
+								"frame-number": "1"
+							}
+						}
+					],
+					"sid": 282808321765711
+				}
+			]
 		},
 		{
 			"eventType": "group",
@@ -657,6 +1331,14 @@
 							}
 						},
 						{
+							"id": "set-opacity",
+							"objectClass": "NextUpBG",
+							"sid": 751749412196075,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
 							"id": "wait",
 							"objectClass": "System",
 							"sid": 359926341705683,
@@ -687,7 +1369,17 @@
 									"sid": 778293148337607
 								}
 							],
-							"actions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 652225298860258,
+									"parameters": {
+										"variable": "LayoutToGoTo",
+										"value": "NextBoss"
+									}
+								}
+							],
 							"sid": 580207697583247,
 							"children": [
 								{
@@ -696,11 +1388,11 @@
 										{
 											"id": "compare-two-values",
 											"objectClass": "System",
-											"sid": 749390425815688,
+											"sid": 824663605065585,
 											"parameters": {
 												"first-value": "Boss",
 												"comparison": 0,
-												"second-value": "0"
+												"second-value": "1"
 											}
 										}
 									],
@@ -708,15 +1400,6 @@
 										{
 											"type": "comment",
 											"text": "First Boss (Easy)"
-										},
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 344784809938111,
-											"parameters": {
-												"variable": "LayoutToGoTo",
-												"value": "choose(\"EvilSquare\",\"SinisterCircle\")"
-											}
 										},
 										{
 											"id": "broadcast-message",
@@ -751,11 +1434,11 @@
 										{
 											"id": "compare-two-values",
 											"objectClass": "System",
-											"sid": 472065656833031,
+											"sid": 775131357162741,
 											"parameters": {
 												"first-value": "Boss % 4",
 												"comparison": 0,
-												"second-value": "0"
+												"second-value": "3"
 											}
 										}
 									],
@@ -763,17 +1446,6 @@
 										{
 											"type": "comment",
 											"text": "Enemy Rush"
-										},
-										{
-											"id": "broadcast-message",
-											"objectClass": "Multiplayer",
-											"sid": 675456882241275,
-											"parameters": {
-												"from-id": "\"\"",
-												"tag": "\"LayoutToGoTo\"",
-												"message": "\"EnemyRush\"",
-												"mode": "reliable-ordered"
-											}
 										},
 										{
 											"id": "set-eventvar-value",
@@ -806,9 +1478,9 @@
 										{
 											"id": "compare-two-values",
 											"objectClass": "System",
-											"sid": 899208446433693,
+											"sid": 623912127113415,
 											"parameters": {
-												"first-value": "Boss % 5",
+												"first-value": "Boss % 4",
 												"comparison": 0,
 												"second-value": "0"
 											}
@@ -818,15 +1490,6 @@
 										{
 											"type": "comment",
 											"text": "Big Boss"
-										},
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 661096771130031,
-											"parameters": {
-												"variable": "LayoutToGoTo",
-												"value": "\"ISTHATTHE\""
-											}
 										},
 										{
 											"id": "broadcast-message",
@@ -863,15 +1526,6 @@
 										{
 											"type": "comment",
 											"text": "Normal Boss"
-										},
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 121519712239491,
-											"parameters": {
-												"variable": "LayoutToGoTo",
-												"value": "choose(\"EvilSquare\",\"SinisterCircle\",\"TremulousTriangle\")"
-											}
 										},
 										{
 											"id": "broadcast-message",
@@ -1313,6 +1967,363 @@
 					"children": [
 						{
 							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Avoid giving an item thats already had"
+								}
+							],
+							"sid": 224800314363205,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 426745177849292,
+											"parameters": {
+												"variable": "Shotgun"
+											}
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 449280568973669
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 957639333358075,
+											"parameters": {
+												"comparison": 0,
+												"number": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 888570261001356,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 427414109164053
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 225052404130587,
+											"parameters": {
+												"variable": "Multiplayer"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 420137298002997
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 368242264252488,
+											"parameters": {
+												"comparison": 0,
+												"number": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 740748511238282,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 190857821601773
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 819245156087733,
+											"parameters": {
+												"variable": "ActualGun"
+											}
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 651141665877771
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 666838753954815,
+											"parameters": {
+												"comparison": 0,
+												"number": "5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 546535863095944,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 679707439012720
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 543615474028093,
+											"parameters": {
+												"variable": "Brick"
+											}
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 592846202706855
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 239245141011885,
+											"parameters": {
+												"comparison": 0,
+												"number": "6"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 798444738926173,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 155748749073765
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 608458229372134,
+											"parameters": {
+												"variable": "BoomBullets"
+											}
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 224864787342822
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 785238684787187,
+											"parameters": {
+												"comparison": 0,
+												"number": "7"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 853712922329899,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 703532389499607
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 737015506505410,
+											"parameters": {
+												"variable": "Food"
+											}
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 292215084941774
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 595420502174829,
+											"parameters": {
+												"comparison": 0,
+												"number": "11"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 546729363382130,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 401572638384501
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 628716391194302,
+											"parameters": {
+												"variable": "Jump"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 762468172008036
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 266057059748762,
+											"parameters": {
+												"comparison": 0,
+												"number": "9"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 952037334936098,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 897314844743054
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 141947794365528,
+											"parameters": {
+												"variable": "Truck"
+											}
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 714658834444416
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 589833926221537,
+											"parameters": {
+												"comparison": 0,
+												"number": "13"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 467851983975364,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 255815111266706
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 784668047758373,
+											"parameters": {
+												"variable": "Sniper"
+											}
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 212109968490938
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 935651373346178,
+											"parameters": {
+												"comparison": 0,
+												"number": "15"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 957902421739060,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 295180539950050
+								}
+							]
+						},
+						{
+							"eventType": "block",
 							"conditions": [
 								{
 									"id": "while",
@@ -1340,327 +2351,6 @@
 								}
 							],
 							"sid": 305805474776537
-						}
-					]
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "compare-boolean-eventvar",
-							"objectClass": "System",
-							"sid": 401067793097650,
-							"parameters": {
-								"variable": "Start"
-							}
-						}
-					],
-					"actions": [
-						{
-							"type": "comment",
-							"text": "Avoid giving an item thats already had"
-						}
-					],
-					"sid": 322798245423219,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 952108019269440,
-									"parameters": {
-										"variable": "Shotgun"
-									}
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 762553128265035,
-									"parameters": {
-										"comparison": 0,
-										"number": "0"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 207966717514971,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 553468569310878
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 750469842718374,
-									"parameters": {
-										"variable": "Multiplayer"
-									},
-									"isInverted": true
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 511399007901883,
-									"parameters": {
-										"comparison": 0,
-										"number": "2"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 723774155664773,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 929489617624121
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 737455199098126,
-									"parameters": {
-										"variable": "ActualGun"
-									}
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 437764164110865,
-									"parameters": {
-										"comparison": 0,
-										"number": "5"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 293389421702100,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 896288471919462
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 167371101059800,
-									"parameters": {
-										"variable": "Brick"
-									}
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 580804335761418,
-									"parameters": {
-										"comparison": 0,
-										"number": "6"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 807820010259674,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 604197060798614
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 447455396013545,
-									"parameters": {
-										"variable": "BoomBullets"
-									}
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 626552349542153,
-									"parameters": {
-										"comparison": 0,
-										"number": "7"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 466743900390581,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 652027264859612
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 196231271068235,
-									"parameters": {
-										"variable": "Jump"
-									},
-									"isInverted": true
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 584653870692216,
-									"parameters": {
-										"comparison": 0,
-										"number": "9"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 551927448089834,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 429850377300851
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 162905191977589,
-									"parameters": {
-										"variable": "Food"
-									}
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 562660703287480,
-									"parameters": {
-										"comparison": 0,
-										"number": "11"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 347667873637748,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 971458033424030
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 460663361023779,
-									"parameters": {
-										"variable": "Truck"
-									}
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 793649747008817,
-									"parameters": {
-										"comparison": 0,
-										"number": "13"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 876731165939339,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 540340391758434
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-boolean-eventvar",
-									"objectClass": "System",
-									"sid": 124698334439397,
-									"parameters": {
-										"variable": "Sniper"
-									}
-								},
-								{
-									"id": "compare-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 307464508829225,
-									"parameters": {
-										"comparison": 0,
-										"number": "15"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-animation-frame",
-									"objectClass": "IntermissionItem",
-									"sid": 426123798377348,
-									"parameters": {
-										"frame-number": "floor(random(Self.AnimationFrameCount))"
-									}
-								}
-							],
-							"sid": 986150006698217
 						}
 					]
 				},
@@ -3277,9 +3967,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 785032788454451,
+											"sid": 646589260477677,
 											"parameters": {
-												"text": "\"Gives a 1/100 chance everytime you shoot to spawn a truck instead of a bullet. The truck does a lot of damage, obviously.\""
+												"text": "\"Gives a 1/100 chance every bullet to spawn a truck instead of a bullet. The truck does a lot of damage, obviously.\""
 											}
 										}
 									],
