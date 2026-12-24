@@ -395,6 +395,11 @@
 								"step": false,
 								"enabled": true
 							}
+						},
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -441,6 +446,11 @@
 								"bounce-off-solids": false,
 								"set-angle": true,
 								"step": false,
+								"enabled": true
+							}
+						},
+						"Tween": {
+							"properties": {
 								"enabled": true
 							}
 						}
@@ -1321,29 +1331,6 @@
 							}
 						}
 					},
-					"effects": {
-						"Gradient": {
-							"isEnabled": true,
-							"parameters": {
-								"colorStart": [
-									1,
-									0.5333333333333333,
-									0,
-									1
-								],
-								"opacityStart": 0,
-								"colorEnd": [
-									1,
-									0.2,
-									0,
-									1
-								],
-								"opacityEnd": 1,
-								"angle": 0,
-								"smoothness": 0.5
-							}
-						}
-					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -1352,8 +1339,8 @@
 						"y": 960,
 						"width": 90,
 						"height": 90,
-						"originX": 0.5,
-						"originY": 0.5,
+						"originX": 0.5185758513931888,
+						"originY": 0.4753846153846154,
 						"color": [
 							1,
 							1,
@@ -1418,29 +1405,6 @@
 								"set-angle": false,
 								"step": false,
 								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Gradient": {
-							"isEnabled": true,
-							"parameters": {
-								"colorStart": [
-									0,
-									1,
-									0.3843137254901961,
-									1
-								],
-								"opacityStart": 0,
-								"colorEnd": [
-									0,
-									0.4392156862745098,
-									0.29411764705882354,
-									1
-								],
-								"opacityEnd": 1,
-								"angle": 0,
-								"smoothness": 0.5
 							}
 						}
 					},
@@ -1534,29 +1498,6 @@
 							}
 						}
 					},
-					"effects": {
-						"Gradient": {
-							"isEnabled": true,
-							"parameters": {
-								"colorStart": [
-									1,
-									0,
-									0,
-									1
-								],
-								"opacityStart": 0,
-								"colorEnd": [
-									0.30196078431372547,
-									0.8588235294117647,
-									0.996078431372549,
-									1
-								],
-								"opacityEnd": 1,
-								"angle": 0,
-								"smoothness": 0.5
-							}
-						}
-					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -1565,11 +1506,11 @@
 						"y": 1290,
 						"width": 62,
 						"height": 62,
-						"originX": 0.5,
-						"originY": 0.5,
+						"originX": 0.48083067092651754,
+						"originY": 0.5095846645367412,
 						"color": [
-							1,
-							1,
+							0.4588235294117647,
+							0.5686274509803921,
 							1,
 							1
 						],
@@ -1779,7 +1720,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": -120,
 						"y": 1290,
@@ -1991,7 +1932,9 @@
 						"BulletSpeed": 0,
 						"MaxHealth": 100,
 						"Cone": 0,
-						"BoomBullets": false
+						"BoomBullets": false,
+						"Food": false,
+						"Scale": 0
 					},
 					"behaviors": {
 						"Tween": {

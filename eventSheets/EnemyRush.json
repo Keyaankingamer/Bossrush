@@ -582,6 +582,12 @@
 					}
 				},
 				{
+					"id": "stop-all-tweens",
+					"objectClass": "Enemies",
+					"sid": 626427739790627,
+					"behaviorType": "Tween"
+				},
+				{
 					"id": "tween-value",
 					"objectClass": "Enemies",
 					"sid": 237234185962993,
@@ -668,6 +674,12 @@
 					"sid": 918435208362032
 				},
 				{
+					"id": "stop-all-tweens",
+					"objectClass": "Enemies",
+					"sid": 516639492267933,
+					"behaviorType": "Tween"
+				},
+				{
 					"id": "tween-value",
 					"objectClass": "Enemies",
 					"sid": 304667436610122,
@@ -734,6 +746,198 @@
 					"sid": 798575008382647
 				}
 			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "slamshockwave",
+					"sid": 713612172845584,
+					"parameters": {
+						"object": "Enemies"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "subtract-from-instvar",
+					"objectClass": "Enemies",
+					"sid": 118695747758369,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "SlamDamage"
+					}
+				},
+				{
+					"id": "stop-all-tweens",
+					"objectClass": "Enemies",
+					"sid": 526016285303111,
+					"behaviorType": "Tween"
+				},
+				{
+					"id": "tween-value",
+					"objectClass": "Enemies",
+					"sid": 314588577223928,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"COL\"",
+						"start-value": "255",
+						"end-value": "100",
+						"time": "0.40",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 722172892081912,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 199759305384207,
+							"parameters": {
+								"count": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Enemies",
+							"sid": 124566261664862,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 604961025732634,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-600,100)"
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 175735717766994,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "choose(250,-250)"
+							}
+						}
+					],
+					"sid": 106931012689487
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tweens-finished",
+					"objectClass": "Player",
+					"sid": 871035428797487,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"SLAM\""
+					}
+				},
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "Player",
+					"sid": 744457355925576,
+					"parameters": {
+						"object": "Enemies"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Enemies",
+					"sid": 849199979701886,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 424290389988252
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-z-elevation",
+					"objectClass": "Player",
+					"sid": 870799309422484,
+					"disabled": true,
+					"parameters": {
+						"which": "z-elevation",
+						"comparison": 4,
+						"z-elevation": "0"
+					}
+				},
+				{
+					"id": "is-playing",
+					"objectClass": "Player",
+					"sid": 269226652725898,
+					"disabled": true,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"DOWN\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-enabled",
+					"objectClass": "Cube",
+					"sid": 333625433912761,
+					"behaviorType": "Solid",
+					"parameters": {
+						"state": "disabled"
+					}
+				}
+			],
+			"sid": 881116499427727,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 479057976173719
+				}
+			],
+			"actions": [
+				{
+					"id": "set-enabled",
+					"objectClass": "Cube",
+					"sid": 509331255747748,
+					"behaviorType": "Solid",
+					"parameters": {
+						"state": "enabled"
+					}
+				}
+			],
+			"sid": 576595324103592,
+			"disabled": true
 		},
 		{
 			"eventType": "group",

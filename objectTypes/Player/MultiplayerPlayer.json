@@ -95,6 +95,20 @@
 			"desc": "",
 			"show": true,
 			"sid": 659735938682095
+		},
+		{
+			"name": "Food",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 167953496780415
+		},
+		{
+			"name": "Scale",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 438376289920424
 		}
 	],
 	"behaviorTypes": [
@@ -143,7 +157,7 @@
 							},
 							{
 								"name": "Image Point 2",
-								"x": -0.26666666666666666,
+								"x": 0.5,
 								"y": -0.2
 							}
 						],

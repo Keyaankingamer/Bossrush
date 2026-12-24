@@ -466,6 +466,20 @@
 						"where": "in-front",
 						"object": "IntermissionItemPedastals"
 					}
+				},
+				{
+					"id": "destroy",
+					"objectClass": "Food",
+					"sid": 336566867379370
+				},
+				{
+					"id": "set-size",
+					"objectClass": "IntermissionItem",
+					"sid": 750221603266055,
+					"parameters": {
+						"width": "300",
+						"height": "300"
+					}
 				}
 			],
 			"sid": 605565229276201
@@ -1548,6 +1562,105 @@
 								}
 							],
 							"sid": 429850377300851
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 162905191977589,
+									"parameters": {
+										"variable": "Food"
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 562660703287480,
+									"parameters": {
+										"comparison": 0,
+										"number": "11"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 347667873637748,
+									"parameters": {
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
+									}
+								}
+							],
+							"sid": 971458033424030
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 460663361023779,
+									"parameters": {
+										"variable": "Truck"
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 793649747008817,
+									"parameters": {
+										"comparison": 0,
+										"number": "13"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 876731165939339,
+									"parameters": {
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
+									}
+								}
+							],
+							"sid": 540340391758434
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 124698334439397,
+									"parameters": {
+										"variable": "Sniper"
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 307464508829225,
+									"parameters": {
+										"comparison": 0,
+										"number": "15"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 426123798377348,
+									"parameters": {
+										"frame-number": "floor(random(Self.AnimationFrameCount))"
+									}
+								}
+							],
+							"sid": 986150006698217
 						}
 					]
 				},
@@ -2909,6 +3022,446 @@
 									"sid": 673852992501687
 								}
 							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 438223190960043,
+									"parameters": {
+										"comparison": 0,
+										"number": "11"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 254112007500934,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 218534230256461,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 549046036540351,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 325081013898256,
+											"parameters": {
+												"text": "\"Grocery Store Receipt\""
+											}
+										}
+									],
+									"sid": 347305670209095
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 434550888864081,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 437789187188575,
+											"parameters": {
+												"text": "\"Occasionally spawns food items around the arena that can be used to heal.\""
+											}
+										}
+									],
+									"sid": 985103338976808
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 683468244042133,
+									"parameters": {
+										"comparison": 0,
+										"number": "12"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 718716132304040,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 842340214000516,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 638177867396653,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 766363226010103,
+											"parameters": {
+												"text": "\"Piece of the Berlin Wall\""
+											}
+										}
+									],
+									"sid": 932464461239306
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 767462422331097,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 457299149310061,
+											"parameters": {
+												"text": "\"Makes your life worse. Does nothing else\""
+											}
+										}
+									],
+									"sid": 881578200782305
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 339729821831508,
+									"parameters": {
+										"comparison": 0,
+										"number": "13"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 899678979611095,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 427735407476579,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 383478361857701,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 336796863959254,
+											"parameters": {
+												"text": "\"Car Keys\""
+											}
+										}
+									],
+									"sid": 663030497610649
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 948565575289934,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 785032788454451,
+											"parameters": {
+												"text": "\"Gives a 1/100 chance everytime you shoot to spawn a truck instead of a bullet. The truck does a lot of damage, obviously.\""
+											}
+										}
+									],
+									"sid": 195473496320268
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 993519643805440,
+									"parameters": {
+										"comparison": 0,
+										"number": "14"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 497638260351572,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 833408611987036,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 825512856621594,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 870202818750511,
+											"parameters": {
+												"text": "\"Giant Fruit\""
+											}
+										}
+									],
+									"sid": 374080850768553
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 551940727809824,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 726045649340969,
+											"parameters": {
+												"text": "\"Gives you much more health, though doubles size\""
+											}
+										}
+									],
+									"sid": 926529184319554
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 410295807518635,
+									"parameters": {
+										"comparison": 0,
+										"number": "15"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "IntermissionItemInfo",
+									"sid": 295542679378483,
+									"parameters": {
+										"instance-variable": "ITEM",
+										"comparison": 0,
+										"value": "IntermissionItem.ITEM"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 523925058856626,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 679391722715221,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Title\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Name"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 260655055899373,
+											"parameters": {
+												"text": "\"Correctly stylized sniper\""
+											}
+										}
+									],
+									"sid": 278623800437648
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 221557908186876,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Desc\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Description"
+										},
+										{
+											"id": "set-text",
+											"objectClass": "IntermissionItemInfo",
+											"sid": 556946634883489,
+											"parameters": {
+												"text": "\"Greatly lowers bullet speed, yet turns bullets into high damage, fast paced match-grade ammo\"\n"
+											}
+										}
+									],
+									"sid": 224494316252101
+								}
+							]
 						}
 					]
 				},
@@ -3396,19 +3949,19 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 362180060954609,
+									"sid": 808030331032806,
 									"parameters": {
 										"variable": "BulletDamage",
-										"value": "80"
+										"value": "65"
 									}
 								},
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 126967970899410,
+									"sid": 518023472306305,
 									"parameters": {
 										"variable": "BulletSpeed",
-										"value": "3000"
+										"value": "2000"
 									}
 								},
 								{
@@ -3708,6 +4261,228 @@
 								}
 							],
 							"sid": 481863240724105
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 952888156077316,
+									"parameters": {
+										"comparison": 0,
+										"number": "11"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Grocery Store Receipt (Food)"
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 874711757009260,
+									"parameters": {
+										"variable": "Food",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 908901032378264
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 568638009325231,
+									"parameters": {
+										"comparison": 0,
+										"number": "12"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Piece of the Berlin Wall (Pain)"
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 512464349501916,
+									"parameters": {
+										"variable": "MaxSpeed",
+										"value": "MaxSpeed/4"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 354261773689269,
+									"parameters": {
+										"variable": "MaxHealth",
+										"value": "MaxHealth/3"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 311200544307085,
+									"parameters": {
+										"variable": "Health",
+										"value": "MaxHealth"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 914038467895607,
+									"parameters": {
+										"variable": "BulletDamage",
+										"value": "5"
+									}
+								}
+							],
+							"sid": 103825915119587
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 906084230947507,
+									"parameters": {
+										"comparison": 0,
+										"number": "13"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Car Keys (Truck)"
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 916123407090339,
+									"parameters": {
+										"variable": "Truck",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 301309188715568
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 702627715737773,
+									"parameters": {
+										"comparison": 0,
+										"number": "14"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Giant Fruit"
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 882676749478953,
+									"parameters": {
+										"variable": "MaxHealth",
+										"value": "MaxHealth*3"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 637584169207987,
+									"parameters": {
+										"variable": "PlayerScale",
+										"value": "4"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 410671365985145,
+									"parameters": {
+										"variable": "MaxSpeed",
+										"value": "MaxSpeed/1.5"
+									}
+								}
+							],
+							"sid": 468156042183663
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "IntermissionItem",
+									"sid": 619286138150109,
+									"parameters": {
+										"comparison": 0,
+										"number": "15"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Correctly Stylized Sniper (Sniper)"
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 225257223483285,
+									"parameters": {
+										"variable": "BulletDamage",
+										"value": "200"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 276005486693175,
+									"parameters": {
+										"variable": "BulletSpeed",
+										"value": "4000"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 661530029621302,
+									"parameters": {
+										"variable": "BulletCooldown",
+										"value": "1.5"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 945158568984062,
+									"parameters": {
+										"variable": "Sniper",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 421014850284507
 						}
 					]
 				}

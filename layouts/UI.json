@@ -174,7 +174,7 @@
 					"locked": false,
 					"world": {
 						"x": 45,
-						"y": 88,
+						"y": 45,
 						"width": 1410,
 						"height": 60,
 						"originX": 0,
@@ -214,7 +214,7 @@
 					"locked": false,
 					"world": {
 						"x": 45,
-						"y": 90,
+						"y": 45,
 						"width": 1410,
 						"height": 60,
 						"originX": 0,
@@ -305,7 +305,7 @@
 					"locked": false,
 					"world": {
 						"x": 45,
-						"y": 90,
+						"y": 45,
 						"width": 1410,
 						"height": 60,
 						"originX": 0,
@@ -381,10 +381,10 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 90,
-						"y": 88,
+						"y": 45,
 						"width": 1335,
 						"height": 60,
 						"originX": 0,
@@ -3670,6 +3670,40 @@
 						"height": 32,
 						"originX": 0.5,
 						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "skull",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 488,
+					"sid": 144455351067736,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 765,
+						"y": 1035,
+						"width": 78,
+						"height": 114,
+						"originX": 0.5,
+						"originY": 0.5175438596491229,
 						"color": [
 							1,
 							1,

@@ -85,11 +85,10 @@ after break
 
 12/24/2026 TASKS
 
-- Add spin and all functionallity relating to such (intermission item)
-- Finish SPAWN and all functionallity
-- Work on 2 Game Jam reqiurements (imagesa and sounds)
+- Finish videos for next 4 days ☑️
+- Optimize Enemy Rush ☑️
+- Work on 2 Game Jam reqiurements (imagesa and sounds) ☑️
 
 12/25/2026 TASKS
 
 - Add snake boss
-- Work on 2 Game Jam reqiurements (imagesa and sounds)

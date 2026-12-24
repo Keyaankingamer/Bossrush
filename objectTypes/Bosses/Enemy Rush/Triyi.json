@@ -25,19 +25,14 @@
 			"sid": 897978679117896
 		}
 	],
-	"effectTypes": [
-		{
-			"effectId": "federicoCalchera_Gradient",
-			"name": "Gradient"
-		}
-	],
+	"effectTypes": [],
 	"animations": {
 		"items": [
 			{
 				"frames": [
 					{
-						"width": 26,
-						"height": 13,
+						"width": 101,
+						"height": 39,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
@@ -47,12 +42,12 @@
 						"imageSpriteId": 8216850,
 						"collisionPoly": {
 							"points": [
-								1,
+								0.9900990099009901,
 								0,
-								1,
-								1,
+								0.9900990099009901,
+								0.9743589743589743,
 								0,
-								1,
+								0.9743589743589743,
 								0,
 								0
 							]

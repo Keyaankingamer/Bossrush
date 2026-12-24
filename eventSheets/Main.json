@@ -274,6 +274,26 @@
 			"sid": 619697289353715
 		},
 		{
+			"eventType": "variable",
+			"name": "BulletCooldown",
+			"type": "number",
+			"initialValue": "0.1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 669884195890288
+		},
+		{
+			"eventType": "variable",
+			"name": "PlayerScale",
+			"type": "number",
+			"initialValue": "2",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 625838102588988
+		},
+		{
 			"eventType": "comment",
 			"text": "-  No Parameter Upgrades"
 		},
@@ -306,6 +326,26 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 641223028116841
+		},
+		{
+			"eventType": "variable",
+			"name": "Food",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 622116507395725
+		},
+		{
+			"eventType": "variable",
+			"name": "Sniper",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 521009707639180
 		},
 		{
 			"eventType": "comment",
@@ -431,7 +471,7 @@
 			"eventType": "variable",
 			"name": "Feedbacker",
 			"type": "boolean",
-			"initialValue": "false",
+			"initialValue": "true",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -503,6 +543,16 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "Airtime",
+			"type": "number",
+			"initialValue": "0.3",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 828984956312609
+		},
+		{
+			"eventType": "variable",
 			"name": "Slam",
 			"type": "boolean",
 			"initialValue": "false",
@@ -513,16 +563,6 @@
 		},
 		{
 			"eventType": "variable",
-			"name": "Airtime",
-			"type": "number",
-			"initialValue": "0.3",
-			"comment": "",
-			"isStatic": false,
-			"isConstant": false,
-			"sid": 546513610658628
-		},
-		{
-			"eventType": "variable",
 			"name": "SlamDamage",
 			"type": "number",
 			"initialValue": "100",
@@ -530,6 +570,40 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 669926170152404
+		},
+		{
+			"eventType": "comment",
+			"text": "- Truck"
+		},
+		{
+			"eventType": "variable",
+			"name": "Truck",
+			"type": "boolean",
+			"initialValue": "true",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 642493543058994
+		},
+		{
+			"eventType": "variable",
+			"name": "TruckChance",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 638431954985781
+		},
+		{
+			"eventType": "variable",
+			"name": "TruckRarity",
+			"type": "number",
+			"initialValue": "100",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 611540766686715
 		},
 		{
 			"eventType": "block",
@@ -874,18 +948,18 @@
 				{
 					"id": "set-boolean-eventvar",
 					"objectClass": "System",
-					"sid": 166325650112445,
+					"sid": 519562621148698,
 					"parameters": {
-						"variable": "HostReady",
+						"variable": "PeerReady",
 						"value": "false"
 					}
 				},
 				{
 					"id": "set-boolean-eventvar",
 					"objectClass": "System",
-					"sid": 227818764334865,
+					"sid": 166325650112445,
 					"parameters": {
-						"variable": "PeerReady",
+						"variable": "HostReady",
 						"value": "false"
 					}
 				},
@@ -953,6 +1027,22 @@
 					"parameters": {
 						"variable": "Health",
 						"value": "MaxHealth"
+					}
+				},
+				{
+					"id": "set-scale",
+					"objectClass": "Player",
+					"sid": 881034958378806,
+					"parameters": {
+						"scale": "PlayerScale"
+					}
+				},
+				{
+					"id": "set-scale",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 921377885155278,
+					"parameters": {
+						"scale": "Self.Scale"
 					}
 				}
 			],
@@ -1362,42 +1452,6 @@
 			],
 			"actions": [
 				{
-					"id": "set-position-to-another-object",
-					"objectClass": "HealthBG",
-					"sid": 650218060891411,
-					"parameters": {
-						"object": "Player",
-						"image-point-optional": "2"
-					}
-				},
-				{
-					"id": "set-position-to-another-object",
-					"objectClass": "HealthSemi",
-					"sid": 479913542050476,
-					"parameters": {
-						"object": "Player",
-						"image-point-optional": "2"
-					}
-				},
-				{
-					"id": "set-position-to-another-object",
-					"objectClass": "HealthBG2",
-					"sid": 660582488111174,
-					"parameters": {
-						"object": "MultiplayerPlayer",
-						"image-point-optional": "2"
-					}
-				},
-				{
-					"id": "set-position-to-another-object",
-					"objectClass": "HealthSemi2",
-					"sid": 904283293860893,
-					"parameters": {
-						"object": "MultiplayerPlayer",
-						"image-point-optional": "2"
-					}
-				},
-				{
 					"id": "move-to-object",
 					"objectClass": "PurpleCircleThing",
 					"sid": 588477641098898,
@@ -1559,21 +1613,57 @@
 					}
 				},
 				{
-					"id": "set-position-to-another-object",
+					"id": "set-position",
 					"objectClass": "Health",
-					"sid": 237484829776977,
+					"sid": 243916162673511,
 					"parameters": {
-						"object": "Player",
-						"image-point-optional": "2"
+						"x": "Player.ImagePointX(2)-Health.Width/2",
+						"y": "Player.ImagePointY(2)-5"
 					}
 				},
 				{
-					"id": "set-position-to-another-object",
-					"objectClass": "Health2",
-					"sid": 998080843619042,
+					"id": "set-position",
+					"objectClass": "HealthBG",
+					"sid": 681707522846931,
 					"parameters": {
-						"object": "MultiplayerPlayer",
-						"image-point-optional": "2"
+						"x": "Player.ImagePointX(2)-Health.Width/2",
+						"y": "Player.ImagePointY(2)-5"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "HealthSemi",
+					"sid": 962504722623629,
+					"parameters": {
+						"x": "Player.ImagePointX(2)-Health.Width/2",
+						"y": "Player.ImagePointY(2)-5"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "Health2",
+					"sid": 648778131649267,
+					"parameters": {
+						"x": "MultiplayerPlayer.ImagePointX(2)-Health2.Width/2",
+						"y": "MultiplayerPlayer.ImagePointY(2)-5"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "HealthBG2",
+					"sid": 688111114444122,
+					"parameters": {
+						"x": "MultiplayerPlayer.ImagePointX(2)-Health2.Width/2",
+						"y": "MultiplayerPlayer.ImagePointY(2)-5"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "HealthSemi2",
+					"sid": 402086116996428,
+					"parameters": {
+						"x": "MultiplayerPlayer.ImagePointX(2)-Health2.Width/2",
+						"y": "MultiplayerPlayer.ImagePointY(2)-5"
 					}
 				},
 				{
@@ -1635,6 +1725,14 @@
 					]
 				},
 				{
+					"callFunction": "Send Message",
+					"sid": 566022359884506,
+					"parameters": [
+						"\"Scale\"",
+						"str(PlayerScale)"
+					]
+				},
+				{
 					"id": "set-width",
 					"objectClass": "Health2",
 					"sid": 290011186597252,
@@ -1650,6 +1748,14 @@
 					"disabled": true,
 					"parameters": {
 						"width": "50 * (Health / MaxHealth)"
+					}
+				},
+				{
+					"id": "set-scale",
+					"objectClass": "Player",
+					"sid": 280768638154756,
+					"parameters": {
+						"scale": "PlayerScale"
 					}
 				}
 			],
@@ -1680,6 +1786,39 @@
 					"sid": 901413731041739
 				}
 			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 650663947390312,
+					"parameters": {
+						"tag": "\"PlayerScale\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 843671779201176,
+					"parameters": {
+						"instance-variable": "Scale",
+						"value": "float(Multiplayer.Message)"
+					}
+				},
+				{
+					"id": "set-scale",
+					"objectClass": "MultiplayerPlayer",
+					"sid": 466891428802026,
+					"parameters": {
+						"scale": "Self.Scale"
+					}
+				}
+			],
+			"sid": 929386542505455
 		},
 		{
 			"eventType": "block",
@@ -2902,6 +3041,35 @@
 											"eventType": "block",
 											"conditions": [
 												{
+													"id": "is-animation-playing",
+													"objectClass": "Bullet",
+													"sid": 327271132211659,
+													"parameters": {
+														"animation": "\"Truck\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "Boss Damage",
+													"sid": 752496590118487,
+													"parameters": [
+														"700",
+														true
+													]
+												}
+											],
+											"sid": 347648406587176
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 206649410652000
+												},
+												{
 													"id": "compare-boolean-eventvar",
 													"objectClass": "System",
 													"sid": 399225115599970,
@@ -2925,6 +3093,11 @@
 										{
 											"eventType": "block",
 											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 936507680911418
+												},
 												{
 													"id": "compare-boolean-eventvar",
 													"objectClass": "System",
@@ -3943,10 +4116,10 @@
 										{
 											"id": "start-timer",
 											"objectClass": "Player",
-											"sid": 695871268393368,
+											"sid": 969905430107859,
 											"behaviorType": "Timer",
 											"parameters": {
-												"duration": "0.1",
+												"duration": "BulletCooldown",
 												"type": "once",
 												"tag": "\"BC\""
 											}
@@ -3960,50 +4133,162 @@
 												{
 													"id": "compare-boolean-eventvar",
 													"objectClass": "System",
-													"sid": 294553589765216,
+													"sid": 172725705487052,
 													"parameters": {
 														"variable": "Shotgun"
-													},
-													"isInverted": true
+													}
 												}
 											],
 											"actions": [
 												{
-													"id": "play-by-name",
+													"id": "play",
 													"objectClass": "Audio",
-													"sid": 375582630462764,
+													"sid": 326731042126589,
 													"parameters": {
-														"folder": "sounds",
-														"audio-file-name": "choose(\"Shoot1\",\"Shoot2\")",
+														"audio-file": {
+															"path": "Steampunk Weapons - Shotgun 2 - Shot - 03"
+														},
 														"loop": "not-looping",
-														"volume": "-10",
+														"volume": "-20",
 														"stereo-pan": "0",
 														"tag-optional": "\"\""
 													}
-												},
-												{
-													"id": "set-playback-rate",
-													"objectClass": "Audio",
-													"sid": 170903747990971,
-													"parameters": {
-														"tag": "\"SG\"",
-														"playback-rate": "random(0.8,1.2)"
-													}
 												}
 											],
-											"sid": 203394329417008
+											"sid": 390116157489115,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-host",
+															"objectClass": "Multiplayer",
+															"sid": 516660708944972
+														}
+													],
+													"actions": [
+														{
+															"id": "broadcast-message",
+															"objectClass": "Multiplayer",
+															"sid": 805546300268489,
+															"parameters": {
+																"from-id": "\"\"",
+																"tag": "\"BulletShotgun\"",
+																"message": "str(ShotgunSpread)",
+																"mode": "reliable-unordered"
+															}
+														}
+													],
+													"sid": 398898920005636
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-host",
+															"objectClass": "Multiplayer",
+															"sid": 279318983662793,
+															"isInverted": true
+														}
+													],
+													"actions": [
+														{
+															"id": "send-message",
+															"objectClass": "Multiplayer",
+															"sid": 828403410171264,
+															"parameters": {
+																"peer-id": "\"\"",
+																"tag": "\"BulletShotgun\"",
+																"message": "str(ShotgunSpread)",
+																"mode": "reliable-unordered"
+															}
+														}
+													],
+													"sid": 141645497394539
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "spawn-another-object",
+															"objectClass": "GunClient",
+															"sid": 574698205335384,
+															"parameters": {
+																"object": "Bullet",
+																"layer": "0",
+																"image-point": "1",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 881524756259248,
+															"parameters": {
+																"seconds": "0.01",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "Bullet",
+															"sid": 759732779927410,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "Bullet.Bullet.AngleOfMotion+ShotgunSpread"
+															}
+														}
+													],
+													"sid": 819311767859740
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "spawn-another-object",
+															"objectClass": "GunClient",
+															"sid": 841484518709540,
+															"parameters": {
+																"object": "Bullet",
+																"layer": "0",
+																"image-point": "1",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 448994114625174,
+															"parameters": {
+																"seconds": "0.02",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "Bullet",
+															"sid": 140484353006578,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "Bullet.Bullet.AngleOfMotion-ShotgunSpread"
+															}
+														}
+													],
+													"sid": 609460160398199
+												}
+											]
 										},
 										{
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "compare-boolean-eventvar",
+													"id": "else",
 													"objectClass": "System",
-													"sid": 951252298286762,
-													"parameters": {
-														"variable": "Shotgun"
-													},
-													"isInverted": true
+													"sid": 887076421572360
 												},
 												{
 													"id": "compare-boolean-eventvar",
@@ -4018,7 +4303,7 @@
 												{
 													"id": "play",
 													"objectClass": "Audio",
-													"sid": 719993934948393,
+													"sid": 434849724651501,
 													"parameters": {
 														"audio-file": {
 															"path": "u_62htdrvg4y-gun-shot-359196"
@@ -4026,7 +4311,7 @@
 														"loop": "not-looping",
 														"volume": "-20",
 														"stereo-pan": "-10",
-														"tag-optional": "\"\""
+														"tag-optional": "\"SG\""
 													}
 												},
 												{
@@ -4045,11 +4330,16 @@
 											"eventType": "block",
 											"conditions": [
 												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 448833301866549
+												},
+												{
 													"id": "compare-boolean-eventvar",
 													"objectClass": "System",
-													"sid": 690150445303948,
+													"sid": 975570169929367,
 													"parameters": {
-														"variable": "Shotgun"
+														"variable": "Sniper"
 													}
 												}
 											],
@@ -4057,144 +4347,63 @@
 												{
 													"id": "play",
 													"objectClass": "Audio",
-													"sid": 834444155166992,
+													"sid": 808398786425875,
 													"parameters": {
 														"audio-file": {
-															"path": "Steampunk Weapons - Shotgun 2 - Shot - 03"
+															"path": "freesound_community-sniper-rifle-5989"
 														},
 														"loop": "not-looping",
-														"volume": "-20",
-														"stereo-pan": "0",
-														"tag-optional": "\"\""
+														"volume": "0",
+														"stereo-pan": "-10",
+														"tag-optional": "\"SG\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 871250102663025,
+													"parameters": {
+														"tag": "\"SG\"",
+														"playback-rate": "random(0.8,1.2)"
 													}
 												}
 											],
-											"sid": 467228447120581,
-											"children": [
+											"sid": 456254491655707
+										},
+										{
+											"eventType": "block",
+											"conditions": [
 												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "is-host",
-															"objectClass": "Multiplayer",
-															"sid": 202845946252208
-														}
-													],
-													"actions": [
-														{
-															"id": "broadcast-message",
-															"objectClass": "Multiplayer",
-															"sid": 712680809018141,
-															"parameters": {
-																"from-id": "\"\"",
-																"tag": "\"BulletShotgun\"",
-																"message": "str(ShotgunSpread)",
-																"mode": "reliable-unordered"
-															}
-														}
-													],
-													"sid": 547353602388068
-												},
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "is-host",
-															"objectClass": "Multiplayer",
-															"sid": 600967957963023,
-															"isInverted": true
-														}
-													],
-													"actions": [
-														{
-															"id": "send-message",
-															"objectClass": "Multiplayer",
-															"sid": 188613036776447,
-															"parameters": {
-																"peer-id": "\"\"",
-																"tag": "\"BulletShotgun\"",
-																"message": "str(ShotgunSpread)",
-																"mode": "reliable-unordered"
-															}
-														}
-													],
-													"sid": 651664859766035
-												},
-												{
-													"eventType": "block",
-													"conditions": [],
-													"actions": [
-														{
-															"id": "spawn-another-object",
-															"objectClass": "GunClient",
-															"sid": 448530434606955,
-															"parameters": {
-																"object": "Bullet",
-																"layer": "0",
-																"image-point": "1",
-																"create-hierarchy": false,
-																"template-name": "\"\""
-															}
-														},
-														{
-															"id": "wait",
-															"objectClass": "System",
-															"sid": 471889425636371,
-															"parameters": {
-																"seconds": "0.01",
-																"use-timescale": true
-															}
-														},
-														{
-															"id": "set-angle-of-motion",
-															"objectClass": "Bullet",
-															"sid": 551260453945724,
-															"behaviorType": "Bullet",
-															"parameters": {
-																"angle": "Bullet.Bullet.AngleOfMotion+ShotgunSpread"
-															}
-														}
-													],
-													"sid": 419442112389991
-												},
-												{
-													"eventType": "block",
-													"conditions": [],
-													"actions": [
-														{
-															"id": "spawn-another-object",
-															"objectClass": "GunClient",
-															"sid": 999449816372352,
-															"parameters": {
-																"object": "Bullet",
-																"layer": "0",
-																"image-point": "1",
-																"create-hierarchy": false,
-																"template-name": "\"\""
-															}
-														},
-														{
-															"id": "wait",
-															"objectClass": "System",
-															"sid": 294282169201333,
-															"parameters": {
-																"seconds": "0.02",
-																"use-timescale": true
-															}
-														},
-														{
-															"id": "set-angle-of-motion",
-															"objectClass": "Bullet",
-															"sid": 437147143117142,
-															"behaviorType": "Bullet",
-															"parameters": {
-																"angle": "Bullet.Bullet.AngleOfMotion-ShotgunSpread"
-															}
-														}
-													],
-													"sid": 595921164154179
+													"id": "else",
+													"objectClass": "System",
+													"sid": 465530031028602
 												}
-											]
+											],
+											"actions": [
+												{
+													"id": "play-by-name",
+													"objectClass": "Audio",
+													"sid": 469969702600536,
+													"parameters": {
+														"folder": "sounds",
+														"audio-file-name": "choose(\"Shoot1\",\"Shoot2\")",
+														"loop": "not-looping",
+														"volume": "-10",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 896031866188552,
+													"parameters": {
+														"tag": "\"SG\"",
+														"playback-rate": "random(0.8,1.2)"
+													}
+												}
+											],
+											"sid": 411931836307454
 										},
 										{
 											"eventType": "block",
@@ -11413,6 +11622,300 @@
 			"isActiveOnStart": true,
 			"children": [
 				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 288107572509280,
+							"parameters": {
+								"tag": "\"Heal\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 103524997855246,
+							"parameters": {
+								"variable": "HealthP2",
+								"value": "float(Multiplayer.Message)"
+							}
+						}
+					],
+					"sid": 975331954291938
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "HealSparkle",
+							"sid": 724172772832188
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "HealSparkle",
+							"sid": 566106526078977,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetY",
+								"end-value": "Self.Y-Self.Height*2",
+								"time": "0.30",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "HealSparkle",
+							"sid": 415736140914549,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 543753938978520
+				},
+				{
+					"functionName": "PlayerHeal",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "HealAmount",
+							"type": "number",
+							"initialValue": "10",
+							"comment": "",
+							"sid": 886961948709395
+						},
+						{
+							"name": "VFX",
+							"type": "boolean",
+							"initialValue": "true",
+							"comment": "",
+							"sid": 486034390739891
+						},
+						{
+							"name": "SFX",
+							"type": "boolean",
+							"initialValue": "true",
+							"comment": "",
+							"sid": 855558345575266
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 531458161305164,
+							"parameters": {
+								"variable": "Health",
+								"value": "HealAmount"
+							}
+						},
+						{
+							"callFunction": "Send Message",
+							"sid": 655139443044561,
+							"parameters": [
+								"\"Heal\"",
+								"str(Health)"
+							]
+						}
+					],
+					"sid": 268659614357364,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 988633809376828,
+									"parameters": {
+										"variable": "SFX"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 103885386791182,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_power"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 155423511296595
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 878844250470512,
+									"parameters": {
+										"variable": "VFX"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "Player",
+									"sid": 445984491281623,
+									"parameters": {
+										"object": "PlayerHealed",
+										"layer": "\"Top\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "PlayerHealed",
+									"sid": 543350447007086,
+									"parameters": {
+										"width": "Player.Width",
+										"height": "Player.Height"
+									}
+								},
+								{
+									"id": "add-child",
+									"objectClass": "Player",
+									"sid": 888231311577001,
+									"parameters": {
+										"child": "PlayerHealed",
+										"transform-x": true,
+										"transform-y": true,
+										"transform-z-elevation": true,
+										"transform-w": false,
+										"transform-h": false,
+										"transform-d": true,
+										"transform-a": true,
+										"transform-o": false,
+										"transform-visibility": false,
+										"destroy-with-parent": false
+									}
+								},
+								{
+									"id": "set-z-elevation",
+									"objectClass": "PlayerHealed",
+									"sid": 603890807415569,
+									"parameters": {
+										"z": "Player.Z+0.1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "PlayerHealed",
+									"sid": 654489599371911,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.20",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 779384344005791,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 613334499525893,
+											"parameters": {
+												"count": "5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 838810756720651,
+											"parameters": {
+												"object-to-create": "HealSparkle",
+												"layer": "\"Top\"",
+												"x": "random(Player.X-Player.Width/2,Player.X+Player.Width/2)",
+												"y": "random(Player.Y-Player.Height/2,Player.Y+Player.Height/2)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "HealSparkle",
+											"sid": 371569686267965,
+											"parameters": {
+												"frame-number": "choose(0,1)\n"
+											}
+										},
+										{
+											"id": "add-child",
+											"objectClass": "Player",
+											"sid": 402148783658341,
+											"parameters": {
+												"child": "HealSparkle",
+												"transform-x": true,
+												"transform-y": true,
+												"transform-z-elevation": true,
+												"transform-w": false,
+												"transform-h": false,
+												"transform-d": true,
+												"transform-a": true,
+												"transform-o": false,
+												"transform-visibility": false,
+												"destroy-with-parent": false
+											}
+										}
+									],
+									"sid": 173878887649408
+								}
+							]
+						}
+					]
+				},
+				{
 					"functionName": "Send Message",
 					"functionDescription": "",
 					"functionCategory": "Syncing",
@@ -13824,14 +14327,6 @@
 											}
 										},
 										{
-											"callFunction": "Send Message",
-											"sid": 235377709732531,
-											"parameters": [
-												"\"Hurt\"",
-												"str(-2)"
-											]
-										},
-										{
 											"id": "set-visible",
 											"objectClass": "PARRY",
 											"sid": 489565122824708,
@@ -13999,20 +14494,12 @@
 											}
 										},
 										{
-											"id": "add-to-eventvar",
-											"objectClass": "System",
-											"sid": 248855769055940,
-											"parameters": {
-												"variable": "Health",
-												"value": "2"
-											}
-										},
-										{
-											"callFunction": "Send Message",
-											"sid": 591989122203044,
+											"callFunction": "PlayerHeal",
+											"sid": 905595660574456,
 											"parameters": [
-												"\"Hurt\"",
-												"str(-2)"
+												"2",
+												true,
+												false
 											]
 										},
 										{
@@ -14161,20 +14648,12 @@
 											}
 										},
 										{
-											"id": "add-to-eventvar",
-											"objectClass": "System",
-											"sid": 718320761119285,
-											"parameters": {
-												"variable": "Health",
-												"value": "2"
-											}
-										},
-										{
-											"callFunction": "Send Message",
-											"sid": 807044787654698,
+											"callFunction": "PlayerHeal",
+											"sid": 567771049926772,
 											"parameters": [
-												"\"Hurt\"",
-												"str(-2)"
+												"2",
+												true,
+												false
 											]
 										},
 										{
@@ -14496,13 +14975,13 @@
 									],
 									"actions": [
 										{
-											"id": "add-to-eventvar",
-											"objectClass": "System",
-											"sid": 333204433179521,
-											"parameters": {
-												"variable": "Health",
-												"value": "0.1"
-											}
+											"callFunction": "PlayerHeal",
+											"sid": 494966564501348,
+											"parameters": [
+												"0.1",
+												true,
+												true
+											]
 										}
 									],
 									"sid": 361431384072531
@@ -14592,13 +15071,13 @@
 									],
 									"actions": [
 										{
-											"id": "add-to-eventvar",
-											"objectClass": "System",
-											"sid": 258071408189545,
-											"parameters": {
-												"variable": "Health",
-												"value": "0.1"
-											}
+											"callFunction": "PlayerHeal",
+											"sid": 100763736450288,
+											"parameters": [
+												"0.1",
+												true,
+												true
+											]
 										}
 									],
 									"sid": 283207250717811
@@ -18451,6 +18930,538 @@
 						}
 					],
 					"sid": 980290461359582
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "Grocery Store Receipt",
+					"description": "Oh thats capitalism of my comfort game.  ",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 595963008373032,
+									"parameters": {
+										"variable": "Food"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 142031686041234
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Send Message",
+									"sid": 567729071577285,
+									"parameters": [
+										"\"Food\"",
+										"\"\""
+									]
+								}
+							],
+							"sid": 550474314607792
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 331805946015378,
+									"parameters": {
+										"variable": "Food"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 936757081788115
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Send Message",
+									"sid": 274252536564911,
+									"parameters": [
+										"\"FoodN\"",
+										"\"\""
+									]
+								}
+							],
+							"sid": 861642308969608
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 396908824326598,
+									"parameters": {
+										"tag": "\"Food\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 868396448705474,
+									"parameters": {
+										"instance-variable": "Food",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 936034775457005
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 995928526339035,
+									"parameters": {
+										"tag": "\"FoodN\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 742124507817547,
+									"parameters": {
+										"instance-variable": "Food",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 192022157402363
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Player",
+									"sid": 238692655461978,
+									"parameters": {
+										"object": "Food"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "Food",
+									"sid": 424557172957150,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0",
+										"end-y": "0",
+										"time": "0.10",
+										"ease": "default",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"callFunction": "PlayerHeal",
+									"sid": 731821588313812,
+									"parameters": [
+										"10",
+										true,
+										true
+									]
+								}
+							],
+							"sid": 908776177325777,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "Food",
+											"sid": 677528827895687,
+											"parameters": {
+												"comparison": 0,
+												"number": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 998384254329867,
+											"parameters": {
+												"audio-file": {
+													"path": "sfx2"
+												},
+												"loop": "not-looping",
+												"volume": "20",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										}
+									],
+									"sid": 442989527856807
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "MultiplayerPlayer",
+									"sid": 741749224964629,
+									"parameters": {
+										"instance-variable": "Food"
+									}
+								},
+								{
+									"id": "compare-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 527525179866864,
+									"parameters": {
+										"variable": "Food"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 207050563956670,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 279463838944447,
+											"parameters": {
+												"interval-seconds": "30"
+											}
+										},
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 422421408997181
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 947350800616596,
+											"parameters": {
+												"object-to-create": "Food",
+												"layer": "\"Objects\"",
+												"x": "random(0,LayoutWidth)",
+												"y": "random(0,LayoutHeight)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-scale",
+											"objectClass": "Food",
+											"sid": 317942643093884,
+											"parameters": {
+												"scale": "0"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "Food",
+											"sid": 281233361315258,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "0.26",
+												"end-y": "0.26",
+												"time": "1",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "Food",
+											"sid": 741273347754878,
+											"parameters": {
+												"frame-number": "floor(random(0,Self.AnimationFrameCount))"
+											}
+										},
+										{
+											"id": "sync-object-2",
+											"objectClass": "Multiplayer",
+											"sid": 155444260876796,
+											"parameters": {
+												"object": "Food",
+												"x": true,
+												"y": true,
+												"angle": false,
+												"precision": "low-int16-2-bytes",
+												"bandwidth": "low-bandwidth-highly-predictable"
+											}
+										}
+									],
+									"sid": 264435868288410
+								}
+							],
+							"isOrBlock": true
+						}
+					],
+					"sid": 938608551270858
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "Car Keys",
+					"description": "IS THAT A FUCKING TRUCK",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-peer-message",
+									"objectClass": "Multiplayer",
+									"sid": 587513442651474,
+									"parameters": {
+										"tag": "\"TRUCK\""
+									}
+								},
+								{
+									"id": "pick-topbottom",
+									"objectClass": "Bullet2",
+									"sid": 352181237503899,
+									"parameters": {
+										"which": "top"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "Bullet2",
+									"sid": 939569937839206,
+									"parameters": {
+										"animation": "\"Truck\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 735004840931652,
+									"parameters": {
+										"audio-file": {
+											"path": "TRUCK"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 971364869850738,
+									"parameters": {
+										"audio-file": {
+											"path": "aspyhasenteredthebuilding"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "Bullet2",
+									"sid": 919211468025459,
+									"parameters": {
+										"scale": "0"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "Bullet2",
+									"sid": 849173087750310,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "5",
+										"end-y": "5",
+										"time": "0.30",
+										"ease": "easeoutelastic",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 551912411174971
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "Bullet",
+									"sid": 693828610882625
+								},
+								{
+									"id": "is-on-screen",
+									"objectClass": "Bullet",
+									"sid": 201127081170023
+								}
+							],
+							"actions": [],
+							"sid": 665028741160252,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 189467150852316,
+											"parameters": {
+												"variable": "Truck"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 695880899421631,
+											"parameters": {
+												"variable": "TruckChance",
+												"value": "floor(random(1,TruckRarity))"
+											}
+										}
+									],
+									"sid": 728652353615636
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 552079220785365,
+											"parameters": {
+												"variable": "TruckChance",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "Bullet",
+											"sid": 168815901205728,
+											"parameters": {
+												"animation": "\"Truck\"",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 560270434425329,
+											"parameters": {
+												"audio-file": {
+													"path": "TRUCK"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 168652368286946,
+											"parameters": {
+												"audio-file": {
+													"path": "aspyhasenteredthebuilding"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-scale",
+											"objectClass": "Bullet",
+											"sid": 115445511468773,
+											"parameters": {
+												"scale": "0"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "Bullet",
+											"sid": 705410337000772,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "5",
+												"end-y": "5",
+												"time": "0.30",
+												"ease": "easeoutelastic",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"callFunction": "Send Message",
+											"sid": 227454997742632,
+											"parameters": [
+												"\"TRUCK\"",
+												"\"\""
+											]
+										}
+									],
+									"sid": 817575377132691
+								}
+							]
+						}
+					],
+					"sid": 329676555357540
 				}
 			],
 			"sid": 820510379110003

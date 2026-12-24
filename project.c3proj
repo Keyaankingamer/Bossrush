@@ -52,6 +52,13 @@
 		},
 		{
 			"type": "plugin",
+			"id": "Model3D",
+			"name": "3D model",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
 			"id": "Mouse",
 			"name": "Mouse",
 			"author": "Scirra",
@@ -314,7 +321,12 @@
 		"items": [
 			"DEBUG",
 			"IntermissionBG",
-			"PlayerShadow"
+			"PlayerShadow",
+			"Food",
+			"PlayerHealed",
+			"HealSparkle",
+			"skull",
+			"3DModel"
 		],
 		"subfolders": [
 			{
@@ -1090,6 +1102,38 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "sfx2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 618791512339058,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "TRUCK.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 994199005547818,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "aspyhasenteredthebuilding.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 797244590756604,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "freesound_community-sniper-rifle-5989.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 919143436080722,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": [
@@ -1414,7 +1458,12 @@
 		"subfolders": []
 	},
 	"models3d": {
-		"items": [],
+		"items": [
+			"no1",
+			"no2",
+			"no3",
+			"no4"
+		],
 		"subfolders": []
 	},
 	"properties": {

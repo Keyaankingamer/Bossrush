@@ -343,6 +343,11 @@
 								"step": false,
 								"enabled": true
 							}
+						},
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -389,6 +394,11 @@
 								"bounce-off-solids": false,
 								"set-angle": true,
 								"step": false,
+								"enabled": true
+							}
+						},
+						"Tween": {
+							"properties": {
 								"enabled": true
 							}
 						}
@@ -2045,7 +2055,9 @@
 						"BulletSpeed": 0,
 						"MaxHealth": 100,
 						"Cone": 0,
-						"BoomBullets": false
+						"BoomBullets": false,
+						"Food": false,
+						"Scale": 0
 					},
 					"behaviors": {
 						"Tween": {

@@ -18,6 +18,11 @@
 			"behaviorId": "Bullet",
 			"name": "Bullet",
 			"sid": 194716725791790
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 919003376451306
 		}
 	],
 	"effectTypes": [],
@@ -145,6 +150,43 @@
 				],
 				"sid": 632192196600511,
 				"name": "Explosive",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 65,
+						"height": 35,
+						"originX": 0.03076923076923077,
+						"originY": 0.4857142857142857,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3732076,
+						"collisionPoly": {
+							"points": [
+								0.1423076482919547,
+								0.23571433339800146,
+								0.6346153846153845,
+								0.21428574834551123,
+								0.6384614797738876,
+								0.76964282989502,
+								0.1192307839026818,
+								0.7446428026471824
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 129037781466225,
+				"name": "Truck",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

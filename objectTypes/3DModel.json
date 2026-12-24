@@ -1,0 +1,16 @@
+{
+	"name": "3DModel",
+	"plugin-id": "Model3D",
+	"sid": 379984342976164,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Rotate",
+			"name": "Rotate",
+			"sid": 616702757681137
+		}
+	],
+	"effectTypes": []
+}
