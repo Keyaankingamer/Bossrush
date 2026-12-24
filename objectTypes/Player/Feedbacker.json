@@ -11,6 +11,13 @@
 			"desc": "",
 			"show": true,
 			"sid": 599676585374866
+		},
+		{
+			"name": "Used",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 447323677993468
 		}
 	],
 	"behaviorTypes": [

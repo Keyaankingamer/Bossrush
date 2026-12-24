@@ -133,6 +133,17 @@
 					"parameters": {
 						"interval-seconds": "5"
 					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 875457358212582,
+					"parameters": {
+						"variable": "BossHealth",
+						"comparison": 3,
+						"value": "0"
+					},
+					"isInverted": true
 				}
 			],
 			"actions": [
@@ -195,6 +206,114 @@
 				}
 			],
 			"sid": 990972508106196
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 481205077141712,
+					"parameters": {
+						"variable": "BossHealth",
+						"comparison": 3,
+						"value": "0"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 145629502908904
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Enemies",
+					"sid": 910122240606094,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "5000"
+					}
+				},
+				{
+					"id": "add-child",
+					"objectClass": "BossHitbox",
+					"sid": 627996924536968,
+					"parameters": {
+						"child": "Enemies",
+						"transform-x": true,
+						"transform-y": true,
+						"transform-z-elevation": true,
+						"transform-w": true,
+						"transform-h": true,
+						"transform-d": true,
+						"transform-a": true,
+						"transform-o": false,
+						"transform-visibility": false,
+						"destroy-with-parent": false
+					}
+				},
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 129492385540657,
+					"parameters": {
+						"group-name": "\"Small Sphere\"",
+						"state": "deactivated"
+					}
+				},
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 754747461585421,
+					"parameters": {
+						"group-name": "\"Cube\"",
+						"state": "deactivated"
+					}
+				},
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 142554400642697,
+					"parameters": {
+						"group-name": "\"Triyi\"",
+						"state": "deactivated"
+					}
+				},
+				{
+					"id": "set-object-time-scale",
+					"objectClass": "System",
+					"sid": 912388368718901,
+					"parameters": {
+						"object": "Enemies",
+						"time-scale": "0.001"
+					}
+				}
+			],
+			"sid": 952200583675767
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-destroyed",
+					"objectClass": "BossHitbox",
+					"sid": 723110876561575
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Enemies",
+					"sid": 636581328898283,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 877899881330843
 		},
 		{
 			"eventType": "block",
@@ -424,6 +543,125 @@
 			"sid": 407498922093592
 		},
 		{
+			"aceType": "action",
+			"aceName": "Damage",
+			"objectClass": "Enemies",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Damage",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 329460884266036
+				},
+				{
+					"name": "Blood",
+					"type": "boolean",
+					"initialValue": "false",
+					"comment": "",
+					"sid": 192020877139384
+				}
+			],
+			"eventType": "custom-ace-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "subtract-from-instvar",
+					"objectClass": "Enemies",
+					"sid": 265885844362726,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "Damage"
+					}
+				},
+				{
+					"id": "stop-all-tweens",
+					"objectClass": "Enemies",
+					"sid": 845685431301175,
+					"behaviorType": "Tween"
+				},
+				{
+					"id": "tween-value",
+					"objectClass": "Enemies",
+					"sid": 680589152665614,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"COL\"",
+						"start-value": "255",
+						"end-value": "100",
+						"time": "0.40",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 958186997296462,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 425498727902101,
+							"parameters": {
+								"count": "3"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 951142016481237,
+							"parameters": {
+								"variable": "Blood"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Enemies",
+							"sid": 683443375327447,
+							"parameters": {
+								"object": "Blood",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-vector-y",
+							"objectClass": "Blood",
+							"sid": 316664443205167,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-y": "random(-600,100)"
+							}
+						},
+						{
+							"id": "set-vector-x",
+							"objectClass": "Blood",
+							"sid": 399893344962400,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "choose(250,-250)"
+							}
+						}
+					],
+					"sid": 652960786929017
+				}
+			]
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -594,36 +832,13 @@
 					"sid": 201602664698572
 				},
 				{
-					"id": "subtract-from-instvar",
+					"customAction": "Damage",
 					"objectClass": "Enemies",
-					"sid": 542487424736244,
-					"parameters": {
-						"instance-variable": "Health",
-						"value": "BulletDamage"
-					}
-				},
-				{
-					"id": "stop-all-tweens",
-					"objectClass": "Enemies",
-					"sid": 626427739790627,
-					"behaviorType": "Tween"
-				},
-				{
-					"id": "tween-value",
-					"objectClass": "Enemies",
-					"sid": 237234185962993,
-					"behaviorType": "Tween",
-					"parameters": {
-						"tags": "\"COL\"",
-						"start-value": "255",
-						"end-value": "100",
-						"time": "0.40",
-						"ease": "easeoutcirc",
-						"destroy-on-complete": "no",
-						"loop": "no",
-						"ping-pong": "no",
-						"repeat-count": "1"
-					}
+					"sid": 125627825504448,
+					"parameters": [
+						"BulletDamage",
+						false
+					]
 				}
 			],
 			"sid": 579475389005459,
@@ -695,27 +910,13 @@
 					"sid": 918435208362032
 				},
 				{
-					"id": "stop-all-tweens",
+					"customAction": "Damage",
 					"objectClass": "Enemies",
-					"sid": 516639492267933,
-					"behaviorType": "Tween"
-				},
-				{
-					"id": "tween-value",
-					"objectClass": "Enemies",
-					"sid": 304667436610122,
-					"behaviorType": "Tween",
-					"parameters": {
-						"tags": "\"COL\"",
-						"start-value": "255",
-						"end-value": "100",
-						"time": "0.40",
-						"ease": "easeoutcirc",
-						"destroy-on-complete": "no",
-						"loop": "no",
-						"ping-pong": "no",
-						"repeat-count": "1"
-					}
+					"sid": 482553789684525,
+					"parameters": [
+						"0",
+						false
+					]
 				}
 			],
 			"sid": 143787677480282,
@@ -782,87 +983,16 @@
 			],
 			"actions": [
 				{
-					"id": "subtract-from-instvar",
+					"customAction": "Damage",
 					"objectClass": "Enemies",
-					"sid": 118695747758369,
-					"parameters": {
-						"instance-variable": "Health",
-						"value": "SlamDamage"
-					}
-				},
-				{
-					"id": "stop-all-tweens",
-					"objectClass": "Enemies",
-					"sid": 526016285303111,
-					"behaviorType": "Tween"
-				},
-				{
-					"id": "tween-value",
-					"objectClass": "Enemies",
-					"sid": 314588577223928,
-					"behaviorType": "Tween",
-					"parameters": {
-						"tags": "\"COL\"",
-						"start-value": "255",
-						"end-value": "100",
-						"time": "0.40",
-						"ease": "easeoutcirc",
-						"destroy-on-complete": "no",
-						"loop": "no",
-						"ping-pong": "no",
-						"repeat-count": "1"
-					}
+					"sid": 352614212772755,
+					"parameters": [
+						"SlamDamage",
+						true
+					]
 				}
 			],
-			"sid": 722172892081912,
-			"children": [
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "repeat",
-							"objectClass": "System",
-							"sid": 199759305384207,
-							"parameters": {
-								"count": "3"
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "spawn-another-object",
-							"objectClass": "Enemies",
-							"sid": 124566261664862,
-							"parameters": {
-								"object": "Blood",
-								"layer": "0",
-								"image-point": "0",
-								"create-hierarchy": false,
-								"template-name": "\"\""
-							}
-						},
-						{
-							"id": "set-vector-y",
-							"objectClass": "Blood",
-							"sid": 604961025732634,
-							"behaviorType": "Platform",
-							"parameters": {
-								"vector-y": "random(-600,100)"
-							}
-						},
-						{
-							"id": "set-vector-x",
-							"objectClass": "Blood",
-							"sid": 175735717766994,
-							"behaviorType": "Platform",
-							"parameters": {
-								"vector-x": "choose(250,-250)"
-							}
-						}
-					],
-					"sid": 106931012689487
-				}
-			]
+			"sid": 722172892081912
 		},
 		{
 			"eventType": "block",
@@ -2361,6 +2491,260 @@
 			"description": "well actually its not a sphere cuz its not 3d ",
 			"isActiveOnStart": true,
 			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Feedbacker",
+							"sid": 725322266744605,
+							"parameters": {
+								"object": "SmallSphere"
+							}
+						},
+						{
+							"id": "is-moving",
+							"objectClass": "SmallSphere",
+							"sid": 975831427022771,
+							"behaviorType": "MoveTo"
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Feedbacker",
+							"sid": 169499960176472,
+							"parameters": {
+								"instance-variable": "Used"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-opacity",
+							"objectClass": "Feedbacker",
+							"sid": 891114456352162,
+							"parameters": {
+								"comparison": 4,
+								"opacity": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "stop",
+							"objectClass": "SmallSphere",
+							"sid": 911368860272147,
+							"behaviorType": "MoveTo"
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "SmallSphere",
+							"sid": 246057165957293,
+							"parameters": {
+								"instance-variable": "Shooting",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "SmallSphere",
+							"sid": 987652506201215,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "1000"
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "SmallSphere",
+							"sid": 955902747350432,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "GunAngle.Angle"
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "Feedbacker",
+							"sid": 308876671656906,
+							"parameters": {
+								"instance-variable": "Used",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 930630141891456,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 585312769104611,
+									"parameters": {
+										"instance-variable": "Other"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 335162832636643,
+									"parameters": {
+										"audio-file": {
+											"path": "punch_projectile"
+										},
+										"loop": "not-looping",
+										"volume": "-10",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"callFunction": "PlayerHeal",
+									"sid": 182691153834820,
+									"parameters": [
+										"2",
+										true,
+										false
+									]
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "PARRY",
+									"sid": 218548485466969,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 469032799252070,
+									"parameters": {
+										"seconds": "0.15",
+										"use-timescale": false
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "PARRY",
+									"sid": 374102499152122,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								},
+								{
+									"customAction": "Damage",
+									"objectClass": "SmallSphere",
+									"customActionObjectClass": "Enemies",
+									"sid": 713108219311553,
+									"parameters": [
+										"20",
+										true
+									]
+								}
+							],
+							"sid": 225181289563746
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 498517535649849,
+									"parameters": {
+										"object": "Player",
+										"time-scale": "0.00001"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 679466120714916,
+									"parameters": {
+										"object": "Feedbacker",
+										"time-scale": "0.00001"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 605733355935578,
+									"parameters": {
+										"object": "SmallSphere",
+										"time-scale": "0.00001"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 311724012647076,
+									"parameters": {
+										"seconds": "0.15",
+										"use-timescale": false
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 822743796747858,
+									"parameters": {
+										"object": "SmallSphere",
+										"time-scale": "1"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 574796387137099,
+									"parameters": {
+										"object": "Player",
+										"time-scale": "1"
+									}
+								},
+								{
+									"id": "set-object-time-scale",
+									"objectClass": "System",
+									"sid": 119614909553039,
+									"parameters": {
+										"object": "Feedbacker",
+										"time-scale": "1"
+									}
+								}
+							],
+							"sid": 119338028607684
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 956455626592251,
+									"parameters": {
+										"seconds": "3",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "SmallSphere",
+									"sid": 184908004673167,
+									"parameters": {
+										"instance-variable": "WithinDash",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 460801279737738
+						}
+					]
+				},
 				{
 					"eventType": "block",
 					"conditions": [],

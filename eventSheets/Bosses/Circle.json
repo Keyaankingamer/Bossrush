@@ -1923,6 +1923,15 @@
 						"comparison": 0,
 						"value": "1"
 					}
+				},
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "Feedbacker",
+					"sid": 926850323200653,
+					"parameters": {
+						"instance-variable": "Used"
+					},
+					"isInverted": true
 				}
 			],
 			"actions": [
@@ -1989,6 +1998,15 @@
 						"300",
 						true
 					]
+				},
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "Feedbacker",
+					"sid": 413255621189291,
+					"parameters": {
+						"instance-variable": "Used",
+						"value": "true"
+					}
 				}
 			],
 			"sid": 505268689509018,

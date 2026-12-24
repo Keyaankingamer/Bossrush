@@ -179,7 +179,8 @@
 					"sid": 528915165192185,
 					"tags": "",
 					"instanceVariables": {
-						"Other": false
+						"Other": false,
+						"Used": false
 					},
 					"behaviors": {
 						"Tween": {

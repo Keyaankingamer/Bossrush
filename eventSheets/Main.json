@@ -471,7 +471,7 @@
 			"eventType": "variable",
 			"name": "Feedbacker",
 			"type": "boolean",
-			"initialValue": "false",
+			"initialValue": "true",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -13968,6 +13968,15 @@
 										"comparison": 4,
 										"opacity": "0"
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 134873556929742,
+									"parameters": {
+										"instance-variable": "Used"
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [
@@ -14027,6 +14036,15 @@
 										"comparison": 4,
 										"opacity": "0"
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 300109083339462,
+									"parameters": {
+										"instance-variable": "Used"
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [
@@ -14083,6 +14101,15 @@
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "Feedbacker",
+									"sid": 392825404991808,
+									"parameters": {
+										"instance-variable": "Used"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
 									"sid": 112793037406635,
 									"parameters": {
 										"instance-variable": "Other"
@@ -14131,6 +14158,32 @@
 								{
 									"id": "compare-opacity",
 									"objectClass": "Feedbacker",
+									"sid": 549801019147051,
+									"parameters": {
+										"comparison": 0,
+										"opacity": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "Feedbacker",
+									"sid": 536935715882506,
+									"parameters": {
+										"instance-variable": "Used",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 819730104695923
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-opacity",
+									"objectClass": "Feedbacker",
 									"sid": 702160729437782,
 									"parameters": {
 										"comparison": 4,
@@ -14143,6 +14196,15 @@
 									"sid": 528803179510735,
 									"parameters": {
 										"instance-variable": "Other"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 513109141412818,
+									"parameters": {
+										"instance-variable": "Used"
 									},
 									"isInverted": true
 								}
