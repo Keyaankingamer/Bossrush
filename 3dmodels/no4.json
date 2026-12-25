@@ -23,6 +23,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 0,
 					"1": -0.039992932230234146,
@@ -4993,6 +4995,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": -0.03930645436048508,
 					"1": -0.12642033398151398,
@@ -8842,6 +8846,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 0.014456819742918015,
 					"1": 0.03578188642859459,
@@ -10135,6 +10141,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 0,
 					"1": -0.13477419316768646,
@@ -21124,6 +21132,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 1.8651775099970857e-18,
 					"1": -0.020160004496574402,
@@ -22039,6 +22049,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": -0.015251277945935726,
 					"1": -0.061147965490818024,
@@ -22408,6 +22420,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 2.115839002276734e-17,
 					"1": -0.21939635276794434,
@@ -25153,6 +25167,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 0.020271731540560722,
 					"1": -0.20589952170848846,
@@ -25473,6 +25489,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": -0.0017047564033418894,
 					"1": 0.019506271928548813,
@@ -25830,6 +25848,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": -0.007814537733793259,
 					"1": 0.015568508766591549,
@@ -26289,7 +26309,9 @@
 					1,
 					1,
 					1
-				]
+				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null
 			}
 		],
 		[
@@ -26313,7 +26335,9 @@
 					1,
 					1,
 					1
-				]
+				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null
 			}
 		]
 	],

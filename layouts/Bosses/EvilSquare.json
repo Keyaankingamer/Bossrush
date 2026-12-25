@@ -1017,7 +1017,9 @@
 					"uid": 38,
 					"sid": 479204258081550,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Enabled": false
+					},
 					"behaviors": {
 						"Sine": {
 							"properties": {
@@ -1045,6 +1047,11 @@
 								"magnitude-random": 3,
 								"enabled": false,
 								"live-preview": false
+							}
+						},
+						"Pin": {
+							"properties": {
+								"destroy": false
 							}
 						}
 					},
@@ -1218,20 +1225,6 @@
 						"DestroyOutside": {
 							"properties": {
 								"region": "layout"
-							}
-						}
-					},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						},
-						"GlowVertical": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
 							}
 						}
 					},

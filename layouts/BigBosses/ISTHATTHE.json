@@ -909,7 +909,9 @@
 					"uid": 142,
 					"sid": 482232573998974,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Enabled": false
+					},
 					"behaviors": {
 						"Sine": {
 							"properties": {
@@ -937,6 +939,11 @@
 								"magnitude-random": 3,
 								"enabled": false,
 								"live-preview": false
+							}
+						},
+						"Pin": {
+							"properties": {
+								"destroy": false
 							}
 						}
 					},
@@ -1493,20 +1500,6 @@
 						"Tween": {
 							"properties": {
 								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"GlowHorizontal": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
-							}
-						},
-						"GlowVertical": {
-							"isEnabled": true,
-							"parameters": {
-								"intensity": 1
 							}
 						}
 					},

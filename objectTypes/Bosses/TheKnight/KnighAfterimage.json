@@ -20,16 +20,7 @@
 			"sid": 115547443934426
 		}
 	],
-	"effectTypes": [
-		{
-			"effectId": "glowhorizontal",
-			"name": "GlowHorizontal"
-		},
-		{
-			"effectId": "glowvertical",
-			"name": "GlowVertical"
-		}
-	],
+	"effectTypes": [],
 	"animations": {
 		"items": [
 			{

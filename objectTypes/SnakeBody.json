@@ -1,0 +1,97 @@
+{
+	"name": "SnakeBody",
+	"plugin-id": "Sprite",
+	"sid": 479974865964001,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "ID",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 429213986601841
+		},
+		{
+			"name": "OGX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 873558532183939
+		},
+		{
+			"name": "OGY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 715044852957296
+		},
+		{
+			"name": "OGAngle",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 596947767108195
+		},
+		{
+			"name": "Shooting",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 783974127394802
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Follow",
+			"name": "Follow",
+			"sid": 777900070538365
+		},
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 523469040950375
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 548624128492489
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 110,
+						"height": 96,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6898124,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 159972419706314,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

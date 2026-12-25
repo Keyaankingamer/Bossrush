@@ -1,0 +1,114 @@
+{
+	"name": "SnakeHead",
+	"plugin-id": "Sprite",
+	"sid": 380662477398047,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Attack",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 999895269738449
+		},
+		{
+			"name": "Dir",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 554829473071979
+		},
+		{
+			"name": "TargetX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 694076228110589
+		},
+		{
+			"name": "TargetY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 360741258433543
+		},
+		{
+			"name": "Target",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 106319805687866
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 883961231167782
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 791091492422522
+		},
+		{
+			"behaviorId": "MoveTo",
+			"name": "MoveTo",
+			"sid": 315445073443146
+		},
+		{
+			"behaviorId": "bound",
+			"name": "BoundTo",
+			"sid": 933794070370639
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 110,
+						"height": 96,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3118461,
+						"collisionPoly": {
+							"points": [
+								0.25974025974025977,
+								0.2008928855260214,
+								0.7532467532467534,
+								0.16369050457364037,
+								0.7246753643085441,
+								0.709821428571428,
+								0.2688311291979505,
+								0.8080356915791831
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 517446071748658,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -82,22 +82,20 @@ after break
 - Finish videos for next 4 days ☑️
 - Optimize Enemy Rush ☑️
 - Work on two Game Jam requirements (images and sounds) ☑️
-
-Playtesting feedback turned into tasks by ChatGPT (Listen its not my fault their feedback is bullshit guys i just needed some help with the interpretation before the jam)
-- Fix the encounter order so every cycle is Boss → Boss → Enemy Rush → Large Boss ☑️
-- Add the shuffled regular boss pool. Show every regular boss before refilling the pool, and prevent back-to-back repeats across refills. Reset the pool and encounter cycle on Retry. ☑️
-- Fix BOOM! Bullets. Move the damage penalty out of Boss Damage and onto the relevant weapon damage events. Confirm that Enemy Rush counts down at one tick per second and that parries, Brick, and Slam deal their expected damage.☑️
-- Smoke-test the first full cycle and Retry. Check that a fresh run and a retried run start with the same loadout.☑️
+- Fix the encounter order ☑️
+- Add nextup and improve boss picking to remove duplicates ☑️
+- Fix boom bullets x parasite synergy causing ALL damage to be split in half including timer in enemy rush ☑️
+- Squash as many bugs as possible ☑️
 
 12/25/2026 TASKS
 
-- Add Snake. Build one signature attack with a clear warning, a body sweep that divides the arena, and a short opening at the head after the sweep. Add Snake to the regular boss pool once the attack works with basic movement.
-- Evil Square. Make the landing marker lock in before impact, shorten the airborne wait, and give players a clear opening after the shockwave.
-- Sinister Circle. Cue the charge distinctly and bring it out early. Make the successful Feedbacker counter obvious.
-- Tremulous Triangle. Highlight active edges and give hits on them distinct feedback so players can discover the existing damage bonus.
-- The Roaring Knight and Retry. Keep the full first reveal, shorten repeat intros, and trim the waits between boss clears, intermissions, and retries.
-- Add a simple personal best. Rank by encounters cleared, with clean boss clears as the tiebreaker. Show the current result and personal best together on the death screen.
-- Check damage and readability. Compare base gun, BOOM!, Parasite, and the combined build on the same boss. Verify that a typical build sees the signature attack and that the warning is readable through player effects. If the combo ends fights too early, lower its initial hit first.
+- Improve readibility of Triedges ☑️
+- Add High score system ☑️
+- Overall Optizmiations ☑️
+- Squash as many bugs as possible ☑️
+- Add Snake WIP ☑️
 
 12/65/2026 TASKS
 
+- Finish Snake
+- Add wave system

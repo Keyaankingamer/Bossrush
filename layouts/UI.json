@@ -486,7 +486,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 735,
 						"y": 435,
@@ -745,7 +745,7 @@
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 759,
 						"y": 436,
@@ -1076,22 +1076,6 @@
 							},
 							{
 								"uid": 304,
-								"flags": {
-									"x": true,
-									"y": true,
-									"z": true,
-									"w": true,
-									"h": true,
-									"de": true,
-									"a": true,
-									"o": false,
-									"v": false,
-									"d": true,
-									"sm": "normal"
-								}
-							},
-							{
-								"uid": 305,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -1445,22 +1429,6 @@
 								}
 							},
 							{
-								"uid": 314,
-								"flags": {
-									"x": true,
-									"y": true,
-									"z": true,
-									"w": true,
-									"h": true,
-									"de": true,
-									"a": true,
-									"o": false,
-									"v": false,
-									"d": true,
-									"sm": "normal"
-								}
-							},
-							{
 								"uid": 315,
 								"flags": {
 									"x": true,
@@ -1510,6 +1478,54 @@
 							},
 							{
 								"uid": 318,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 498,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 314,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							},
+							{
+								"uid": 305,
 								"flags": {
 									"x": true,
 									"y": true,
@@ -1813,125 +1829,6 @@
 				{
 					"type": "DeathText",
 					"properties": {
-						"text": "Upgrades: 10",
-						"enable-bbcode": true,
-						"font": "VCR_OSD_MONO_1.001",
-						"size": 30,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							0,
-							0,
-							0,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "top",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
-					},
-					"uid": 305,
-					"sid": 965401564003944,
-					"tags": "",
-					"instanceVariables": {
-						"Type": "upgrades",
-						"TextOG": ""
-					},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Gradient": {
-							"isEnabled": false,
-							"parameters": {
-								"colorStart": [
-									1,
-									0,
-									0,
-									1
-								],
-								"opacityStart": 0,
-								"colorEnd": [
-									0.18823529411764706,
-									0,
-									0.23921568627450981,
-									1
-								],
-								"opacityEnd": 0.8,
-								"angle": 0,
-								"smoothness": 0.5
-							}
-						},
-						"ScanLines": {
-							"isEnabled": true,
-							"parameters": {
-								"line-height": 2
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"sceneGraphData": {
-						"parent-uid": 299,
-						"uid": 305,
-						"flags": {
-							"x": true,
-							"y": true,
-							"z": true,
-							"w": true,
-							"h": true,
-							"de": true,
-							"a": true,
-							"o": false,
-							"v": false,
-							"d": true,
-							"sm": "normal"
-						},
-						"preview": {
-							"transformX": 0,
-							"transformY": 0,
-							"transformZ": 0,
-							"transformW": 0,
-							"transformH": 0,
-							"transformD": 0,
-							"transformA": 0,
-							"transformSX": 0,
-							"transformSY": 0,
-							"transformSZ": 0,
-							"transformO": 0,
-							"previewSceneGraph": false
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 750,
-						"y": 510,
-						"width": 540,
-						"height": 45,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							0.5
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "DeathText",
-					"properties": {
 						"text": "Damage Taken: 5000",
 						"enable-bbcode": true,
 						"font": "VCR_OSD_MONO_1.001",
@@ -2033,7 +1930,7 @@
 					"locked": false,
 					"world": {
 						"x": 750,
-						"y": 555,
+						"y": 510,
 						"width": 540,
 						"height": 45,
 						"originX": 0.5,
@@ -2646,244 +2543,6 @@
 				{
 					"type": "DeathText",
 					"properties": {
-						"text": "Stage: 5",
-						"enable-bbcode": true,
-						"font": "VCR_OSD_MONO_1.001",
-						"size": 30,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "top",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
-					},
-					"uid": 313,
-					"sid": 847817172765824,
-					"tags": "",
-					"instanceVariables": {
-						"Type": "stage",
-						"TextOG": ""
-					},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Gradient": {
-							"isEnabled": true,
-							"parameters": {
-								"colorStart": [
-									1,
-									0,
-									0,
-									1
-								],
-								"opacityStart": 0,
-								"colorEnd": [
-									0.18823529411764706,
-									0,
-									0.23921568627450981,
-									1
-								],
-								"opacityEnd": 0.8,
-								"angle": 0,
-								"smoothness": 0.5
-							}
-						},
-						"ScanLines": {
-							"isEnabled": false,
-							"parameters": {
-								"line-height": 2
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"sceneGraphData": {
-						"parent-uid": 302,
-						"uid": 313,
-						"flags": {
-							"x": true,
-							"y": true,
-							"z": true,
-							"w": true,
-							"h": true,
-							"de": true,
-							"a": true,
-							"o": false,
-							"v": false,
-							"d": true,
-							"sm": "normal"
-						},
-						"preview": {
-							"transformX": 0,
-							"transformY": 0,
-							"transformZ": 0,
-							"transformW": 0,
-							"transformH": 0,
-							"transformD": 0,
-							"transformA": 0,
-							"transformSX": 0,
-							"transformSY": 0,
-							"transformSZ": 0,
-							"transformO": 0,
-							"previewSceneGraph": false
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 750,
-						"y": 450,
-						"width": 540,
-						"height": 45,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "DeathText",
-					"properties": {
-						"text": "Upgrades: 10",
-						"enable-bbcode": true,
-						"font": "VCR_OSD_MONO_1.001",
-						"size": 30,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"horizontal-alignment": "center",
-						"vertical-alignment": "top",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "center",
-						"read-aloud": false
-					},
-					"uid": 314,
-					"sid": 354986647332900,
-					"tags": "",
-					"instanceVariables": {
-						"Type": "upgrades",
-						"TextOG": ""
-					},
-					"behaviors": {
-						"Tween": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"effects": {
-						"Gradient": {
-							"isEnabled": true,
-							"parameters": {
-								"colorStart": [
-									1,
-									0,
-									0,
-									1
-								],
-								"opacityStart": 0,
-								"colorEnd": [
-									0.18823529411764706,
-									0,
-									0.23921568627450981,
-									1
-								],
-								"opacityEnd": 0.8,
-								"angle": 0,
-								"smoothness": 0.5
-							}
-						},
-						"ScanLines": {
-							"isEnabled": false,
-							"parameters": {
-								"line-height": 2
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"sceneGraphData": {
-						"parent-uid": 302,
-						"uid": 314,
-						"flags": {
-							"x": true,
-							"y": true,
-							"z": true,
-							"w": true,
-							"h": true,
-							"de": true,
-							"a": true,
-							"o": false,
-							"v": false,
-							"d": true,
-							"sm": "normal"
-						},
-						"preview": {
-							"transformX": 0,
-							"transformY": 0,
-							"transformZ": 0,
-							"transformW": 0,
-							"transformH": 0,
-							"transformD": 0,
-							"transformA": 0,
-							"transformSX": 0,
-							"transformSY": 0,
-							"transformSZ": 0,
-							"transformO": 0,
-							"previewSceneGraph": false
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 750,
-						"y": 495,
-						"width": 540,
-						"height": 45,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "DeathText",
-					"properties": {
 						"text": "Damage Taken: 5000",
 						"enable-bbcode": true,
 						"font": "VCR_OSD_MONO_1.001",
@@ -2985,7 +2644,7 @@
 					"locked": false,
 					"world": {
 						"x": 750,
-						"y": 540,
+						"y": 495,
 						"width": 540,
 						"height": 45,
 						"originX": 0.5,
@@ -3104,7 +2763,7 @@
 					"locked": false,
 					"world": {
 						"x": 750,
-						"y": 630,
+						"y": 660,
 						"width": 540,
 						"height": 60,
 						"originX": 0.5,
@@ -3223,7 +2882,7 @@
 					"locked": false,
 					"world": {
 						"x": 750,
-						"y": 705,
+						"y": 720,
 						"width": 540,
 						"height": 60,
 						"originX": 0.5,
@@ -3704,6 +3363,482 @@
 						"height": 114,
 						"originX": 0.5,
 						"originY": 0.5175438596491229,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "+ New Low!",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 30,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							0.8666666666666667,
+							0,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 305,
+					"sid": 820962345102571,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "bestDAM",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.8,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 302,
+						"uid": 305,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1095,
+						"y": 495,
+						"width": 270,
+						"height": 45,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "+ New Best!",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 30,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							0.8666666666666667,
+							0,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 498,
+					"sid": 738383630418069,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "bestWAVE",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.8,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 302,
+						"uid": 498,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 975,
+						"y": 405,
+						"width": 270,
+						"height": 45,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "Stage: 5",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 30,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 313,
+					"sid": 847817172765824,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "stage",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.8,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 302,
+						"uid": 313,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 750,
+						"y": 450,
+						"width": 540,
+						"height": 45,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "DeathText",
+					"properties": {
+						"text": "+ New Best!",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 30,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							0.8666666666666667,
+							0,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "center",
+						"read-aloud": false
+					},
+					"uid": 314,
+					"sid": 807034524342087,
+					"tags": "",
+					"instanceVariables": {
+						"Type": "bestSTAGE",
+						"TextOG": ""
+					},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									1,
+									0,
+									0,
+									1
+								],
+								"opacityStart": 0,
+								"colorEnd": [
+									0.18823529411764706,
+									0,
+									0.23921568627450981,
+									1
+								],
+								"opacityEnd": 0.8,
+								"angle": 0,
+								"smoothness": 0.5
+							}
+						},
+						"ScanLines": {
+							"isEnabled": false,
+							"parameters": {
+								"line-height": 2
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 302,
+						"uid": 314,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 990,
+						"y": 450,
+						"width": 270,
+						"height": 45,
+						"originX": 0.5,
+						"originY": 0.5,
 						"color": [
 							1,
 							1,

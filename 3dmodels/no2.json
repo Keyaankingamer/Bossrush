@@ -23,6 +23,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 0.026622306555509567,
 					"1": 0.010999999940395355,
@@ -1617,6 +1619,8 @@
 					1,
 					0.473810076713562
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": -0.0012831356143578887,
 					"1": -0.0016000003088265657,
@@ -2064,6 +2068,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": -0.0012831356143578887,
 					"1": -0.0016000003088265657,
@@ -2511,6 +2517,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": -0.0011811343720182776,
 					"1": 0,
@@ -3278,6 +3286,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 0.0007584458217024803,
 					"1": 2.5089656047194708e-11,
@@ -5397,6 +5407,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": -0.005846008658409119,
 					"1": 0,
@@ -6138,6 +6150,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 0,
 					"1": 0,
@@ -6560,7 +6574,9 @@
 					1,
 					1,
 					1
-				]
+				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null
 			}
 		]
 	],

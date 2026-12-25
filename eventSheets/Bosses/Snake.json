@@ -1,0 +1,1073 @@
+{
+	"name": "Snake",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Main"
+		},
+		{
+			"eventType": "variable",
+			"name": "SnakeSelection",
+			"type": "number",
+			"initialValue": "9",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 873429271836749
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 752614329977306
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "LogBoss",
+					"sid": 363984290044395,
+					"parameters": [
+						"6"
+					]
+				}
+			],
+			"sid": 665556196015987
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Snake",
+			"description": "slitherous (is that a word?)",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "BossHitbox",
+							"sid": 682506691777560
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "BossHitbox",
+							"sid": 692316919902160,
+							"parameters": {
+								"object": "SnakeBody"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "pin-to-object-properties",
+							"objectClass": "BossHitbox",
+							"sid": 536345663694023,
+							"behaviorType": "Pin",
+							"parameters": {
+								"pin-to": "SnakeBody",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"width-type": "no",
+								"height-type": "no",
+								"z": false
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "BossHitbox",
+							"sid": 965894739558489,
+							"parameters": {
+								"opacity": "0"
+							}
+						}
+					],
+					"sid": 848487279333428
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "BossHitbox",
+							"sid": 698892115354802
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "BossHitbox",
+							"sid": 658917187775661,
+							"parameters": {
+								"object": "SnakeHead"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "pin-to-object-properties",
+							"objectClass": "BossHitbox",
+							"sid": 114886894869573,
+							"behaviorType": "Pin",
+							"parameters": {
+								"pin-to": "SnakeHead",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"width-type": "no",
+								"height-type": "no",
+								"z": false
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "BossHitbox",
+							"sid": 605984671943841,
+							"parameters": {
+								"opacity": "0"
+							}
+						}
+					],
+					"sid": 468628622901923
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "SnakeBody",
+							"sid": 273728792246336
+						}
+					],
+					"actions": [],
+					"sid": 429143719491298
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 491754738718163
+						},
+						{
+							"id": "is-following-object",
+							"objectClass": "SnakeBody",
+							"sid": 414175784385432,
+							"behaviorType": "Follow"
+						}
+					],
+					"actions": [
+						{
+							"customAction": "Spawn",
+							"objectClass": "SnakeBody",
+							"customActionObjectClass": "Boss",
+							"sid": 368320799560910
+						}
+					],
+					"sid": 564513476444642
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-key-pressed",
+							"objectClass": "Keyboard",
+							"sid": 976299855219622,
+							"parameters": {
+								"key": 49
+							}
+						}
+					],
+					"actions": [],
+					"sid": 242799788569792
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-peer-count",
+							"objectClass": "Multiplayer",
+							"sid": 134980609469847,
+							"disabled": true,
+							"parameters": {
+								"comparison": 5,
+								"count": "2"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 913514789196288,
+							"parameters": {
+								"variable": "Connecting"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 703499058293585,
+							"parameters": {
+								"variable": "BossHealth",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 665936643309385,
+							"parameters": {
+								"variable": "TaskActivated"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 752616090311249,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SnakeHead",
+									"sid": 533635712966239,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 572059670780492,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 129739615956169
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 697949082591197,
+											"parameters": {
+												"instance-variable": "TargetX",
+												"value": "Player.X"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 346233898721632,
+											"parameters": {
+												"instance-variable": "TargetY",
+												"value": "Player.Y"
+											}
+										}
+									],
+									"sid": 930023143855054
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 124171635631332,
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 475378371177962,
+											"parameters": {
+												"instance-variable": "TargetX",
+												"value": "MultiplayerPlayer.X"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 406840133779470,
+											"parameters": {
+												"instance-variable": "TargetY",
+												"value": "MultiplayerPlayer.Y"
+											}
+										}
+									],
+									"sid": 599071014152940
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SnakeHead",
+									"sid": 159732408632667,
+									"parameters": {
+										"instance-variable": "Target",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 237327453522192,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 863647386628628
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 284001742776227,
+											"parameters": {
+												"instance-variable": "TargetX",
+												"value": "MultiplayerPlayer.X"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 847127508712947,
+											"parameters": {
+												"instance-variable": "TargetY",
+												"value": "MultiplayerPlayer.Y"
+											}
+										}
+									],
+									"sid": 141061014353650
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 382559861288009,
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 745462198437147,
+											"parameters": {
+												"instance-variable": "TargetX",
+												"value": "Player.X"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 272935844008254,
+											"parameters": {
+												"instance-variable": "TargetY",
+												"value": "Player.Y"
+											}
+										}
+									],
+									"sid": 718082560677967
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Player",
+									"sid": 975073830297333,
+									"parameters": {
+										"object": "SnakeBody"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Hurt",
+									"objectClass": "Player",
+									"sid": 326922822706095,
+									"parameters": [
+										"10"
+									]
+								}
+							],
+							"sid": 650855883848855
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Player",
+									"sid": 258215166335943,
+									"parameters": {
+										"object": "SnakeHead"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Hurt",
+									"objectClass": "Player",
+									"sid": 831014747886903,
+									"parameters": [
+										"10"
+									]
+								}
+							],
+							"sid": 169703910811401
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Player",
+									"sid": 166240343933078,
+									"parameters": {
+										"object": "SnakeBodyShoot"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "Hurt",
+									"objectClass": "Player",
+									"sid": 990748977886477,
+									"parameters": [
+										"15"
+									]
+								}
+							],
+							"sid": 209768411364762
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SnakeHead",
+									"sid": 224969870926693,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "move-to-position",
+									"objectClass": "SnakeHead",
+									"sid": 133087888661399,
+									"behaviorType": "MoveTo",
+									"parameters": {
+										"x": "random(SnakeHead.Width,LayoutWidth-SnakeHead.Width)",
+										"y": "random(SnakeHead.Height,LayoutHeight-SnakeHead.Height)",
+										"mode": "add-waypoint"
+									}
+								}
+							],
+							"sid": 644669309520946,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 649120947952941,
+											"parameters": {
+												"interval-seconds": "random(5,7)"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 517509241455486,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(1,1)"
+											}
+										}
+									],
+									"sid": 186021346848852
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SnakeHead",
+									"sid": 262863662545503,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 250544386469593
+								}
+							],
+							"actions": [
+								{
+									"id": "stop",
+									"objectClass": "SnakeHead",
+									"sid": 275777938072381,
+									"behaviorType": "MoveTo"
+								}
+							],
+							"sid": 492217908624620,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 924791843357114
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SnakeHead",
+									"sid": 813937557753407,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "ShootBodypart",
+									"objectClass": "SnakeHead",
+									"sid": 592755910886013,
+									"parameters": [
+										"8"
+									]
+								}
+							],
+							"sid": 745698629180021,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "SnakeHead",
+									"sid": 997420426707244,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 242410640974993,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 609678298976390,
+											"parameters": {
+												"variable": "SnakeSelection",
+												"comparison": 2,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 843076671580567,
+											"parameters": {
+												"variable": "SnakeSelection",
+												"value": "9"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 839402295077401,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_power"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-visible",
+											"objectClass": "SnakeBody",
+											"sid": 604454031240259,
+											"parameters": {
+												"visibility": "visible"
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "SnakeBody",
+											"sid": 813640568349517,
+											"parameters": {
+												"object": "SnakeBodyAfterimage",
+												"layer": "\"Top\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "SnakeBodyAfterimage",
+											"sid": 684811325300332,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "scale",
+												"end-x": "2",
+												"end-y": "2",
+												"time": "1",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "SnakeBodyAfterimage",
+											"sid": 243653200217361,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "1",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "yes",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "BossHitbox",
+											"sid": 891026702726039,
+											"parameters": {
+												"instance-variable": "Enabled",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SnakeHead",
+											"sid": 766222483439065,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 598837298153334
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 897711123015412,
+											"parameters": {
+												"interval-seconds": "1.0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "subtract-from-eventvar",
+											"objectClass": "System",
+											"sid": 861983827420396,
+											"parameters": {
+												"variable": "SnakeSelection",
+												"value": "1"
+											}
+										},
+										{
+											"customAction": "ShootBodypart",
+											"objectClass": "SnakeHead",
+											"sid": 887632322986105,
+											"parameters": [
+												"SnakeSelection"
+											]
+										}
+									],
+									"sid": 332073990862855
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "SnakeBody",
+											"sid": 487604094155183,
+											"parameters": {
+												"instance-variable": "Shooting"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "tween-one-property",
+											"objectClass": "SnakeBody",
+											"sid": 117766316499293,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "angle(SnakeBody.X,SnakeBody.Y,SnakeHead.TargetX,SnakeHead.TargetY)",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 634676524947945
+								},
+								{
+									"aceType": "action",
+									"aceName": "ShootBodypart",
+									"objectClass": "SnakeHead",
+									"functionDescription": "",
+									"functionCategory": "",
+									"functionReturnType": "none",
+									"functionCopyPicked": false,
+									"functionIsAsync": false,
+									"functionParameters": [
+										{
+											"name": "ID",
+											"type": "number",
+											"initialValue": "0",
+											"comment": "",
+											"sid": 501282504520090
+										}
+									],
+									"eventType": "custom-ace-block",
+									"conditions": [],
+									"actions": [],
+									"sid": 148461894052322,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "SnakeBody",
+													"sid": 781931548415581,
+													"parameters": {
+														"instance-variable": "ID",
+														"comparison": 0,
+														"value": "ID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"type": "comment",
+													"text": "Shoot Body"
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "SnakeBody",
+													"sid": 690124985140203,
+													"parameters": {
+														"instance-variable": "OGAngle",
+														"value": "Self.Angle"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "SnakeBody",
+													"sid": 313542141688010,
+													"parameters": {
+														"instance-variable": "OGX",
+														"value": "Self.X"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "SnakeBody",
+													"sid": 937807564126983,
+													"parameters": {
+														"instance-variable": "OGY",
+														"value": "Self.Y"
+													}
+												},
+												{
+													"id": "set-following-property",
+													"objectClass": "SnakeBody",
+													"sid": 746893506259871,
+													"behaviorType": "Follow",
+													"parameters": {
+														"property": "angle",
+														"enabled": false
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "SnakeBody",
+													"sid": 916770293211787,
+													"parameters": {
+														"instance-variable": "Shooting",
+														"value": "true"
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "SnakeBody",
+													"sid": 206504355776058,
+													"parameters": {
+														"object": "SnakeBodyAfterimage",
+														"layer": "\"Top\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "tween-two-properties",
+													"objectClass": "SnakeBodyAfterimage",
+													"sid": 869111277884101,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "scale",
+														"end-x": "2",
+														"end-y": "2",
+														"time": "0.30",
+														"ease": "easeoutcirc",
+														"destroy-on-complete": "no",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "tween-one-property",
+													"objectClass": "SnakeBodyAfterimage",
+													"sid": 581673040160988,
+													"behaviorType": "Tween",
+													"parameters": {
+														"tags": "\"\"",
+														"property": "offsetOpacity",
+														"end-value": "0",
+														"time": "0.30",
+														"ease": "easeoutcirc",
+														"destroy-on-complete": "yes",
+														"loop": "no",
+														"ping-pong": "no",
+														"repeat-count": "1"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 513665146660871,
+													"disabled": true,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_weaponpull"
+														},
+														"loop": "not-looping",
+														"volume": "-10",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 614786355003498,
+													"parameters": {
+														"seconds": "1",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "set-visible",
+													"objectClass": "SnakeBody",
+													"sid": 759534891465983,
+													"parameters": {
+														"visibility": "invisible"
+													}
+												},
+												{
+													"id": "spawn-another-object",
+													"objectClass": "SnakeBody",
+													"sid": 964388661674276,
+													"parameters": {
+														"object": "SnakeBodyShoot",
+														"layer": "\"Top\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 571654411733013,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_glove_launch"
+														},
+														"loop": "not-looping",
+														"volume": "5",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 824683127329479,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_bounceflower_quick"
+														},
+														"loop": "not-looping",
+														"volume": "20",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "SnakeBody",
+													"sid": 941452967774865,
+													"parameters": {
+														"instance-variable": "Shooting",
+														"value": "false"
+													}
+												}
+											],
+											"sid": 493363908914591,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-overlapping-another-object",
+															"objectClass": "BossHitbox",
+															"sid": 634714835012793,
+															"parameters": {
+																"object": "SnakeBody"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "BossHitbox",
+															"sid": 169224798662547,
+															"parameters": {
+																"instance-variable": "Enabled",
+																"value": "false"
+															}
+														}
+													],
+													"sid": 412865694976415
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-delay",
+									"objectClass": "SnakeBody",
+									"sid": 934348520248049,
+									"behaviorType": "Follow",
+									"parameters": {
+										"delay": "Self.Width*Self.ID"
+									}
+								},
+								{
+									"id": "set-max-delay",
+									"objectClass": "SnakeBody",
+									"sid": 904500810028806,
+									"behaviorType": "Follow",
+									"parameters": {
+										"max-delay": "Self.Width*Self.ID"
+									}
+								},
+								{
+									"id": "follow-object",
+									"objectClass": "SnakeBody",
+									"sid": 335063595460235,
+									"behaviorType": "Follow",
+									"parameters": {
+										"object": "SnakeHead",
+										"from-current-position": true
+									}
+								}
+							],
+							"sid": 694473825897826
+						}
+					]
+				}
+			],
+			"sid": 906188767837352
+		}
+	],
+	"sid": 906953321914585
+}

@@ -52,6 +52,13 @@
 		},
 		{
 			"type": "plugin",
+			"id": "LocalStorage",
+			"name": "Local storage",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
 			"id": "Model3D",
 			"name": "3D model",
 			"author": "Scirra",
@@ -124,6 +131,13 @@
 			"type": "behavior",
 			"id": "EightDir",
 			"name": "8 Direction",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Follow",
+			"name": "Follow",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -317,6 +331,14 @@
 		},
 		{
 			"type": "effect",
+			"id": "skymen_BetterOutline",
+			"name": "Better Outline",
+			"author": "skymen",
+			"bundled": true,
+			"version": "2.1.0.1"
+		},
+		{
+			"type": "effect",
 			"id": "tint",
 			"name": "Tint",
 			"author": "Scirra",
@@ -333,7 +355,12 @@
 	"uniqueId": "91zaidiiq7n",
 	"objectTypes": {
 		"items": [
-			"DEBUG"
+			"DEBUG",
+			"Menu",
+			"SnakeHead",
+			"SnakeBody",
+			"SnakeBodyAfterimage",
+			"SnakeBodyShoot"
 		],
 		"subfolders": [
 			{
@@ -383,7 +410,9 @@
 					"Music",
 					"DeathText",
 					"BrickBreak",
-					"Cancel"
+					"Cancel",
+					"LocalStorage",
+					"BG2"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -577,7 +606,8 @@
 				"items": [
 					"EvilSquare",
 					"TremulousTriangle",
-					"SinisterCircle"
+					"SinisterCircle",
+					"Hex-piredSnakexagon"
 				],
 				"subfolders": [],
 				"name": "Bosses"
@@ -603,7 +633,8 @@
 				"items": [
 					"Square",
 					"Circle",
-					"Triangle"
+					"Triangle",
+					"Snake"
 				],
 				"subfolders": [],
 				"name": "Bosses"

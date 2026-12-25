@@ -285,6 +285,57 @@
 					"eventType": "block",
 					"conditions": [
 						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "TriEdges",
+							"sid": 221687906194447,
+							"parameters": {
+								"instance-variable": "Active"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "TriEdges",
+							"sid": 195607524946126,
+							"parameters": {
+								"mode": "enable",
+								"effect": "\"BetterOutline\""
+							}
+						}
+					],
+					"sid": 403721405288581
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "TriEdges",
+							"sid": 843660140649320,
+							"parameters": {
+								"instance-variable": "Active"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-effect-enabled",
+							"objectClass": "TriEdges",
+							"sid": 969482079039754,
+							"parameters": {
+								"mode": "disable",
+								"effect": "\"BetterOutline\""
+							}
+						}
+					],
+					"sid": 125774642118373
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
 							"id": "on-created",
 							"objectClass": "Triangle",
 							"sid": 885412517738136
@@ -1095,7 +1146,55 @@
 													"sid": 133783392299134
 												}
 											],
-											"sid": 655968992303628
+											"sid": 655968992303628,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 112447581032848,
+															"parameters": {
+																"count": "3"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "spawn-another-object",
+															"objectClass": "Bullet",
+															"sid": 254183854966114,
+															"parameters": {
+																"object": "Blood",
+																"layer": "0",
+																"image-point": "0",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-vector-y",
+															"objectClass": "Blood",
+															"sid": 489632245845409,
+															"behaviorType": "Platform",
+															"parameters": {
+																"vector-y": "random(-600,100)"
+															}
+														},
+														{
+															"id": "set-vector-x",
+															"objectClass": "Blood",
+															"sid": 738716323246231,
+															"behaviorType": "Platform",
+															"parameters": {
+																"vector-x": "choose(250,-250)"
+															}
+														}
+													],
+													"sid": 472356294074660
+												}
+											]
 										},
 										{
 											"eventType": "block",
@@ -1124,7 +1223,55 @@
 													"sid": 210210965432770
 												}
 											],
-											"sid": 694109820095938
+											"sid": 694109820095938,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "repeat",
+															"objectClass": "System",
+															"sid": 780510779240119,
+															"parameters": {
+																"count": "3"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "spawn-another-object",
+															"objectClass": "Bullet",
+															"sid": 969268606920257,
+															"parameters": {
+																"object": "Blood",
+																"layer": "0",
+																"image-point": "0",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-vector-y",
+															"objectClass": "Blood",
+															"sid": 160430882468696,
+															"behaviorType": "Platform",
+															"parameters": {
+																"vector-y": "random(-600,100)"
+															}
+														},
+														{
+															"id": "set-vector-x",
+															"objectClass": "Blood",
+															"sid": 991363089986930,
+															"behaviorType": "Platform",
+															"parameters": {
+																"vector-x": "choose(250,-250)"
+															}
+														}
+													],
+													"sid": 619186004812016
+												}
+											]
 										},
 										{
 											"eventType": "block",
@@ -1901,45 +2048,28 @@
 									"sid": 331862046562224,
 									"children": [
 										{
-											"eventType": "variable",
-											"name": "I",
-											"type": "number",
-											"initialValue": "0",
-											"comment": "",
-											"isStatic": false,
-											"isConstant": false,
-											"sid": 747993994202896
-										},
-										{
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "repeat",
+													"id": "for",
 													"objectClass": "System",
-													"sid": 495796894099108,
+													"sid": 217127718314697,
 													"parameters": {
-														"count": "15"
+														"name": "\"ORBT\"",
+														"start-index": "1",
+														"end-index": "15"
 													}
 												}
 											],
 											"actions": [
 												{
-													"id": "add-to-eventvar",
-													"objectClass": "System",
-													"sid": 386818850288298,
-													"parameters": {
-														"variable": "I",
-														"value": "1"
-													}
-												},
-												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 424240749853125,
+													"sid": 332126317603174,
 													"parameters": {
 														"object-to-create": "ORB",
 														"layer": "\"Player\"",
-														"x": "-42+(126*I)",
+														"x": "-42+(126*loopindex(\"ORBT\"))",
 														"y": "1008",
 														"create-hierarchy": false,
 														"template-name": "\"\""
@@ -1966,11 +2096,11 @@
 												{
 													"id": "create-object",
 													"objectClass": "System",
-													"sid": 119907304021272,
+													"sid": 790603537994781,
 													"parameters": {
 														"object-to-create": "ORB",
 														"layer": "\"Player\"",
-														"x": "-42+(126*I)",
+														"x": "-42+(126*loopindex(\"ORBT\"))",
 														"y": "1008",
 														"create-hierarchy": false,
 														"template-name": "\"\""

@@ -23,6 +23,8 @@
 					1,
 					1
 				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null,
 				"vertex": {
 					"0": 0.0017067028675228357,
 					"1": -0.025317611172795296,
@@ -1804,7 +1806,9 @@
 					1,
 					1,
 					1
-				]
+				],
+				"bindMatrix": null,
+				"bindMatrixInverse": null
 			}
 		]
 	],

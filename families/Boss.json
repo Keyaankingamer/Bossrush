@@ -22,6 +22,9 @@
 		"Shadow",
 		"TesterTesticleFake",
 		"SinsiterCircle",
-		"Triangle"
+		"Triangle",
+		"SnakeBody",
+		"SnakeHead",
+		"SnakeBodyShoot"
 	]
 }

@@ -277,10 +277,10 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 706861663617441,
+							"sid": 839694848904291,
 							"parameters": {
 								"variable": "NextBoss",
-								"value": "choose(\"EvilSquare\",\"SinisterCircle\",\"TremulousTriangle\")"
+								"value": "choose(\"EvilSquare\",\"SinisterCircle\",\"TremulousTriangle\",\"Hex-piredSnakexagon\")"
 							}
 						}
 					],
@@ -426,6 +426,32 @@
 								}
 							],
 							"sid": 779116766827806
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 253330061723022,
+									"parameters": {
+										"variable": "NextBoss",
+										"comparison": 0,
+										"value": "\"Hex-piredSnakexagon\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "NextUp",
+									"sid": 191702348382078,
+									"parameters": {
+										"frame-number": "6"
+									}
+								}
+							],
+							"sid": 779956355149766
 						}
 					]
 				}
@@ -3034,9 +3060,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 373908884586431,
+											"sid": 772411196308009,
 											"parameters": {
-												"text": "\"Gives a melee attack by pressing F. Additionally allows one to parry projectiles by melee hitting it, additionally healing you.\""
+												"text": "\"Gives a melee attack by pressing F. Additionally allows one to parry projectiles by melee hitting it, healing you.\""
 											}
 										}
 									],

@@ -203,6 +203,50 @@
 		},
 		{
 			"eventType": "comment",
+			"text": "Bests"
+		},
+		{
+			"eventType": "variable",
+			"name": "LowestTotalDamage",
+			"type": "number",
+			"initialValue": "99999",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 228960179621528
+		},
+		{
+			"eventType": "variable",
+			"name": "UpgradesBest",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 594857524532270
+		},
+		{
+			"eventType": "variable",
+			"name": "BossBest",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 250005913851370
+		},
+		{
+			"eventType": "variable",
+			"name": "WaveBest",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 376633806012411
+		},
+		{
+			"eventType": "comment",
 			"text": "Meta"
 		},
 		{
@@ -471,7 +515,7 @@
 			"eventType": "variable",
 			"name": "Feedbacker",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -2980,6 +3024,14 @@
 											"parameters": {
 												"object": "BossHitbox"
 											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "BossHitbox",
+											"sid": 825184813083818,
+											"parameters": {
+												"instance-variable": "Enabled"
+											}
 										}
 									],
 									"actions": [
@@ -3160,6 +3212,14 @@
 											"sid": 788843142989489,
 											"parameters": {
 												"object": "BossHitbox"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "BossHitbox",
+											"sid": 329092425955245,
+											"parameters": {
+												"instance-variable": "Enabled"
 											}
 										}
 									],
@@ -7779,7 +7839,7 @@
 				{
 					"eventType": "group",
 					"disabled": false,
-					"title": "Loose",
+					"title": "Lose",
 					"description": "haha everybodies ass",
 					"isActiveOnStart": true,
 					"children": [
@@ -8044,6 +8104,108 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "DeathText",
+											"sid": 252670115584059,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"bestWAVE\""
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 690359856268707,
+											"parameters": {
+												"variable": "Wave",
+												"comparison": 4,
+												"value": "WaveBest"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 502349795769980,
+											"parameters": {
+												"seconds": "QueueTime",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 291125672999866,
+											"parameters": {
+												"seconds": "0.20",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 387008961427871,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_power"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "DeathText",
+											"sid": 723635225308378,
+											"parameters": {
+												"opacity": "100"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "DeathText",
+											"sid": 789955080486990,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetY",
+												"end-value": "Self.Y-40",
+												"time": "3",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "DeathText",
+											"sid": 560166481015397,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "3",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "yes",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 662491830296333
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "DeathText",
 											"sid": 338100585069362,
 											"parameters": {
 												"instance-variable": "Type",
@@ -8078,6 +8240,108 @@
 										}
 									],
 									"sid": 865613458430797
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "DeathText",
+											"sid": 457512664761565,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"bestSTAGE\""
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 393843226381810,
+											"parameters": {
+												"variable": "Boss",
+												"comparison": 4,
+												"value": "BossBest"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 674429687881320,
+											"parameters": {
+												"seconds": "QueueTime",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 772960412392450,
+											"parameters": {
+												"seconds": "0.20",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 550019447573160,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_power"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "DeathText",
+											"sid": 735787060704770,
+											"parameters": {
+												"opacity": "100"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "DeathText",
+											"sid": 872189755726772,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetY",
+												"end-value": "Self.Y-40",
+												"time": "3",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "DeathText",
+											"sid": 253312301109419,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "3",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "yes",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 840196674255268
 								},
 								{
 									"eventType": "block",
@@ -8160,6 +8424,259 @@
 										}
 									],
 									"sid": 882626055569312
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "DeathText",
+											"sid": 363856372127694,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"bestDAM\""
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 882053506800901,
+											"parameters": {
+												"variable": "LowestTotalDamage",
+												"comparison": 4,
+												"value": "TotalDamage"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 310758473267214,
+											"parameters": {
+												"seconds": "QueueTime",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 534499952840482,
+											"parameters": {
+												"seconds": "0.20",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 575289753082788,
+											"parameters": {
+												"audio-file": {
+													"path": "snd_power"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-opacity",
+											"objectClass": "DeathText",
+											"sid": 957864074180810,
+											"parameters": {
+												"opacity": "100"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "DeathText",
+											"sid": 410789660264087,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetY",
+												"end-value": "Self.Y-40",
+												"time": "3",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "DeathText",
+											"sid": 874105042990705,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "3",
+												"ease": "easeoutcirc",
+												"destroy-on-complete": "yes",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 467250528528016
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Set Bests"
+										}
+									],
+									"sid": 278749449820195,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 248465722859837,
+													"parameters": {
+														"variable": "LowestTotalDamage",
+														"comparison": 4,
+														"value": "TotalDamage"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "DeathText",
+													"sid": 503195451796152,
+													"parameters": {
+														"instance-variable": "Type",
+														"comparison": 0,
+														"value": "\"dam\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-font-color",
+													"objectClass": "DeathText",
+													"sid": 426123448808680,
+													"disabled": true,
+													"parameters": {
+														"color": "rgbEx(255, 221, 0)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 741102760069468,
+													"parameters": {
+														"variable": "LowestTotalDamage",
+														"value": "TotalDamage"
+													}
+												}
+											],
+											"sid": 123440138692260
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 150245204032875,
+													"parameters": {
+														"variable": "Boss",
+														"comparison": 4,
+														"value": "BossBest"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "DeathText",
+													"sid": 739420764075968,
+													"parameters": {
+														"instance-variable": "Type",
+														"comparison": 0,
+														"value": "\"stage\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-font-color",
+													"objectClass": "DeathText",
+													"sid": 740156037161738,
+													"disabled": true,
+													"parameters": {
+														"color": "rgbEx(255, 221, 0)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 584418907752521,
+													"parameters": {
+														"variable": "BossBest",
+														"value": "Boss"
+													}
+												}
+											],
+											"sid": 429600236056222
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 724172276825887,
+													"parameters": {
+														"variable": "Wave",
+														"comparison": 4,
+														"value": "WaveBest"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "DeathText",
+													"sid": 458664403187436,
+													"parameters": {
+														"instance-variable": "Type",
+														"comparison": 0,
+														"value": "\"wave\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-font-color",
+													"objectClass": "DeathText",
+													"sid": 961110595711672,
+													"disabled": true,
+													"parameters": {
+														"color": "rgbEx(255, 221, 0)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 996890632461306,
+													"parameters": {
+														"variable": "WaveBest",
+														"value": "Wave"
+													}
+												}
+											],
+											"sid": 178975321740450
+										}
+									]
 								},
 								{
 									"eventType": "block",
@@ -14222,6 +14739,14 @@
 											"parameters": {
 												"object": "BossHitbox"
 											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "BossHitbox",
+											"sid": 320676480215353,
+											"parameters": {
+												"instance-variable": "Enabled"
+											}
 										}
 									],
 									"actions": [
@@ -14803,6 +15328,14 @@
 								},
 								{
 									"id": "is-boolean-instance-variable-set",
+									"objectClass": "BossHitbox",
+									"sid": 771897748859020,
+									"parameters": {
+										"instance-variable": "Enabled"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
 									"objectClass": "ORB",
 									"sid": 938980849890313,
 									"parameters": {
@@ -14857,6 +15390,14 @@
 									"sid": 417090041502809,
 									"parameters": {
 										"object": "BossHitbox"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "BossHitbox",
+									"sid": 108665333957155,
+									"parameters": {
+										"instance-variable": "Enabled"
 									}
 								},
 								{
@@ -14959,6 +15500,14 @@
 									"sid": 827788759469842,
 									"parameters": {
 										"object": "BossHitbox"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "BossHitbox",
+									"sid": 552565828133132,
+									"parameters": {
+										"instance-variable": "Enabled"
 									}
 								}
 							],
@@ -16217,6 +16766,14 @@
 									"sid": 539300602041398,
 									"parameters": {
 										"object": "BossHitbox"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "BossHitbox",
+									"sid": 212237343209504,
+									"parameters": {
+										"instance-variable": "Enabled"
 									}
 								}
 							],
@@ -17736,6 +18293,14 @@
 									}
 								},
 								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "BossHitbox",
+									"sid": 416960610185161,
+									"parameters": {
+										"instance-variable": "Enabled"
+									}
+								},
+								{
 									"id": "every-x-seconds",
 									"objectClass": "System",
 									"sid": 750061534165642,
@@ -18848,6 +19413,14 @@
 								},
 								{
 									"id": "is-boolean-instance-variable-set",
+									"objectClass": "BossHitbox",
+									"sid": 299886609784012,
+									"parameters": {
+										"instance-variable": "Enabled"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
 									"objectClass": "slamshockwave",
 									"sid": 792352173296243,
 									"parameters": {
@@ -19830,6 +20403,36 @@
 									"sid": 700189971144491
 								}
 							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 600501250028169,
+									"parameters": {
+										"key": 74
+									}
+								},
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 672817678221844
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 389538290774242,
+									"parameters": {
+										"variable": "Health",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 152767565484267
 						}
 					],
 					"sid": 632885261422106
