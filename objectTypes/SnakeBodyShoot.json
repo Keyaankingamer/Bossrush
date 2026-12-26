@@ -6,39 +6,11 @@
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [
 		{
-			"name": "ID",
-			"type": "number",
-			"desc": "",
-			"show": true,
-			"sid": 690789077184558
-		},
-		{
-			"name": "OGX",
-			"type": "number",
-			"desc": "",
-			"show": true,
-			"sid": 846794139463936
-		},
-		{
-			"name": "OGY",
-			"type": "number",
-			"desc": "",
-			"show": true,
-			"sid": 752107494011119
-		},
-		{
-			"name": "OGAngle",
-			"type": "number",
-			"desc": "",
-			"show": true,
-			"sid": 194736445446139
-		},
-		{
-			"name": "Shooting",
+			"name": "Good",
 			"type": "boolean",
 			"desc": "",
 			"show": true,
-			"sid": 313064684876468
+			"sid": 718871613518966
 		}
 	],
 	"behaviorTypes": [
@@ -69,15 +41,27 @@
 			{
 				"frames": [
 					{
-						"width": 110,
-						"height": 96,
+						"width": 108,
+						"height": 92,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
 						"fileType": "image/png",
-						"imageSpriteId": 7748176,
+						"imageSpriteId": 8760378,
+						"collisionPoly": {
+							"points": [
+								0.4423989955538675,
+								0.41764346641872246,
+								0.662661908916268,
+								0.42119130603956145,
+								0.6770113917170302,
+								0.6030173980712891,
+								0.41011290557547,
+								0.6061217323634939
+							]
+						},
 						"useCollisionPoly": true,
 						"duration": 1,
 						"tag": ""

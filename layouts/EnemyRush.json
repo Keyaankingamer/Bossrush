@@ -1822,7 +1822,8 @@
 						"Dashing": false,
 						"DashX": 0,
 						"DashY": 0,
-						"DashCooldown": false
+						"DashCooldown": false,
+						"Poisoned": 0
 					},
 					"behaviors": {
 						"8Direction": {

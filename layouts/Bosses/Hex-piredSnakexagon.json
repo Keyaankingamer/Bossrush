@@ -824,7 +824,7 @@
 					"sid": 252744844201910,
 					"tags": "",
 					"instanceVariables": {
-						"Enabled": false
+						"Enabled": true
 					},
 					"behaviors": {
 						"Sine": {
@@ -865,8 +865,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 885,
-						"y": 315,
+						"x": 1140,
+						"y": -105,
 						"width": 105,
 						"height": 105,
 						"originX": 0.5,
@@ -964,7 +964,7 @@
 					"instanceVariables": {
 						"BossName": "Hex-pired Snakexagon",
 						"Title": "Hex-ecute that Hexagon!",
-						"BossHealth": 5000
+						"BossHealth": 4300
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
@@ -2274,7 +2274,7 @@
 					"type": "SnakeHead",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Chomp",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2370,6 +2370,55 @@
 						}
 					},
 					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": null,
+						"uid": 528,
+						"children": [
+							{
+								"uid": 605,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": false,
+									"v": false,
+									"d": true,
+									"sm": "normal"
+								}
+							}
+						],
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2393,7 +2442,7 @@
 					"type": "SnakeBody",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Normal",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2495,8 +2544,8 @@
 					"world": {
 						"x": 735,
 						"y": 315,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2513,7 +2562,7 @@
 					"type": "SnakeBody",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Normal",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2615,8 +2664,8 @@
 					"world": {
 						"x": 735,
 						"y": 180,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2633,7 +2682,7 @@
 					"type": "SnakeBody",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Normal",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2731,12 +2780,12 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": true,
+					"locked": false,
 					"world": {
 						"x": 885,
 						"y": 180,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2753,7 +2802,7 @@
 					"type": "SnakeBody",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Normal",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2855,8 +2904,8 @@
 					"world": {
 						"x": 1035,
 						"y": 180,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2873,7 +2922,7 @@
 					"type": "SnakeBody",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Normal",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2975,8 +3024,8 @@
 					"world": {
 						"x": 1035,
 						"y": 315,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2993,7 +3042,7 @@
 					"type": "SnakeBody",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Normal",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -3095,8 +3144,8 @@
 					"world": {
 						"x": 1035,
 						"y": 450,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3113,7 +3162,7 @@
 					"type": "SnakeBody",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Normal",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -3215,8 +3264,8 @@
 					"world": {
 						"x": 885,
 						"y": 450,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3233,7 +3282,7 @@
 					"type": "SnakeBody",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Normal",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -3335,8 +3384,8 @@
 					"world": {
 						"x": 735,
 						"y": 450,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -3362,41 +3411,9 @@
 					"sid": 738316434733671,
 					"tags": "",
 					"instanceVariables": {
-						"ID": 1,
-						"OGX": 0,
-						"OGY": 0,
-						"OGAngle": 0,
-						"Shooting": false
+						"Good": false
 					},
 					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "horizontal",
-								"wave": "sine",
-								"period": 0.1,
-								"period-random": 0,
-								"period-offset": 0.1,
-								"period-offset-random": 1,
-								"magnitude": 3,
-								"magnitude-random": 3,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Sine2": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 0.1,
-								"period-random": 0,
-								"period-offset": 0.1,
-								"period-offset-random": 0,
-								"magnitude": 3,
-								"magnitude-random": 3,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
 						"Tween": {
 							"properties": {
 								"enabled": true
@@ -3448,9 +3465,180 @@
 					"world": {
 						"x": 1335,
 						"y": -210,
-						"width": 150,
-						"height": 135,
+						"width": 147.27272727272725,
+						"height": 129.375,
 						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "SnakeChompZone",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 605,
+					"sid": 839243104449554,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 528,
+						"uid": 605,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": false,
+							"v": false,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 885,
+						"y": 315,
+						"width": 300,
+						"height": 300,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ChompZone",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 606,
+					"sid": 875786791351337,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"effects": {
+						"WaterBackground": {
+							"isEnabled": true,
+							"parameters": {
+								"speed": 0.1,
+								"x-speed": 0.3,
+								"y-speed": 0.3,
+								"intensity": 3,
+								"frequency": 4,
+								"angle": 7,
+								"delta": 20,
+								"reflectivity": 400,
+								"emboss": 0.3
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 405,
+						"y": -180,
+						"width": 255,
+						"height": 255,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.4
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Posion",
+					"properties": {
+						"rate": 5,
+						"spray-cone": -360,
+						"type": "one-shot",
+						"object": -1,
+						"initially-visible": true,
+						"live-preview": false,
+						"speed": 200,
+						"size": 10,
+						"opacity": 100,
+						"grow-rate": -20,
+						"x-randomiser": 10,
+						"y-randomiser": 10,
+						"initial-speed-randomiser": 10,
+						"size-randomiser": 10,
+						"grow-rate-randomiser": 10,
+						"acceleration": -150,
+						"gravity": 100,
+						"angle-randomiser": 5,
+						"life-speed-randomiser": 800,
+						"opacity-randomiser": 0,
+						"destroy-mode": "fade-to-invisible",
+						"timeout": 1
+					},
+					"uid": 607,
+					"sid": 725581729642877,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 540,
+						"y": -120,
+						"width": 100,
+						"height": 100,
+						"originX": 0,
 						"originY": 0.5,
 						"color": [
 							1,
@@ -3518,7 +3706,8 @@
 						"Dashing": false,
 						"DashX": 0,
 						"DashY": 0,
-						"DashCooldown": false
+						"DashCooldown": false,
+						"Poisoned": 0
 					},
 					"behaviors": {
 						"8Direction": {

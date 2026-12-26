@@ -6286,7 +6286,10 @@
 									"objectClass": "Player",
 									"sid": 841692072351300,
 									"parameters": [
-										"10"
+										"10",
+										true,
+										"0",
+										true
 									]
 								}
 							],
@@ -7832,7 +7835,10 @@
 							"objectClass": "Player",
 							"sid": 576237471914415,
 							"parameters": [
-								"5"
+								"5",
+								true,
+								"0",
+								true
 							]
 						}
 					],
@@ -7874,7 +7880,10 @@
 							"objectClass": "Player",
 							"sid": 917269419081423,
 							"parameters": [
-								"10"
+								"10",
+								true,
+								"0",
+								true
 							]
 						}
 					],
@@ -7906,7 +7915,10 @@
 							"objectClass": "Player",
 							"sid": 543180346386340,
 							"parameters": [
-								"5"
+								"5",
+								true,
+								"0",
+								true
 							]
 						}
 					],
@@ -7930,7 +7942,10 @@
 							"objectClass": "Player",
 							"sid": 798167071010812,
 							"parameters": [
-								"20"
+								"20",
+								true,
+								"0",
+								true
 							]
 						}
 					],
@@ -7973,7 +7988,10 @@
 							"objectClass": "Player",
 							"sid": 850218532944932,
 							"parameters": [
-								"10"
+								"10",
+								true,
+								"0",
+								true
 							]
 						}
 					],

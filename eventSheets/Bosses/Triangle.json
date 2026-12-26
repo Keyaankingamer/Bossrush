@@ -425,7 +425,10 @@
 									"objectClass": "Player",
 									"sid": 852576452847857,
 									"parameters": [
-										"20"
+										"20",
+										true,
+										"0",
+										true
 									]
 								}
 							],
@@ -3177,7 +3180,10 @@
 					"objectClass": "Player",
 					"sid": 214349124040898,
 					"parameters": [
-						"10"
+						"10",
+						true,
+						"0",
+						true
 					]
 				},
 				{

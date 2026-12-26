@@ -350,6 +350,13 @@
 			"name": "Water",
 			"author": "Viktor Korsun",
 			"bundled": false
+		},
+		{
+			"type": "effect",
+			"id": "waterbg",
+			"name": "Water background",
+			"author": "Viktor Korsun",
+			"bundled": false
 		}
 	],
 	"uniqueId": "91zaidiiq7n",
@@ -360,7 +367,10 @@
 			"SnakeHead",
 			"SnakeBody",
 			"SnakeBodyAfterimage",
-			"SnakeBodyShoot"
+			"SnakeBodyShoot",
+			"SnakeChompZone",
+			"ChompZone",
+			"Posion"
 		],
 		"subfolders": [
 			{
@@ -1195,6 +1205,22 @@
 					"name": "universfield-tv-static-noise-152056.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 652086904789327,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "owowow.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 363181376497705,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bite-of-87-fnaf.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 692935712658033,
 					"file-info": {
 						"purpose": "none"
 					}

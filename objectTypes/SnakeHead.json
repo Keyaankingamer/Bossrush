@@ -101,12 +101,205 @@
 					}
 				],
 				"sid": 517446071748658,
-				"name": "Animation 1",
+				"name": "Normal",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
 				"repeatTo": 0,
-				"speed": 5
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 110,
+						"height": 96,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5543403,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.17057297461562695,
+								0,
+								0.09461811350451572,
+								0,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 109,
+						"height": 101,
+						"originX": 0.5045871559633027,
+						"originY": 0.4752475247524752,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8419617,
+						"collisionPoly": {
+							"points": [
+								1,
+								0.26113866894158605,
+								1,
+								0.18894394946963872,
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 109,
+						"height": 144,
+						"originX": 0.5045871559633027,
+						"originY": 0.3333333333333333,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1886435,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.3066570939785442,
+								1,
+								0.23304257872799938,
+								1,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 109,
+						"height": 123,
+						"originX": 0.5045871559633027,
+						"originY": 0.3902439024390244,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6147275,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.2306911021390259,
+								1,
+								0.17140925932059764,
+								1,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 120,
+						"height": 99,
+						"originX": 0.4583333333333333,
+						"originY": 0.48484848484848486,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8771245,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.1856061167989918,
+								0.6417748917748923,
+								0.11195291814579303,
+								0.4391561252214255,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 125,
+						"height": 96,
+						"originX": 0.44,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4653965,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.17057297461562695,
+								0,
+								0.09461811350451572,
+								0,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 110,
+						"height": 96,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1334494,
+						"collisionPoly": {
+							"points": [
+								0,
+								0.17057297461562695,
+								0,
+								0.09461811350451572,
+								0,
+								1,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 812539607610896,
+				"name": "Chomp",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
 			}
 		],
 		"subfolders": []

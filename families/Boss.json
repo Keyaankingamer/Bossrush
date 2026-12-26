@@ -24,7 +24,6 @@
 		"SinsiterCircle",
 		"Triangle",
 		"SnakeBody",
-		"SnakeHead",
-		"SnakeBodyShoot"
+		"SnakeHead"
 	]
 }

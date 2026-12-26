@@ -60,6 +60,13 @@
 			"desc": "",
 			"show": false,
 			"sid": 985539683724765
+		},
+		{
+			"name": "Poisoned",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 258420058443258
 		}
 	],
 	"behaviorTypes": [

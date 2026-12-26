@@ -95,7 +95,12 @@ after break
 - Squash as many bugs as possible ☑️
 - Add Snake WIP ☑️
 
-12/65/2026 TASKS
+12/26/2026 TASKS
 
-- Finish Snake
+- Finish Snake ☑️
+
+12/27/2026 TASKS
+
 - Add wave system
+- Final playtesting
+- Main Menu

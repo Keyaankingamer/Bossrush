@@ -2553,15 +2553,6 @@
 							}
 						},
 						{
-							"id": "set-angle-of-motion",
-							"objectClass": "SmallSphere",
-							"sid": 955902747350432,
-							"behaviorType": "Bullet",
-							"parameters": {
-								"angle": "GunAngle.Angle"
-							}
-						},
-						{
 							"id": "set-boolean-instvar",
 							"objectClass": "Feedbacker",
 							"sid": 308876671656906,
@@ -2587,6 +2578,15 @@
 								}
 							],
 							"actions": [
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "SmallSphere",
+									"sid": 637059083443875,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "GunAngle.Angle"
+									}
+								},
 								{
 									"id": "play",
 									"objectClass": "Audio",
@@ -2717,6 +2717,31 @@
 								}
 							],
 							"sid": 119338028607684
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Feedbacker",
+									"sid": 111037421659958,
+									"parameters": {
+										"instance-variable": "Other"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "SmallSphere",
+									"sid": 525390296106341,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "GunOther.Angle"
+									}
+								}
+							],
+							"sid": 997353317698811
 						},
 						{
 							"eventType": "block",
@@ -3538,7 +3563,10 @@
 					"objectClass": "Player",
 					"sid": 498484855495727,
 					"parameters": [
-						"10"
+						"10",
+						true,
+						"0",
+						true
 					]
 				}
 			],
