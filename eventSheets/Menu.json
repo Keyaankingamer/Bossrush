@@ -41,6 +41,99 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 824810860669615
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "Trans",
+					"sid": 276370174859115,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "ChatLog",
+					"sid": 268548695544526,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 948009838233421
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 415440999264427,
+					"parameters": {
+						"variable": "MusicOn"
+					}
+				},
+				{
+					"id": "is-tag-playing",
+					"objectClass": "Audio",
+					"sid": 564017905285676,
+					"parameters": {
+						"tag": "\"MenuMusic\""
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 767972424742984,
+					"parameters": {
+						"audio-file": {
+							"path": "Menu"
+						},
+						"loop": "looping",
+						"volume": "-10",
+						"stereo-pan": "0",
+						"tag-optional": "\"MenuMusic\""
+					}
+				}
+			],
+			"sid": 949761204762029
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 600550102505311,
+					"parameters": {
+						"variable": "MusicOn"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 526297078659587,
+					"parameters": {
+						"tag": "\"MenuMusic\""
+					}
+				}
+			],
+			"sid": 871175712166699
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "on-start-of-layout",
 					"objectClass": "System",
 					"sid": 237121791813975
@@ -361,6 +454,15 @@
 					}
 				},
 				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 540691604799343,
+					"parameters": {
+						"seconds": "0.30",
+						"use-timescale": true
+					}
+				},
+				{
 					"id": "tween-one-property",
 					"objectClass": "Trans",
 					"sid": 778142275464349,
@@ -404,8 +506,7 @@
 							}
 						}
 					],
-					"sid": 280415354497761,
-					"disabled": true
+					"sid": 280415354497761
 				},
 				{
 					"eventType": "block",
@@ -1021,9 +1122,9 @@
 						{
 							"id": "wait",
 							"objectClass": "System",
-							"sid": 299370175705893,
+							"sid": 971546854785146,
 							"parameters": {
-								"seconds": "0.30",
+								"seconds": "1",
 								"use-timescale": true
 							}
 						},
@@ -1065,6 +1166,17 @@
 								"volume": "0",
 								"stereo-pan": "0",
 								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "fade-volume",
+							"objectClass": "Audio",
+							"sid": 103166470003509,
+							"parameters": {
+								"tag": "\"MenuMusic\"",
+								"db": "-100",
+								"duration": "1",
+								"ending": "stop"
 							}
 						},
 						{

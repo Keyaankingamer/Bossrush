@@ -46,11 +46,6 @@
 			"sid": 168980171805569
 		},
 		{
-			"behaviorId": "salmanshh_pushoutsolid",
-			"name": "PushOutAndSlide",
-			"sid": 260667895256019
-		},
-		{
 			"behaviorId": "MoveTo",
 			"name": "MoveTo",
 			"sid": 359436150005042

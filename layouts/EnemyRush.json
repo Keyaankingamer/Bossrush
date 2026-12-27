@@ -1307,19 +1307,6 @@
 								"use-instance-tags": true,
 								"tags": ""
 							}
-						},
-						"PushOutAndSlide": {
-							"properties": {
-								"resolutionMode": "minimum_push",
-								"resolveOnTick": true,
-								"enableSliding": true,
-								"slideFriction": 0,
-								"skinWidth": 0.5,
-								"obstacles": "solids",
-								"movementStyle": "top_down",
-								"jumpthruSource": "none",
-								"enabled": true
-							}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -2387,7 +2374,13 @@
 					"sid": 398705997511350,
 					"tags": "",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2422,7 +2415,13 @@
 					"sid": 448233166649610,
 					"tags": "",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -3087,6 +3086,41 @@
 			"scaleRate": 0,
 			"forceOwnTexture": false,
 			"renderingMode": "2d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "Pause",
+			"overriden": 1,
+			"subLayers": [],
+			"instances": [],
+			"sid": 439035125425087,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0,
+				0,
+				0,
+				1
+			],
+			"isTransparent": true,
+			"sampling": "auto",
+			"parallaxX": 0,
+			"parallaxY": 0,
+			"scaleRate": 0,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
 			"drawOrder": "z-order",
 			"useRenderCells": false,
 			"blendMode": "normal",

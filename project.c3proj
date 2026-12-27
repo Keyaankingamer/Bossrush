@@ -1,7 +1,7 @@
 {
 	"projectFormatVersion": 1,
 	"savedWithRelease": 51502,
-	"name": "Multiplayer Bossrush Shooter",
+	"name": "Hard Angles",
 	"runtime": "c3",
 	"useWorker": "auto",
 	"bundleAddons": true,
@@ -33,15 +33,6 @@
 			"name": "Keyboard",
 			"author": "Scirra",
 			"bundled": false
-		},
-		{
-			"type": "plugin",
-			"id": "Lifeasdev_MultiplayerPlugin",
-			"name": "MultiplayerPlus",
-			"author": "Scirra",
-			"bundled": true,
-			"version": "1.0.0.0",
-			"sdkVersion": 2
 		},
 		{
 			"type": "plugin",
@@ -215,15 +206,6 @@
 		},
 		{
 			"type": "behavior",
-			"id": "salmanshh_pushoutsolid",
-			"name": "Push-Out and Slide",
-			"author": "SalmanShh",
-			"bundled": true,
-			"version": "1.2.0.0",
-			"sdkVersion": 2
-		},
-		{
-			"type": "behavior",
 			"id": "scrollto",
 			"name": "Scroll To",
 			"author": "Scirra",
@@ -382,8 +364,9 @@
 			"LiquidSpot",
 			"ShapeShifterVisual",
 			"BSS",
-			"Keybinds",
-			"TItleSlash"
+			"Tooltip",
+			"TItleSlash",
+			"TitleImage"
 		],
 		"subfolders": [
 			{
@@ -423,7 +406,6 @@
 					"TextInput",
 					"Username",
 					"Vignette",
-					"MultiplayerPlus",
 					"Goal",
 					"Spawn",
 					"OrbExplode",
@@ -636,7 +618,8 @@
 			"Players",
 			"Boss",
 			"IntermissionItemOther",
-			"Enemies"
+			"Enemies",
+			"MenuButtons"
 		],
 		"subfolders": []
 	},
@@ -1506,6 +1489,14 @@
 					"file-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "Menu.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 591714388211411,
+					"file-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
@@ -1627,13 +1618,13 @@
 		"subfolders": []
 	},
 	"properties": {
-		"description": "",
-		"version": "1.0.0.0",
-		"autoIncrementVersion": false,
-		"author": "",
-		"authorEmail": "",
-		"authorWebsite": "",
-		"appId": "",
+		"description": "Hard Angles is a top-down roguelike shooter with six unique bosses, an enemy rush, and two-player co-op. ",
+		"version": "1.1.0.2",
+		"autoIncrementVersion": true,
+		"author": "Keyaan",
+		"authorEmail": "keyaangame@gmail.com",
+		"authorWebsite": "keyaan.carrd.co",
+		"appId": "com.keyaan.hardangles",
 		"androidAppCategory": "game",
 		"saveLLMContextFile": true,
 		"pixelRounding": true,
@@ -1674,7 +1665,7 @@
 		"zNear": 1,
 		"zFar": 5000,
 		"maxSpriteSheetSize": 2048,
-		"loaderStyle": "progress",
+		"loaderStyle": "progress-logo",
 		"preloadSounds": true,
 		"uidAllocationMode": "increment",
 		"collisionsMode": "2d",
@@ -1686,5 +1677,5 @@
 	},
 	"viewportWidth": 1519,
 	"viewportHeight": 854,
-	"firstLayout": "Login"
+	"firstLayout": "Main Menu"
 }

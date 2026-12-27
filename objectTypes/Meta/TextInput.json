@@ -18,6 +18,11 @@
 			"behaviorId": "lgshake",
 			"name": "lg_Shake",
 			"sid": 999825032780745
+		},
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 615562595666349
 		}
 	]
 }

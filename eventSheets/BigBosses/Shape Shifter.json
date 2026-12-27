@@ -2933,15 +2933,6 @@
 								{
 									"type": "comment",
 									"text": "Orb Spawning"
-								},
-								{
-									"id": "SetEnabled",
-									"objectClass": "ShapeShifter",
-									"sid": 857151057505638,
-									"behaviorType": "PushOutAndSlide",
-									"parameters": {
-										"enabled": false
-									}
 								}
 							],
 							"sid": 289853982028825,
@@ -3082,15 +3073,6 @@
 									"text": "Jump"
 								},
 								{
-									"id": "SetEnabled",
-									"objectClass": "ShapeShifter",
-									"sid": 292854867236935,
-									"behaviorType": "PushOutAndSlide",
-									"parameters": {
-										"enabled": true
-									}
-								},
-								{
 									"id": "wait",
 									"objectClass": "System",
 									"sid": 687760993640114,
@@ -3198,15 +3180,6 @@
 									"parameters": {
 										"seconds": "1",
 										"use-timescale": true
-									}
-								},
-								{
-									"id": "SetEnabled",
-									"objectClass": "ShapeShifter",
-									"sid": 651258369993946,
-									"behaviorType": "PushOutAndSlide",
-									"parameters": {
-										"enabled": false
 									}
 								}
 							],
@@ -3507,15 +3480,6 @@
 								{
 									"type": "comment",
 									"text": "Shift"
-								},
-								{
-									"id": "SetEnabled",
-									"objectClass": "ShapeShifter",
-									"sid": 814950292458633,
-									"behaviorType": "PushOutAndSlide",
-									"parameters": {
-										"enabled": false
-									}
 								}
 							],
 							"sid": 575185550895175,
@@ -4217,15 +4181,6 @@
 							"behaviorType": "Bullet",
 							"parameters": {
 								"state": "disabled"
-							}
-						},
-						{
-							"id": "SetEnabled",
-							"objectClass": "ShapeShifter",
-							"sid": 801260721258664,
-							"behaviorType": "PushOutAndSlide",
-							"parameters": {
-								"enabled": true
 							}
 						},
 						{
@@ -5422,15 +5377,6 @@
 							"sid": 365994156468270,
 							"parameters": {
 								"frame-number": "0"
-							}
-						},
-						{
-							"id": "SetEnabled",
-							"objectClass": "ShapeShifter",
-							"sid": 974637708291110,
-							"behaviorType": "PushOutAndSlide",
-							"parameters": {
-								"enabled": true
 							}
 						},
 						{
@@ -6722,15 +6668,6 @@
 							"sid": 491422341266606,
 							"parameters": {
 								"frame-number": "2"
-							}
-						},
-						{
-							"id": "SetEnabled",
-							"objectClass": "ShapeShifter",
-							"sid": 302174088974559,
-							"behaviorType": "PushOutAndSlide",
-							"parameters": {
-								"enabled": false
 							}
 						},
 						{

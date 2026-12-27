@@ -1712,15 +1712,6 @@
 							}
 						},
 						{
-							"id": "SetEnabled",
-							"objectClass": "SinsiterCircle",
-							"sid": 825392708633084,
-							"behaviorType": "PushOutAndSlide",
-							"parameters": {
-								"enabled": false
-							}
-						},
-						{
 							"id": "set-enabled",
 							"objectClass": "SinsiterCircle",
 							"sid": 195507528562343,

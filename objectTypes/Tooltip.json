@@ -1,5 +1,5 @@
 {
-	"name": "Keybinds",
+	"name": "Tooltip",
 	"plugin-id": "Text",
 	"sid": 693377654923539,
 	"isGlobal": false,
@@ -13,6 +13,12 @@
 			"sid": 600519443019509
 		}
 	],
-	"behaviorTypes": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 863199473804585
+		}
+	],
 	"effectTypes": []
 }

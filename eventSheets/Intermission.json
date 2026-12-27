@@ -1000,6 +1000,50 @@
 						},
 						{
 							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 614743170975212,
+									"parameters": {
+										"variable": "Boss",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 270993626778104,
+									"parameters": {
+										"seconds": "Interval+(Interval*3)",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "Tooltip",
+									"sid": 539076112405942,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "1",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 791256137306532
+						},
+						{
+							"eventType": "block",
 							"conditions": [],
 							"actions": [
 								{
@@ -1592,6 +1636,14 @@
 							"id": "set-opacity",
 							"objectClass": "NextUpBG",
 							"sid": 751749412196075,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "Tooltip",
+							"sid": 895753948408125,
 							"parameters": {
 								"opacity": "0"
 							}

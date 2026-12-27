@@ -1276,19 +1276,6 @@
 								"live-preview": false
 							}
 						},
-						"PushOutAndSlide": {
-							"properties": {
-								"resolutionMode": "swept",
-								"resolveOnTick": true,
-								"enableSliding": false,
-								"slideFriction": 0,
-								"skinWidth": 0.5,
-								"obstacles": "solids",
-								"movementStyle": "top_down",
-								"jumpthruSource": "none",
-								"enabled": true
-							}
-						},
 						"MoveTo": {
 							"properties": {
 								"max-speed": 1000,
@@ -1518,7 +1505,7 @@
 					"locked": false,
 					"world": {
 						"x": 885,
-						"y": 1080,
+						"y": 1065,
 						"width": 1888,
 						"height": 224,
 						"originX": 0.5,
@@ -2510,7 +2497,13 @@
 					"sid": 244989697751567,
 					"tags": "",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -2545,7 +2538,13 @@
 					"sid": 570072904080529,
 					"tags": "",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
 					"showing": true,
 					"locked": false,
 					"world": {
@@ -3168,6 +3167,41 @@
 			"scaleRate": 0,
 			"forceOwnTexture": false,
 			"renderingMode": "2d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "Pause",
+			"overriden": 1,
+			"subLayers": [],
+			"instances": [],
+			"sid": 743129963190461,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0,
+				0,
+				0,
+				1
+			],
+			"isTransparent": true,
+			"sampling": "auto",
+			"parallaxX": 0,
+			"parallaxY": 0,
+			"scaleRate": 0,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
 			"drawOrder": "z-order",
 			"useRenderCells": false,
 			"blendMode": "normal",

@@ -85,6 +85,33 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 214725372151357,
+					"parameters": {
+						"first-value": "LayoutName",
+						"comparison": 0,
+						"second-value": "\"Login\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 109331934758153,
+					"parameters": {
+						"variable": "Multiplayer",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 915916485830072
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "is-number-nan",
 					"objectClass": "System",
 					"sid": 200661013846239,
@@ -894,75 +921,94 @@
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "is-in-room",
-									"objectClass": "Multiplayer",
-									"sid": 187189658970390
-								}
-							],
-							"actions": [
-								{
-									"id": "set-enabled",
+									"id": "compare-text",
 									"objectClass": "Join",
-									"sid": 662343269094125,
+									"sid": 793581397021861,
 									"parameters": {
-										"mode": "enabled"
-									}
+										"text-to-compare": "\"Back\"",
+										"case-sensitivity": "ignore-case"
+									},
+									"isInverted": true
 								}
 							],
-							"sid": 300462640325894,
+							"actions": [],
+							"sid": 843409472829702,
 							"children": [
 								{
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "trigger-once-while-true",
-											"objectClass": "System",
-											"sid": 841504299421174
+											"id": "is-in-room",
+											"objectClass": "Multiplayer",
+											"sid": 461400662950452
+										}
+									],
+									"actions": [
+										{
+											"id": "set-enabled",
+											"objectClass": "Join",
+											"sid": 279276957103268,
+											"parameters": {
+												"mode": "enabled"
+											}
+										}
+									],
+									"sid": 795036306249489,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 298484762425332
+												}
+											],
+											"actions": [
+												{
+													"id": "set-text",
+													"objectClass": "Join",
+													"sid": 666212155820884,
+													"parameters": {
+														"text": "\"Ready\"\n"
+													}
+												}
+											],
+											"sid": 225401843186117
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-in-room",
+											"objectClass": "Multiplayer",
+											"sid": 139265207821534,
+											"isInverted": true
 										}
 									],
 									"actions": [
 										{
 											"id": "set-text",
 											"objectClass": "Join",
-											"sid": 426547271016363,
+											"sid": 471029384816395,
 											"parameters": {
-												"text": "\"Ready\"\n"
+												"text": "\"Join\"\n"
+											}
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "Join",
+											"sid": 751264917835408,
+											"parameters": {
+												"mode": "disabled"
 											}
 										}
 									],
-									"sid": 788454776093653
+									"sid": 404461668222127
 								}
 							]
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "is-in-room",
-									"objectClass": "Multiplayer",
-									"sid": 900687641797377,
-									"isInverted": true
-								}
-							],
-							"actions": [
-								{
-									"id": "set-text",
-									"objectClass": "Join",
-									"sid": 422935533882763,
-									"parameters": {
-										"text": "\"Join\"\n"
-									}
-								},
-								{
-									"id": "set-enabled",
-									"objectClass": "Join",
-									"sid": 876111845379894,
-									"parameters": {
-										"mode": "disabled"
-									}
-								}
-							],
-							"sid": 508296499287370
 						}
 					]
 				},
@@ -1019,25 +1065,45 @@
 							"parameters": {
 								"mode": "disabled"
 							}
-						},
-						{
-							"id": "set-text",
-							"objectClass": "Join",
-							"sid": 945220226029773,
-							"parameters": {
-								"text": "\"Join\"\n"
-							}
-						},
-						{
-							"id": "set-enabled",
-							"objectClass": "Join",
-							"sid": 381426700120693,
-							"parameters": {
-								"mode": "enabled"
-							}
 						}
 					],
-					"sid": 189743713050767
+					"sid": 189743713050767,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-text",
+									"objectClass": "Join",
+									"sid": 616612722746147,
+									"parameters": {
+										"text-to-compare": "\"Back\"",
+										"case-sensitivity": "ignore-case"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "Join",
+									"sid": 767672540989737,
+									"parameters": {
+										"text": "\"Join\"\n"
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "Join",
+									"sid": 242901906367904,
+									"parameters": {
+										"mode": "enabled"
+									}
+								}
+							],
+							"sid": 147893031872004
+						}
+					]
 				},
 				{
 					"eventType": "block",
@@ -2010,6 +2076,17 @@
 									}
 								},
 								{
+									"id": "fade-volume",
+									"objectClass": "Audio",
+									"sid": 268320965698961,
+									"parameters": {
+										"tag": "\"MenuMusic\"",
+										"db": "-100",
+										"duration": "1",
+										"ending": "stop"
+									}
+								},
+								{
 									"id": "wait",
 									"objectClass": "System",
 									"sid": 103934866210359,
@@ -2073,6 +2150,17 @@
 										"loop": "no",
 										"ping-pong": "no",
 										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "fade-volume",
+									"objectClass": "Audio",
+									"sid": 960325362848903,
+									"parameters": {
+										"tag": "\"MenuMusic\"",
+										"db": "-100",
+										"duration": "1",
+										"ending": "stop"
 									}
 								},
 								{
@@ -3170,6 +3258,226 @@
 				}
 			],
 			"sid": 442687243048060
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-clicked",
+					"objectClass": "Join",
+					"sid": 159139238210649
+				},
+				{
+					"id": "compare-text",
+					"objectClass": "Join",
+					"sid": 657538210481799,
+					"parameters": {
+						"text-to-compare": "\"Back\"",
+						"case-sensitivity": "ignore-case"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "tween-one-property",
+					"objectClass": "Trans",
+					"sid": 923290849431097,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "100",
+						"time": "0.30",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "MenuButtons",
+					"sid": 716667649069777,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetX",
+						"end-value": "-908",
+						"time": "0.30",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "TextInput",
+					"sid": 227591457273334,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetX",
+						"end-value": "-908",
+						"time": "0.30",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "ChatLog",
+					"sid": 553089902951155,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetX",
+						"end-value": "-908",
+						"time": "0.30",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 303487304462616,
+					"parameters": {
+						"seconds": "1",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 257424320199361,
+					"parameters": {
+						"layout": "Main Menu"
+					}
+				}
+			],
+			"sid": 346797689609164
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 808269340207092
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "MenuButtons",
+					"sid": 809073830640305,
+					"parameters": {
+						"x": "-908"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "TextInput",
+					"sid": 506054718982783,
+					"parameters": {
+						"x": "-908"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "ChatLog",
+					"sid": 396004386911785,
+					"parameters": {
+						"x": "-908"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "Trans",
+					"sid": 464234935543260,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "Trans",
+					"sid": 563275944993758,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "0",
+						"time": "0.30",
+						"ease": "default",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "MenuButtons",
+					"sid": 874944842914128,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetX",
+						"end-value": "37",
+						"time": "1",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "TextInput",
+					"sid": 719254901360063,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetX",
+						"end-value": "37",
+						"time": "1",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "ChatLog",
+					"sid": 978577972960880,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetX",
+						"end-value": "37",
+						"time": "1",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 167697738888199
 		}
 	],
 	"sid": 289972680964399
