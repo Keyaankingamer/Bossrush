@@ -1206,6 +1206,85 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "SnakeBomb",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "SpikeRetract",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 646,
+					"sid": 594913852489020,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						},
+						"Bullet": {
+							"properties": {
+								"speed": 700,
+								"acceleration": 0,
+								"gravity": 0,
+								"bounce-off-solids": true,
+								"set-angle": true,
+								"step": false,
+								"enabled": true
+							}
+						},
+						"DestroyOutside": {
+							"properties": {
+								"region": "layout"
+							}
+						}
+					},
+					"effects": {
+						"Gradient": {
+							"isEnabled": true,
+							"parameters": {
+								"colorStart": [
+									0.8117647058823529,
+									0.30196078431372547,
+									1,
+									1
+								],
+								"opacityStart": 1,
+								"colorEnd": [
+									0.2980392156862745,
+									0,
+									1,
+									1
+								],
+								"opacityEnd": 1,
+								"angle": 90,
+								"smoothness": 0.5
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 650,
+						"y": -410,
+						"width": 119,
+						"height": 147,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
 			"sid": 415261218046483,

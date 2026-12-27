@@ -245,6 +245,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "alphaclamp2",
+			"name": "Alpha clamp",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "blurhorizontal",
 			"name": "Blur horizontal",
 			"author": "Scirra",
@@ -363,15 +370,11 @@
 	"objectTypes": {
 		"items": [
 			"DEBUG",
-			"Menu",
-			"SnakeHead",
-			"SnakeBody",
-			"SnakeBodyAfterimage",
-			"SnakeBodyShoot",
-			"SnakeChompZone",
-			"ChompZone",
-			"Posion",
-			"WAVE"
+			"ShapeShifterLiqiud",
+			"ShapeShifter",
+			"LiquidSpot",
+			"ShapeShifterVisual",
+			"BSS"
 		],
 		"subfolders": [
 			{
@@ -423,7 +426,8 @@
 					"BrickBreak",
 					"Cancel",
 					"LocalStorage",
-					"BG2"
+					"BG2",
+					"WAVE"
 				],
 				"subfolders": [],
 				"name": "Meta"
@@ -478,7 +482,8 @@
 					{
 						"items": [
 							"Shadow",
-							"TesterTesticle"
+							"TesterTesticle",
+							"TTFake"
 						],
 						"subfolders": [],
 						"name": "Square"
@@ -547,6 +552,20 @@
 						],
 						"subfolders": [],
 						"name": "Enemy Rush"
+					},
+					{
+						"items": [
+							"ChompZone",
+							"Posion",
+							"SnakeBody",
+							"SnakeBodyAfterimage",
+							"SnakeBodyShoot",
+							"SnakeChompZone",
+							"SnakeHead",
+							"SnakeBomb"
+						],
+						"subfolders": [],
+						"name": "Snake"
 					}
 				],
 				"name": "Bosses"
@@ -590,6 +609,13 @@
 				],
 				"subfolders": [],
 				"name": "Jam"
+			},
+			{
+				"items": [
+					"Menu"
+				],
+				"subfolders": [],
+				"name": "Menu"
 			}
 		]
 	},
@@ -1246,6 +1272,14 @@
 					"name": "snd_hurt1.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 332227771114197,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Shift.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 807503688870370,
 					"file-info": {
 						"purpose": "none"
 					}

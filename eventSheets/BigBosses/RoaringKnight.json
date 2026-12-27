@@ -8129,9 +8129,9 @@
 						{
 							"customAction": "Hurt",
 							"objectClass": "Player",
-							"sid": 917269419081423,
+							"sid": 841724446579096,
 							"parameters": [
-								"10",
+								"5",
 								true,
 								"0",
 								true
@@ -8191,9 +8191,9 @@
 						{
 							"customAction": "Hurt",
 							"objectClass": "Player",
-							"sid": 798167071010812,
+							"sid": 434482032800028,
 							"parameters": [
-								"20",
+								"10",
 								true,
 								"0",
 								true
@@ -8237,9 +8237,9 @@
 						{
 							"customAction": "Hurt",
 							"objectClass": "Player",
-							"sid": 850218532944932,
+							"sid": 932955086231936,
 							"parameters": [
-								"10",
+								"8",
 								true,
 								"0",
 								true

@@ -1028,10 +1028,8 @@
 								"live-preview": false
 							}
 						},
-						"DestroyOutside": {
-							"properties": {
-								"region": "layout"
-							}
+						"Timer": {
+							"properties": {}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -2284,7 +2282,6 @@
 					"tags": "",
 					"instanceVariables": {
 						"Attack": 0,
-						"Dir": 0,
 						"TargetX": 0,
 						"TargetY": 0,
 						"Target": 0
@@ -3556,7 +3553,9 @@
 					"uid": 606,
 					"sid": 875786791351337,
 					"tags": "",
-					"instanceVariables": {},
+					"instanceVariables": {
+						"Timer": 5
+					},
 					"behaviors": {
 						"Tween": {
 							"properties": {

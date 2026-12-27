@@ -1080,10 +1080,8 @@
 								"live-preview": false
 							}
 						},
-						"DestroyOutside": {
-							"properties": {
-								"region": "layout"
-							}
+						"Timer": {
+							"properties": {}
 						}
 					},
 					"materialSurfaceType": "smooth",

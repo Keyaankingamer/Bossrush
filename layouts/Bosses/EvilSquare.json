@@ -64,34 +64,6 @@
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
-						"Sine": {
-							"properties": {
-								"movement": "horizontal",
-								"wave": "sine",
-								"period": 0.1,
-								"period-random": 0,
-								"period-offset": 0.1,
-								"period-offset-random": 1,
-								"magnitude": 3,
-								"magnitude-random": 3,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
-						"Sine2": {
-							"properties": {
-								"movement": "vertical",
-								"wave": "sine",
-								"period": 0.1,
-								"period-random": 0,
-								"period-offset": 0.1,
-								"period-offset-random": 0,
-								"magnitude": 3,
-								"magnitude-random": 3,
-								"enabled": false,
-								"live-preview": false
-							}
-						},
 						"Tween": {
 							"properties": {
 								"enabled": true
@@ -1222,10 +1194,8 @@
 								"live-preview": true
 							}
 						},
-						"DestroyOutside": {
-							"properties": {
-								"region": "layout"
-							}
+						"Timer": {
+							"properties": {}
 						}
 					},
 					"materialSurfaceType": "smooth",

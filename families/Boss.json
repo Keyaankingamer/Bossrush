@@ -19,12 +19,12 @@
 	"members": [
 		"TesterTesticle",
 		"BossHitbox",
-		"Shadow",
 		"TesterTesticleFake",
 		"SinsiterCircle",
 		"Triangle",
 		"SnakeBody",
 		"SnakeHead",
-		"RoaringKnight"
+		"RoaringKnight",
+		"ShapeShifter"
 	]
 }

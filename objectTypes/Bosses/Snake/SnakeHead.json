@@ -13,13 +13,6 @@
 			"sid": 999895269738449
 		},
 		{
-			"name": "Dir",
-			"type": "number",
-			"desc": "",
-			"show": true,
-			"sid": 554829473071979
-		},
-		{
 			"name": "TargetX",
 			"type": "number",
 			"desc": "",

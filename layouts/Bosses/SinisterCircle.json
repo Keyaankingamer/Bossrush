@@ -1028,10 +1028,8 @@
 								"live-preview": false
 							}
 						},
-						"DestroyOutside": {
-							"properties": {
-								"region": "layout"
-							}
+						"Timer": {
+							"properties": {}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -1668,7 +1666,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": 825,
 						"y": -120,

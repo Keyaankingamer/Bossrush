@@ -104,10 +104,9 @@ after break
 - Add wave system ☑️
 - Give Roaring Knight actual death ☑️
 - Save/load for bests ☑️
-- Playtesting
-- Main Menu
-- Add shape-shifter
+- Add shape-shifter ☑️
 - if < 10pm Add intermission keybind tooltips
 - if < 10pm add youtube intermission item ideas
+- Main Menu ☑️
 - Final Playtesting
 - Final bugfixes and tweaks

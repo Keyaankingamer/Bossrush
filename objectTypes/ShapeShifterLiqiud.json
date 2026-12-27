@@ -1,0 +1,101 @@
+{
+	"name": "ShapeShifterLiqiud",
+	"plugin-id": "Sprite",
+	"sid": 338917547449442,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "ID",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 858293995262451
+		},
+		{
+			"name": "Placed",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 254426443547244
+		},
+		{
+			"name": "TryX",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 747347445671339
+		},
+		{
+			"name": "TryY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 424903400360957
+		},
+		{
+			"name": "TriedThisTick",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 236721233122872
+		},
+		{
+			"name": "SpotCleared",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 635776214124608
+		},
+		{
+			"name": "Iwillhavethisforamoment",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 997374308627971
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 731944804516769
+		},
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 483330037887417
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 50,
+						"height": 50,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8013121,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 838166783482332,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

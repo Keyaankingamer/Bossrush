@@ -2,8 +2,7053 @@
 	"name": "Shape Shifter",
 	"events": [
 		{
+			"eventType": "variable",
+			"name": "ShapeshifterColorR",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 409674852970468
+		},
+		{
+			"eventType": "variable",
+			"name": "ShapeshifterColorG",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 103460554899888
+		},
+		{
+			"eventType": "variable",
+			"name": "ShapeshifterColorB",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 976047127456761
+		},
+		{
 			"eventType": "include",
 			"includeSheet": "Main"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-visible",
+					"objectClass": "ShapeShifter",
+					"sid": 288903607603907
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "TTFake",
+					"sid": 298071566143110,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Shadow",
+					"sid": 895483750226645,
+					"parameters": {
+						"visibility": "visible"
+					}
+				}
+			],
+			"sid": 315202964647852
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-visible",
+					"objectClass": "ShapeShifter",
+					"sid": 213450120941517,
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "TTFake",
+					"sid": 408001237628638,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Shadow",
+					"sid": 812160457230009,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 191058372946880
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Player",
+					"sid": 140650871953073,
+					"parameters": {
+						"object": "ShapeShifter"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "Player",
+					"sid": 584507924154788,
+					"parameters": [
+						"15",
+						true,
+						"0",
+						true
+					]
+				}
+			],
+			"sid": 450102727416464
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "TriBullet",
+					"sid": 231523382394837
+				}
+			],
+			"actions": [
+				{
+					"id": "start-timer",
+					"objectClass": "TriBullet",
+					"sid": 165525555242833,
+					"behaviorType": "Timer",
+					"parameters": {
+						"duration": "10",
+						"type": "once",
+						"tag": "\"Destroy\""
+					}
+				}
+			],
+			"sid": 346614267995529
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-timer",
+					"objectClass": "TriBullet",
+					"sid": 551423090075953,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"Destroy\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "tween-one-property",
+					"objectClass": "TriBullet",
+					"sid": 933248872369376,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetHeight",
+						"end-value": "0",
+						"time": "0.10",
+						"ease": "default",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 837353245421636
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "TriBullet",
+					"sid": 216806685387169,
+					"parameters": {
+						"object": "Solid"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 910084770145587,
+					"parameters": {
+						"audio-file": {
+							"path": "snd_parry_fast_nodelay"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"TB\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 575841107016219,
+					"parameters": {
+						"tag": "\"TB\"",
+						"playback-rate": "1.3"
+					}
+				}
+			],
+			"sid": 905869415651563
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "TriBullet",
+					"sid": 799283229703632,
+					"parameters": {
+						"object": "Player"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "Player",
+					"sid": 907735649509209,
+					"parameters": [
+						"10",
+						true,
+						"0",
+						true
+					]
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "TriBullet",
+					"sid": 583615463329095,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetHeight",
+						"end-value": "0",
+						"time": "0.10",
+						"ease": "default",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 307979804697571,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "ShapeShifterLiqiud",
+					"sid": 898499349155315
+				}
+			],
+			"actions": [
+				{
+					"id": "set-enabled",
+					"objectClass": "ShapeShifterLiqiud",
+					"sid": 749174390181737,
+					"behaviorType": "Platform",
+					"parameters": {
+						"state": "disabled"
+					}
+				}
+			],
+			"sid": 851675832499409
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "ShapeShifter",
+					"sid": 843440055448650
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "ShapeShifterLiqiud",
+					"sid": 732829710525238,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "ShapeShifter",
+					"sid": 105365468632110,
+					"behaviorType": "Rotate",
+					"parameters": {
+						"state": "disabled"
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "ShapeShifter",
+					"sid": 132497989465065,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"state": "disabled"
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "Shadow",
+					"sid": 241693128896854,
+					"parameters": {
+						"width": "0",
+						"height": "0"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "ShapeShifter",
+					"sid": 791764794027446,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "ShapeShifterVisual",
+					"sid": 275169006476435,
+					"parameters": {
+						"frame-number": "ShapeShifter.AnimationFrame"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "ShapeShifter",
+					"sid": 738337675984046,
+					"parameters": {
+						"opacity": "0"
+					}
+				}
+			],
+			"sid": 855151024602777
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "ShapeShifter",
+					"sid": 316660479576182,
+					"parameters": {
+						"instance-variable": "Shape",
+						"comparison": 4,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "ShapeShifter",
+					"sid": 656446477498540,
+					"parameters": {
+						"instance-variable": "Shape",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 784466095100775
+		},
+		{
+			"eventType": "block",
+			"conditions": [],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "Targets"
+				}
+			],
+			"sid": 247401151828959,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ShapeShifter",
+							"sid": 425800111773459,
+							"parameters": {
+								"instance-variable": "Target",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 131167510907358,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 926395190269504
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 962039936597789,
+									"parameters": {
+										"instance-variable": "TargetX",
+										"value": "Player.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 675106271811443,
+									"parameters": {
+										"instance-variable": "TargetY",
+										"value": "Player.Y"
+									}
+								}
+							],
+							"sid": 721977212599458
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 368554826749900,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 806520671611010,
+									"parameters": {
+										"instance-variable": "TargetX",
+										"value": "MultiplayerPlayer.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 326750373282453,
+									"parameters": {
+										"instance-variable": "TargetY",
+										"value": "MultiplayerPlayer.Y"
+									}
+								}
+							],
+							"sid": 597010605582283
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ShapeShifter",
+							"sid": 351836111541516,
+							"parameters": {
+								"instance-variable": "Target",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 605286904933509,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 813048848709610
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 288417044607814,
+									"parameters": {
+										"instance-variable": "TargetX",
+										"value": "MultiplayerPlayer.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 439347310271722,
+									"parameters": {
+										"instance-variable": "TargetY",
+										"value": "MultiplayerPlayer.Y"
+									}
+								}
+							],
+							"sid": 697212143818623
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-host",
+									"objectClass": "Multiplayer",
+									"sid": 733727828338600,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 339988124111437,
+									"parameters": {
+										"instance-variable": "TargetX",
+										"value": "Player.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 704977768155907,
+									"parameters": {
+										"instance-variable": "TargetY",
+										"value": "Player.Y"
+									}
+								}
+							],
+							"sid": 185425790208032
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-peer-count",
+					"objectClass": "Multiplayer",
+					"sid": 587456288689317,
+					"disabled": true,
+					"parameters": {
+						"comparison": 5,
+						"count": "2"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 595235091077522,
+					"parameters": {
+						"variable": "Connecting"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 187861506723477,
+					"parameters": {
+						"variable": "BossHealth",
+						"comparison": 4,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 196037640968215,
+					"parameters": {
+						"variable": "TaskActivated"
+					}
+				},
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "ShapeShifter",
+					"sid": 251465767209495,
+					"parameters": {
+						"instance-variable": "Constructed"
+					}
+				},
+				{
+					"id": "is-playing",
+					"objectClass": "ShapeShifterLiqiud",
+					"sid": 656000073759653,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"M\""
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 218744081820070,
+					"parameters": {
+						"group-name": "\"SquareSS\"",
+						"state": "activated"
+					}
+				},
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 362026975546628,
+					"parameters": {
+						"group-name": "\"CircleSS\"",
+						"state": "activated"
+					}
+				},
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 570821367112931,
+					"parameters": {
+						"group-name": "\"TriangleSS\"",
+						"state": "activated"
+					}
+				}
+			],
+			"sid": 534496561031197
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 284872615425546
+				}
+			],
+			"actions": [
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 906729967529161,
+					"parameters": {
+						"group-name": "\"SquareSS\"",
+						"state": "deactivated"
+					}
+				},
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 409873288946830,
+					"parameters": {
+						"group-name": "\"CircleSS\"",
+						"state": "deactivated"
+					}
+				},
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 658564797531497,
+					"parameters": {
+						"group-name": "\"TriangleSS\"",
+						"state": "deactivated"
+					}
+				}
+			],
+			"sid": 556656810505063
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "ShapeShifter",
+					"sid": 814646437161952,
+					"parameters": {
+						"instance-variable": "Constructed"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 734012356842686
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "BossHitbox",
+					"sid": 277320274228122,
+					"parameters": {
+						"instance-variable": "Enabled",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 380095392553728
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "ShapeShifter",
+					"sid": 827607986765107,
+					"parameters": {
+						"instance-variable": "Constructed"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 392513130558212
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "BossHitbox",
+					"sid": 822552040606869,
+					"parameters": {
+						"instance-variable": "Enabled",
+						"value": "false"
+					}
+				}
+			],
+			"sid": 863262166800828
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 883785502205459
+				}
+			],
+			"actions": [
+				{
+					"id": "set-group-active",
+					"objectClass": "System",
+					"sid": 717032409330078,
+					"parameters": {
+						"group-name": "\"Default Death\"",
+						"state": "deactivated"
+					}
+				}
+			],
+			"sid": 293483664031260
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 516546191446880
+				}
+			],
+			"actions": [
+				{
+					"id": "set-position-to-another-object",
+					"objectClass": "Shadow",
+					"sid": 175835821659024,
+					"parameters": {
+						"object": "ShapeShifter",
+						"image-point-optional": "0"
+					}
+				},
+				{
+					"id": "set-position-to-another-object",
+					"objectClass": "TriEdges",
+					"sid": 870613776252106,
+					"parameters": {
+						"object": "ShapeShifter",
+						"image-point-optional": "1"
+					}
+				},
+				{
+					"id": "set-angle",
+					"objectClass": "TriEdges",
+					"sid": 166789967206490,
+					"parameters": {
+						"angle": "ShapeShifter.Angle"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "TriEdges",
+					"sid": 312038082554482,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-position-to-another-object",
+					"objectClass": "BossHitbox",
+					"sid": 132551753838618,
+					"parameters": {
+						"object": "ShapeShifter",
+						"image-point-optional": "0"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "BossHitbox",
+					"sid": 864557664712743,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 816585916073677,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 350565842296422,
+							"parameters": {
+								"variable": "BossHealth",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-z-elevation",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 746778078360338,
+							"parameters": {
+								"z": "ShapeShifter.Z"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 777415076757757,
+							"parameters": {
+								"opacity": "ShapeShifter.Opacity"
+							}
+						}
+					],
+					"sid": 871807813913435
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 257081845020429,
+					"parameters": {
+						"first-value": "MultiplayerPlayer.Count",
+						"comparison": 0,
+						"second-value": "0"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 222935122388121,
+					"parameters": {
+						"variable": "Multiplayer"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "ShapeShifter",
+					"sid": 322005202691599,
+					"parameters": {
+						"instance-variable": "Target",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 415977324281056,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "TriangleAfterimage",
+					"sid": 837592821432448
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "TriangleAfterimage",
+					"sid": 211122832795484,
+					"parameters": {
+						"opacity": "50"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "TriangleAfterimage",
+					"sid": 936118315878519,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "0",
+						"time": "1",
+						"ease": "default",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 104582909883906
+		},
+		{
+			"aceType": "action",
+			"aceName": "Randomize Attack",
+			"objectClass": "ShapeShifter",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "custom-ace-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 255087386244884,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-tag-playing",
+							"objectClass": "Audio",
+							"sid": 336148429142621,
+							"parameters": {
+								"tag": "\"SHIFT\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 580778160887619,
+							"parameters": {
+								"variable": "BossHealth",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 718604798158419,
+							"parameters": {
+								"audio-file": {
+									"path": "Shift"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"SHIFT\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ShapeShifter",
+							"sid": 317162169825239,
+							"parameters": {
+								"instance-variable": "Attack",
+								"value": "-1"
+							}
+						},
+						{
+							"id": "add-to-instvar",
+							"objectClass": "ShapeShifter",
+							"sid": 346318429539950,
+							"parameters": {
+								"instance-variable": "Shape",
+								"value": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "ShapeShifter",
+							"sid": 558217426361456,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetAngle",
+								"end-value": "0",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "ShapeShifter",
+							"sid": 629124138294957,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "TTFake",
+							"sid": 370793893306539,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "0",
+								"end-y": "0",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "TTFake",
+							"sid": 781058437655163,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "yes",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "ShapeShifter",
+							"sid": 784209480772092,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "BossName",
+							"sid": 432182145021205,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 195190000859147,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 176993848532852,
+									"parameters": {
+										"variable": "BossHealth",
+										"comparison": 0,
+										"value": "BossControls.BossHealth/2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 138478391750778,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "BossName",
+									"sid": 132900132874505,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 992418555943544,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 570249542858901,
+											"parameters": {
+												"instance-variable": "Shape",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 710388797434137,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(1,2)"
+											}
+										}
+									],
+									"sid": 891254212985303
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 654430283237491,
+											"parameters": {
+												"instance-variable": "Shape",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 303197071107476,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(1,3)"
+											}
+										}
+									],
+									"sid": 911008827800554
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 516439955025379,
+											"parameters": {
+												"instance-variable": "Shape",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 149348232310978,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,2)"
+											}
+										}
+									],
+									"sid": 942016102530987
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 844966725512742,
+											"parameters": {
+												"instance-variable": "Shape",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 765176187662905,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,1)"
+											}
+										}
+									],
+									"sid": 680055433137459
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 377608442919055
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 541130235819091,
+									"parameters": {
+										"seconds": "2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "BossName",
+									"sid": 364871549209155,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 943854593840964,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 616852440625491,
+											"parameters": {
+												"instance-variable": "Shape",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 579531573322610,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,1,2)"
+											}
+										}
+									],
+									"sid": 715705199755453
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 626123449750356,
+											"parameters": {
+												"instance-variable": "Shape",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 626853630714934,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,1,2,3)"
+											}
+										}
+									],
+									"sid": 850825542044573
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 360386052195790,
+											"parameters": {
+												"instance-variable": "Shape",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 123244207049299,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,1,2)"
+											}
+										}
+									],
+									"sid": 888373114342347
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 650105896628856,
+											"parameters": {
+												"instance-variable": "Shape",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 926609169842967,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "choose(0,1)"
+											}
+										}
+									],
+									"sid": 744379405098019
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Custom Death Shapeshifter",
+			"description": "wow your so unique",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 494471998398363,
+							"parameters": {
+								"variable": "BossHealth",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "remove-from-parent",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 524997914370382
+						}
+					],
+					"sid": 608770789052522
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-active",
+							"objectClass": "Boss",
+							"sid": 787120190052378,
+							"behaviorType": "Sine"
+						},
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 236805945971193,
+							"parameters": {
+								"count": "2"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 142123914795470,
+							"parameters": {
+								"interval-seconds": "0.15"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 236075437282578,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-random-instance",
+									"objectClass": "System",
+									"sid": 704116232909734,
+									"parameters": {
+										"object": "ShapeShifterLiqiud"
+									}
+								},
+								{
+									"id": "is-enabled",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 188849202343536,
+									"behaviorType": "Platform",
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 451548812948062,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"state": "disabled"
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 314319764472013,
+									"behaviorType": "Rotate",
+									"parameters": {
+										"state": "disabled"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "ShapeShifter",
+									"sid": 265944131980910,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "0",
+										"time": "1",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 508901915123926,
+									"behaviorType": "Platform",
+									"parameters": {
+										"state": "enabled"
+									}
+								},
+								{
+									"id": "set-vector-x",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 107629929868713,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-x": "choose(-1,1) * random(1000)"
+									}
+								},
+								{
+									"id": "set-vector-y",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 507004905296145,
+									"behaviorType": "Platform",
+									"parameters": {
+										"vector-y": "choose(-1,1) * random(1000)"
+									}
+								},
+								{
+									"id": "set-collisions-enabled",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 389908033017480,
+									"parameters": {
+										"collisions": "disabled"
+									}
+								}
+							],
+							"sid": 959382129343104
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 632734566196080,
+							"parameters": {
+								"variable": "BossHealth",
+								"comparison": 3,
+								"value": "0"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 844168147535379
+						}
+					],
+					"actions": [
+						{
+							"id": "set-active",
+							"objectClass": "Boss",
+							"sid": 616524470823225,
+							"behaviorType": "Sine",
+							"parameters": {
+								"state": "active"
+							}
+						},
+						{
+							"id": "set-active",
+							"objectClass": "Boss",
+							"sid": 360087436702636,
+							"behaviorType": "Sine2",
+							"parameters": {
+								"state": "active"
+							}
+						}
+					],
+					"sid": 501476330879196,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-time-scale",
+									"objectClass": "System",
+									"sid": 413060818428902,
+									"parameters": {
+										"time-scale": "0.01"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 451060999946232,
+									"parameters": {
+										"audio-file": {
+											"path": "gargamel10-sword-slashing-game-sound-effect-1-379228"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "ShapeShifter",
+									"sid": 696509456131771,
+									"parameters": {
+										"object": "BossKill",
+										"layer": "\"Top\"",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 489802573634562,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": false
+									}
+								},
+								{
+									"id": "set-time-scale",
+									"objectClass": "System",
+									"sid": 323493816249271,
+									"parameters": {
+										"time-scale": "1"
+									}
+								}
+							],
+							"sid": 316200672364673
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 407016240552813,
+									"parameters": {
+										"seconds": "6",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "Shadow",
+									"sid": 280656773865673
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 383963881464916,
+									"parameters": {
+										"audio-file": {
+											"path": "GORE_-_Head_Explode_6"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "BossHealth2",
+									"sid": 716369018351089,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetWidth",
+										"end-value": "0",
+										"time": "1",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "BossName",
+									"sid": 811037239006307,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetWidth",
+										"end-value": "0",
+										"time": "1",
+										"ease": "easeoutexpo",
+										"destroy-on-complete": "yes",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 401022213988841,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-enabled",
+											"objectClass": "ShapeShifterLiqiud",
+											"sid": 848120677854349,
+											"behaviorType": "Platform",
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-enabled",
+											"objectClass": "ShapeShifterLiqiud",
+											"sid": 992591153261856,
+											"behaviorType": "Platform",
+											"parameters": {
+												"state": "enabled"
+											}
+										},
+										{
+											"id": "set-vector-x",
+											"objectClass": "ShapeShifterLiqiud",
+											"sid": 976448180026505,
+											"behaviorType": "Platform",
+											"parameters": {
+												"vector-x": "choose(-1,1) * random(500,1000)"
+											}
+										},
+										{
+											"id": "set-vector-y",
+											"objectClass": "ShapeShifterLiqiud",
+											"sid": 493328349680344,
+											"behaviorType": "Platform",
+											"parameters": {
+												"vector-y": "choose(-1,1) * random(500,1000)"
+											}
+										},
+										{
+											"id": "set-collisions-enabled",
+											"objectClass": "ShapeShifterLiqiud",
+											"sid": 833933041626458,
+											"parameters": {
+												"collisions": "disabled"
+											}
+										}
+									],
+									"sid": 280761418923773
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "Boss",
+											"sid": 117027527308832
+										},
+										{
+											"callFunction": "BossKilled",
+											"sid": 994776653693544
+										}
+									],
+									"sid": 542281200300828
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 760782290337207
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Color",
+			"description": "wow no gradiant cuz im lazy",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 741641494018108,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"M\""
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 575441837019363
+						}
+					],
+					"actions": [
+						{
+							"customAction": "ChangeColour",
+							"objectClass": "ShapeShifter",
+							"sid": 588178261159683,
+							"parameters": [
+								"88",
+								"90",
+								"126"
+							]
+						}
+					],
+					"sid": 896654969719154
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 514698800605991,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"M\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 267160509812255
+						}
+					],
+					"actions": [],
+					"sid": 233695069341178,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "ShapeShifter",
+									"sid": 917432879438868,
+									"parameters": {
+										"comparison": 0,
+										"number": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "ChangeColour",
+									"objectClass": "ShapeShifter",
+									"sid": 367635186906842,
+									"parameters": [
+										"93",
+										"255",
+										"82"
+									]
+								}
+							],
+							"sid": 421372487528890
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "ShapeShifter",
+									"sid": 714703004972518,
+									"parameters": {
+										"comparison": 0,
+										"number": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "ChangeColour",
+									"objectClass": "ShapeShifter",
+									"sid": 107800047199158,
+									"parameters": [
+										"0",
+										"255",
+										"179"
+									]
+								}
+							],
+							"sid": 966602953584643
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "ShapeShifter",
+									"sid": 422991304384822,
+									"parameters": {
+										"comparison": 0,
+										"number": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "ChangeColour",
+									"objectClass": "ShapeShifter",
+									"sid": 921273114803574,
+									"parameters": [
+										"207",
+										"77",
+										"255"
+									]
+								}
+							],
+							"sid": 625595082282137
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "ShapeShifter",
+									"sid": 251108533164850,
+									"parameters": {
+										"comparison": 0,
+										"number": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "ChangeColour",
+									"objectClass": "ShapeShifter",
+									"sid": 938451522383568,
+									"parameters": [
+										"255",
+										"0",
+										"0"
+									]
+								}
+							],
+							"sid": 925594122587258
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 405508344424198,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"R\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 790931437986091,
+							"parameters": {
+								"color": "rgbEx(Self.Tween.Value(\"R\"), Self.Tween.Value(\"G\"), Self.Tween.Value(\"B\"))"
+							}
+						}
+					],
+					"sid": 577843640036158
+				},
+				{
+					"aceType": "action",
+					"aceName": "ChangeColour",
+					"objectClass": "ShapeShifter",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "R",
+							"type": "number",
+							"initialValue": "100",
+							"comment": "",
+							"sid": 138211426078414
+						},
+						{
+							"name": "G",
+							"type": "number",
+							"initialValue": "100",
+							"comment": "",
+							"sid": 154012523976185
+						},
+						{
+							"name": "B",
+							"type": "number",
+							"initialValue": "100",
+							"comment": "",
+							"sid": 526980588540462
+						}
+					],
+					"eventType": "custom-ace-block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "tween-value",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 588343174870640,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"R\"",
+								"start-value": "ShapeshifterColorR",
+								"end-value": "R/ 2.55",
+								"time": "0.40",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-value",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 143982402983915,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"G\"",
+								"start-value": "ShapeshifterColorG",
+								"end-value": "G/ 2.55",
+								"time": "0.40",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-value",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 770154812366342,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"B\"",
+								"start-value": "ShapeshifterColorB",
+								"end-value": "B/ 2.55",
+								"time": "0.40",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 263033717948190,
+							"parameters": {
+								"variable": "ShapeshifterColorR",
+								"value": "R/ 2.55"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 507395862144812,
+							"parameters": {
+								"variable": "ShapeshifterColorG",
+								"value": "G/ 2.55"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 520170407859950,
+							"parameters": {
+								"variable": "ShapeshifterColorB",
+								"value": "B/ 2.55"
+							}
+						}
+					],
+					"sid": 137964327423034
+				}
+			],
+			"sid": 192269591069731
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Liquid Logic",
+			"description": "Barely liquid but okay ",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "ShapeShifter",
+							"sid": 278907174691049,
+							"parameters": {
+								"instance-variable": "Constructed"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 944923219977002,
+							"parameters": {
+								"object": "ShapeShifter",
+								"time-scale": "0.01"
+							}
+						}
+					],
+					"sid": 549684934198882
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "ShapeShifter",
+							"sid": 326065872381537,
+							"parameters": {
+								"instance-variable": "Constructed"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-object-time-scale",
+							"objectClass": "System",
+							"sid": 959045646180088,
+							"parameters": {
+								"object": "ShapeShifter",
+								"time-scale": "1"
+							}
+						}
+					],
+					"sid": 716635698629772
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "ShapeShifterVisual",
+							"sid": 194120047247460
+						}
+					],
+					"actions": [
+						{
+							"id": "set-position-to-another-object",
+							"objectClass": "ShapeShifterVisual",
+							"sid": 964844200751939,
+							"parameters": {
+								"object": "ShapeShifter",
+								"image-point-optional": "0"
+							}
+						},
+						{
+							"id": "add-child",
+							"objectClass": "ShapeShifter",
+							"sid": 407739261152190,
+							"parameters": {
+								"child": "ShapeShifterVisual",
+								"transform-x": true,
+								"transform-y": true,
+								"transform-z-elevation": true,
+								"transform-w": true,
+								"transform-h": true,
+								"transform-d": true,
+								"transform-a": true,
+								"transform-o": false,
+								"transform-visibility": false,
+								"destroy-with-parent": false
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "ShapeShifterVisual",
+							"sid": 334296273031380,
+							"parameters": {
+								"opacity": "0"
+							}
+						}
+					],
+					"sid": 852825886378686
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-frame-changed",
+							"objectClass": "ShapeShifter",
+							"sid": 944822038012233
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "ShapeShifter",
+							"sid": 136359845721531,
+							"parameters": {
+								"instance-variable": "Constructed",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "ShapeShifterVisual",
+							"sid": 916125606503926,
+							"parameters": {
+								"frame-number": "ShapeShifter.AnimationFrame"
+							}
+						},
+						{
+							"id": "remove-from-parent",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 807848645624349
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 986782200908871,
+							"parameters": {
+								"instance-variable": "Placed",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 769063406640720
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-playing",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 417673966249149,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"M\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 100805125174831
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 327608426963177,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "ShapeShifter",
+							"sid": 805641422274773,
+							"parameters": {
+								"instance-variable": "Constructed",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 895212376945171
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 514879077772611,
+							"parameters": {
+								"instance-variable": "Placed",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 952100663559901,
+							"parameters": {
+								"instance-variable": "Iwillhavethisforamoment"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "add-child",
+							"objectClass": "ShapeShifterVisual",
+							"sid": 791099468627277,
+							"parameters": {
+								"child": "ShapeShifterLiqiud",
+								"transform-x": true,
+								"transform-y": true,
+								"transform-z-elevation": true,
+								"transform-w": true,
+								"transform-h": true,
+								"transform-d": true,
+								"transform-a": true,
+								"transform-o": false,
+								"transform-visibility": false,
+								"destroy-with-parent": false
+							}
+						}
+					],
+					"sid": 488748342716671
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 712777632161156
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "LiquidSpot",
+							"sid": 993772003003471
+						}
+					],
+					"sid": 340884883464273,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 291144162508269,
+									"parameters": {
+										"name": "\"SL\"",
+										"start-index": "1",
+										"end-index": "350"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 488036316580545,
+									"parameters": {
+										"object-to-create": "ShapeShifterLiqiud",
+										"layer": "\"Liqiud\"",
+										"x": "ShapeShifter.X",
+										"y": "ShapeShifter.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 699552635781912,
+									"parameters": {
+										"instance-variable": "ID",
+										"value": "loopindex(\"SL\")"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 809571686913199,
+									"parameters": {
+										"instance-variable": "Placed",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 203637659867569,
+									"parameters": {
+										"instance-variable": "TriedThisTick",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 348094922706278,
+									"parameters": {
+										"instance-variable": "SpotCleared",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 238990139979365
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 827053522015543,
+							"parameters": {
+								"object": "ShapeShifterLiqiud"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ShapeShifterLiqiud",
+							"sid": 254462930350746,
+							"parameters": {
+								"instance-variable": "TriedThisTick",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 593584543670723,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 422029077874973,
+									"parameters": {
+										"instance-variable": "Placed",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 176881340791317,
+									"parameters": {
+										"instance-variable": "SpotCleared",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 699536659988246,
+									"parameters": {
+										"instance-variable": "SpotCleared",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 238019045770638,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 920560236919122,
+											"parameters": {
+												"object": "LiquidSpot"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "LiquidSpot",
+											"sid": 817853899873479,
+											"parameters": {
+												"instance-variable": "OwnerID",
+												"comparison": 0,
+												"value": "ShapeShifterLiqiud.ID"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "LiquidSpot",
+											"sid": 309600392150956
+										}
+									],
+									"sid": 213243785430930
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 807759366443668,
+							"parameters": {
+								"count": "5"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 653449974692213,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 940992220047963,
+									"parameters": {
+										"instance-variable": "Placed",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 952736998050727,
+									"parameters": {
+										"instance-variable": "TriedThisTick",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "pick-random-instance",
+									"objectClass": "System",
+									"sid": 544633659812663,
+									"parameters": {
+										"object": "ShapeShifterLiqiud"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 962282707719926,
+									"parameters": {
+										"instance-variable": "TriedThisTick",
+										"value": "1"
+									}
+								},
+								{
+									"id": "stop-tweens",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 799753392952618,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"M\""
+									}
+								}
+							],
+							"sid": 433379202710326,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 227440836203282,
+											"parameters": {
+												"count": "50"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 685010853854088,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "ShapeShifterLiqiud",
+													"sid": 797785252606482,
+													"parameters": {
+														"instance-variable": "Placed",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifterLiqiud",
+													"sid": 838484516895786,
+													"parameters": {
+														"instance-variable": "TryX",
+														"value": "random(ShapeShifterVisual.BBoxLeft, ShapeShifterVisual.BBoxRight)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifterLiqiud",
+													"sid": 768491776644181,
+													"parameters": {
+														"instance-variable": "TryY",
+														"value": "random(ShapeShifterVisual.BBoxTop, ShapeShifterVisual.BBoxBottom)"
+													}
+												}
+											],
+											"sid": 580777553319851,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-overlapping-point",
+															"objectClass": "System",
+															"sid": 673588145788984,
+															"parameters": {
+																"object": "ShapeShifterVisual",
+																"x": "ShapeShifterLiqiud.TryX",
+																"y": "ShapeShifterLiqiud.TryY"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 673911447597044,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "pick-overlapping-point",
+																	"objectClass": "System",
+																	"sid": 477855993222933,
+																	"parameters": {
+																		"object": "LiquidSpot",
+																		"x": "ShapeShifterLiqiud.TryX",
+																		"y": "ShapeShifterLiqiud.TryY"
+																	}
+																}
+															],
+															"actions": [],
+															"sid": 499113259661670
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "else",
+																	"objectClass": "System",
+																	"sid": 490053311173637
+																}
+															],
+															"actions": [
+																{
+																	"id": "create-object",
+																	"objectClass": "System",
+																	"sid": 348957591584237,
+																	"parameters": {
+																		"object-to-create": "LiquidSpot",
+																		"layer": "\"Liqiud\"",
+																		"x": "ShapeShifterLiqiud.TryX",
+																		"y": "ShapeShifterLiqiud.TryY",
+																		"create-hierarchy": false,
+																		"template-name": "\"\""
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "LiquidSpot",
+																	"sid": 617507320884479,
+																	"parameters": {
+																		"instance-variable": "OwnerID",
+																		"value": "ShapeShifterLiqiud.ID"
+																	}
+																},
+																{
+																	"id": "set-width",
+																	"objectClass": "LiquidSpot",
+																	"sid": 241289240089847,
+																	"parameters": {
+																		"width": "ShapeShifterLiqiud.Width * 0.2"
+																	}
+																},
+																{
+																	"id": "set-height",
+																	"objectClass": "LiquidSpot",
+																	"sid": 140241827310547,
+																	"parameters": {
+																		"height": "ShapeShifterLiqiud.Height * 0.2"
+																	}
+																},
+																{
+																	"id": "tween-two-properties",
+																	"objectClass": "ShapeShifterLiqiud",
+																	"sid": 268990382900480,
+																	"behaviorType": "Tween",
+																	"parameters": {
+																		"tags": "\"M\"",
+																		"property": "position",
+																		"end-x": "ShapeShifterLiqiud.TryX",
+																		"end-y": "ShapeShifterLiqiud.TryY",
+																		"time": "1",
+																		"ease": "easeoutcirc",
+																		"destroy-on-complete": "no",
+																		"loop": "no",
+																		"ping-pong": "no",
+																		"repeat-count": "1"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "ShapeShifterLiqiud",
+																	"sid": 425000738609436,
+																	"parameters": {
+																		"instance-variable": "Placed",
+																		"value": "1"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "ShapeShifterLiqiud",
+																	"sid": 897965046244743,
+																	"parameters": {
+																		"instance-variable": "SpotCleared",
+																		"value": "0"
+																	}
+																}
+															],
+															"sid": 167095565875107
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 963019507609292
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "SquareSS",
+			"description": "why so... square?",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ShapeShifter",
+							"sid": 742259326444442,
+							"parameters": {
+								"instance-variable": "Shape",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Square"
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "ShapeShifter",
+							"sid": 902866446041727,
+							"parameters": {
+								"frame-number": "3"
+							}
+						},
+						{
+							"id": "set-max-speed",
+							"objectClass": "ShapeShifter",
+							"sid": 457392716560656,
+							"behaviorType": "MoveTo",
+							"parameters": {
+								"max-speed": "340"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "ShapeShifter",
+							"sid": 436527362860127,
+							"behaviorType": "Rotate",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "ShapeShifter",
+							"sid": 201693497393762,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "BossHitbox",
+							"sid": 909141482804908,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "BossHitbox",
+							"sid": 228287330206273,
+							"parameters": {
+								"width": "200",
+								"height": "200"
+							}
+						}
+					],
+					"sid": 869132091040298,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 834599996421257,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "BossName",
+									"sid": 754888121527279,
+									"parameters": {
+										"text": "\"The Evil Square?\""
+									}
+								}
+							],
+							"sid": 670538584007564
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 400887921897323,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Orb Spawning"
+								},
+								{
+									"id": "SetEnabled",
+									"objectClass": "ShapeShifter",
+									"sid": 857151057505638,
+									"behaviorType": "PushOutAndSlide",
+									"parameters": {
+										"enabled": false
+									}
+								}
+							],
+							"sid": 289853982028825,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 228912173308643,
+											"parameters": {
+												"interval-seconds": "0.30"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 116136250015562,
+											"parameters": {
+												"object": "ORB",
+												"layer": "\"Entitys\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 296518274522209,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "ShapeShifter",
+													"sid": 286460387192175,
+													"parameters": {
+														"instance-variable": "Target",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-toward-position",
+													"objectClass": "ORB",
+													"sid": 221253549233341,
+													"parameters": {
+														"x": "ShapeShifter.TargetX",
+														"y": "ShapeShifter.TargetY"
+													}
+												},
+												{
+													"id": "broadcast-message",
+													"objectClass": "Multiplayer",
+													"sid": 647213354721998,
+													"parameters": {
+														"from-id": "\"\"",
+														"tag": "\"orb\"",
+														"message": "str(ORB.Angle)",
+														"mode": "reliable-ordered"
+													}
+												}
+											],
+											"sid": 175569113600460
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 953079861067554,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 128690294025676
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Orb Spawning P2"
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 109874387890673,
+									"parameters": {
+										"seconds": "5",
+										"use-timescale": true
+									}
+								},
+								{
+									"customAction": "Randomize Attack",
+									"objectClass": "ShapeShifter",
+									"sid": 226070658201802
+								}
+							],
+							"sid": 617612610684770
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 335043364005539,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 348413022939751
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Jump"
+								},
+								{
+									"id": "SetEnabled",
+									"objectClass": "ShapeShifter",
+									"sid": 292854867236935,
+									"behaviorType": "PushOutAndSlide",
+									"parameters": {
+										"enabled": true
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 687760993640114,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "BossHitbox",
+									"sid": 865277012352219,
+									"parameters": {
+										"instance-variable": "Enabled",
+										"value": "false"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "ShapeShifter",
+									"sid": 991222514783032,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetZElevation",
+										"end-value": "60",
+										"time": "1",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "ShapeShifter",
+									"sid": 390504381488459,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "0",
+										"time": "0.45",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "Shadow",
+									"sid": 450271063530610,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "250",
+										"end-y": "250",
+										"time": "0.45",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "ShapeShifter",
+									"sid": 438283322925829,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "360",
+										"time": "0.45",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 880138367241208,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_jump(1)"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 179985157658920,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "SetEnabled",
+									"objectClass": "ShapeShifter",
+									"sid": 651258369993946,
+									"behaviorType": "PushOutAndSlide",
+									"parameters": {
+										"enabled": false
+									}
+								}
+							],
+							"sid": 640181832709894
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 243843282305658,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Jump P2"
+								}
+							],
+							"sid": 436168930205461,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-z-elevation",
+											"objectClass": "ShapeShifter",
+											"sid": 825542468422872,
+											"parameters": {
+												"which": "z-elevation",
+												"comparison": 0,
+												"z-elevation": "60"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "move-to-position",
+											"objectClass": "ShapeShifter",
+											"sid": 438461336525901,
+											"behaviorType": "MoveTo",
+											"parameters": {
+												"x": "Self.targetX",
+												"y": "Self.TargetY",
+												"mode": "direct"
+											}
+										}
+									],
+									"sid": 863033374324291,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 417177433289591
+												}
+											],
+											"actions": [
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 627587846784944,
+													"parameters": {
+														"seconds": "2",
+														"use-timescale": false
+													}
+												}
+											],
+											"sid": 106341293120122,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "stop",
+															"objectClass": "ShapeShifter",
+															"sid": 751725851556238,
+															"behaviorType": "MoveTo"
+														},
+														{
+															"id": "tween-one-property",
+															"objectClass": "ShapeShifter",
+															"sid": 751025978186297,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "offsetZElevation",
+																"end-value": "0",
+																"time": "0.40",
+																"ease": "easeincirc",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "tween-one-property",
+															"objectClass": "ShapeShifter",
+															"sid": 325931978555415,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "offsetOpacity",
+																"end-value": "100",
+																"time": "0.40",
+																"ease": "easeoutcirc",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "tween-two-properties",
+															"objectClass": "Shadow",
+															"sid": 463622815540787,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "size",
+																"end-x": "192",
+																"end-y": "192",
+																"time": "0.40",
+																"ease": "easeincirc",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "tween-one-property",
+															"objectClass": "ShapeShifter",
+															"sid": 957276002409486,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "offsetAngle",
+																"end-value": "0",
+																"time": "0.20",
+																"ease": "default",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 334963715163955,
+															"parameters": {
+																"seconds": "0.40",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "spawn-another-object",
+															"objectClass": "ShapeShifter",
+															"sid": 403703938706967,
+															"parameters": {
+																"object": "shockwave",
+																"layer": "0",
+																"image-point": "0",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 125008977994442,
+															"parameters": {
+																"audio-file": {
+																	"path": "LandingHeavy"
+																},
+																"loop": "not-looping",
+																"volume": "-10",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
+															}
+														},
+														{
+															"id": "set-z-elevation",
+															"objectClass": "ShapeShifter",
+															"sid": 985469973587141,
+															"parameters": {
+																"z": "0"
+															}
+														},
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "BossHitbox",
+															"sid": 292981119457907,
+															"parameters": {
+																"instance-variable": "Enabled",
+																"value": "true"
+															}
+														},
+														{
+															"id": "shake",
+															"objectClass": "Camera",
+															"sid": 608208657605652,
+															"behaviorType": "ScrollTo",
+															"parameters": {
+																"magnitude": "20",
+																"duration": "0.4",
+																"mode": "reducing-magnitude"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 778075783442954,
+															"parameters": {
+																"seconds": "1",
+																"use-timescale": true
+															}
+														},
+														{
+															"customAction": "Randomize Attack",
+															"objectClass": "ShapeShifter",
+															"sid": 377971273294793
+														}
+													],
+													"sid": 443791327424103,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-overlapping-another-object",
+																	"objectClass": "Player",
+																	"sid": 637071425418237,
+																	"parameters": {
+																		"object": "ShapeShifter"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"customAction": "Hurt",
+																	"objectClass": "Player",
+																	"sid": 267949189587517,
+																	"parameters": [
+																		"1000",
+																		true,
+																		"0",
+																		true
+																	]
+																}
+															],
+															"sid": 460883549792981
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 652903376948876,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "2"
+									}
+								},
+								{
+									"id": "compare-z-elevation",
+									"objectClass": "ShapeShifter",
+									"sid": 785216662236089,
+									"parameters": {
+										"which": "z-elevation",
+										"comparison": 0,
+										"z-elevation": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Shift"
+								},
+								{
+									"id": "SetEnabled",
+									"objectClass": "ShapeShifter",
+									"sid": 814950292458633,
+									"behaviorType": "PushOutAndSlide",
+									"parameters": {
+										"enabled": false
+									}
+								}
+							],
+							"sid": 575185550895175,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 212567659994309,
+											"parameters": {
+												"interval-seconds": "0.30"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 381032422368237,
+											"parameters": {
+												"object": "ORB",
+												"layer": "\"Entitys\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 259847989473835,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "ShapeShifter",
+													"sid": 522694643300964,
+													"parameters": {
+														"instance-variable": "Target",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-toward-position",
+													"objectClass": "ORB",
+													"sid": 829384838995628,
+													"parameters": {
+														"x": "ShapeShifter.TargetX",
+														"y": "ShapeShifter.TargetY"
+													}
+												},
+												{
+													"id": "broadcast-message",
+													"objectClass": "Multiplayer",
+													"sid": 286786934559481,
+													"parameters": {
+														"from-id": "\"\"",
+														"tag": "\"orb\"",
+														"message": "str(ORB.Angle)",
+														"mode": "reliable-ordered"
+													}
+												}
+											],
+											"sid": 786960383957565
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-tag-playing",
+											"objectClass": "Audio",
+											"sid": 533162479667764,
+											"parameters": {
+												"tag": "\"SM\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 570020629117822,
+											"parameters": {
+												"audio-file": {
+													"path": "stonemove"
+												},
+												"loop": "looping",
+												"volume": "-20",
+												"stereo-pan": "0",
+												"tag-optional": "\"SM\""
+											}
+										},
+										{
+											"id": "set-volume",
+											"objectClass": "Audio",
+											"sid": 384899019843919,
+											"parameters": {
+												"tag": "\"SM\"",
+												"db": "-100"
+											}
+										},
+										{
+											"id": "fade-volume",
+											"objectClass": "Audio",
+											"sid": 796982249073995,
+											"parameters": {
+												"tag": "\"SM\"",
+												"db": "100",
+												"duration": "1",
+												"ending": "keep-playing"
+											}
+										}
+									],
+									"sid": 262029543023342
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 429347257692367
+										}
+									],
+									"actions": [
+										{
+											"id": "broadcast-message",
+											"objectClass": "Multiplayer",
+											"sid": 568165884704654,
+											"parameters": {
+												"from-id": "\"\"",
+												"tag": "\"TD\"",
+												"message": "str(shapeshifter.Dir)",
+												"mode": "reliable-ordered"
+											}
+										}
+									],
+									"sid": 189755632170077
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 546443252423235,
+											"parameters": {
+												"object": "Solid"
+											}
+										},
+										{
+											"id": "is-tag-playing",
+											"objectClass": "Audio",
+											"sid": 227300707052758,
+											"parameters": {
+												"tag": "\"LH\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "shake0",
+											"objectClass": "Player",
+											"sid": 308014362673644,
+											"behaviorType": "lg_Shake",
+											"parameters": {
+												"magnitude0": "5",
+												"duration1": "0.5",
+												"mode4": "reducing magnitude",
+												"enforce_position7": "do not enforce position",
+												"axis0": "X,Y",
+												"angle_magnitude": "0",
+												"enforce_angle": "do not enforce angle"
+											}
+										},
+										{
+											"id": "shake0",
+											"objectClass": "MultiplayerPlayer",
+											"sid": 521607733919950,
+											"behaviorType": "lg_Shake",
+											"parameters": {
+												"magnitude0": "5",
+												"duration1": "0.5",
+												"mode4": "reducing magnitude",
+												"enforce_position7": "do not enforce position",
+												"axis0": "X,Y",
+												"angle_magnitude": "0",
+												"enforce_angle": "do not enforce angle"
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 571560323306720,
+											"parameters": {
+												"audio-file": {
+													"path": "LandingHeavy"
+												},
+												"loop": "not-looping",
+												"volume": "-5",
+												"stereo-pan": "0",
+												"tag-optional": "\"LH\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 721864245932476,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"customAction": "Randomize Attack",
+											"objectClass": "ShapeShifter",
+											"sid": 700609796799813
+										}
+									],
+									"sid": 815705231291621
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 216609786334996
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 219835922073449,
+											"parameters": {
+												"seconds": "10",
+												"use-timescale": true
+											}
+										},
+										{
+											"customAction": "Randomize Attack",
+											"objectClass": "ShapeShifter",
+											"sid": 926220969569091
+										}
+									],
+									"sid": 996782959223816
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 393013694762729,
+											"parameters": {
+												"interval-seconds": "0.5"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 468645022558380,
+											"parameters": {
+												"object": "Solid"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 379434577923918
+										}
+									],
+									"actions": [],
+									"sid": 110543125910963,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-y",
+													"objectClass": "ShapeShifter",
+													"sid": 643689240179521,
+													"parameters": {
+														"comparison": 5,
+														"y-co-ordinate": "LayoutHeight-200"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 172680892132195,
+													"parameters": {
+														"instance-variable": "Dir",
+														"value": "choose(1,2,0)"
+													}
+												}
+											],
+											"sid": 528907771881280
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 260375224370609
+												},
+												{
+													"id": "compare-x",
+													"objectClass": "ShapeShifter",
+													"sid": 720141543747583,
+													"parameters": {
+														"comparison": 5,
+														"x-co-ordinate": "LayoutWidth-200"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 438523303859269,
+													"parameters": {
+														"instance-variable": "Dir",
+														"value": "choose(1,2,3)"
+													}
+												}
+											],
+											"sid": 575447985228578
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 404718645035385
+												},
+												{
+													"id": "compare-x",
+													"objectClass": "ShapeShifter",
+													"sid": 756732821773355,
+													"parameters": {
+														"comparison": 3,
+														"x-co-ordinate": "200"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 385994518706664,
+													"parameters": {
+														"instance-variable": "Dir",
+														"value": "choose(0,2,3)"
+													}
+												}
+											],
+											"sid": 869037694101381
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 751652670865014
+												},
+												{
+													"id": "compare-y",
+													"objectClass": "ShapeShifter",
+													"sid": 453102625435736,
+													"parameters": {
+														"comparison": 3,
+														"y-co-ordinate": "200"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 138666566990134,
+													"parameters": {
+														"instance-variable": "Dir",
+														"value": "choose(0,1,3)"
+													}
+												}
+											],
+											"sid": 806774711666677
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 859774289921116
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 843570580448509,
+													"parameters": {
+														"instance-variable": "Dir",
+														"value": "choose(0,1,2,3)"
+													}
+												}
+											],
+											"sid": 299725312034111
+										}
+									]
+								},
+								{
+									"eventType": "variable",
+									"name": "Speed",
+									"type": "number",
+									"initialValue": "2.5",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 723045894395406
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 836514890954334,
+											"parameters": {
+												"instance-variable": "Dir",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "ShapeShifter",
+											"sid": 328629132289625,
+											"parameters": {
+												"x": "Self.X+Speed*240*dt"
+											}
+										}
+									],
+									"sid": 561483700744237
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 863746637579351,
+											"parameters": {
+												"instance-variable": "Dir",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-x",
+											"objectClass": "ShapeShifter",
+											"sid": 863562359019062,
+											"parameters": {
+												"x": "Self.X-Speed*240*dt"
+											}
+										}
+									],
+									"sid": 873565462799303
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 421483789595260,
+											"parameters": {
+												"instance-variable": "Dir",
+												"comparison": 0,
+												"value": "2"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "ShapeShifter",
+											"sid": 658875820494421,
+											"parameters": {
+												"y": "Self.Y-Speed*240*dt"
+											}
+										}
+									],
+									"sid": 370196467433683
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "ShapeShifter",
+											"sid": 500433034559051,
+											"parameters": {
+												"instance-variable": "Dir",
+												"comparison": 0,
+												"value": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-y",
+											"objectClass": "ShapeShifter",
+											"sid": 780139139327689,
+											"parameters": {
+												"y": "Self.Y+Speed*240*dt"
+											}
+										}
+									],
+									"sid": 613535979482524
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-tag-playing",
+							"objectClass": "Audio",
+							"sid": 216725782858510,
+							"parameters": {
+								"tag": "\"SM\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 328648960085026,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 503592133420054,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "2"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 371083677569259,
+									"parameters": {
+										"instance-variable": "Shape",
+										"comparison": 0,
+										"value": "0"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "stop",
+									"objectClass": "Audio",
+									"sid": 967430386467815,
+									"parameters": {
+										"tag": "\"SM\""
+									}
+								}
+							],
+							"sid": 530998779279762,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 290414759999361,
+							"parameters": {
+								"tag": "\"orb\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "ShapeShifter",
+							"sid": 133081906071247,
+							"parameters": {
+								"object": "ORB",
+								"layer": "\"Objects\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "ORB",
+							"sid": 114952028029863,
+							"parameters": {
+								"angle": "float(Multiplayer.Message)"
+							}
+						}
+					],
+					"sid": 570669165717833
+				}
+			],
+			"sid": 850797285742716
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "CircleSS",
+			"description": "not so spherical anymore",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ShapeShifter",
+							"sid": 261521591621835,
+							"parameters": {
+								"instance-variable": "Shape",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Circle"
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "ShapeShifter",
+							"sid": 473119174507997,
+							"parameters": {
+								"frame-number": "1"
+							}
+						},
+						{
+							"id": "set-max-speed",
+							"objectClass": "ShapeShifter",
+							"sid": 706997549653638,
+							"behaviorType": "MoveTo",
+							"parameters": {
+								"max-speed": "1200"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "ShapeShifter",
+							"sid": 267799231317909,
+							"behaviorType": "MoveTo",
+							"parameters": {
+								"enabled": true
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "ShapeShifter",
+							"sid": 340582593241943,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "SetEnabled",
+							"objectClass": "ShapeShifter",
+							"sid": 801260721258664,
+							"behaviorType": "PushOutAndSlide",
+							"parameters": {
+								"enabled": true
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "TriEdges",
+							"sid": 315003948265975,
+							"parameters": {
+								"opacity": "0"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "BossHitbox",
+							"sid": 719364675822878,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "BossHitbox",
+							"sid": 548514526447356,
+							"parameters": {
+								"width": "200",
+								"height": "200"
+							}
+						}
+					],
+					"sid": 387246827396153,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 605764790334933,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "BossName",
+									"sid": 234963107885597,
+									"parameters": {
+										"text": "\"Sinister Circle?\""
+									}
+								}
+							],
+							"sid": 333150565169743
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 825859263365480,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Bounce"
+								}
+							],
+							"sid": 254285180282956,
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "SpinSpeed",
+									"type": "number",
+									"initialValue": "2",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 890827125336272
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-enabled",
+											"objectClass": "ShapeShifter",
+											"sid": 393217677169396,
+											"behaviorType": "MoveTo",
+											"parameters": {
+												"enabled": false
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "ShapeShifter",
+											"sid": 774225296151042,
+											"behaviorType": "MoveTo"
+										},
+										{
+											"id": "set-x",
+											"objectClass": "ShapeShifter",
+											"sid": 717125979903768,
+											"parameters": {
+												"x": "Self.X + (Self.TrajX * 240 * dt)"
+											}
+										},
+										{
+											"id": "set-y",
+											"objectClass": "ShapeShifter",
+											"sid": 523718113355126,
+											"parameters": {
+												"y": "Self.Y + (Self.TrajY * 240 * dt)"
+											}
+										},
+										{
+											"id": "set-speed",
+											"objectClass": "ShapeShifter",
+											"sid": 357287185696940,
+											"behaviorType": "MoveTo",
+											"parameters": {
+												"speed": "SpinSpeed*100"
+											}
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "ShapeShifter",
+											"sid": 744909865858490,
+											"behaviorType": "Rotate",
+											"parameters": {
+												"state": "enabled"
+											}
+										}
+									],
+									"sid": 588239330131732,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 381892076532125
+												}
+											],
+											"actions": [
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 447036688110249,
+													"parameters": {
+														"seconds": "5",
+														"use-timescale": true
+													}
+												},
+												{
+													"customAction": "Randomize Attack",
+													"objectClass": "ShapeShifter",
+													"sid": 794980073906948
+												}
+											],
+											"sid": 705798786673444
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "ShapeShifter",
+													"sid": 965306599750489,
+													"parameters": {
+														"object": "Solid",
+														"offset-x": "1",
+														"offset-y": "0",
+														"offset-z": "0"
+													}
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 422253402406756
+												}
+											],
+											"actions": [
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 186808866715190,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_parry_fast_nodelay"
+														},
+														"loop": "not-looping",
+														"volume": "-10",
+														"stereo-pan": "0",
+														"tag-optional": "\"PP\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 526256370699009,
+													"parameters": {
+														"tag": "\"PP\"",
+														"playback-rate": "random(0.8,1,2)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 291733083595816,
+													"parameters": {
+														"instance-variable": "TrajX",
+														"value": "SpinSpeed"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 557288177989093,
+													"parameters": {
+														"instance-variable": "TrajY",
+														"value": "choose(SpinSpeed,-SpinSpeed)"
+													}
+												},
+												{
+													"id": "shake0",
+													"objectClass": "Player",
+													"sid": 915684656093180,
+													"behaviorType": "lg_Shake",
+													"parameters": {
+														"magnitude0": "3",
+														"duration1": "0.5",
+														"mode4": "reducing magnitude",
+														"enforce_position7": "do not enforce position",
+														"axis0": "X,Y",
+														"angle_magnitude": "0",
+														"enforce_angle": "do not enforce angle"
+													}
+												}
+											],
+											"sid": 311232129129577
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "ShapeShifter",
+													"sid": 825187117644011,
+													"parameters": {
+														"object": "Solid",
+														"offset-x": "-1",
+														"offset-y": "0",
+														"offset-z": "0"
+													}
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 563349021136284
+												}
+											],
+											"actions": [
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 343466588030391,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_parry_fast_nodelay"
+														},
+														"loop": "not-looping",
+														"volume": "-10",
+														"stereo-pan": "0",
+														"tag-optional": "\"PP\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 694080922468833,
+													"parameters": {
+														"tag": "\"PP\"",
+														"playback-rate": "random(0.8,1,2)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 984706567116576,
+													"parameters": {
+														"instance-variable": "TrajX",
+														"value": "-SpinSpeed"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 386030256141745,
+													"parameters": {
+														"instance-variable": "TrajY",
+														"value": "choose(SpinSpeed,-SpinSpeed)"
+													}
+												},
+												{
+													"id": "shake0",
+													"objectClass": "Player",
+													"sid": 995097347980574,
+													"behaviorType": "lg_Shake",
+													"parameters": {
+														"magnitude0": "3",
+														"duration1": "0.5",
+														"mode4": "reducing magnitude",
+														"enforce_position7": "do not enforce position",
+														"axis0": "X,Y",
+														"angle_magnitude": "0",
+														"enforce_angle": "do not enforce angle"
+													}
+												}
+											],
+											"sid": 654006217456679
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "ShapeShifter",
+													"sid": 851167454137097,
+													"parameters": {
+														"object": "Solid",
+														"offset-x": "0",
+														"offset-y": "1",
+														"offset-z": "0"
+													}
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 108529253264615
+												}
+											],
+											"actions": [
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 693204106573877,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_parry_fast_nodelay"
+														},
+														"loop": "not-looping",
+														"volume": "-10",
+														"stereo-pan": "0",
+														"tag-optional": "\"PP\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 705350132178350,
+													"parameters": {
+														"tag": "\"PP\"",
+														"playback-rate": "random(0.8,1,2)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 620073191281489,
+													"parameters": {
+														"instance-variable": "TrajY",
+														"value": "SpinSpeed"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 484558396857205,
+													"parameters": {
+														"instance-variable": "TrajX",
+														"value": "choose(SpinSpeed,-SpinSpeed)"
+													}
+												},
+												{
+													"id": "shake0",
+													"objectClass": "Player",
+													"sid": 265931787038199,
+													"behaviorType": "lg_Shake",
+													"parameters": {
+														"magnitude0": "3",
+														"duration1": "0.5",
+														"mode4": "reducing magnitude",
+														"enforce_position7": "do not enforce position",
+														"axis0": "X,Y",
+														"angle_magnitude": "0",
+														"enforce_angle": "do not enforce angle"
+													}
+												}
+											],
+											"sid": 565992276680673
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-at-offset",
+													"objectClass": "ShapeShifter",
+													"sid": 478108072509844,
+													"parameters": {
+														"object": "Solid",
+														"offset-x": "0",
+														"offset-y": "-1",
+														"offset-z": "0"
+													}
+												},
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 149228463931261
+												}
+											],
+											"actions": [
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 277269405946077,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_parry_fast_nodelay"
+														},
+														"loop": "not-looping",
+														"volume": "-10",
+														"stereo-pan": "0",
+														"tag-optional": "\"PP\""
+													}
+												},
+												{
+													"id": "set-playback-rate",
+													"objectClass": "Audio",
+													"sid": 985373172506378,
+													"parameters": {
+														"tag": "\"PP\"",
+														"playback-rate": "random(0.8,1,2)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 491066705537998,
+													"parameters": {
+														"instance-variable": "TrajY",
+														"value": "-SpinSpeed"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 665605371653380,
+													"parameters": {
+														"instance-variable": "TrajX",
+														"value": "choose(SpinSpeed,-SpinSpeed)"
+													}
+												},
+												{
+													"id": "shake0",
+													"objectClass": "Player",
+													"sid": 343554267107474,
+													"behaviorType": "lg_Shake",
+													"parameters": {
+														"magnitude0": "3",
+														"duration1": "0.5",
+														"mode4": "reducing magnitude",
+														"enforce_position7": "do not enforce position",
+														"axis0": "X,Y",
+														"angle_magnitude": "0",
+														"enforce_angle": "do not enforce angle"
+													}
+												}
+											],
+											"sid": 341097332836364
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 384860863116036,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 270819965742277
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Charge Dash P1"
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 698785408946156,
+									"parameters": {
+										"audio-file": {
+											"path": "snd_boost"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								}
+							],
+							"sid": 621716837694181,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 198532303560026
+										}
+									],
+									"actions": [],
+									"sid": 417354999313605,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 334727796993357,
+													"parameters": {
+														"seconds": "1",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "move-to-position",
+													"objectClass": "ShapeShifter",
+													"sid": 275568367505648,
+													"behaviorType": "MoveTo",
+													"parameters": {
+														"x": "Self.targetX",
+														"y": "Self.TargetY",
+														"mode": "direct"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 978092607705063,
+													"parameters": {
+														"audio-file": {
+															"path": "snd_glove_launch"
+														},
+														"loop": "not-looping",
+														"volume": "0",
+														"stereo-pan": "0",
+														"tag-optional": "\"\""
+													}
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 603127542163990,
+													"parameters": {
+														"seconds": "0.20",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 594888641131691,
+													"parameters": {
+														"instance-variable": "TrajX",
+														"value": "cos(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ShapeShifter",
+													"sid": 681903233129190,
+													"parameters": {
+														"instance-variable": "TrajY",
+														"value": "sin(Self.MoveTo.MovingAngle) * Self.MoveTo.Speed* dt"
+													}
+												}
+											],
+											"sid": 661415614341983
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 193986557966797,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Charge Dash P2"
+								}
+							],
+							"sid": 410413876613132,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-arrived",
+											"objectClass": "ShapeShifter",
+											"sid": 691703796818522,
+											"behaviorType": "MoveTo"
+										},
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 838680348310223,
+											"parameters": {
+												"object": "Solid"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 631796983569006,
+											"parameters": {
+												"object": "Solid"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "ShapeShifter",
+											"sid": 409615984609934,
+											"parameters": {
+												"instance-variable": "Attack",
+												"value": "0"
+											}
+										},
+										{
+											"id": "stop",
+											"objectClass": "ShapeShifter",
+											"sid": 622293970836499,
+											"behaviorType": "MoveTo"
+										},
+										{
+											"id": "set-enabled",
+											"objectClass": "ShapeShifter",
+											"sid": 464560285373520,
+											"behaviorType": "MoveTo",
+											"parameters": {
+												"enabled": false
+											}
+										}
+									],
+									"sid": 211232554425347,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-moving",
+											"objectClass": "ShapeShifter",
+											"sid": 311908773359401,
+											"behaviorType": "MoveTo"
+										}
+									],
+									"actions": [
+										{
+											"id": "set-enabled",
+											"objectClass": "ShapeShifter",
+											"sid": 650709954600475,
+											"behaviorType": "Rotate",
+											"parameters": {
+												"state": "enabled"
+											}
+										}
+									],
+									"sid": 217116282993792
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 392498654288541,
+											"parameters": {
+												"interval-seconds": "0.20"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 745419516773845,
+											"parameters": {
+												"object": "SinsiterCircleAfterimage",
+												"layer": "0",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "SinsiterCircleAfterimage",
+											"sid": 494930733066284,
+											"parameters": {
+												"width": "273+47",
+												"height": "273+47"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "SinsiterCircleAfterimage",
+											"sid": 151188459193201,
+											"parameters": {
+												"frame-number": "0"
+											}
+										},
+										{
+											"id": "tween-two-properties",
+											"objectClass": "SinsiterCircleAfterimage",
+											"sid": 972464047607108,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "size",
+												"end-x": "Self.Width+50",
+												"end-y": "Self.Height+50",
+												"time": "0.30",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										},
+										{
+											"id": "tween-one-property",
+											"objectClass": "SinsiterCircleAfterimage",
+											"sid": 807133627960128,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetOpacity",
+												"end-value": "0",
+												"time": "0.30",
+												"ease": "default",
+												"destroy-on-complete": "yes",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 292215531596576
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 326065326636540,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 788187562269967,
+									"behaviorType": "Rotate",
+									"parameters": {
+										"state": "enabled"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "ShapeShifter",
+									"sid": 844421326045928,
+									"behaviorType": "MoveTo",
+									"parameters": {
+										"speed": "200"
+									}
+								}
+							],
+							"sid": 554229955639147,
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "B1Ang",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 202226170146146
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 442304117656140
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 635311427125316,
+											"parameters": {
+												"seconds": "2",
+												"use-timescale": true
+											}
+										},
+										{
+											"customAction": "Randomize Attack",
+											"objectClass": "ShapeShifter",
+											"sid": 313608161102750
+										}
+									],
+									"sid": 105344250156314
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 330596828543548,
+											"parameters": {
+												"interval-seconds": "0.10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 888232504468875,
+											"parameters": {
+												"variable": "B1Ang",
+												"value": "10"
+											}
+										}
+									],
+									"sid": 188095762297567,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "ShapeShifter",
+													"sid": 250252426846765,
+													"parameters": {
+														"object": "ORB",
+														"layer": "\"Player\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "ORB",
+													"sid": 872019611920956,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "-B1Ang"
+													}
+												}
+											],
+											"sid": 563673563346363
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "ShapeShifter",
+													"sid": 303093201067857,
+													"parameters": {
+														"object": "ORB",
+														"layer": "\"Player\"",
+														"image-point": "0",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "ORB",
+													"sid": 264971191740372,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "B1Ang"
+													}
+												}
+											],
+											"sid": 157339729762670
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 635650490735379,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 211709328404338,
+									"behaviorType": "Rotate",
+									"parameters": {
+										"state": "enabled"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "ShapeShifter",
+									"sid": 832337687279189,
+									"behaviorType": "Rotate",
+									"parameters": {
+										"speed": "200"
+									}
+								}
+							],
+							"sid": 446250575442089,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 327858759601661,
+											"parameters": {
+												"interval-seconds": "0.1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "ShapeShifter",
+											"sid": 713847803582206,
+											"behaviorType": "Rotate",
+											"parameters": {
+												"speed": "Self.Rotate.Speed-50"
+											}
+										}
+									],
+									"sid": 935648254505872
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 299148942813373,
+											"parameters": {
+												"first-value": "ShapeShifter.Rotate.Speed",
+												"comparison": 2,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "ShapeShifter",
+											"sid": 890391070413131,
+											"behaviorType": "Rotate",
+											"parameters": {
+												"speed": "0"
+											}
+										}
+									],
+									"sid": 122085119033346
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 304472981182201
+										},
+										{
+											"id": "is-host",
+											"objectClass": "Multiplayer",
+											"sid": 169268368500693
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 244703453603469,
+											"parameters": {
+												"object": "CircleBomb",
+												"layer": "0",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 977949303113937,
+											"parameters": {
+												"audio-file": {
+													"path": "QuickTwirl"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "CircleBomb",
+											"sid": 637129190912952,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "random(0,360)"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 395671483407030,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "spawn-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 739553063091617,
+											"parameters": {
+												"object": "CircleBomb",
+												"layer": "0",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 172569350167551,
+											"parameters": {
+												"audio-file": {
+													"path": "QuickTwirl"
+												},
+												"loop": "not-looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"\""
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "CircleBomb",
+											"sid": 209491655995295,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "random(0,360)"
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 184001178138746,
+											"parameters": {
+												"seconds": "1",
+												"use-timescale": true
+											}
+										},
+										{
+											"customAction": "Randomize Attack",
+											"objectClass": "ShapeShifter",
+											"sid": 106614590134128
+										}
+									],
+									"sid": 734020239017566
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 401087600385193
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "TriangleSS",
+			"description": "fuck that im not making no detecting edges ",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ShapeShifter",
+							"sid": 897611920739641,
+							"parameters": {
+								"instance-variable": "Shape",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Triangle"
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "ShapeShifter",
+							"sid": 365994156468270,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "SetEnabled",
+							"objectClass": "ShapeShifter",
+							"sid": 974637708291110,
+							"behaviorType": "PushOutAndSlide",
+							"parameters": {
+								"enabled": true
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "ShapeShifter",
+							"sid": 698503403504061,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "2000"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "BossHitbox",
+							"sid": 210764902954400,
+							"parameters": {
+								"frame-number": "1"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "BossHitbox",
+							"sid": 561967655852609,
+							"parameters": {
+								"width": "369",
+								"height": "310"
+							}
+						}
+					],
+					"sid": 334646611858647,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 838309922217739,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "BossName",
+									"sid": 189446423533434,
+									"parameters": {
+										"text": "\"Tremulous Triangle?\""
+									}
+								}
+							],
+							"sid": 703605224264121
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 271292385294364,
+									"parameters": {
+										"instance-variable": "Iwillhavethisforamoment"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 774902434093875,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "0",
+										"end-y": "0",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 597796227863292
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 102298986306861,
+									"parameters": {
+										"instance-variable": "Iwillhavethisforamoment"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-two-properties",
+									"objectClass": "ShapeShifterLiqiud",
+									"sid": 703746785239585,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "size",
+										"end-x": "60",
+										"end-y": "60",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 889443973425438
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 411838149315174,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Spawn Bullets"
+								}
+							],
+							"sid": 344718120497563,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [],
+									"sid": 912011042369135,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "on-created",
+													"objectClass": "TriBullet",
+													"sid": 541426748987958
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "TriBullet",
+													"sid": 170674022684012,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "ShapeShifter.Angle+90+(random(-30,30))"
+													}
+												}
+											],
+											"sid": 357038375012550
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "trigger-once-while-true",
+													"objectClass": "System",
+													"sid": 335932591867658
+												}
+											],
+											"actions": [],
+											"sid": 172446054291847,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-overlapping-another-object",
+															"objectClass": "ShapeShifterLiqiud",
+															"sid": 738795941312521,
+															"parameters": {
+																"object": "TriEdges"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "ShapeShifterLiqiud",
+															"sid": 635011634237176,
+															"parameters": {
+																"instance-variable": "Iwillhavethisforamoment",
+																"value": "true"
+															}
+														}
+													],
+													"sid": 793074648695302
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "tween-one-property",
+															"objectClass": "TriEdges",
+															"sid": 316356859351607,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "offsetAngle",
+																"end-value": "130",
+																"time": "1",
+																"ease": "easeoutcirc",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 228947156923407,
+															"parameters": {
+																"audio-file": {
+																	"path": "woosh"
+																},
+																"loop": "not-looping",
+																"volume": "-20",
+																"stereo-pan": "0",
+																"tag-optional": "\"W\""
+															}
+														},
+														{
+															"id": "set-playback-rate",
+															"objectClass": "Audio",
+															"sid": 842263390983521,
+															"parameters": {
+																"tag": "\"W\"",
+																"playback-rate": "2"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 711650597479359,
+															"parameters": {
+																"seconds": "1.1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "spawn-another-object",
+															"objectClass": "ShapeShifter",
+															"sid": 188009605140040,
+															"parameters": {
+																"object": "TriBullet",
+																"layer": "\"Ground\"",
+																"image-point": "4",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 889732728366123,
+															"parameters": {
+																"audio-file": {
+																	"path": "AnimeSlash"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 821644672358987,
+															"parameters": {
+																"seconds": "0.30",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "spawn-another-object",
+															"objectClass": "ShapeShifter",
+															"sid": 350369425990275,
+															"parameters": {
+																"object": "TriBullet",
+																"layer": "\"Ground\"",
+																"image-point": "4",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 951335779285644,
+															"parameters": {
+																"audio-file": {
+																	"path": "AnimeSlash"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 195757451330086,
+															"parameters": {
+																"seconds": "0.30",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "spawn-another-object",
+															"objectClass": "ShapeShifter",
+															"sid": 884955308349278,
+															"parameters": {
+																"object": "TriBullet",
+																"layer": "\"Ground\"",
+																"image-point": "4",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 719822609899763,
+															"parameters": {
+																"audio-file": {
+																	"path": "AnimeSlash"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 834922071604690,
+															"parameters": {
+																"seconds": "0.30",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "spawn-another-object",
+															"objectClass": "ShapeShifter",
+															"sid": 465010807124324,
+															"parameters": {
+																"object": "TriBullet",
+																"layer": "\"Ground\"",
+																"image-point": "4",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 186943365568559,
+															"parameters": {
+																"audio-file": {
+																	"path": "AnimeSlash"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 740853966597876,
+															"parameters": {
+																"seconds": "0.30",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "spawn-another-object",
+															"objectClass": "ShapeShifter",
+															"sid": 993734205564035,
+															"parameters": {
+																"object": "TriBullet",
+																"layer": "\"Ground\"",
+																"image-point": "4",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 480332699159099,
+															"parameters": {
+																"audio-file": {
+																	"path": "AnimeSlash"
+																},
+																"loop": "not-looping",
+																"volume": "0",
+																"stereo-pan": "0",
+																"tag-optional": "\"\""
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 332151591273904,
+															"parameters": {
+																"seconds": "1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "tween-one-property",
+															"objectClass": "TriEdges",
+															"sid": 503571565913630,
+															"behaviorType": "Tween",
+															"parameters": {
+																"tags": "\"\"",
+																"property": "offsetAngle",
+																"end-value": "0",
+																"time": "1",
+																"ease": "easeoutcirc",
+																"destroy-on-complete": "no",
+																"loop": "no",
+																"ping-pong": "no",
+																"repeat-count": "1"
+															}
+														},
+														{
+															"id": "play",
+															"objectClass": "Audio",
+															"sid": 362667302933009,
+															"parameters": {
+																"audio-file": {
+																	"path": "woosh"
+																},
+																"loop": "not-looping",
+																"volume": "-20",
+																"stereo-pan": "0",
+																"tag-optional": "\"W\""
+															}
+														},
+														{
+															"id": "set-playback-rate",
+															"objectClass": "Audio",
+															"sid": 764700716399633,
+															"parameters": {
+																"tag": "\"W\"",
+																"playback-rate": "2"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 585395851784133,
+															"parameters": {
+																"seconds": "1",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "ShapeShifterLiqiud",
+															"sid": 129622299571056,
+															"parameters": {
+																"instance-variable": "Iwillhavethisforamoment",
+																"value": "false"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 345991017441398,
+															"parameters": {
+																"seconds": "1",
+																"use-timescale": true
+															}
+														},
+														{
+															"customAction": "Randomize Attack",
+															"objectClass": "ShapeShifter",
+															"sid": 822430031293375
+														}
+													],
+													"sid": 143046225302931
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 485449238109116,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Spin Slam"
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 947427071496110,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								}
+							],
+							"sid": 879460339385981,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 932700361251952,
+											"parameters": {
+												"object": "BSS"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 583317482137720,
+											"parameters": {
+												"object": "BSS"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 191548296086614,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-tag-playing",
+													"objectClass": "Audio",
+													"sid": 188967159270513,
+													"parameters": {
+														"tag": "\"LH\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-enabled",
+													"objectClass": "ShapeShifter",
+													"sid": 548192695510847,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"state": "disabled"
+													}
+												},
+												{
+													"id": "shake0",
+													"objectClass": "Player",
+													"sid": 663439147790112,
+													"behaviorType": "lg_Shake",
+													"parameters": {
+														"magnitude0": "10",
+														"duration1": "0.5",
+														"mode4": "reducing magnitude",
+														"enforce_position7": "do not enforce position",
+														"axis0": "X,Y",
+														"angle_magnitude": "0",
+														"enforce_angle": "do not enforce angle"
+													}
+												},
+												{
+													"id": "shake0",
+													"objectClass": "MultiplayerPlayer",
+													"sid": 507732742655590,
+													"behaviorType": "lg_Shake",
+													"parameters": {
+														"magnitude0": "10",
+														"duration1": "0.5",
+														"mode4": "reducing magnitude",
+														"enforce_position7": "do not enforce position",
+														"axis0": "X,Y",
+														"angle_magnitude": "0",
+														"enforce_angle": "do not enforce angle"
+													}
+												},
+												{
+													"id": "shake",
+													"objectClass": "Camera",
+													"sid": 283286916352135,
+													"behaviorType": "ScrollTo",
+													"parameters": {
+														"magnitude": "30",
+														"duration": "0.4",
+														"mode": "reducing-magnitude"
+													}
+												},
+												{
+													"id": "play",
+													"objectClass": "Audio",
+													"sid": 520548898174714,
+													"parameters": {
+														"audio-file": {
+															"path": "LandingHeavy"
+														},
+														"loop": "not-looping",
+														"volume": "0",
+														"stereo-pan": "0",
+														"tag-optional": "\"LH\""
+													}
+												}
+											],
+											"sid": 954159844872791,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for",
+															"objectClass": "System",
+															"sid": 214046810684486,
+															"parameters": {
+																"name": "\"ORBT\"",
+																"start-index": "1",
+																"end-index": "15"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 698723416373926,
+															"parameters": {
+																"object-to-create": "ORB",
+																"layer": "\"Player\"",
+																"x": "-42+(126*loopindex(\"ORBT\"))",
+																"y": "1008",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "ORB",
+															"sid": 388804025154508,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "270"
+															}
+														},
+														{
+															"id": "wait",
+															"objectClass": "System",
+															"sid": 828593713620873,
+															"parameters": {
+																"seconds": "0.30",
+																"use-timescale": true
+															}
+														},
+														{
+															"id": "create-object",
+															"objectClass": "System",
+															"sid": 288537965855643,
+															"parameters": {
+																"object-to-create": "ORB",
+																"layer": "\"Player\"",
+																"x": "-42+(126*loopindex(\"ORBT\"))",
+																"y": "1008",
+																"create-hierarchy": false,
+																"template-name": "\"\""
+															}
+														},
+														{
+															"id": "set-angle-of-motion",
+															"objectClass": "ORB",
+															"sid": 213660395404752,
+															"behaviorType": "Bullet",
+															"parameters": {
+																"angle": "270"
+															}
+														}
+													],
+													"sid": 672137663414177
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"customAction": "Randomize Attack",
+															"objectClass": "ShapeShifter",
+															"sid": 414813559525790
+														}
+													],
+													"sid": 100099520037295
+												}
+											]
+										}
+									],
+									"isOrBlock": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 933509819879740,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 198145898468039
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Spin Slam P2"
+								},
+								{
+									"id": "tween-one-property",
+									"objectClass": "ShapeShifter",
+									"sid": 587261890049256,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetAngle",
+										"end-value": "180",
+										"time": "0.30",
+										"ease": "easeinoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 699403535137694,
+									"parameters": {
+										"audio-file": {
+											"path": "QuickTwirl"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"QT\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 737274110496309,
+									"parameters": {
+										"tag": "\"QT\"",
+										"playback-rate": "0.7"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 975249085217937,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "ShapeShifter",
+									"sid": 131923922471236,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "90"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "ShapeShifter",
+									"sid": 597960468637067,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "2000"
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 230240022213262,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"state": "enabled"
+									}
+								}
+							],
+							"sid": 550946162106399
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 923440536524332,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Dash"
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 171591736178370,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								}
+							],
+							"sid": 814859430834201,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-enabled",
+											"objectClass": "ShapeShifter",
+											"sid": 463455893598220,
+											"behaviorType": "Bullet",
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "ShapeShifter",
+											"sid": 282804941254227,
+											"parameters": {
+												"instance-variable": "Fin"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "tween-one-property",
+											"objectClass": "ShapeShifter",
+											"sid": 886631468078078,
+											"behaviorType": "Tween",
+											"parameters": {
+												"tags": "\"\"",
+												"property": "offsetAngle",
+												"end-value": "angle(Self.X,Self.Y,Self.TargetX,Self.TargetY)+270",
+												"time": "0.10",
+												"ease": "default",
+												"destroy-on-complete": "no",
+												"loop": "no",
+												"ping-pong": "no",
+												"repeat-count": "1"
+											}
+										}
+									],
+									"sid": 405371147776054,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "ShapeShifter",
+													"sid": 808419808427528,
+													"parameters": {
+														"instance-variable": "Target",
+														"comparison": 0,
+														"value": "0"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-toward-position",
+													"objectClass": "TriAngleHelper",
+													"sid": 271810187526835,
+													"parameters": {
+														"x": "Player.X",
+														"y": "Player.Y"
+													}
+												}
+											],
+											"sid": 631458561119431
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "ShapeShifter",
+													"sid": 559545677690154,
+													"parameters": {
+														"instance-variable": "Target",
+														"comparison": 0,
+														"value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-angle-toward-position",
+													"objectClass": "TriAngleHelper",
+													"sid": 960364851870449,
+													"parameters": {
+														"x": "MultiplayerPlayer.X",
+														"y": "MultiplayerPlayer.Y"
+													}
+												}
+											],
+											"sid": 639350696215654
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-enabled",
+											"objectClass": "ShapeShifter",
+											"sid": 955913321123710,
+											"behaviorType": "Bullet"
+										},
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 517442068352540,
+											"parameters": {
+												"interval-seconds": "0.10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "spawn-another-object",
+											"objectClass": "ShapeShifter",
+											"sid": 346918458457013,
+											"parameters": {
+												"object": "TriangleAfterimage",
+												"layer": "\"Objects\"",
+												"image-point": "0",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "move-to-object",
+											"objectClass": "TriangleAfterimage",
+											"sid": 529405719314598,
+											"parameters": {
+												"where": "behind",
+												"object": "ShapeShifter"
+											}
+										},
+										{
+											"id": "set-size",
+											"objectClass": "TriangleAfterimage",
+											"sid": 479086844650414,
+											"parameters": {
+												"width": "ShapeShifter.Width",
+												"height": "ShapeShifter.Height"
+											}
+										}
+									],
+									"sid": 797071579606864
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 152763265397678,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "2"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 603411658187274
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Dash P2"
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 743785753584646,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "ShapeShifter",
+									"sid": 224820546728385,
+									"parameters": {
+										"instance-variable": "Fin",
+										"value": "false"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 510541920684298,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 608274366807695,
+									"parameters": {
+										"instance-variable": "Target",
+										"value": "choose(0,1)"
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 824224381930348,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"state": "enabled"
+									}
+								},
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "ShapeShifter",
+									"sid": 742999285591943,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "angle(Self.X,Self.Y,Self.TargetX,Self.TargetY)"
+									}
+								},
+								{
+									"id": "play-by-name",
+									"objectClass": "Audio",
+									"sid": 737976421628051,
+									"parameters": {
+										"folder": "sounds",
+										"audio-file-name": "choose(\"Dodge\",\"Dodge2\",\"Dodge3\")",
+										"loop": "not-looping",
+										"volume": "5",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "play-by-name",
+									"objectClass": "Audio",
+									"sid": 824836657822066,
+									"parameters": {
+										"folder": "sounds",
+										"audio-file-name": "choose(\"Dash1\",\"Dash2\")",
+										"loop": "not-looping",
+										"volume": "5",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 965048034955214,
+									"parameters": {
+										"seconds": "0.40",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 225789322538762,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"state": "disabled"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 642626979807156,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"customAction": "RandomizeTarget",
+									"objectClass": "Triangle",
+									"sid": 302152722113860
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 937595947521206,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"state": "enabled"
+									}
+								},
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "ShapeShifter",
+									"sid": 459121747167015,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "angle(Self.X,Self.Y,Self.TargetX,Self.TargetY)"
+									}
+								},
+								{
+									"id": "play-by-name",
+									"objectClass": "Audio",
+									"sid": 772059907049395,
+									"parameters": {
+										"folder": "sounds",
+										"audio-file-name": "choose(\"Dodge\",\"Dodge2\",\"Dodge3\")",
+										"loop": "not-looping",
+										"volume": "5",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "play-by-name",
+									"objectClass": "Audio",
+									"sid": 500353913608352,
+									"parameters": {
+										"folder": "sounds",
+										"audio-file-name": "choose(\"Dash1\",\"Dash2\")",
+										"loop": "not-looping",
+										"volume": "5",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 325203272099923,
+									"parameters": {
+										"seconds": "0.40",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-enabled",
+									"objectClass": "ShapeShifter",
+									"sid": 187474468765109,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"state": "disabled"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "ShapeShifter",
+									"sid": 161987826172463,
+									"parameters": {
+										"instance-variable": "Fin",
+										"value": "true"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 900543873584909,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"customAction": "Randomize Attack",
+									"objectClass": "ShapeShifter",
+									"sid": 816398720862474
+								}
+							],
+							"sid": 812716734593148
+						}
+					]
+				}
+			],
+			"sid": 747519837417743
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "SnakeSS",
+			"description": "One attack bro",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ShapeShifter",
+							"sid": 184287203942305,
+							"parameters": {
+								"instance-variable": "Shape",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Snake"
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "ShapeShifter",
+							"sid": 491422341266606,
+							"parameters": {
+								"frame-number": "2"
+							}
+						},
+						{
+							"id": "SetEnabled",
+							"objectClass": "ShapeShifter",
+							"sid": 302174088974559,
+							"behaviorType": "PushOutAndSlide",
+							"parameters": {
+								"enabled": false
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "BossHitbox",
+							"sid": 199650757719289,
+							"parameters": {
+								"frame-number": "0"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "BossHitbox",
+							"sid": 966413528999024,
+							"parameters": {
+								"width": "200",
+								"height": "200"
+							}
+						}
+					],
+					"sid": 634204669594542,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 809524913670379,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "BossName",
+									"sid": 651277845503497,
+									"parameters": {
+										"text": "\"Hex-pired \"\"Snake\"\"xagon?\""
+									}
+								}
+							],
+							"sid": 721416972041142
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 394886601020933,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 403363368181296
+								}
+							],
+							"actions": [
+								{
+									"id": "spawn-another-object",
+									"objectClass": "ShapeShifter",
+									"sid": 767955455234719,
+									"parameters": {
+										"object": "SnakeBomb",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 343635853735083,
+									"parameters": {
+										"audio-file": {
+											"path": "QuickTwirl"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 717955055939095,
+									"parameters": {
+										"audio-file": {
+											"path": "owowow"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"AC\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 338317303071999,
+									"parameters": {
+										"tag": "\"AC\"",
+										"playback-rate": "1.4"
+									}
+								},
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "SnakeBomb",
+									"sid": 446676631425952,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "random(0,360)"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 771919748449172,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "ShapeShifter",
+									"sid": 888927490673057,
+									"parameters": {
+										"object": "SnakeBomb",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 549698069423766,
+									"parameters": {
+										"audio-file": {
+											"path": "QuickTwirl"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 555618352073300,
+									"parameters": {
+										"audio-file": {
+											"path": "owowow"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"AC\""
+									}
+								},
+								{
+									"id": "set-playback-rate",
+									"objectClass": "Audio",
+									"sid": 717719524135874,
+									"parameters": {
+										"tag": "\"AC\"",
+										"playback-rate": "1.4"
+									}
+								},
+								{
+									"id": "set-angle-of-motion",
+									"objectClass": "SnakeBomb",
+									"sid": 393571145701419,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"angle": "random(0,360)"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 649309332553287,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"customAction": "Randomize Attack",
+									"objectClass": "ShapeShifter",
+									"sid": 858911305542684
+								}
+							],
+							"sid": 987456521600044
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "ShapeShifter",
+									"sid": 243415764559955,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 157404018292951
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 377895739271832,
+									"parameters": {
+										"seconds": "0.30",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 303027128395434,
+									"parameters": {
+										"audio-file": {
+											"path": "owowow"
+										},
+										"loop": "not-looping",
+										"volume": "10",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "ShapeShifter",
+									"sid": 389923268497484,
+									"parameters": {
+										"object": "ChompZone",
+										"layer": "0",
+										"image-point": "0",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ChompZone",
+									"sid": 914494756823219,
+									"parameters": {
+										"instance-variable": "Timer",
+										"value": "8"
+									}
+								},
+								{
+									"id": "set-scale",
+									"objectClass": "ChompZone",
+									"sid": 660183717488043,
+									"parameters": {
+										"scale": "0"
+									}
+								},
+								{
+									"id": "tween-two-properties",
+									"objectClass": "ChompZone",
+									"sid": 149118422258662,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "scale",
+										"end-x": "13",
+										"end-y": "13",
+										"time": "4",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 920103461247137,
+									"parameters": {
+										"seconds": "1",
+										"use-timescale": true
+									}
+								},
+								{
+									"customAction": "Randomize Attack",
+									"objectClass": "ShapeShifter",
+									"sid": 313701411539984
+								}
+							],
+							"sid": 997642450117321
+						}
+					]
+				}
+			],
+			"sid": 956169684070935
 		}
 	],
 	"sid": 649267447719214

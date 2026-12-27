@@ -30,9 +30,9 @@
 			"sid": 656526291606344
 		},
 		{
-			"behaviorId": "destroy",
-			"name": "DestroyOutside",
-			"sid": 298114834064358
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 721606850285193
 		}
 	],
 	"effectTypes": [],

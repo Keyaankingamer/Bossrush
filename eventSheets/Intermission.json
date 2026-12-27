@@ -443,10 +443,10 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 399220539334626,
+							"sid": 132256020844594,
 							"parameters": {
 								"variable": "NextBoss",
-								"value": "\"ISTHATTHE\""
+								"value": "choose(\"ISTHATTHE\",\"Shape Shifter\")"
 							}
 						}
 					],
@@ -644,6 +644,32 @@
 								}
 							],
 							"sid": 779956355149766
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 755367577796492,
+									"parameters": {
+										"variable": "NextBoss",
+										"comparison": 0,
+										"value": "\"Shape Shifter\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "NextUp",
+									"sid": 825773171453161,
+									"parameters": {
+										"frame-number": "7"
+									}
+								}
+							],
+							"sid": 527759760584648
 						}
 					]
 				}

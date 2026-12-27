@@ -385,7 +385,7 @@
 			"eventType": "variable",
 			"name": "Food",
 			"type": "boolean",
-			"initialValue": "false",
+			"initialValue": "true",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -433,7 +433,7 @@
 			"eventType": "variable",
 			"name": "Dash",
 			"type": "boolean",
-			"initialValue": "false",
+			"initialValue": "true",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -589,7 +589,7 @@
 			"eventType": "variable",
 			"name": "Jump",
 			"type": "boolean",
-			"initialValue": "false",
+			"initialValue": "true",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -658,6 +658,52 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 611540766686715
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-outside-layout",
+					"objectClass": "ORB",
+					"sid": 858997060066934
+				},
+				{
+					"id": "is-timer-running",
+					"objectClass": "ORB",
+					"sid": 870298573041907,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"Ex\""
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [],
+			"sid": 908047318125026
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "ORB",
+					"sid": 555397341127635
+				}
+			],
+			"actions": [
+				{
+					"id": "start-timer",
+					"objectClass": "ORB",
+					"sid": 332058070163142,
+					"behaviorType": "Timer",
+					"parameters": {
+						"duration": "2",
+						"type": "once",
+						"tag": "\"Ex\""
+					}
+				}
+			],
+			"sid": 587511300094484
 		},
 		{
 			"eventType": "block",
@@ -1341,6 +1387,24 @@
 					"parameters": {
 						"instance-variable": "Enabled",
 						"value": "true"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "BG",
+					"sid": 122689130931270,
+					"parameters": {
+						"x": "0",
+						"y": "0"
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "BG",
+					"sid": 113575669316280,
+					"parameters": {
+						"width": "LayoutWidth",
+						"height": "LayoutHeight"
 					}
 				}
 			],
@@ -11829,6 +11893,11 @@
 													"sid": 675627910264002
 												},
 												{
+													"id": "destroy",
+													"objectClass": "Shadow",
+													"sid": 690024048296488
+												},
+												{
 													"id": "tween-one-property",
 													"objectClass": "BossHealth2",
 													"sid": 634987068109231,
@@ -20948,6 +21017,887 @@
 						}
 					],
 					"sid": 947434401917276
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-peer-message",
+							"objectClass": "Multiplayer",
+							"sid": 747018821177917,
+							"parameters": {
+								"tag": "\"Poison\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "MultiplayerPlayer",
+							"sid": 896962769370438,
+							"parameters": {
+								"object": "Posion",
+								"layer": "\"Player\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 659293715726553,
+							"parameters": {
+								"audio-file": {
+									"path": "owowow"
+								},
+								"loop": "not-looping",
+								"volume": "-10",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						}
+					],
+					"sid": 317036431159261
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 213779571943535,
+							"parameters": {
+								"instance-variable": "Poisoned",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 898650964460869,
+							"parameters": {
+								"interval-seconds": "0.30"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "Hurt",
+							"objectClass": "Player",
+							"sid": 274279284837021,
+							"parameters": [
+								"3",
+								true,
+								"1",
+								false
+							]
+						},
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "Player",
+							"sid": 550321613487125,
+							"parameters": {
+								"instance-variable": "Poisoned",
+								"value": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 554230296884849,
+							"parameters": {
+								"audio-file": {
+									"path": "owowow"
+								},
+								"loop": "not-looping",
+								"volume": "10",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Player",
+							"sid": 216903058116994,
+							"parameters": {
+								"object": "Posion",
+								"layer": "\"Player\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"callFunction": "Send Message",
+							"sid": 473439198658707,
+							"parameters": [
+								"\"Poison\"",
+								"\"\""
+							]
+						}
+					],
+					"sid": 703740547932905
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-on-screen",
+							"objectClass": "ChompZone",
+							"sid": 927099745437830
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 379252191431683,
+							"parameters": {
+								"interval-seconds": "1.0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "ChompZone",
+							"sid": 386205387083196,
+							"parameters": {
+								"instance-variable": "Timer",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 751798869681156
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "ChompZone",
+							"sid": 180946899319244,
+							"parameters": {
+								"instance-variable": "Timer",
+								"comparison": 3,
+								"value": "0"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 167118712943522
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 565718732367390,
+							"parameters": {
+								"audio-file": {
+									"path": "owowow"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "ChompZone",
+							"sid": 337710543872391,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "ChompZone",
+							"sid": 664038094698983,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "1",
+								"end-y": "1",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 178152323949632
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Player",
+							"sid": 431159734600571,
+							"parameters": {
+								"object": "ChompZone"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "Hurt",
+							"objectClass": "Player",
+							"sid": 964125159512414,
+							"parameters": [
+								"5",
+								true,
+								"1",
+								true
+							]
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Player",
+							"sid": 855586621650556,
+							"parameters": {
+								"instance-variable": "Poisoned",
+								"value": "15"
+							}
+						}
+					],
+					"sid": 322932655982480
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Player",
+							"sid": 801276972546111,
+							"parameters": {
+								"object": "SnakeBomb"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "Hurt",
+							"objectClass": "Player",
+							"sid": 707657958574663,
+							"parameters": [
+								"5",
+								true,
+								"1",
+								true
+							]
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Player",
+							"sid": 632908237675507,
+							"parameters": {
+								"instance-variable": "Poisoned",
+								"value": "15"
+							}
+						}
+					],
+					"sid": 553682877273091
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "SnakeBomb",
+							"sid": 165609959486151
+						}
+					],
+					"actions": [
+						{
+							"id": "sync-object-2",
+							"objectClass": "Multiplayer",
+							"sid": 152730145022042,
+							"parameters": {
+								"object": "SnakeBomb",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"precision": "normal-float-4-bytes",
+								"bandwidth": "normal-bandwidth-unpredictable"
+							}
+						}
+					],
+					"sid": 894993221005587
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "SnakeBomb",
+							"sid": 470935191841694
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 784195682959454,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "SnakeBomb",
+							"sid": 821658663447614,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.40",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "SnakeBomb",
+							"sid": 310251032949801,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "2",
+								"end-y": "2",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 558988470022467,
+							"parameters": {
+								"audio-file": {
+									"path": "owowow"
+								},
+								"loop": "not-looping",
+								"volume": "10",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 197242322473321,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_explosion_firework"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "SnakeBomb",
+							"sid": 781101934735930,
+							"parameters": {
+								"object": "ChompZone",
+								"layer": "0",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ChompZone",
+							"sid": 250533831221596,
+							"parameters": {
+								"instance-variable": "Timer",
+								"value": "15"
+							}
+						},
+						{
+							"id": "set-scale",
+							"objectClass": "ChompZone",
+							"sid": 379796240469816,
+							"parameters": {
+								"scale": "0"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "ChompZone",
+							"sid": 253713476743598,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "scale",
+								"end-x": "5",
+								"end-y": "5",
+								"time": "0.30",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 888922779959194
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 122638580223019,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						},
+						{
+							"id": "compare-speed",
+							"objectClass": "SnakeBomb",
+							"sid": 541770569936077,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 4,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "SnakeBomb",
+							"sid": 774721767242086,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "Self.Bullet.Speed-50"
+							}
+						}
+					],
+					"sid": 863631237706185
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-speed",
+							"objectClass": "SnakeBomb",
+							"sid": 144362812622128,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 2,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "SnakeBomb",
+							"sid": 505927909572605,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "0"
+							}
+						}
+					],
+					"sid": 660096081933240
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "CircleBomb",
+							"sid": 615686598849582
+						}
+					],
+					"actions": [
+						{
+							"id": "sync-object-2",
+							"objectClass": "Multiplayer",
+							"sid": 705088734771309,
+							"parameters": {
+								"object": "CircleBomb",
+								"x": true,
+								"y": true,
+								"angle": true,
+								"precision": "normal-float-4-bytes",
+								"bandwidth": "normal-bandwidth-unpredictable"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 153224066186433,
+							"parameters": {
+								"seconds": "3",
+								"use-timescale": true
+							}
+						},
+						{
+							"customAction": "Explode",
+							"objectClass": "CircleBomb",
+							"sid": 469274737138009
+						}
+					],
+					"sid": 605780612346659
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "CircleBombAftermath",
+							"sid": 620931295905404
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 721744016625190,
+							"parameters": {
+								"seconds": "0.05",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "CircleBombAftermath",
+							"sid": 509372111403106,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "tween-two-properties",
+							"objectClass": "CircleBombAftermath",
+							"sid": 308007196908448,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "size",
+								"end-x": " Self.Width*1.5",
+								"end-y": "Self.Height*1.5",
+								"time": "0.35",
+								"ease": "default",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 229887730935643,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-mirrored",
+									"objectClass": "CircleBombAftermath",
+									"sid": 717646384224665,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "CircleBombAftermath",
+									"sid": 331549217108011,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "Self.X-15",
+										"time": "0.35",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 513683674346833
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-mirrored",
+									"objectClass": "CircleBombAftermath",
+									"sid": 447467654541916
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "CircleBombAftermath",
+									"sid": 999647828161609,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetX",
+										"end-value": "Self.X+15",
+										"time": "0.35",
+										"ease": "default",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 940605512322734
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-on-screen",
+							"objectClass": "CircleBomb",
+							"sid": 939170413540636
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 406980834233998,
+							"parameters": {
+								"interval-seconds": "0.10"
+							}
+						},
+						{
+							"id": "compare-speed",
+							"objectClass": "CircleBomb",
+							"sid": 260939672956422,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 4,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "spawn-another-object",
+							"objectClass": "CircleBomb",
+							"sid": 477210800704423,
+							"parameters": {
+								"object": "CircleBombAfterimage",
+								"layer": "\"Ground\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "CircleBombAfterimage",
+							"sid": 864166702806303,
+							"parameters": {
+								"opacity": "50"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "CircleBombAfterimage",
+							"sid": 797970258191781,
+							"parameters": {
+								"width": "CircleBomb.Width",
+								"height": "CircleBomb.Height"
+							}
+						},
+						{
+							"id": "set-angle",
+							"objectClass": "CircleBombAfterimage",
+							"sid": 281487208228635,
+							"parameters": {
+								"angle": "CircleBomb.Angle"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "CircleBombAfterimage",
+							"sid": 635764462514640,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "0.30",
+								"ease": "default",
+								"destroy-on-complete": "yes",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 233092969368332
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 120206036367124,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						},
+						{
+							"id": "compare-speed",
+							"objectClass": "CircleBomb",
+							"sid": 474466658433498,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 4,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "CircleBomb",
+							"sid": 195475135108980,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "Self.Bullet.Speed-50"
+							}
+						}
+					],
+					"sid": 140801817804285
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-speed",
+							"objectClass": "CircleBomb",
+							"sid": 511889415322880,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"comparison": 2,
+								"speed": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-speed",
+							"objectClass": "CircleBomb",
+							"sid": 363669495795285,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "0"
+							}
+						}
+					],
+					"sid": 298758170111925
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 990731662084724,
+							"parameters": {
+								"first-value": "SinsiterCircle.Count",
+								"comparison": 4,
+								"second-value": "1"
+							}
+						},
+						{
+							"id": "pick-topbottom",
+							"objectClass": "SinsiterCircle",
+							"sid": 793221300191684,
+							"parameters": {
+								"which": "bottom"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "SinsiterCircle",
+							"sid": 558175385240405
+						}
+					],
+					"sid": 477506773737854
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Player",
+							"sid": 498196447178682,
+							"parameters": {
+								"object": "CircleBomb"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "Hurt",
+							"objectClass": "Player",
+							"sid": 571950845161167,
+							"parameters": [
+								"5",
+								true,
+								"0",
+								true
+							]
+						}
+					],
+					"sid": 295712713491849
 				},
 				{
 					"eventType": "block",
