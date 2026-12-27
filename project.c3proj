@@ -607,11 +607,8 @@
 	},
 	"layouts": {
 		"items": [
-			"Login",
 			"Intermission",
-			"EnemyRush",
-			"UI",
-			"WaveIntro"
+			"EnemyRush"
 		],
 		"subfolders": [
 			{
@@ -626,20 +623,28 @@
 			},
 			{
 				"items": [
-					"ISTHATTHE"
+					"ISTHATTHE",
+					"Shape Shifter"
 				],
 				"subfolders": [],
 				"name": "BigBosses"
+			},
+			{
+				"items": [
+					"Login",
+					"WaveIntro",
+					"UI"
+				],
+				"subfolders": [],
+				"name": "Meta"
 			}
 		]
 	},
 	"eventSheets": {
 		"items": [
-			"Login",
 			"Main",
 			"Intermission",
-			"EnemyRush",
-			"WaveIntro"
+			"EnemyRush"
 		],
 		"subfolders": [
 			{
@@ -654,10 +659,19 @@
 			},
 			{
 				"items": [
-					"RoaringKnight"
+					"RoaringKnight",
+					"Shape Shifter"
 				],
 				"subfolders": [],
 				"name": "BigBosses"
+			},
+			{
+				"items": [
+					"Login",
+					"WaveIntro"
+				],
+				"subfolders": [],
+				"name": "Meta"
 			}
 		]
 	},

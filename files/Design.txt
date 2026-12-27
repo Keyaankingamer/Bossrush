@@ -103,7 +103,7 @@ after break
 
 - Add wave system ☑️
 - Give Roaring Knight actual death ☑️
-- Save/load for bests
+- Save/load for bests ☑️
 - Playtesting
 - Main Menu
 - Add shape-shifter

@@ -7972,31 +7972,6 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-key-pressed",
-							"objectClass": "Keyboard",
-							"sid": 241850659901325,
-							"parameters": {
-								"key": 71
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-instvar-value",
-							"objectClass": "RoaringKnight",
-							"sid": 508730947118387,
-							"parameters": {
-								"instance-variable": "Attack",
-								"value": "1"
-							}
-						}
-					],
-					"sid": 524418421913370
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
 							"id": "on-collision-with-another-object",
 							"objectClass": "Bullet",
 							"sid": 706687626898141,
@@ -8368,31 +8343,6 @@
 				}
 			],
 			"sid": 829221446260343
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "on-key-pressed",
-					"objectClass": "Keyboard",
-					"sid": 514984066031079,
-					"parameters": {
-						"key": 71
-					}
-				}
-			],
-			"actions": [
-				{
-					"id": "set-boolean-instvar",
-					"objectClass": "RoaringKnight",
-					"sid": 782813854674037,
-					"parameters": {
-						"instance-variable": "Phase2",
-						"value": "true"
-					}
-				}
-			],
-			"sid": 539141685393819
 		}
 	],
 	"sid": 427583243967495

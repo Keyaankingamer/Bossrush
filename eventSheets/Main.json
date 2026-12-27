@@ -8916,6 +8916,15 @@
 														"variable": "LowestTotalDamage",
 														"value": "TotalDamage"
 													}
+												},
+												{
+													"id": "set-item",
+													"objectClass": "LocalStorage",
+													"sid": 895443621600625,
+													"parameters": {
+														"key": "\"DamB\"",
+														"value": "LowestTotalDamage"
+													}
 												}
 											],
 											"sid": 123440138692260
@@ -8962,6 +8971,15 @@
 														"variable": "BossBest",
 														"value": "Boss"
 													}
+												},
+												{
+													"id": "set-item",
+													"objectClass": "LocalStorage",
+													"sid": 936700502207830,
+													"parameters": {
+														"key": "\"StageB\"",
+														"value": "BossBest"
+													}
 												}
 											],
 											"sid": 429600236056222
@@ -9007,6 +9025,15 @@
 													"parameters": {
 														"variable": "WaveBest",
 														"value": "Wave"
+													}
+												},
+												{
+													"id": "set-item",
+													"objectClass": "LocalStorage",
+													"sid": 437041730290029,
+													"parameters": {
+														"key": "\"WaveB\"",
+														"value": "WaveBest"
 													}
 												}
 											],

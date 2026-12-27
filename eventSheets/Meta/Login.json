@@ -85,6 +85,244 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "is-number-nan",
+					"objectClass": "System",
+					"sid": 200661013846239,
+					"parameters": {
+						"number": "LowestTotalDamage"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 312164829442589,
+					"parameters": {
+						"variable": "LowestTotalDamage"
+					}
+				}
+			],
+			"sid": 830847439350536
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-number-nan",
+					"objectClass": "System",
+					"sid": 849331588363146,
+					"parameters": {
+						"number": "WaveBest"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 909931827604652,
+					"parameters": {
+						"variable": "WaveBest"
+					}
+				}
+			],
+			"sid": 197280451871731
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-number-nan",
+					"objectClass": "System",
+					"sid": 769169401656512,
+					"parameters": {
+						"number": "BossBest"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 747858329987476,
+					"parameters": {
+						"variable": "BossBest"
+					}
+				}
+			],
+			"sid": 676811252377186
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-item-get",
+					"objectClass": "LocalStorage",
+					"sid": 674614484063023,
+					"parameters": {
+						"key": "\"DamB\""
+					}
+				}
+			],
+			"actions": [],
+			"sid": 889427023912762,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-number-nan",
+							"objectClass": "System",
+							"sid": 801235073249687,
+							"parameters": {
+								"number": "LocalStorage.ItemValue"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 408799352845683,
+							"parameters": {
+								"variable": "LowestTotalDamage",
+								"value": "LocalStorage.ItemValue"
+							}
+						}
+					],
+					"sid": 668124521498896
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-item-get",
+					"objectClass": "LocalStorage",
+					"sid": 216185115546558,
+					"parameters": {
+						"key": "\"WaveB\""
+					}
+				}
+			],
+			"actions": [],
+			"sid": 483966796421552,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-number-nan",
+							"objectClass": "System",
+							"sid": 841324784033235,
+							"parameters": {
+								"number": "LocalStorage.ItemValue"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 526806588704037,
+							"parameters": {
+								"variable": "WaveBest",
+								"value": "LocalStorage.ItemValue"
+							}
+						}
+					],
+					"sid": 293656187133908
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-item-get",
+					"objectClass": "LocalStorage",
+					"sid": 705431817639410,
+					"parameters": {
+						"key": "\"StageB\""
+					}
+				}
+			],
+			"actions": [],
+			"sid": 878095933400933,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-number-nan",
+							"objectClass": "System",
+							"sid": 494968583072392,
+							"parameters": {
+								"number": "LocalStorage.ItemValue"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 294878750302683,
+							"parameters": {
+								"variable": "BossBest",
+								"value": "LocalStorage.ItemValue"
+							}
+						}
+					],
+					"sid": 296512751325060
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 469876024667372
+				}
+			],
+			"actions": [
+				{
+					"id": "get-item",
+					"objectClass": "LocalStorage",
+					"sid": 752029002593789,
+					"parameters": {
+						"key": "\"DamB\""
+					}
+				},
+				{
+					"id": "get-item",
+					"objectClass": "LocalStorage",
+					"sid": 293154438865507,
+					"parameters": {
+						"key": "\"WaveB\""
+					}
+				},
+				{
+					"id": "get-item",
+					"objectClass": "LocalStorage",
+					"sid": 848255342002365,
+					"parameters": {
+						"key": "\"StageB\""
+					}
+				}
+			],
+			"sid": 845978557433769
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "compare-instance-variable",
 					"objectClass": "Menu",
 					"sid": 910765588158536,
