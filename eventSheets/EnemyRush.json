@@ -9,203 +9,28 @@
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "on-start-of-layout",
+					"id": "compare-two-values",
 					"objectClass": "System",
-					"sid": 315974139492297
-				}
-			],
-			"actions": [
-				{
-					"callFunction": "LogBoss",
-					"sid": 286056079180787,
-					"parameters": [
-						"4"
-					]
-				},
-				{
-					"id": "set-animation-frame",
-					"objectClass": "BossHealth",
-					"sid": 425891597344455,
+					"sid": 299981471625058,
 					"parameters": {
-						"frame-number": "1"
-					}
-				},
-				{
-					"id": "wait",
-					"objectClass": "System",
-					"sid": 881268066296593,
-					"parameters": {
-						"seconds": "2",
-						"use-timescale": true
-					}
-				},
-				{
-					"id": "create-object",
-					"objectClass": "System",
-					"sid": 745756875459701,
-					"parameters": {
-						"object-to-create": "Enemies",
-						"layer": "\"Entitys\"",
-						"x": "random(LayoutWidth)",
-						"y": "random(LayoutHeight)",
-						"create-hierarchy": false,
-						"template-name": "\"\""
-					}
-				},
-				{
-					"id": "wait",
-					"objectClass": "System",
-					"sid": 746690360696747,
-					"parameters": {
-						"seconds": "0.5",
-						"use-timescale": true
-					}
-				},
-				{
-					"id": "create-object",
-					"objectClass": "System",
-					"sid": 123358691509249,
-					"parameters": {
-						"object-to-create": "Enemies",
-						"layer": "\"Entitys\"",
-						"x": "random(LayoutWidth)",
-						"y": "random(LayoutHeight)",
-						"create-hierarchy": false,
-						"template-name": "\"\""
-					}
-				},
-				{
-					"id": "wait",
-					"objectClass": "System",
-					"sid": 874222331458911,
-					"parameters": {
-						"seconds": "0.5",
-						"use-timescale": true
-					}
-				},
-				{
-					"id": "create-object",
-					"objectClass": "System",
-					"sid": 387949497366182,
-					"parameters": {
-						"object-to-create": "Enemies",
-						"layer": "\"Entitys\"",
-						"x": "random(LayoutWidth)",
-						"y": "random(LayoutHeight)",
-						"create-hierarchy": false,
-						"template-name": "\"\""
-					}
-				}
-			],
-			"sid": 269130594883061
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "every-x-seconds",
-					"objectClass": "System",
-					"sid": 828182220057662,
-					"parameters": {
-						"interval-seconds": "1.0"
+						"first-value": "LayoutName",
+						"comparison": 0,
+						"second-value": "\"EnemyRush\""
 					}
 				}
 			],
 			"actions": [
 				{
-					"callFunction": "Boss Damage",
-					"sid": 974504132317022,
-					"parameters": [
-						"1",
-						false
-					]
-				}
-			],
-			"sid": 469556074125881
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "every-x-seconds",
+					"id": "set-group-active",
 					"objectClass": "System",
-					"sid": 238602431285949,
+					"sid": 987544956659205,
 					"parameters": {
-						"interval-seconds": "5"
-					}
-				},
-				{
-					"id": "compare-eventvar",
-					"objectClass": "System",
-					"sid": 875457358212582,
-					"parameters": {
-						"variable": "BossHealth",
-						"comparison": 3,
-						"value": "0"
-					},
-					"isInverted": true
-				}
-			],
-			"actions": [
-				{
-					"id": "create-object",
-					"objectClass": "System",
-					"sid": 149420016935458,
-					"parameters": {
-						"object-to-create": "Enemies",
-						"layer": "\"Entitys\"",
-						"x": "random(LayoutWidth)",
-						"y": "random(LayoutHeight)",
-						"create-hierarchy": false,
-						"template-name": "\"\""
-					}
-				},
-				{
-					"id": "wait",
-					"objectClass": "System",
-					"sid": 251973027526482,
-					"parameters": {
-						"seconds": "0.5",
-						"use-timescale": true
-					}
-				},
-				{
-					"id": "create-object",
-					"objectClass": "System",
-					"sid": 514193293523830,
-					"parameters": {
-						"object-to-create": "Enemies",
-						"layer": "\"Entitys\"",
-						"x": "random(LayoutWidth)",
-						"y": "random(LayoutHeight)",
-						"create-hierarchy": false,
-						"template-name": "\"\""
-					}
-				},
-				{
-					"id": "wait",
-					"objectClass": "System",
-					"sid": 917460395349597,
-					"parameters": {
-						"seconds": "0.5",
-						"use-timescale": true
-					}
-				},
-				{
-					"id": "create-object",
-					"objectClass": "System",
-					"sid": 353618037724925,
-					"parameters": {
-						"object-to-create": "Enemies",
-						"layer": "\"Entitys\"",
-						"x": "random(LayoutWidth)",
-						"y": "random(LayoutHeight)",
-						"create-hierarchy": false,
-						"template-name": "\"\""
+						"group-name": "\"Enemy Rush Gameplay\"",
+						"state": "activated"
 					}
 				}
 			],
-			"sid": 990972508106196
+			"sid": 299996887558115
 		},
 		{
 			"eventType": "block",
@@ -234,6 +59,14 @@
 					"parameters": {
 						"instance-variable": "Health",
 						"value": "5000"
+					}
+				},
+				{
+					"id": "set-default-color",
+					"objectClass": "Enemies",
+					"sid": 704526752986171,
+					"parameters": {
+						"color": "rgbEx(100,100,100)"
 					}
 				},
 				{
@@ -326,6 +159,17 @@
 					"parameters": {
 						"tags": "\"COL\""
 					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 183837902427661,
+					"parameters": {
+						"variable": "BossHealth",
+						"comparison": 3,
+						"value": "0"
+					},
+					"isInverted": true
 				}
 			],
 			"actions": [
@@ -1089,6 +933,33 @@
 			],
 			"sid": 576595324103592,
 			"disabled": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Player",
+					"sid": 335811866902303,
+					"parameters": {
+						"object": "SmallSphere"
+					}
+				}
+			],
+			"actions": [
+				{
+					"customAction": "Hurt",
+					"objectClass": "Player",
+					"sid": 934485903365059,
+					"parameters": [
+						"10",
+						true,
+						"0",
+						true
+					]
+				}
+			],
+			"sid": 481430218359395
 		},
 		{
 			"eventType": "group",
@@ -2192,20 +2063,33 @@
 							"parameters": {
 								"interval-seconds": "5"
 							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 480989617119671,
+							"parameters": {
+								"first-value": "Triyi.Count",
+								"comparison": 4,
+								"second-value": "0"
+							}
 						}
 					],
 					"actions": [
 						{
-							"id": "play",
+							"id": "play-at-object",
 							"objectClass": "Audio",
-							"sid": 412938198671649,
+							"sid": 911731523103904,
 							"parameters": {
 								"audio-file": {
 									"path": "AnimeSlash"
 								},
 								"loop": "not-looping",
 								"volume": "-10",
-								"stereo-pan": "0",
+								"object": "Triyi",
+								"inner-angle": "360",
+								"outer-angle": "360",
+								"outer-gain": "0",
 								"tag-optional": "\"\""
 							}
 						},
@@ -3546,31 +3430,235 @@
 			"sid": 372503667764360
 		},
 		{
-			"eventType": "block",
-			"conditions": [
+			"eventType": "group",
+			"disabled": false,
+			"title": "Enemy Rush Gameplay",
+			"description": "Ticking time and etc",
+			"isActiveOnStart": true,
+			"children": [
 				{
-					"id": "on-collision-with-another-object",
-					"objectClass": "Player",
-					"sid": 871832691868625,
-					"parameters": {
-						"object": "SmallSphere"
-					}
-				}
-			],
-			"actions": [
-				{
-					"customAction": "Hurt",
-					"objectClass": "Player",
-					"sid": 498484855495727,
-					"parameters": [
-						"10",
-						true,
-						"0",
-						true
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 742621799033463,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 0,
+								"second-value": "\"EnemyRush\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 999225455488267,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-start-of-layout",
+									"objectClass": "System",
+									"sid": 270659737859370
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "LogBoss",
+									"sid": 859294183844284,
+									"parameters": [
+										"4"
+									]
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "BossHealth",
+									"sid": 289759038178093,
+									"parameters": {
+										"frame-number": "1"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 242430285028123,
+									"parameters": {
+										"seconds": "2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 275859682548580,
+									"parameters": {
+										"object-to-create": "Enemies",
+										"layer": "\"Entitys\"",
+										"x": "random(LayoutWidth)",
+										"y": "random(LayoutHeight)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 327618417472356,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 796844127291923,
+									"parameters": {
+										"object-to-create": "Enemies",
+										"layer": "\"Entitys\"",
+										"x": "random(LayoutWidth)",
+										"y": "random(LayoutHeight)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 289027175461115,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 938402135973436,
+									"parameters": {
+										"object-to-create": "Enemies",
+										"layer": "\"Entitys\"",
+										"x": "random(LayoutWidth)",
+										"y": "random(LayoutHeight)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 458913182657634
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 157368603952074,
+									"parameters": {
+										"interval-seconds": "1.0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "Boss Damage",
+									"sid": 679670104096682,
+									"parameters": [
+										"1",
+										false
+									]
+								}
+							],
+							"sid": 912038019497875
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 981987595551260,
+									"parameters": {
+										"interval-seconds": "5"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 510073919368312,
+									"parameters": {
+										"variable": "BossHealth",
+										"comparison": 3,
+										"value": "0"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 125436365521650,
+									"parameters": {
+										"object-to-create": "Enemies",
+										"layer": "\"Entitys\"",
+										"x": "random(LayoutWidth)",
+										"y": "random(LayoutHeight)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 712192099354058,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 967593696004947,
+									"parameters": {
+										"object-to-create": "Enemies",
+										"layer": "\"Entitys\"",
+										"x": "random(LayoutWidth)",
+										"y": "random(LayoutHeight)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 555719487404739,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 708757889225277,
+									"parameters": {
+										"object-to-create": "Enemies",
+										"layer": "\"Entitys\"",
+										"x": "random(LayoutWidth)",
+										"y": "random(LayoutHeight)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 450712999091153
+						}
 					]
 				}
 			],
-			"sid": 871537348386669
+			"sid": 582251068757640
 		}
 	],
 	"sid": 524764543481731

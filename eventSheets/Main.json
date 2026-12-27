@@ -104,6 +104,16 @@
 			"sid": 883025751674481
 		},
 		{
+			"eventType": "variable",
+			"name": "ADHD",
+			"type": "number",
+			"initialValue": "5",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 334605586824190
+		},
+		{
 			"eventType": "comment",
 			"text": "Boss"
 		},
@@ -515,7 +525,7 @@
 			"eventType": "variable",
 			"name": "Feedbacker",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -648,6 +658,232 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 611540766686715
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 144850795793290,
+					"parameters": {
+						"variable": "Wave",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "ADHD"
+				}
+			],
+			"sid": 502494705849502,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-moving",
+							"objectClass": "Player",
+							"sid": 464058203827132,
+							"behaviorType": "8Direction",
+							"isInverted": true
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 755248742099512,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-eventvar",
+							"objectClass": "System",
+							"sid": 196570345494990,
+							"parameters": {
+								"variable": "ADHD",
+								"value": "0.1"
+							}
+						}
+					],
+					"sid": 817715574759946
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-moving",
+							"objectClass": "Player",
+							"sid": 702420323805785,
+							"behaviorType": "8Direction"
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 494537463135039,
+							"parameters": {
+								"variable": "ADHD",
+								"comparison": 3,
+								"value": "5"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 288912346849128,
+							"parameters": {
+								"variable": "ADHD",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 289180848731341,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 832350194509312,
+							"parameters": {
+								"variable": "ADHD",
+								"value": "0.1"
+							}
+						}
+					],
+					"sid": 951223397927630
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "Player",
+							"sid": 596299174110190,
+							"parameters": {
+								"effect": "\"Gradient\"",
+								"parameter-index": "0",
+								"value": "rgbEx(\n    47.8882*(1-clamp(ADHD/5,0,1)),\n    47.8882+8.97451*clamp(ADHD/5,0,1),\n    47.8882+52.1118*clamp(ADHD/5,0,1)\n)"
+							}
+						},
+						{
+							"id": "set-effect-parameter",
+							"objectClass": "Player",
+							"sid": 454138720381303,
+							"parameters": {
+								"effect": "\"Gradient\"",
+								"parameter-index": "2",
+								"value": "rgbEx(\n    63.92-43.92*clamp(ADHD/5,0,1),\n    63.92+9.41333*clamp(ADHD/5,0,1),\n    63.92+36.08*clamp(ADHD/5,0,1)\n)"
+							}
+						}
+					],
+					"sid": 337562523492523
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 204445912805670,
+							"parameters": {
+								"variable": "ADHD",
+								"comparison": 3,
+								"value": "0"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 129471825999443,
+							"parameters": {
+								"interval-seconds": "1.0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "Hurt",
+							"objectClass": "Player",
+							"sid": 926893421188882,
+							"parameters": [
+								"20",
+								true,
+								"2",
+								true
+							]
+						}
+					],
+					"sid": 631271140967538
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 940027062995484,
+							"parameters": {
+								"variable": "ADHD",
+								"comparison": 4,
+								"value": "5"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 313689584713348,
+							"parameters": {
+								"variable": "ADHD",
+								"value": "5"
+							}
+						}
+					],
+					"sid": 455418789532278
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 646394169433205,
+					"parameters": {
+						"variable": "Wave",
+						"comparison": 0,
+						"value": "1"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 306127625311162,
+					"parameters": {
+						"variable": "ADHD",
+						"value": "5"
+					}
+				}
+			],
+			"sid": 334974802367796
 		},
 		{
 			"eventType": "block",
@@ -1096,6 +1332,15 @@
 					"sid": 921377885155278,
 					"parameters": {
 						"scale": "Self.Scale"
+					}
+				},
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "BossHitbox",
+					"sid": 650519691829018,
+					"parameters": {
+						"instance-variable": "Enabled",
+						"value": "true"
 					}
 				}
 			],
@@ -11886,17 +12131,68 @@
 								"seconds": "2",
 								"use-timescale": true
 							}
-						},
-						{
-							"id": "go-to-layout",
-							"objectClass": "System",
-							"sid": 140473226653228,
-							"parameters": {
-								"layout": "Intermission"
-							}
 						}
 					],
-					"sid": 695224561691315
+					"sid": 695224561691315,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 552297582206475,
+									"parameters": {
+										"first-value": "Boss % 4",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 123463246830611,
+									"parameters": {
+										"first-value": "Boss",
+										"comparison": 1,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 540741262942620,
+									"parameters": {
+										"layout": "WaveIntro"
+									}
+								}
+							],
+							"sid": 845083890188880
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 863614440499119
+								}
+							],
+							"actions": [
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 479075858162201,
+									"parameters": {
+										"layout": "Intermission"
+									}
+								}
+							],
+							"sid": 581095257246768
+						}
+					]
 				},
 				{
 					"functionName": "BossKilled",
@@ -11966,17 +12262,68 @@
 										"seconds": "2",
 										"use-timescale": true
 									}
-								},
-								{
-									"id": "go-to-layout",
-									"objectClass": "System",
-									"sid": 387914356060696,
-									"parameters": {
-										"layout": "Intermission"
-									}
 								}
 							],
-							"sid": 258117127416900
+							"sid": 258117127416900,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 147608259368913,
+											"parameters": {
+												"first-value": "Boss % 4",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 137444675686049,
+											"parameters": {
+												"first-value": "Boss",
+												"comparison": 1,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "go-to-layout",
+											"objectClass": "System",
+											"sid": 804215019733123,
+											"parameters": {
+												"layout": "WaveIntro"
+											}
+										}
+									],
+									"sid": 794880728470874
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 488919520172791
+										}
+									],
+									"actions": [
+										{
+											"id": "go-to-layout",
+											"objectClass": "System",
+											"sid": 116003661737072,
+											"parameters": {
+												"layout": "Intermission"
+											}
+										}
+									],
+									"sid": 778441949581916
+								}
+							]
 						}
 					]
 				},

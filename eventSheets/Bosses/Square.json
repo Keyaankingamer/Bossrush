@@ -6,12 +6,38 @@
 			"includeSheet": "Main"
 		},
 		{
+			"eventType": "include",
+			"includeSheet": "EnemyRush"
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "Evil Square",
 			"description": "",
 			"isActiveOnStart": true,
 			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 761189880139286
+						}
+					],
+					"actions": [
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 910919153768938,
+							"parameters": {
+								"group-name": "\"Enemy Rush Gameplay\"",
+								"state": "deactivated"
+							}
+						}
+					],
+					"sid": 810258083089793
+				},
 				{
 					"eventType": "block",
 					"conditions": [
@@ -97,6 +123,102 @@
 								}
 							],
 							"sid": 370360221243662
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 673588955323663,
+									"parameters": {
+										"variable": "Wave",
+										"comparison": 5,
+										"value": "2"
+									}
+								},
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 778345175215924,
+									"parameters": {
+										"interval-seconds": "17"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Children"
+								}
+							],
+							"sid": 837243876789910,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 155554481003254,
+											"parameters": {
+												"object-to-create": "Cube",
+												"layer": "\"Entitys\"",
+												"x": "random(LayoutWidth)",
+												"y": "random(LayoutHeight)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 244783608260688,
+											"parameters": {
+												"seconds": "0.5",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 514006375477066,
+											"parameters": {
+												"object-to-create": "Cube",
+												"layer": "\"Entitys\"",
+												"x": "random(LayoutWidth)",
+												"y": "random(LayoutHeight)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 843842594204398,
+											"parameters": {
+												"seconds": "0.5",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 436772179349789,
+											"parameters": {
+												"object-to-create": "Cube",
+												"layer": "\"Entitys\"",
+												"x": "random(LayoutWidth)",
+												"y": "random(LayoutHeight)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 617525112983787
+								}
+							]
 						},
 						{
 							"eventType": "block",

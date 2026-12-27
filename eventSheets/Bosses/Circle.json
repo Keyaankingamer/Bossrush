@@ -6,6 +6,10 @@
 			"includeSheet": "Main"
 		},
 		{
+			"eventType": "include",
+			"includeSheet": "EnemyRush"
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "Circle",
@@ -22,6 +26,15 @@
 						}
 					],
 					"actions": [
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 452483132624848,
+							"parameters": {
+								"group-name": "\"Enemy Rush Gameplay\"",
+								"state": "deactivated"
+							}
+						},
 						{
 							"callFunction": "LogBoss",
 							"sid": 179260358952206,
@@ -211,6 +224,124 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 670908385448945,
+									"parameters": {
+										"variable": "Wave",
+										"comparison": 5,
+										"value": "2"
+									}
+								},
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 983741126589449,
+									"parameters": {
+										"interval-seconds": "15"
+									}
+								}
+							],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Children"
+								}
+							],
+							"sid": 407258978364816,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 984732030859649,
+											"parameters": {
+												"object-to-create": "SmallSphere",
+												"layer": "\"Entitys\"",
+												"x": "random(LayoutWidth)",
+												"y": "random(LayoutHeight)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 800156157472970,
+											"parameters": {
+												"seconds": "0.5",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 850434070707502,
+											"parameters": {
+												"object-to-create": "SmallSphere",
+												"layer": "\"Entitys\"",
+												"x": "random(LayoutWidth)",
+												"y": "random(LayoutHeight)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 430594802042482,
+											"parameters": {
+												"seconds": "0.5",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 351627005495583,
+											"parameters": {
+												"object-to-create": "SmallSphere",
+												"layer": "\"Entitys\"",
+												"x": "random(LayoutWidth)",
+												"y": "random(LayoutHeight)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 750461244686609,
+											"parameters": {
+												"seconds": "0.5",
+												"use-timescale": true
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 547189493957611,
+											"parameters": {
+												"object-to-create": "SmallSphere",
+												"layer": "\"Entitys\"",
+												"x": "random(LayoutWidth)",
+												"y": "random(LayoutHeight)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										}
+									],
+									"sid": 687322980868121
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
 									"id": "compare-instance-variable",
 									"objectClass": "SinsiterCircle",
 									"sid": 525937554390270,
@@ -366,6 +497,21 @@
 												"instance-variable": "TrajY",
 												"value": "choose(SpinSpeed,-SpinSpeed)"
 											}
+										},
+										{
+											"id": "shake0",
+											"objectClass": "Player",
+											"sid": 922947163538633,
+											"behaviorType": "lg_Shake",
+											"parameters": {
+												"magnitude0": "3",
+												"duration1": "0.5",
+												"mode4": "reducing magnitude",
+												"enforce_position7": "do not enforce position",
+												"axis0": "X,Y",
+												"angle_magnitude": "0",
+												"enforce_angle": "do not enforce angle"
+											}
 										}
 									],
 									"sid": 357339526439292
@@ -430,6 +576,21 @@
 											"parameters": {
 												"instance-variable": "TrajY",
 												"value": "choose(SpinSpeed,-SpinSpeed)"
+											}
+										},
+										{
+											"id": "shake0",
+											"objectClass": "Player",
+											"sid": 862056242285025,
+											"behaviorType": "lg_Shake",
+											"parameters": {
+												"magnitude0": "3",
+												"duration1": "0.5",
+												"mode4": "reducing magnitude",
+												"enforce_position7": "do not enforce position",
+												"axis0": "X,Y",
+												"angle_magnitude": "0",
+												"enforce_angle": "do not enforce angle"
 											}
 										}
 									],
@@ -496,6 +657,21 @@
 												"instance-variable": "TrajX",
 												"value": "choose(SpinSpeed,-SpinSpeed)"
 											}
+										},
+										{
+											"id": "shake0",
+											"objectClass": "Player",
+											"sid": 814957978103229,
+											"behaviorType": "lg_Shake",
+											"parameters": {
+												"magnitude0": "3",
+												"duration1": "0.5",
+												"mode4": "reducing magnitude",
+												"enforce_position7": "do not enforce position",
+												"axis0": "X,Y",
+												"angle_magnitude": "0",
+												"enforce_angle": "do not enforce angle"
+											}
 										}
 									],
 									"sid": 918509252424011
@@ -560,6 +736,21 @@
 											"parameters": {
 												"instance-variable": "TrajX",
 												"value": "choose(SpinSpeed,-SpinSpeed)"
+											}
+										},
+										{
+											"id": "shake0",
+											"objectClass": "Player",
+											"sid": 615540549427198,
+											"behaviorType": "lg_Shake",
+											"parameters": {
+												"magnitude0": "3",
+												"duration1": "0.5",
+												"mode4": "reducing magnitude",
+												"enforce_position7": "do not enforce position",
+												"axis0": "X,Y",
+												"angle_magnitude": "0",
+												"enforce_angle": "do not enforce angle"
 											}
 										}
 									],
@@ -960,6 +1151,14 @@
 											"objectClass": "SinsiterCircle",
 											"sid": 904817992639174,
 											"behaviorType": "MoveTo"
+										},
+										{
+											"id": "on-collision-with-another-object",
+											"objectClass": "SinsiterCircle",
+											"sid": 737462516713143,
+											"parameters": {
+												"object": "Solid"
+											}
 										}
 									],
 									"actions": [
@@ -988,7 +1187,8 @@
 											}
 										}
 									],
-									"sid": 573709518452673
+									"sid": 573709518452673,
+									"isOrBlock": true
 								},
 								{
 									"eventType": "block",

@@ -1,0 +1,38 @@
+{
+	"name": "WAVE",
+	"plugin-id": "Text",
+	"sid": 155217676036251,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Type",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 496164444686905
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Tween",
+			"name": "Tween",
+			"sid": 837347709528341
+		},
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 949100448426558
+		}
+	],
+	"effectTypes": [
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient"
+		},
+		{
+			"effectId": "federicoCalchera_Gradient",
+			"name": "Gradient2"
+		}
+	]
+}

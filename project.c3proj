@@ -370,7 +370,8 @@
 			"SnakeBodyShoot",
 			"SnakeChompZone",
 			"ChompZone",
-			"Posion"
+			"Posion",
+			"WAVE"
 		],
 		"subfolders": [
 			{
@@ -609,7 +610,8 @@
 			"Login",
 			"Intermission",
 			"EnemyRush",
-			"UI"
+			"UI",
+			"WaveIntro"
 		],
 		"subfolders": [
 			{
@@ -636,7 +638,8 @@
 			"Login",
 			"Main",
 			"Intermission",
-			"EnemyRush"
+			"EnemyRush",
+			"WaveIntro"
 		],
 		"subfolders": [
 			{
@@ -1221,6 +1224,14 @@
 					"name": "bite-of-87-fnaf.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 692935712658033,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "snd_hurt1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 332227771114197,
 					"file-info": {
 						"purpose": "none"
 					}

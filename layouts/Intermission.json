@@ -3994,6 +3994,24 @@
 					"sceneGraphData": {
 						"parent-uid": 491,
 						"uid": 493,
+						"children": [
+							{
+								"uid": 612,
+								"flags": {
+									"x": true,
+									"y": true,
+									"z": true,
+									"w": true,
+									"h": true,
+									"de": true,
+									"a": true,
+									"o": true,
+									"v": true,
+									"d": true,
+									"sm": "normal"
+								}
+							}
+						],
 						"flags": {
 							"x": true,
 							"y": true,
@@ -4069,8 +4087,16 @@
 					"uid": 492,
 					"sid": 293021484180505,
 					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
+					"instanceVariables": {
+						"Timer": false
+					},
+					"behaviors": {
+						"lg_Shake": {
+							"properties": {
+								"initial-state": "enabled"
+							}
+						}
+					},
 					"effects": {
 						"ScanLines": {
 							"isEnabled": true,
@@ -4143,6 +4169,128 @@
 						"y": 22,
 						"width": 243,
 						"height": 143,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "IntermissionNEXTUP",
+					"properties": {
+						"text": "In: 10.00",
+						"enable-bbcode": true,
+						"font": "VCR_OSD_MONO_1.001",
+						"size": 23,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "left",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "top-left",
+						"read-aloud": false
+					},
+					"uid": 612,
+					"sid": 412390283568900,
+					"tags": "",
+					"instanceVariables": {
+						"Timer": true
+					},
+					"behaviors": {
+						"lg_Shake": {
+							"properties": {
+								"initial-state": "enabled"
+							}
+						}
+					},
+					"effects": {
+						"ScanLines": {
+							"isEnabled": true,
+							"parameters": {
+								"line-height": 2
+							}
+						},
+						"Pixellate": {
+							"isEnabled": false,
+							"parameters": {
+								"size": 3
+							}
+						},
+						"Bulge": {
+							"isEnabled": true,
+							"parameters": {
+								"radius": 0.5,
+								"scale": 0.05
+							}
+						},
+						"GlowHorizontal": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						},
+						"GlowVertical": {
+							"isEnabled": true,
+							"parameters": {
+								"intensity": 1
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"sceneGraphData": {
+						"parent-uid": 493,
+						"uid": 612,
+						"flags": {
+							"x": true,
+							"y": true,
+							"z": true,
+							"w": true,
+							"h": true,
+							"de": true,
+							"a": true,
+							"o": true,
+							"v": true,
+							"d": true,
+							"sm": "normal"
+						},
+						"preview": {
+							"transformX": 0,
+							"transformY": 0,
+							"transformZ": 0,
+							"transformW": 0,
+							"transformH": 0,
+							"transformD": 0,
+							"transformA": 0,
+							"transformSX": 0,
+							"transformSY": 0,
+							"transformSZ": 0,
+							"transformO": 0,
+							"previewSceneGraph": false
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 576,
+						"y": 158,
+						"width": 364,
+						"height": 36,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -4306,7 +4454,7 @@
 						}
 					},
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": 558,
 						"y": -14,
@@ -4408,7 +4556,7 @@
 						}
 					},
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": 558,
 						"y": -14,

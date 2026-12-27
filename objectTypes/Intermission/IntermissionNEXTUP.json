@@ -4,8 +4,22 @@
 	"sid": 921165920334228,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
-	"instanceVariables": [],
-	"behaviorTypes": [],
+	"instanceVariables": [
+		{
+			"name": "Timer",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 472032583999591
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "lgshake",
+			"name": "lg_Shake",
+			"sid": 424951794208411
+		}
+	],
 	"effectTypes": [
 		{
 			"effectId": "scanlines",

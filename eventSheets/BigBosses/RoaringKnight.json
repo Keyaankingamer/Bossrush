@@ -226,6 +226,273 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 139093082814546,
+					"parameters": {
+						"variable": "BossHealth",
+						"comparison": 3,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "stop-all-tweens",
+					"objectClass": "RoaringKnight",
+					"sid": 177105383949796,
+					"behaviorType": "Tween"
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "RoaringKnight",
+					"sid": 810361508844506,
+					"parameters": {
+						"instance-variable": "Attack",
+						"value": "-1"
+					}
+				}
+			],
+			"sid": 918099718956790,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-tag-playing",
+							"objectClass": "Audio",
+							"sid": 226016146556247,
+							"parameters": {
+								"tag": "\"KnightDieS\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "RoaringKnight",
+							"sid": 374309045536397,
+							"parameters": {
+								"animation": "\"Roar\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "shake0",
+							"objectClass": "RoaringKnight",
+							"sid": 668304866921671,
+							"behaviorType": "lg_Shake",
+							"parameters": {
+								"magnitude0": "4",
+								"duration1": "0.5",
+								"mode4": "reducing magnitude",
+								"enforce_position7": "do not enforce position",
+								"axis0": "X,Y",
+								"angle_magnitude": "0",
+								"enforce_angle": "do not enforce angle"
+							}
+						}
+					],
+					"sid": 981415791883573
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 876545704051609
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "RoaringKnight",
+							"sid": 169210989522066,
+							"parameters": {
+								"animation": "\"Charge\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 422860415981189
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 837259203008697,
+					"parameters": {
+						"variable": "BossHealth",
+						"comparison": 3,
+						"value": "0"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 964042493020781
+				}
+			],
+			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 445967247652940,
+					"parameters": {
+						"tag": "\"Music\""
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 447277096487219,
+					"parameters": {
+						"audio-file": {
+							"path": "Knight/snd_knight_hurtb"
+						},
+						"loop": "not-looping",
+						"volume": "10",
+						"stereo-pan": "0",
+						"tag-optional": "\"KnightDie\""
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 153117893769842,
+					"parameters": {
+						"audio-file": {
+							"path": "universfield-tv-static-noise-152056"
+						},
+						"loop": "not-looping",
+						"volume": "-100",
+						"stereo-pan": "0",
+						"tag-optional": "\"KnightDieF\""
+					}
+				},
+				{
+					"id": "fade-volume",
+					"objectClass": "Audio",
+					"sid": 740343394472270,
+					"parameters": {
+						"tag": "\"KnightDieF\"",
+						"db": "1",
+						"duration": "1",
+						"ending": "keep-playing"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 709798949889889,
+					"parameters": {
+						"seconds": "2",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 212868584291211,
+					"parameters": {
+						"audio-file": {
+							"path": "Knight/snd_knightroar"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"KnightDieS\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 390260026006981,
+					"parameters": {
+						"tag": "\"KnightDieS\"",
+						"playback-rate": "0.7"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 255504558162017,
+					"parameters": {
+						"audio-file": {
+							"path": "Knight/snd_knightroar"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"KnightDieS2\""
+					}
+				},
+				{
+					"id": "set-playback-rate",
+					"objectClass": "Audio",
+					"sid": 297608674034441,
+					"parameters": {
+						"tag": "\"KnightDieS2\"",
+						"playback-rate": "0.9"
+					}
+				}
+			],
+			"sid": 722798079327943
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-destroyed",
+					"objectClass": "RoaringKnight",
+					"sid": 360348685449831
+				}
+			],
+			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 415351338082147,
+					"parameters": {
+						"tag": "\"KnightDie\""
+					}
+				},
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 654938312630168,
+					"parameters": {
+						"tag": "\"KnightDieF\""
+					}
+				},
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 581030829187685,
+					"parameters": {
+						"tag": "\"KnightDieS\""
+					}
+				},
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 347427500328849,
+					"parameters": {
+						"tag": "\"KnightDieS2\""
+					}
+				}
+			],
+			"sid": 772108453200715
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "on-animation-finished",
 					"objectClass": "RoaringKnight",
 					"sid": 936514575668804,
@@ -5259,15 +5526,6 @@
 										{
 											"id": "is-animation-playing",
 											"objectClass": "RoaringKnight",
-											"sid": 124603528313339,
-											"parameters": {
-												"animation": "\"Point\""
-											},
-											"isInverted": true
-										},
-										{
-											"id": "is-animation-playing",
-											"objectClass": "RoaringKnight",
 											"sid": 983478625308475,
 											"parameters": {
 												"animation": "\"TpIn\""
@@ -5280,6 +5538,24 @@
 											"sid": 319393281341101,
 											"parameters": {
 												"animation": "\"TpOut\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "RoaringKnight",
+											"sid": 119861810383789,
+											"parameters": {
+												"animation": "\"Charge\""
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "RoaringKnight",
+											"sid": 679347296908960,
+											"parameters": {
+												"animation": "\"Roar\""
 											},
 											"isInverted": true
 										}
@@ -8092,41 +8368,6 @@
 				}
 			],
 			"sid": 829221446260343
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "is-animation-playing",
-					"objectClass": "RoaringKnight",
-					"sid": 313219224560116,
-					"parameters": {
-						"animation": "\"Point\""
-					},
-					"isInverted": true
-				},
-				{
-					"id": "is-animation-playing",
-					"objectClass": "RoaringKnight",
-					"sid": 628462836286860,
-					"parameters": {
-						"animation": "\"TpIn\""
-					},
-					"isInverted": true
-				}
-			],
-			"actions": [
-				{
-					"id": "set-animation",
-					"objectClass": "RoaringKnight",
-					"sid": 346411411469856,
-					"parameters": {
-						"animation": "\"Point\"",
-						"from": "beginning"
-					}
-				}
-			],
-			"sid": 973183584011855
 		},
 		{
 			"eventType": "block",

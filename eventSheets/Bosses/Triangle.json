@@ -6,6 +6,10 @@
 			"includeSheet": "Main"
 		},
 		{
+			"eventType": "include",
+			"includeSheet": "EnemyRush"
+		},
+		{
 			"eventType": "group",
 			"disabled": false,
 			"title": "Triangle",
@@ -28,6 +32,15 @@
 							"parameters": [
 								"5"
 							]
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 629298805863780,
+							"parameters": {
+								"group-name": "\"Enemy Rush Gameplay\"",
+								"state": "deactivated"
+							}
 						},
 						{
 							"id": "sync-object-2",
@@ -136,6 +149,80 @@
 						}
 					],
 					"sid": 199403243858187
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 930484668257479,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 5,
+								"value": "2"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 458558013709603,
+							"parameters": {
+								"interval-seconds": "13"
+							}
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Children"
+						}
+					],
+					"sid": 681739996568134,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 842590282245256,
+									"parameters": {
+										"object-to-create": "Triyi",
+										"layer": "\"Entitys\"",
+										"x": "random(LayoutWidth)",
+										"y": "random(LayoutHeight)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 855414367712494,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 869665128372951,
+									"parameters": {
+										"object-to-create": "Triyi",
+										"layer": "\"Entitys\"",
+										"x": "random(LayoutWidth)",
+										"y": "random(LayoutHeight)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 731008278547445
+						}
+					]
 				},
 				{
 					"eventType": "block",

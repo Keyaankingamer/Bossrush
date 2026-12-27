@@ -1756,6 +1756,16 @@
 				"repeatCount": 1,
 				"repeatTo": 0,
 				"speed": 0
+			},
+			{
+				"frames": [],
+				"sid": 301268653439331,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": -1,
+				"speed": 5
 			}
 		],
 		"subfolders": []

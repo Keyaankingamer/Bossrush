@@ -1,0 +1,570 @@
+{
+	"name": "WaveIntro",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "WAVE",
+					"sid": 350923291307741,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "WAVE",
+					"sid": 132537665168394,
+					"parameters": {
+						"text": "\"WAVE \" & Wave"
+					}
+				}
+			],
+			"sid": 703054863244541,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "WAVE",
+					"sid": 179814168920760,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 996524774933838,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 970157515018096,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 959288315314127,
+							"parameters": {
+								"text": "\"+ Don't Die\""
+							}
+						}
+					],
+					"sid": 354918749991361
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 656646181121085,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 698294133822674,
+							"parameters": {
+								"text": "\"+ ADHD\""
+							}
+						}
+					],
+					"sid": 167106090498059
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 186592090608747,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 393357233284346,
+							"parameters": {
+								"text": "\"+ Boss Childbirth\""
+							}
+						}
+					],
+					"sid": 304014806610865
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 209543443196678,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 852277024064134,
+							"parameters": {
+								"text": "\"- Time to think\""
+							}
+						}
+					],
+					"sid": 614319669307789
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 884512990718236,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 5,
+								"value": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 668197126314678,
+							"parameters": {
+								"text": "\"+ Nothing!\""
+							}
+						}
+					],
+					"sid": 823273389990836
+				}
+			],
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "WAVE",
+					"sid": 646509179458924,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 0,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 890677936924726,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 592601697596430,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 907918682360521,
+							"parameters": {
+								"text": "\"Survive.\""
+							}
+						}
+					],
+					"sid": 822385954733092
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 659850472085157,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 236622980362606,
+							"parameters": {
+								"text": "\"You have to stay moving at all times. Stop moving for too long, and you'll get too bored and die.\""
+							}
+						}
+					],
+					"sid": 396680691157559
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 306880353203637,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 615807155659542,
+							"parameters": {
+								"text": "\"Bosses will now spawn their enemy variants to aid them in battle.\""
+							}
+						}
+					],
+					"sid": 765632210769706
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 434712971989243,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 417785686173547,
+							"parameters": {
+								"text": "\"There is now a time limit in the Intermission (Upgrade Selection)\""
+							}
+						}
+					],
+					"sid": 581991032437839
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 404808821003572,
+							"parameters": {
+								"variable": "Wave",
+								"comparison": 5,
+								"value": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "WAVE",
+							"sid": 965367415859728,
+							"parameters": {
+								"text": "\"You've reached the extent of this Jam Build's content. Thanks for playing!\""
+							}
+						}
+					],
+					"sid": 272119458991599
+				}
+			],
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 935349985077391
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "WAVE",
+					"sid": 386169095497199,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "add-to-eventvar",
+					"objectClass": "System",
+					"sid": 605446056762986,
+					"parameters": {
+						"variable": "Wave",
+						"value": "1"
+					}
+				}
+			],
+			"sid": 711459510988152,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "WAVE",
+							"sid": 447414375780621,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "WAVE",
+							"sid": 233692889109907,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "WAVE",
+							"sid": 162531009078089,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "100",
+								"time": "0.30",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 292343211541836,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_stardrop"
+								},
+								"loop": "not-looping",
+								"volume": "-100",
+								"stereo-pan": "0",
+								"tag-optional": "\"SD\""
+							}
+						},
+						{
+							"id": "fade-volume",
+							"objectClass": "Audio",
+							"sid": 584352457367165,
+							"parameters": {
+								"tag": "\"SD\"",
+								"db": "1",
+								"duration": "0.30",
+								"ending": "keep-playing"
+							}
+						},
+						{
+							"id": "set-playback-rate",
+							"objectClass": "Audio",
+							"sid": 300983730937929,
+							"parameters": {
+								"tag": "\"SD\"",
+								"playback-rate": "0.7"
+							}
+						}
+					],
+					"sid": 669337831412215,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "WAVE",
+							"sid": 410512545335292,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "WAVE",
+							"sid": 449832816835288,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 442024357831009,
+							"parameters": {
+								"seconds": "2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 272406384451518,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_hurt1"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "WAVE",
+							"sid": 160183431821805,
+							"parameters": {
+								"opacity": "100"
+							}
+						},
+						{
+							"id": "shake0",
+							"objectClass": "WAVE",
+							"sid": 391592017050492,
+							"behaviorType": "lg_Shake",
+							"parameters": {
+								"magnitude0": "10",
+								"duration1": "0.5",
+								"mode4": "reducing magnitude",
+								"enforce_position7": "enforce position",
+								"axis0": "X,Y",
+								"angle_magnitude": "0",
+								"enforce_angle": "do not enforce angle"
+							}
+						}
+					],
+					"sid": 119869902272244,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 163892545654288,
+							"parameters": {
+								"seconds": "4",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "WAVE",
+							"sid": 986242753149049,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetOpacity",
+								"end-value": "0",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 471707015382937,
+							"parameters": {
+								"seconds": "1.2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 908276764749198,
+							"parameters": {
+								"layout": "Intermission"
+							}
+						}
+					],
+					"sid": 586778922597217
+				}
+			]
+		}
+	],
+	"sid": 460744758932565
+}

@@ -52,6 +52,16 @@
 			"sid": 372185764559002
 		},
 		{
+			"eventType": "variable",
+			"name": "IntermissionTimeRemaining",
+			"type": "number",
+			"initialValue": "15",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 893422443235072
+		},
+		{
 			"eventType": "include",
 			"includeSheet": "Main"
 		},
@@ -80,6 +90,190 @@
 				}
 			],
 			"sid": 750314018546310
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 765448405647059,
+					"parameters": {
+						"variable": "Wave",
+						"comparison": 0,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "Timed"
+				}
+			],
+			"sid": 832391522965573,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 299526841565354,
+							"parameters": {
+								"interval-seconds": "0.01"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-eventvar",
+							"objectClass": "System",
+							"sid": 229653787291525,
+							"parameters": {
+								"variable": "IntermissionTimeRemaining",
+								"value": "0.01"
+							}
+						}
+					],
+					"sid": 283816004495601
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 532359709337868,
+							"parameters": {
+								"variable": "IntermissionTimeRemaining",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 498960023686139,
+							"parameters": {
+								"variable": "HostReady",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 112594102685231,
+							"parameters": {
+								"variable": "PeerReady",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 665413722912503
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "IntermissionNEXTUP",
+							"sid": 446874624382473,
+							"parameters": {
+								"instance-variable": "Timer"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "IntermissionNEXTUP",
+							"sid": 873134153282829,
+							"parameters": {
+								"text": "\"In: \" & IntermissionTimeRemaining"
+							}
+						}
+					],
+					"sid": 416442057045321,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 620733204922428,
+									"parameters": {
+										"variable": "IntermissionTimeRemaining",
+										"comparison": 3,
+										"value": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-font-color",
+									"objectClass": "IntermissionNEXTUP",
+									"sid": 572160582901735,
+									"parameters": {
+										"color": "rgbEx(255, 20, 20)"
+									}
+								},
+								{
+									"id": "shake0",
+									"objectClass": "IntermissionNEXTUP",
+									"sid": 266270738705367,
+									"behaviorType": "lg_Shake",
+									"parameters": {
+										"magnitude0": "5",
+										"duration1": "0.5",
+										"mode4": "reducing magnitude",
+										"enforce_position7": "enforce position",
+										"axis0": "X,Y",
+										"angle_magnitude": "0",
+										"enforce_angle": "do not enforce angle"
+									}
+								}
+							],
+							"sid": 753480331644088
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 800760705233690,
+					"parameters": {
+						"variable": "Wave",
+						"comparison": 0,
+						"value": "3"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "IntermissionNEXTUP",
+					"sid": 610060497951993,
+					"parameters": {
+						"instance-variable": "Timer"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "IntermissionNEXTUP",
+					"sid": 958936574749097
+				}
+			],
+			"sid": 802014939915382
 		},
 		{
 			"eventType": "block",
@@ -211,14 +405,12 @@
 							"text": "Enemy Rush"
 						},
 						{
-							"id": "broadcast-message",
-							"objectClass": "Multiplayer",
-							"sid": 724287610752335,
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 278140570789056,
 							"parameters": {
-								"from-id": "\"\"",
-								"tag": "\"LayoutToGoTo\"",
-								"message": "\"EnemyRush\"",
-								"mode": "reliable-ordered"
+								"variable": "NextBoss",
+								"value": "\"EnemyRush\""
 							}
 						}
 					],
@@ -467,6 +659,15 @@
 				}
 			],
 			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 237714777611565,
+					"parameters": {
+						"variable": "IntermissionTimeRemaining",
+						"value": "10"
+					}
+				},
 				{
 					"id": "set-eventvar-value",
 					"objectClass": "System",
@@ -1112,6 +1313,11 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 812888829469380
+				},
+				{
 					"id": "compare-two-values",
 					"objectClass": "System",
 					"sid": 100912610236296,
@@ -1474,12 +1680,14 @@
 											"text": "Enemy Rush"
 										},
 										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 538897271732434,
+											"id": "broadcast-message",
+											"objectClass": "Multiplayer",
+											"sid": 472716570488601,
 											"parameters": {
-												"variable": "LayoutToGoTo",
-												"value": "\"EnemyRush\""
+												"from-id": "\"\"",
+												"tag": "\"LayoutToGoTo\"",
+												"message": "\"EnemyRush\"",
+												"mode": "reliable-ordered"
 											}
 										},
 										{
