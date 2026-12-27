@@ -105,8 +105,25 @@ after break
 - Give Roaring Knight actual death ☑️
 - Save/load for bests ☑️
 - Add shape-shifter ☑️
-- if < 10pm Add intermission keybind tooltips
+- Playtesting 
+
+PLAYTESTING FEEDBACK
+
+* Increase player movement responsiveness ☑️
+* Fix parasite overtaking truck animation ☑️
+* Fix parasites not getting destroyed after killing an enemy in enemy rush ☑️ 
+* Fix enemy rush healthbar not being purple ☑️
+* Fix enemy rush enemies not having AI ☑️
+
+Can't recreate / not enough time 
+
+* Fix intermission not moving on after getting intermission item
+* Make parasite only appear after boss 2
+* Fix shape shifter not shifting 
+- Add intermission keybind tooltips
+
 - if < 10pm add youtube intermission item ideas
-- Main Menu ☑️
+- Main Menu 
+- Pausing
 - Final Playtesting
 - Final bugfixes and tweaks

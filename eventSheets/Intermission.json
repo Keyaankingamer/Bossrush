@@ -3963,9 +3963,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 210218031905882,
+											"sid": 244392077004712,
 											"parameters": {
-												"text": "\"Doubles health, halves movement speed\""
+												"text": "\"Increases health, halves movement speed\""
 											}
 										}
 									],
@@ -4403,9 +4403,9 @@
 										{
 											"id": "set-text",
 											"objectClass": "IntermissionItemInfo",
-											"sid": 556946634883489,
+											"sid": 791119494459089,
 											"parameters": {
-												"text": "\"Greatly lowers bullet speed, yet turns bullets into high damage, fast paced match-grade ammo\"\n"
+												"text": "\"Greatly lowers shooting speed, yet turns bullets into high damage, fast paced match-grade ammo\"\n"
 											}
 										}
 									],
@@ -5181,10 +5181,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 897201000771252,
+									"sid": 820240930920841,
 									"parameters": {
 										"variable": "MaxHealth",
-										"value": "MaxHealth*1.8"
+										"value": "MaxHealth*1.5"
 									}
 								},
 								{
@@ -5350,10 +5350,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 882676749478953,
+									"sid": 535709030729902,
 									"parameters": {
 										"variable": "MaxHealth",
-										"value": "MaxHealth*3"
+										"value": "MaxHealth*2"
 									}
 								},
 								{

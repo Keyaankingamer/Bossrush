@@ -353,6 +353,13 @@
 		},
 		{
 			"type": "effect",
+			"id": "vignette",
+			"name": "Vignette",
+			"author": "Brad Larson",
+			"bundled": false
+		},
+		{
+			"type": "effect",
 			"id": "water",
 			"name": "Water",
 			"author": "Viktor Korsun",
@@ -374,7 +381,9 @@
 			"ShapeShifter",
 			"LiquidSpot",
 			"ShapeShifterVisual",
-			"BSS"
+			"BSS",
+			"Keybinds",
+			"TItleSlash"
 		],
 		"subfolders": [
 			{
@@ -634,7 +643,8 @@
 	"layouts": {
 		"items": [
 			"Intermission",
-			"EnemyRush"
+			"EnemyRush",
+			"Main Menu"
 		],
 		"subfolders": [
 			{
@@ -670,7 +680,8 @@
 		"items": [
 			"Main",
 			"Intermission",
-			"EnemyRush"
+			"EnemyRush",
+			"Menu"
 		],
 		"subfolders": [
 			{

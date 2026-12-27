@@ -213,6 +213,60 @@
 		},
 		{
 			"eventType": "comment",
+			"text": "Keybinds"
+		},
+		{
+			"eventType": "variable",
+			"name": "Keybind1",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 811431031127981
+		},
+		{
+			"eventType": "variable",
+			"name": "Keybind2",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 618718702216806
+		},
+		{
+			"eventType": "variable",
+			"name": "Keybind3",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 868713449574524
+		},
+		{
+			"eventType": "variable",
+			"name": "Keybind4",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 373379747857629
+		},
+		{
+			"eventType": "variable",
+			"name": "Keybind5",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 665901700303422
+		},
+		{
+			"eventType": "comment",
 			"text": "Bests"
 		},
 		{
@@ -288,6 +342,16 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 176837255912322
+		},
+		{
+			"eventType": "variable",
+			"name": "MusicOn",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 859682691463479
 		},
 		{
 			"eventType": "comment",
@@ -385,7 +449,7 @@
 			"eventType": "variable",
 			"name": "Food",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -433,7 +497,7 @@
 			"eventType": "variable",
 			"name": "Dash",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -589,7 +653,7 @@
 			"eventType": "variable",
 			"name": "Jump",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -1405,6 +1469,24 @@
 					"parameters": {
 						"width": "LayoutWidth",
 						"height": "LayoutHeight"
+					}
+				},
+				{
+					"id": "set-acceleration",
+					"objectClass": "Player",
+					"sid": 133085045734824,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"acceleration": "1000"
+					}
+				},
+				{
+					"id": "set-deceleration",
+					"objectClass": "Player",
+					"sid": 107075504123832,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"deceleration": "1200"
 					}
 				}
 			],
@@ -13702,6 +13784,86 @@
 							"parameters": {
 								"variable": "BoomBullets"
 							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 599995509370535,
+							"parameters": {
+								"variable": "BulletCooldown"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 590122042025408,
+							"parameters": {
+								"variable": "Food"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 999941351700838,
+							"parameters": {
+								"variable": "Jump"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 843435967192890,
+							"parameters": {
+								"variable": "Shotgun"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 391199812609353,
+							"parameters": {
+								"variable": "Slam"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 386679444842432,
+							"parameters": {
+								"variable": "SlamDamage"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 642456360296829,
+							"parameters": {
+								"variable": "Truck"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 730310318820625,
+							"parameters": {
+								"variable": "TruckChance"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 244069165061128,
+							"parameters": {
+								"variable": "TruckRarity"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 159589973422950,
+							"parameters": {
+								"variable": "Slam"
+							}
 						}
 					],
 					"sid": 257720129044359
@@ -16140,6 +16302,113 @@
 								{
 									"id": "is-overlapping-another-object",
 									"objectClass": "ParasiteBiting",
+									"sid": 146064173693755,
+									"parameters": {
+										"object": "Enemies"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 414004263712745,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "on-destroyed",
+											"objectClass": "Enemies",
+											"sid": 290868247529853
+										}
+									],
+									"actions": [
+										{
+											"id": "destroy",
+											"objectClass": "ParasiteBiting",
+											"sid": 628205832011922
+										}
+									],
+									"sid": 272192283882425
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "add-child",
+											"objectClass": "Enemies",
+											"sid": 686726133572224,
+											"parameters": {
+												"child": "ParasiteBiting",
+												"transform-x": true,
+												"transform-y": true,
+												"transform-z-elevation": true,
+												"transform-w": true,
+												"transform-h": true,
+												"transform-d": true,
+												"transform-a": true,
+												"transform-o": false,
+												"transform-visibility": false,
+												"destroy-with-parent": false
+											}
+										}
+									],
+									"sid": 302410572526706
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 773391763473004,
+											"parameters": {
+												"interval-seconds": "0.10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"customAction": "Damage",
+											"objectClass": "Enemies",
+											"sid": 400744765467488,
+											"parameters": [
+												"5",
+												false
+											]
+										}
+									],
+									"sid": 603153993621007
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "trigger-once-while-true",
+											"objectClass": "System",
+											"sid": 815043023766885
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "PlayerHeal",
+											"sid": 491247998052175,
+											"parameters": [
+												"0.1",
+												true,
+												true
+											]
+										}
+									],
+									"sid": 593185168255019
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "ParasiteBiting",
 									"sid": 579014043152560,
 									"parameters": {
 										"object": "MultiplayerPlayer"
@@ -16655,6 +16924,15 @@
 									"parameters": {
 										"instance-variable": "Parasite"
 									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "Bullet2",
+									"sid": 335789192777189,
+									"parameters": {
+										"animation": "\"Truck\""
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [],
@@ -16741,6 +17019,15 @@
 									"parameters": {
 										"variable": "Parasite"
 									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "Bullet",
+									"sid": 209070302565144,
+									"parameters": {
+										"animation": "\"Truck\""
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [],
@@ -22160,12 +22447,17 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "on-key-pressed",
-							"objectClass": "Keyboard",
-							"sid": 782960815043612,
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 544994098044096,
 							"parameters": {
-								"key": 77
+								"variable": "MusicOn"
 							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 379209370227730
 						}
 					],
 					"actions": [],
@@ -22312,6 +22604,15 @@
 											"id": "else",
 											"objectClass": "System",
 											"sid": 227758943244342
+										},
+										{
+											"id": "is-tag-playing",
+											"objectClass": "Audio",
+											"sid": 385237726537422,
+											"parameters": {
+												"tag": "\"Music\""
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [

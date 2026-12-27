@@ -750,7 +750,8 @@
 					}
 				}
 			],
-			"sid": 863262166800828
+			"sid": 863262166800828,
+			"disabled": true
 		},
 		{
 			"eventType": "block",

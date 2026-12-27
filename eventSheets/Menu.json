@@ -1,0 +1,1134 @@
+{
+	"name": "Menu",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Login"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 203425427566341,
+					"parameters": {
+						"interval-seconds": "0.1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-image-offset-x",
+					"objectClass": "BG",
+					"sid": 435117450759705,
+					"parameters": {
+						"offset-x": "Self.ImageOffsetX-2"
+					}
+				},
+				{
+					"id": "set-image-offset-y",
+					"objectClass": "BG",
+					"sid": 775156617313148,
+					"parameters": {
+						"offset-y": "Self.ImageOffsetY-2"
+					}
+				}
+			],
+			"sid": 571059044440061
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 237121791813975
+				}
+			],
+			"actions": [
+				{
+					"id": "set-master-volume",
+					"objectClass": "Audio",
+					"sid": 772970866715467,
+					"parameters": {
+						"db": "-10"
+					}
+				}
+			],
+			"sid": 924274134242848
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 715224941548780,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "Menu"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Menu",
+					"sid": 182796979748815,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 0,
+						"value": "\"Music\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "toggle-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 842000959268952,
+					"parameters": {
+						"variable": "MusicOn"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 241804699624394,
+					"parameters": {
+						"audio-file": {
+							"path": "snd_noise"
+						},
+						"loop": "not-looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"\""
+					}
+				}
+			],
+			"sid": 208655905089177
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Menu",
+					"sid": 427252137512829,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 0,
+						"value": "\"Music\""
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 226866327028562,
+					"parameters": {
+						"variable": "MusicOn"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "Menu",
+					"sid": 831504318958850,
+					"parameters": {
+						"text": "\"Music: ON\""
+					}
+				}
+			],
+			"sid": 116129501181088
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Menu",
+					"sid": 896450151341480,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 0,
+						"value": "\"Music\""
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 975171500709031,
+					"parameters": {
+						"variable": "MusicOn"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "Menu",
+					"sid": 295132197766316,
+					"parameters": {
+						"text": "\"Music: OFF\""
+					}
+				}
+			],
+			"sid": 838835891475062
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 294928753017922,
+					"parameters": {
+						"first-value": "Audio.MasterVolume",
+						"comparison": 3,
+						"second-value": "-45"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-silent",
+					"objectClass": "Audio",
+					"sid": 720705106865817,
+					"parameters": {
+						"mode": "silent"
+					}
+				}
+			],
+			"sid": 598925804115362
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 363924071355500
+				}
+			],
+			"actions": [
+				{
+					"id": "set-silent",
+					"objectClass": "Audio",
+					"sid": 275689753498076,
+					"parameters": {
+						"mode": "not-silent"
+					}
+				}
+			],
+			"sid": 155998734491142
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Menu",
+					"sid": 307407914882809,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 0,
+						"value": "\"Vol\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "Menu",
+					"sid": 984184132905367,
+					"parameters": {
+						"text": "\"Master Vol: \" & (Audio.MasterVolume +50)*2"
+					}
+				}
+			],
+			"sid": 977949803427760,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 945998683600547,
+							"parameters": {
+								"mouse-button": "left",
+								"click-type": "clicked",
+								"object-clicked": "Menu"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-master-volume",
+							"objectClass": "Audio",
+							"sid": 240028827213821,
+							"parameters": {
+								"db": "Self.MasterVolume+5"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 798082435017525,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_noise"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						}
+					],
+					"sid": 303037283225613
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-object-clicked",
+							"objectClass": "Mouse",
+							"sid": 251174052443913,
+							"parameters": {
+								"mouse-button": "right",
+								"click-type": "clicked",
+								"object-clicked": "Menu"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 420558941216034,
+							"parameters": {
+								"first-value": "Audio.MasterVolume",
+								"comparison": 4,
+								"second-value": "-45"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-master-volume",
+							"objectClass": "Audio",
+							"sid": 505117516894163,
+							"parameters": {
+								"db": "Self.MasterVolume-5"
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 641285760344057,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_noise"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						}
+					],
+					"sid": 313189399322147
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 352673272102498
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "Trans",
+					"sid": 993861325967790,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "Trans",
+					"sid": 778142275464349,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetHeight",
+						"end-value": "0",
+						"time": "0.30",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				}
+			],
+			"sid": 208970688428956,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menu",
+							"sid": 699238959501991,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Connnecting\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-opacity",
+							"objectClass": "Menu",
+							"sid": 352882078145303,
+							"parameters": {
+								"opacity": "0"
+							}
+						}
+					],
+					"sid": 280415354497761,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menu",
+							"sid": 620104913889872,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Title\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "DeathUIBG",
+							"sid": 878492875157160,
+							"parameters": {
+								"x": "2000"
+							}
+						},
+						{
+							"id": "set-x",
+							"objectClass": "Menu",
+							"sid": 593676126352655,
+							"parameters": {
+								"x": "1984"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Menu",
+							"sid": 621044480120572,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetX",
+								"end-value": "1078",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 939068552181143,
+							"parameters": {
+								"seconds": "0.30",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "DeathUIBG",
+							"sid": 334743030766192,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetX",
+								"end-value": "1120",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 130126240207755
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menu",
+							"sid": 737576911729270,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Solos\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "Menu",
+							"sid": 938937590950837,
+							"parameters": {
+								"x": "460"
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Menu",
+							"sid": 310473647711501,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"INTRO\"",
+								"property": "offsetX",
+								"end-value": "820",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 428638831041510,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "Menu",
+							"sid": 403608041922582,
+							"parameters": {
+								"instance-variable": "Button",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 630792703431431
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menu",
+							"sid": 354236664528099,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Duos\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "Menu",
+							"sid": 109149315260796,
+							"parameters": {
+								"x": "460"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 314665365598054,
+							"parameters": {
+								"seconds": "0.30",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Menu",
+							"sid": 569769619845058,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"INTRO\"",
+								"property": "offsetX",
+								"end-value": "820",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 797852731702684,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "Menu",
+							"sid": 149550186310566,
+							"parameters": {
+								"instance-variable": "Button",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 595685729904437
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menu",
+							"sid": 483018794311034,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Quit\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-x",
+							"objectClass": "Menu",
+							"sid": 872493120462570,
+							"parameters": {
+								"x": "460"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 389870467670741,
+							"parameters": {
+								"seconds": "0.60",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Menu",
+							"sid": 743477585326976,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"INTRO\"",
+								"property": "offsetX",
+								"end-value": "820",
+								"time": "1",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 280908631678204,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "Menu",
+							"sid": 847779627402371,
+							"parameters": {
+								"instance-variable": "Button",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 956594326196182
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "Menu",
+					"sid": 697407838229150,
+					"parameters": {
+						"instance-variable": "Button"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 787994954064598,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 889237635575011,
+							"parameters": {
+								"object": "Menu"
+							}
+						},
+						{
+							"id": "is-playing",
+							"objectClass": "Menu",
+							"sid": 292914532782973,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"INTRO\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "Menu",
+							"sid": 479477747684668,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetX",
+								"end-value": "850",
+								"time": "0.20",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 632409228161457
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 751596402942790,
+							"parameters": {
+								"object": "Menu"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-playing",
+							"objectClass": "Menu",
+							"sid": 344575447677737,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"INTRO\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "tween-one-property",
+							"objectClass": "Menu",
+							"sid": 179244875272504,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetX",
+								"end-value": "820",
+								"time": "0.20",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						}
+					],
+					"sid": 156256233665220
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 795772416543200,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "Menu"
+					}
+				},
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "Menu",
+					"sid": 704587171189067,
+					"parameters": {
+						"instance-variable": "Button"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 558426372821470,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menu",
+							"sid": 953693052627335,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Solos\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 972098512603031,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_noise"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Trans",
+							"sid": 211039036522001,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetHeight",
+								"end-value": "1000",
+								"time": "0.30",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 308505680732808,
+							"parameters": {
+								"variable": "Multiplayer",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 452673089053166,
+							"parameters": {
+								"variable": "Connecting",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "ChatLog",
+							"sid": 241680734004156,
+							"parameters": {
+								"text": "\"Connecting to server...\""
+							}
+						},
+						{
+							"id": "connect",
+							"objectClass": "Multiplayer",
+							"sid": 408704453476496,
+							"parameters": {
+								"server": "\"wss://multiplayer.construct.net\""
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 323735444324301,
+							"parameters": {
+								"group-name": "\"Host\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 453079240372596,
+							"parameters": {
+								"group-name": "\"Peer\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 894939628698410,
+							"parameters": {
+								"variable": "Waiting",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 917541884975795,
+							"parameters": {
+								"variable": "p1Ready",
+								"value": "true"
+							}
+						}
+					],
+					"sid": 561510627074216,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Menu",
+									"sid": 503078204161815,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Connnecting\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "tween-one-property",
+									"objectClass": "Menu",
+									"sid": 621903387721994,
+									"behaviorType": "Tween",
+									"parameters": {
+										"tags": "\"\"",
+										"property": "offsetOpacity",
+										"end-value": "100",
+										"time": "0.30",
+										"ease": "easeoutcirc",
+										"destroy-on-complete": "no",
+										"loop": "no",
+										"ping-pong": "no",
+										"repeat-count": "1"
+									}
+								}
+							],
+							"sid": 893301430639522
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menu",
+							"sid": 372604010110833,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Duos\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 371676994949675,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_noise"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Trans",
+							"sid": 587692877251729,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetHeight",
+								"end-value": "1000",
+								"time": "0.30",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 299370175705893,
+							"parameters": {
+								"seconds": "0.30",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 276347917407385,
+							"parameters": {
+								"layout": "Login"
+							}
+						}
+					],
+					"sid": 551083312053096
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menu",
+							"sid": 569312847807090,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Quit\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 224588891859627,
+							"parameters": {
+								"audio-file": {
+									"path": "snd_noise"
+								},
+								"loop": "not-looping",
+								"volume": "0",
+								"stereo-pan": "0",
+								"tag-optional": "\"\""
+							}
+						},
+						{
+							"id": "tween-one-property",
+							"objectClass": "Trans",
+							"sid": 915670767140415,
+							"behaviorType": "Tween",
+							"parameters": {
+								"tags": "\"\"",
+								"property": "offsetHeight",
+								"end-value": "1000",
+								"time": "0.30",
+								"ease": "easeoutcirc",
+								"destroy-on-complete": "no",
+								"loop": "no",
+								"ping-pong": "no",
+								"repeat-count": "1"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 341446200245183,
+							"parameters": {
+								"seconds": "1",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "close",
+							"objectClass": "Browser",
+							"sid": 997976587756710
+						}
+					],
+					"sid": 403551112603701
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Menu",
+					"sid": 478469832400033,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 0,
+						"value": "\"Connnecting\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "Menu",
+					"sid": 443210029969454,
+					"parameters": {
+						"text": "ChatLog.Text"
+					}
+				}
+			],
+			"sid": 478476180615473
+		}
+	],
+	"sid": 402797366447687
+}
