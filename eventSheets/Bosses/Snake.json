@@ -596,13 +596,20 @@
 													"parameters": {
 														"vector-y": "random(-1200,800)"
 													}
-												},
-												{
-													"callFunction": "BossKilled",
-													"sid": 601199665509448
 												}
 											],
 											"sid": 609866814733875
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"callFunction": "BossKilled",
+													"sid": 631695461133879
+												}
+											],
+											"sid": 840325701380221
 										}
 									]
 								}

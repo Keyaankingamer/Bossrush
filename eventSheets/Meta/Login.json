@@ -2049,6 +2049,11 @@
 								"variable": "Multiplayer"
 							},
 							"isInverted": true
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 191999724961274
 						}
 					],
 					"actions": [],
@@ -2126,6 +2131,11 @@
 							"parameters": {
 								"variable": "p2Ready"
 							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 977342658988389
 						}
 					],
 					"actions": [],

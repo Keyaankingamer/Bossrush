@@ -9267,6 +9267,10 @@
 											]
 										},
 										{
+											"callFunction": "ResetGlobalVariables",
+											"sid": 149440261015022
+										},
+										{
 											"id": "disconnect-room",
 											"objectClass": "Multiplayer",
 											"sid": 333641917820762
@@ -11680,13 +11684,20 @@
 															"parameters": {
 																"vector-y": "random(-1200,800)"
 															}
-														},
-														{
-															"callFunction": "BossKilled",
-															"sid": 887315933628448
 														}
 													],
 													"sid": 632508269833826
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"callFunction": "BossKilled",
+															"sid": 302838152463083
+														}
+													],
+													"sid": 753207543000435
 												}
 											]
 										}
@@ -13142,10 +13153,10 @@
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 847332867753016,
+											"sid": 227052492430710,
 											"parameters": {
 												"variable": "Boss5",
-												"value": "Boss"
+												"value": "BossToLog"
 											}
 										}
 									],
@@ -13485,6 +13496,46 @@
 							"sid": 159589973422950,
 							"parameters": {
 								"variable": "Slam"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 186979677927549,
+							"parameters": {
+								"variable": "NextBoss"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 825113087943687,
+							"parameters": {
+								"variable": "LastBoss"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 405447197847075,
+							"parameters": {
+								"variable": "PlayerScale"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 408111696363002,
+							"parameters": {
+								"variable": "Sniper"
+							}
+						},
+						{
+							"id": "reset-eventvar",
+							"objectClass": "System",
+							"sid": 287013929341051,
+							"parameters": {
+								"variable": "Airtime"
 							}
 						}
 					],

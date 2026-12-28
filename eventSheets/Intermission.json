@@ -53,6 +53,16 @@
 		},
 		{
 			"eventType": "variable",
+			"name": "LastBigBoss",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 541785939709659
+		},
+		{
+			"eventType": "variable",
 			"name": "IntermissionTimeRemaining",
 			"type": "number",
 			"initialValue": "15",
@@ -339,6 +349,11 @@
 						"comparison": 0,
 						"value": "NextBoss"
 					}
+				},
+				{
+					"id": "is-host",
+					"objectClass": "Multiplayer",
+					"sid": 131527573669759
 				}
 			],
 			"actions": [
@@ -439,18 +454,92 @@
 						{
 							"type": "comment",
 							"text": "Big Boss"
-						},
-						{
-							"id": "set-eventvar-value",
-							"objectClass": "System",
-							"sid": 132256020844594,
-							"parameters": {
-								"variable": "NextBoss",
-								"value": "choose(\"ISTHATTHE\",\"Shape Shifter\")"
-							}
 						}
 					],
-					"sid": 208268861115373
+					"sid": 208268861115373,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 211769414215229,
+									"parameters": {
+										"variable": "LastBigBoss",
+										"comparison": 0,
+										"value": "\"ISTHATTHE\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 686417088316326,
+									"parameters": {
+										"variable": "NextBoss",
+										"value": "\"Shape Shifter\""
+									}
+								}
+							],
+							"sid": 907501448198792
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 309914660504632
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 729976754628572,
+									"parameters": {
+										"variable": "LastBigBoss",
+										"comparison": 0,
+										"value": "\"Shape Shifter\"\n"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 604756493219468,
+									"parameters": {
+										"variable": "NextBoss",
+										"value": "\"ISTHATTHE\""
+									}
+								}
+							],
+							"sid": 344862017626012
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 336546157515621
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 812833964884807,
+									"parameters": {
+										"variable": "NextBoss",
+										"value": "choose(\"ISTHATTHE\",\"Shape Shifter\")"
+									}
+								}
+							],
+							"sid": 171779955712956
+						}
+					]
 				},
 				{
 					"eventType": "block",
@@ -670,10 +759,52 @@
 								}
 							],
 							"sid": 527759760584648
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 971257234811784,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"NextUPFrame\"",
+										"message": "str(NextUp.AnimationFrame)",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
+							"sid": 374436900687186
 						}
 					]
 				}
 			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-peer-message",
+					"objectClass": "Multiplayer",
+					"sid": 545442976504156,
+					"parameters": {
+						"tag": "\"NextUPFrame\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation-frame",
+					"objectClass": "NextUp",
+					"sid": 976599688288480,
+					"parameters": {
+						"frame-number": "int(Multiplayer.Message)"
+					}
+				}
+			],
+			"sid": 873424292736286
 		},
 		{
 			"eventType": "block",
@@ -1813,6 +1944,15 @@
 											"text": "Big Boss"
 										},
 										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 534714075502590,
+											"parameters": {
+												"variable": "LastBigBoss",
+												"value": "NextBoss"
+											}
+										},
+										{
 											"id": "broadcast-message",
 											"objectClass": "Multiplayer",
 											"sid": 684705096265829,
@@ -2081,29 +2221,6 @@
 						{
 							"type": "comment",
 							"text": "Needs Juice "
-						},
-						{
-							"id": "add-to-eventvar",
-							"objectClass": "System",
-							"sid": 319057562397816,
-							"parameters": {
-								"variable": "Upgrades",
-								"value": "1"
-							}
-						},
-						{
-							"id": "play",
-							"objectClass": "Audio",
-							"sid": 357179241125279,
-							"parameters": {
-								"audio-file": {
-									"path": "Eqiup"
-								},
-								"loop": "not-looping",
-								"volume": "0",
-								"stereo-pan": "0",
-								"tag-optional": "\"\""
-							}
 						}
 					],
 					"sid": 723709508115955,
@@ -2126,36 +2243,58 @@
 									"isInverted": true
 								}
 							],
-							"actions": [],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "IntermissionItem",
+									"sid": 507471508123944
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 634039368425450,
+									"parameters": {
+										"variable": "Upgrades",
+										"value": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 306621135425343,
+									"parameters": {
+										"audio-file": {
+											"path": "Eqiup"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 849843390983273,
+									"parameters": {
+										"variable": "HostReady",
+										"value": "true"
+									}
+								},
+								{
+									"id": "broadcast-message",
+									"objectClass": "Multiplayer",
+									"sid": 833490925969508,
+									"parameters": {
+										"from-id": "\"\"",
+										"tag": "\"IntHostReady\"",
+										"message": "\"\"",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
 							"sid": 175113629828639,
 							"children": [
-								{
-									"eventType": "block",
-									"conditions": [],
-									"actions": [
-										{
-											"id": "set-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 282810229512687,
-											"parameters": {
-												"variable": "HostReady",
-												"value": "true"
-											}
-										},
-										{
-											"id": "broadcast-message",
-											"objectClass": "Multiplayer",
-											"sid": 396297432252781,
-											"parameters": {
-												"from-id": "\"\"",
-												"tag": "\"IntHostReady\"",
-												"message": "\"\"",
-												"mode": "reliable-ordered"
-											}
-										}
-									],
-									"sid": 990704823342179
-								},
 								{
 									"eventType": "block",
 									"conditions": [
@@ -2175,11 +2314,6 @@
 											"id": "destroy",
 											"objectClass": "IntermissionItemInfo",
 											"sid": 263637280268757
-										},
-										{
-											"id": "destroy",
-											"objectClass": "IntermissionItem",
-											"sid": 637843658644392
 										}
 									],
 									"sid": 121222543455890
@@ -2205,36 +2339,58 @@
 									"isInverted": true
 								}
 							],
-							"actions": [],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "IntermissionItem",
+									"sid": 990060826792899
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 726063166593037,
+									"parameters": {
+										"variable": "Upgrades",
+										"value": "1"
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 133021519271148,
+									"parameters": {
+										"audio-file": {
+											"path": "Eqiup"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 372548450847635,
+									"parameters": {
+										"variable": "PeerReady",
+										"value": "true"
+									}
+								},
+								{
+									"id": "send-message",
+									"objectClass": "Multiplayer",
+									"sid": 176500181999493,
+									"parameters": {
+										"peer-id": "\"\"",
+										"tag": "\"IntPeerReady\"",
+										"message": "\"\"",
+										"mode": "reliable-ordered"
+									}
+								}
+							],
 							"sid": 489416417185190,
 							"children": [
-								{
-									"eventType": "block",
-									"conditions": [],
-									"actions": [
-										{
-											"id": "set-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 439341113638860,
-											"parameters": {
-												"variable": "PeerReady",
-												"value": "true"
-											}
-										},
-										{
-											"id": "send-message",
-											"objectClass": "Multiplayer",
-											"sid": 209919359337822,
-											"parameters": {
-												"peer-id": "\"\"",
-												"tag": "\"IntPeerReady\"",
-												"message": "\"\"",
-												"mode": "reliable-ordered"
-											}
-										}
-									],
-									"sid": 146580454640402
-								},
 								{
 									"eventType": "block",
 									"conditions": [
@@ -2254,11 +2410,6 @@
 											"id": "destroy",
 											"objectClass": "IntermissionItemInfo",
 											"sid": 130992826573913
-										},
-										{
-											"id": "destroy",
-											"objectClass": "IntermissionItem",
-											"sid": 888104763594634
 										}
 									],
 									"sid": 577964017422604

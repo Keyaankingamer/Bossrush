@@ -1006,6 +1006,15 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "ShapeShifter",
+							"sid": 434336943056839,
+							"parameters": {
+								"instance-variable": "Target",
+								"value": "choose(0,1)"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ShapeShifter",
 							"sid": 317162169825239,
 							"parameters": {
 								"instance-variable": "Attack",
@@ -6539,9 +6548,13 @@
 									}
 								},
 								{
-									"customAction": "RandomizeTarget",
-									"objectClass": "Triangle",
-									"sid": 302152722113860
+									"id": "set-instvar-value",
+									"objectClass": "ShapeShifter",
+									"sid": 575381731055466,
+									"parameters": {
+										"instance-variable": "Target",
+										"value": "choose(0,1)"
+									}
 								},
 								{
 									"id": "set-enabled",
@@ -6987,6 +7000,26 @@
 				}
 			],
 			"sid": 956169684070935
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 437166633303579
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "LogBoss",
+					"sid": 872636857663339,
+					"parameters": [
+						"7"
+					]
+				}
+			],
+			"sid": 163271489733184
 		}
 	],
 	"sid": 649267447719214
