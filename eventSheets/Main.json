@@ -23259,6 +23259,10 @@
 											}
 										},
 										{
+											"callFunction": "ResetGlobalVariables",
+											"sid": 455699480738038
+										},
+										{
 											"id": "play",
 											"objectClass": "Audio",
 											"sid": 585902076411346,

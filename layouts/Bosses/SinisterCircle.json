@@ -1286,6 +1286,11 @@
 								"stop-on-solids": false,
 								"enabled": true
 							}
+						},
+						"Wrap": {
+							"properties": {
+								"wrap-to": "layout"
+							}
 						}
 					},
 					"effects": {

@@ -49,6 +49,11 @@
 			"behaviorId": "MoveTo",
 			"name": "MoveTo",
 			"sid": 359436150005042
+		},
+		{
+			"behaviorId": "wrap",
+			"name": "Wrap",
+			"sid": 638275941937719
 		}
 	],
 	"effectTypes": [

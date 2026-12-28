@@ -1619,7 +1619,7 @@
 	},
 	"properties": {
 		"description": "Hard Angles is a top-down roguelike shooter with six unique bosses, an enemy rush, and two-player co-op. ",
-		"version": "1.1.0.2",
+		"version": "1.1.0.4",
 		"autoIncrementVersion": true,
 		"author": "Keyaan",
 		"authorEmail": "keyaangame@gmail.com",

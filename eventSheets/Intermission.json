@@ -1375,6 +1375,15 @@
 					"parameters": {
 						"offset-y": "Self.ImageOffsetY-0.2*240*dt"
 					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 814470637462351,
+					"parameters": {
+						"variable": "ADHD",
+						"value": "5"
+					}
 				}
 			],
 			"sid": 605565229276201

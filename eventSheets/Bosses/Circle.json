@@ -442,10 +442,10 @@
 										{
 											"id": "is-overlapping-at-offset",
 											"objectClass": "SinsiterCircle",
-											"sid": 753452077926873,
+											"sid": 687570126494145,
 											"parameters": {
 												"object": "Solid",
-												"offset-x": "1",
+												"offset-x": "5",
 												"offset-y": "0",
 												"offset-z": "0"
 											}
@@ -522,10 +522,10 @@
 										{
 											"id": "is-overlapping-at-offset",
 											"objectClass": "SinsiterCircle",
-											"sid": 583140185064218,
+											"sid": 618679821764862,
 											"parameters": {
 												"object": "Solid",
-												"offset-x": "-1",
+												"offset-x": "-5",
 												"offset-y": "0",
 												"offset-z": "0"
 											}
@@ -602,11 +602,11 @@
 										{
 											"id": "is-overlapping-at-offset",
 											"objectClass": "SinsiterCircle",
-											"sid": 724940760173376,
+											"sid": 209286979886588,
 											"parameters": {
 												"object": "Solid",
 												"offset-x": "0",
-												"offset-y": "1",
+												"offset-y": "5",
 												"offset-z": "0"
 											}
 										},
@@ -682,11 +682,11 @@
 										{
 											"id": "is-overlapping-at-offset",
 											"objectClass": "SinsiterCircle",
-											"sid": 406191713764818,
+											"sid": 247446817324046,
 											"parameters": {
 												"object": "Solid",
 												"offset-x": "0",
-												"offset-y": "-1",
+												"offset-y": "-5",
 												"offset-z": "0"
 											}
 										},
