@@ -698,15 +698,6 @@
 					}
 				},
 				{
-					"id": "set-eventvar-value",
-					"objectClass": "System",
-					"sid": 757912828179493,
-					"parameters": {
-						"variable": "BossHealth",
-						"value": "BossControls.BossHealth"
-					}
-				},
-				{
 					"id": "set-group-active",
 					"objectClass": "System",
 					"sid": 893266582206923,
@@ -808,15 +799,6 @@
 					"behaviorType": "Platform",
 					"parameters": {
 						"state": "disabled"
-					}
-				},
-				{
-					"id": "set-eventvar-value",
-					"objectClass": "System",
-					"sid": 510553496370288,
-					"parameters": {
-						"variable": "ScalingFactorBoss",
-						"value": "BossHealth.Width/BossHealth"
 					}
 				},
 				{
@@ -1106,6 +1088,82 @@
 			],
 			"sid": 286021674849775,
 			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "Boss Health Calculation"
+						}
+					],
+					"sid": 732958661227525,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "CompletedWaves",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 874258493440170
+						},
+						{
+							"eventType": "variable",
+							"name": "HPScale",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 173621149843513
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 833427914894368,
+									"parameters": {
+										"variable": "CompletedWaves",
+										"value": "floor(max(0, Boss - 1) / 4)\n"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 276985381399918,
+									"parameters": {
+										"variable": "HPScale",
+										"value": "1 + 0.12 * min(CompletedWaves, 5)\n"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 994196330181786,
+									"parameters": {
+										"variable": "BossHealth",
+										"value": "round(BossControls.BossHealth * HPScale)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 583643947285455,
+									"parameters": {
+										"variable": "ScalingFactorBoss",
+										"value": "BossHealth.Width/BossHealth"
+									}
+								}
+							],
+							"sid": 978687757113546
+						}
+					]
+				},
 				{
 					"eventType": "block",
 					"conditions": [],
@@ -16636,6 +16694,15 @@
 												"animation": "\"Explosive\""
 											},
 											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Bullet2",
+											"sid": 914629245401397,
+											"parameters": {
+												"animation": "\"ExplosiveParasite\""
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -16713,6 +16780,15 @@
 											"id": "on-destroyed",
 											"objectClass": "Bullet",
 											"sid": 737921630900955
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "Bullet",
+											"sid": 485912381095748,
+											"parameters": {
+												"animation": "\"ExplosiveParasite\""
+											},
+											"isInverted": true
 										},
 										{
 											"id": "is-boolean-instance-variable-set",

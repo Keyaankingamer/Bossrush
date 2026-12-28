@@ -2791,6 +2791,46 @@
 										}
 									],
 									"sid": 295180539950050
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 677683117442903,
+											"parameters": {
+												"variable": "ParasiteDamage",
+												"comparison": 5,
+												"value": "11"
+											}
+										},
+										{
+											"id": "while",
+											"objectClass": "System",
+											"sid": 134530391883623
+										},
+										{
+											"id": "compare-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 243434931095007,
+											"parameters": {
+												"comparison": 0,
+												"number": "3"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation-frame",
+											"objectClass": "IntermissionItem",
+											"sid": 262432197694932,
+											"parameters": {
+												"frame-number": "floor(random(Self.AnimationFrameCount))"
+											}
+										}
+									],
+									"sid": 648467616446452
 								}
 							]
 						},
@@ -4724,10 +4764,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 324457974581908,
+									"sid": 252451645665609,
 									"parameters": {
 										"variable": "BulletDamage",
-										"value": "10"
+										"value": "BulletDamage*0.4"
 									}
 								}
 							],
@@ -4770,10 +4810,19 @@
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 692521265821139,
+											"sid": 368040147204099,
 											"parameters": {
-												"variable": "MaxSpeed",
-												"value": "350"
+												"variable": "DashLength",
+												"value": "DashLength*1.2"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 881528145162871,
+											"parameters": {
+												"variable": "DashStrength",
+												"value": "DashStrength*1.2"
 											}
 										}
 									],
@@ -4805,10 +4854,10 @@
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 317996903581466,
+											"sid": 965930256072111,
 											"parameters": {
 												"variable": "MaxSpeed",
-												"value": "350"
+												"value": "MaxSpeed* 0.875"
 											}
 										}
 									],
@@ -4925,12 +4974,12 @@
 									],
 									"actions": [
 										{
-											"id": "add-to-eventvar",
+											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 417782720446165,
+											"sid": 500790476334485,
 											"parameters": {
 												"variable": "ParasiteDamage",
-												"value": "5"
+												"value": "min(ParasiteDamage + 2, 11)"
 											}
 										}
 									],
@@ -5111,10 +5160,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 808030331032806,
+									"sid": 479807624415443,
 									"parameters": {
 										"variable": "BulletDamage",
-										"value": "65"
+										"value": "BulletDamage*2.6"
 									}
 								},
 								{
@@ -5610,10 +5659,10 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 225257223483285,
+									"sid": 329868702412748,
 									"parameters": {
 										"variable": "BulletDamage",
-										"value": "200"
+										"value": "BulletDamage*7.5"
 									}
 								},
 								{
