@@ -14,25 +14,30 @@ When working with the intermission items aswell, disregard my shitty array repla
 
 **Controls**
 
-WASD to move, mouse to aim, and left click to shoot
-E to pick up upgrads
+- WASD to move
+- mouse to aim
+- Left click to shoot
+- E to pick up upgrades
 
 _With upgrades_
-F to use the Whiffle Bat
-Shift to dash
-Space to jump
-C to slam
-Right click to throw a brick
+
+- F to use the Whiffle Bat
+- Shift to dash
+- Space to jump
+- C to slam
+- Right click to throw a brick
 
 **Extra Credits**
 
 _Music_
-Menu Jams — Dav553
-It's TV Time! — Toby Fox
-Black Knife — Toby Fox
-The Cyber Grind — Meganeko
-Unstoppable Force — Heaven Pierce Her
-_
-Sprites_
-The Roaring Knight — Deltarune by Toby Fox
-Truck-Kun — Truck-Kun Rivals of Aether mod by MrNart on Steam 
+
+- Menu Jams — Dav553
+- It's TV Time! — Toby Fox
+- Black Knife — Toby Fox
+- The Cyber Grind — Meganeko
+- Unstoppable Force — Heaven Pierce Her
+
+_Sprites_
+
+- The Roaring Knight — Deltarune by Toby Fox
+- Truck-Kun — Truck-Kun Rivals of Aether mod by MrNart on Steam 
