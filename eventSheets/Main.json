@@ -303,7 +303,7 @@
 			"eventType": "variable",
 			"name": "MusicOn",
 			"type": "boolean",
-			"initialValue": "true",
+			"initialValue": "false",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -545,7 +545,7 @@
 			"eventType": "variable",
 			"name": "Feedbacker",
 			"type": "boolean",
-			"initialValue": "false",
+			"initialValue": "true",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -609,7 +609,7 @@
 			"eventType": "variable",
 			"name": "Jump",
 			"type": "boolean",
-			"initialValue": "false",
+			"initialValue": "true",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -629,7 +629,7 @@
 			"eventType": "variable",
 			"name": "Slam",
 			"type": "boolean",
-			"initialValue": "false",
+			"initialValue": "true",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -1083,6 +1083,14 @@
 					"behaviorType": "8Direction",
 					"parameters": {
 						"deceleration": "1200"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "BossHitbox",
+					"sid": 541279771099101,
+					"parameters": {
+						"opacity": "0"
 					}
 				}
 			],
@@ -21504,9 +21512,9 @@
 						{
 							"customAction": "Hurt",
 							"objectClass": "Player",
-							"sid": 274279284837021,
+							"sid": 450780037978304,
 							"parameters": [
-								"3",
+								"2",
 								true,
 								"1",
 								false
@@ -21562,11 +21570,6 @@
 					"eventType": "block",
 					"conditions": [
 						{
-							"id": "is-on-screen",
-							"objectClass": "ChompZone",
-							"sid": 927099745437830
-						},
-						{
 							"id": "every-x-seconds",
 							"objectClass": "System",
 							"sid": 379252191431683,
@@ -21600,28 +21603,9 @@
 								"comparison": 3,
 								"value": "0"
 							}
-						},
-						{
-							"id": "trigger-once-while-true",
-							"objectClass": "System",
-							"sid": 167118712943522
 						}
 					],
 					"actions": [
-						{
-							"id": "play",
-							"objectClass": "Audio",
-							"sid": 565718732367390,
-							"parameters": {
-								"audio-file": {
-									"path": "owowow"
-								},
-								"loop": "not-looping",
-								"volume": "0",
-								"stereo-pan": "0",
-								"tag-optional": "\"\""
-							}
-						},
 						{
 							"id": "tween-one-property",
 							"objectClass": "ChompZone",

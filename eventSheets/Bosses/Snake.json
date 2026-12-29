@@ -101,6 +101,27 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "SnakeHead",
+					"sid": 445917765808442,
+					"parameters": {
+						"object": "BloodFloor"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "BloodFloor",
+					"sid": 623570710136767
+				}
+			],
+			"sid": 128384540786522
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "is-host",
 					"objectClass": "Multiplayer",
 					"sid": 248640652438772
@@ -194,7 +215,7 @@
 				{
 					"id": "tween-one-property",
 					"objectClass": "ChompZone",
-					"sid": 329498573799631,
+					"sid": 345142431850744,
 					"behaviorType": "Tween",
 					"parameters": {
 						"tags": "\"\"",
@@ -202,7 +223,7 @@
 						"end-value": "0",
 						"time": "1",
 						"ease": "easeoutcirc",
-						"destroy-on-complete": "no",
+						"destroy-on-complete": "yes",
 						"loop": "no",
 						"ping-pong": "no",
 						"repeat-count": "1"
@@ -211,7 +232,7 @@
 				{
 					"id": "tween-two-properties",
 					"objectClass": "ChompZone",
-					"sid": 117994274329406,
+					"sid": 639703937887350,
 					"behaviorType": "Tween",
 					"parameters": {
 						"tags": "\"\"",
@@ -220,7 +241,7 @@
 						"end-y": "1",
 						"time": "1",
 						"ease": "easeoutcirc",
-						"destroy-on-complete": "no",
+						"destroy-on-complete": "yes",
 						"loop": "no",
 						"ping-pong": "no",
 						"repeat-count": "1"
@@ -251,20 +272,6 @@
 					"parameters": {
 						"audio-file": {
 							"path": "owowow"
-						},
-						"loop": "not-looping",
-						"volume": "0",
-						"stereo-pan": "0",
-						"tag-optional": "\"\""
-					}
-				},
-				{
-					"id": "play",
-					"objectClass": "Audio",
-					"sid": 237186013151158,
-					"parameters": {
-						"audio-file": {
-							"path": "bite-of-87-fnaf"
 						},
 						"loop": "not-looping",
 						"volume": "0",
@@ -937,6 +944,20 @@
 										"image-point": "0",
 										"create-hierarchy": false,
 										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 449909923733918,
+									"parameters": {
+										"audio-file": {
+											"path": "bite-of-87-fnaf"
+										},
+										"loop": "not-looping",
+										"volume": "0",
+										"stereo-pan": "0",
+										"tag-optional": "\"\""
 									}
 								}
 							],

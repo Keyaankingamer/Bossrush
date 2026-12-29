@@ -1564,7 +1564,7 @@
 						{
 							"id": "set-animation-frame",
 							"objectClass": "IntermissionItem",
-							"sid": 320426562472488,
+							"sid": 288641049589037,
 							"parameters": {
 								"frame-number": "4"
 							}

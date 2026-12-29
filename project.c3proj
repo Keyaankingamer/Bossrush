@@ -619,7 +619,8 @@
 			"Boss",
 			"IntermissionItemOther",
 			"Enemies",
-			"MenuButtons"
+			"MenuButtons",
+			"KnightAttacks"
 		],
 		"subfolders": []
 	},

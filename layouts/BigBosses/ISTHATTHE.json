@@ -951,9 +951,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": -168.54976735008074,
-						"y": 1015.094045488814,
-						"width": 44.55380087112758,
+						"x": 1113.7769004355637,
+						"y": 1242,
+						"width": 131,
 						"height": 137.1911814833095,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -2654,6 +2654,11 @@
 							"properties": {
 								"enabled": true
 							}
+						},
+						"DestroyOutside": {
+							"properties": {
+								"region": "layout"
+							}
 						}
 					},
 					"materialSurfaceType": "smooth",
@@ -2794,7 +2799,13 @@
 					"sid": 708883806857681,
 					"tags": "",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Tween": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -2949,6 +2960,11 @@
 						"Tween": {
 							"properties": {
 								"enabled": true
+							}
+						},
+						"DestroyOutside": {
+							"properties": {
+								"region": "layout"
 							}
 						}
 					},

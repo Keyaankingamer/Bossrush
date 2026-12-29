@@ -4365,10 +4365,10 @@
 												{
 													"id": "is-overlapping-at-offset",
 													"objectClass": "ShapeShifter",
-													"sid": 965306599750489,
+													"sid": 406371109531550,
 													"parameters": {
 														"object": "Solid",
-														"offset-x": "1",
+														"offset-x": "10",
 														"offset-y": "0",
 														"offset-z": "0"
 													}
@@ -4445,10 +4445,10 @@
 												{
 													"id": "is-overlapping-at-offset",
 													"objectClass": "ShapeShifter",
-													"sid": 825187117644011,
+													"sid": 454348568543998,
 													"parameters": {
 														"object": "Solid",
-														"offset-x": "-1",
+														"offset-x": "-10",
 														"offset-y": "0",
 														"offset-z": "0"
 													}
@@ -4525,11 +4525,11 @@
 												{
 													"id": "is-overlapping-at-offset",
 													"objectClass": "ShapeShifter",
-													"sid": 851167454137097,
+													"sid": 882836268677872,
 													"parameters": {
 														"object": "Solid",
 														"offset-x": "0",
-														"offset-y": "1",
+														"offset-y": "10",
 														"offset-z": "0"
 													}
 												},
@@ -4605,11 +4605,11 @@
 												{
 													"id": "is-overlapping-at-offset",
 													"objectClass": "ShapeShifter",
-													"sid": 478108072509844,
+													"sid": 652126100699176,
 													"parameters": {
 														"object": "Solid",
 														"offset-x": "0",
-														"offset-y": "-1",
+														"offset-y": "-10",
 														"offset-z": "0"
 													}
 												},

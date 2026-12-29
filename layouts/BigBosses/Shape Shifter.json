@@ -1648,7 +1648,7 @@
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "HIdden",
-						"initial-frame": 1,
+						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
 					},
@@ -1749,12 +1749,12 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 834,
-						"y": 275,
-						"width": 395.7894736842105,
-						"height": 345.55555555555554,
-						"originX": 0.50625,
-						"originY": 0.5071428571428571,
+						"x": 876,
+						"y": 457,
+						"width": 366.10526315789474,
+						"height": 301.12698412698415,
+						"originX": 0.5,
+						"originY": 0.3770491803278688,
 						"color": [
 							1,
 							1,
@@ -1911,8 +1911,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 834,
-						"y": 275,
+						"x": 876,
+						"y": 457,
 						"width": 219,
 						"height": 219,
 						"originX": 0.5,

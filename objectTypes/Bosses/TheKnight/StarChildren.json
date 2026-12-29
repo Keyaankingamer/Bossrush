@@ -23,6 +23,11 @@
 			"behaviorId": "Tween",
 			"name": "Tween",
 			"sid": 467169487173090
+		},
+		{
+			"behaviorId": "destroy",
+			"name": "DestroyOutside",
+			"sid": 315382578556084
 		}
 	],
 	"effectTypes": [],

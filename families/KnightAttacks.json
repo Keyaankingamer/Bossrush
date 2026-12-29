@@ -1,0 +1,15 @@
+{
+	"name": "KnightAttacks",
+	"plugin-id": "Sprite",
+	"sid": 488760431986155,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"KnightBlade",
+		"KnightSpawn",
+		"KnightCrescentSlash",
+		"KnightSword",
+		"KnightSwordSlash"
+	]
+}

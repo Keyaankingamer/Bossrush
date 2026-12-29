@@ -226,6 +226,75 @@
 			"eventType": "block",
 			"conditions": [
 				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 625461300120512
+				}
+			],
+			"actions": [
+				{
+					"id": "move-to-layer",
+					"objectClass": "Health",
+					"sid": 859521233101823,
+					"parameters": {
+						"layer": "\"Top\""
+					}
+				},
+				{
+					"id": "move-to-layer",
+					"objectClass": "HealthSemi",
+					"sid": 192663363716521,
+					"parameters": {
+						"layer": "\"Top\""
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "Health",
+					"sid": 129995654818424,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Health",
+					"sid": 160323900655943,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-z-elevation",
+					"objectClass": "Health",
+					"sid": 936599521874014,
+					"parameters": {
+						"z": "2"
+					}
+				},
+				{
+					"id": "set-z-elevation",
+					"objectClass": "HealthSemi",
+					"sid": 373962370685556,
+					"parameters": {
+						"z": "2"
+					}
+				},
+				{
+					"id": "set-z-elevation",
+					"objectClass": "HealthBG",
+					"sid": 920136934477166,
+					"parameters": {
+						"z": "2"
+					}
+				}
+			],
+			"sid": 325293614530941
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
 					"id": "compare-eventvar",
 					"objectClass": "System",
 					"sid": 139093082814546,
@@ -250,6 +319,48 @@
 					"parameters": {
 						"instance-variable": "Attack",
 						"value": "-1"
+					}
+				},
+				{
+					"id": "set-collisions-enabled",
+					"objectClass": "KnightAttacks",
+					"sid": 110119067899970,
+					"parameters": {
+						"collisions": "disabled"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "KnightBlade",
+					"sid": 622920447170093,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "0",
+						"time": "0.30",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "KnightSword",
+					"sid": 608558198813146,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"\"",
+						"property": "offsetOpacity",
+						"end-value": "0",
+						"time": "0.30",
+						"ease": "easeoutcirc",
+						"destroy-on-complete": "yes",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
 					}
 				}
 			],
@@ -1852,20 +1963,6 @@
 									}
 								},
 								{
-									"id": "play",
-									"objectClass": "Audio",
-									"sid": 122533937673635,
-									"parameters": {
-										"audio-file": {
-											"path": "30. Black Knife (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox(1)"
-										},
-										"loop": "looping",
-										"volume": "0",
-										"stereo-pan": "0",
-										"tag-optional": "\"Music\""
-									}
-								},
-								{
 									"callFunction": "MusicToast",
 									"sid": 242476979435583,
 									"parameters": [
@@ -1899,7 +1996,39 @@
 									}
 								}
 							],
-							"sid": 733861474551100
+							"sid": 733861474551100,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 963199473165830,
+											"parameters": {
+												"variable": "MusicOn"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 553756443883354,
+											"parameters": {
+												"audio-file": {
+													"path": "30. Black Knife (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox(1)"
+												},
+												"loop": "looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"Music\""
+											}
+										}
+									],
+									"sid": 504801077367035
+								}
+							]
 						},
 						{
 							"eventType": "block",
@@ -2272,6 +2401,60 @@
 									"sid": 539291601880198
 								}
 							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "RoaringKnight",
+									"sid": 543585966665010,
+									"parameters": {
+										"instance-variable": "Attack",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "RoaringKnight",
+									"sid": 109980747349206,
+									"parameters": {
+										"animation": "\"Point\""
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "RoaringKnight",
+									"sid": 131196013282347,
+									"parameters": {
+										"animation": "\"TpIn\""
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "RoaringKnight",
+									"sid": 366567710521747,
+									"parameters": {
+										"animation": "\"TpOut\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "RoaringKnight",
+									"sid": 288545526412554,
+									"parameters": {
+										"animation": "\"Point\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 185903872993013
 						},
 						{
 							"eventType": "block",
@@ -5558,6 +5741,15 @@
 												"animation": "\"Roar\""
 											},
 											"isInverted": true
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "RoaringKnight",
+											"sid": 344887441971224,
+											"parameters": {
+												"animation": "\"Point\""
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [],
@@ -6497,6 +6689,11 @@
 						{
 							"eventType": "block",
 							"conditions": [
+								{
+									"id": "on-created",
+									"objectClass": "KnightBlade",
+									"sid": 318304092107742
+								},
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "RoaringKnight",
@@ -8084,9 +8281,9 @@
 						{
 							"customAction": "Hurt",
 							"objectClass": "Player",
-							"sid": 576237471914415,
+							"sid": 154892232484912,
 							"parameters": [
-								"5",
+								"2",
 								true,
 								"0",
 								true

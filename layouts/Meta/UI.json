@@ -185,8 +185,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 45,
-						"y": 45,
+						"x": 15,
+						"y": 810,
 						"width": 1410,
 						"height": 60,
 						"originX": 0,
@@ -225,8 +225,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 45,
-						"y": 45,
+						"x": 15,
+						"y": 810,
 						"width": 1410,
 						"height": 60,
 						"originX": 0,
@@ -316,8 +316,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 45,
-						"y": 45,
+						"x": 15,
+						"y": 810,
 						"width": 1410,
 						"height": 60,
 						"originX": 0,
@@ -395,8 +395,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 90,
-						"y": 45,
+						"x": 60,
+						"y": 810,
 						"width": 1335,
 						"height": 60,
 						"originX": 0,
@@ -498,7 +498,7 @@
 					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": 735,
 						"y": 435,
@@ -757,7 +757,7 @@
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
-					"locked": false,
+					"locked": true,
 					"world": {
 						"x": 759,
 						"y": 436,
