@@ -13,6 +13,7 @@ It was created based off an old multiplayer co-op test from a while ago, so some
 When working with the intermission items aswell, disregard my shitty array replacements, they work and thats all that I needed for this jam as I was short on time.
 
 **Controls**
+
 WASD to move, mouse to aim, and left click to shoot
 E to pick up upgrads
 
